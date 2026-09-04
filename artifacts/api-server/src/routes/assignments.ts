@@ -12,6 +12,7 @@ import {
   GetAssignmentResponse,
   ListAssignmentsResponse,
   SaveAnswerBody,
+  GradeAttemptProblemResponse,
   StartAssignmentAttemptResponse,
   GetAttemptResponse,
   SubmitAttemptResponse,
@@ -259,6 +260,86 @@ router.put("/assignments/attempts/:attemptId/answer", async (req, res): Promise<
   }
   res.json({ ok: true });
 });
+
+router.post(
+  "/assignments/attempts/:attemptId/problems/:problemId/grade",
+  async (req, res): Promise<void> => {
+    const attemptId = parseIdParam(req.params.attemptId);
+    const problemId = parseIdParam(req.params.problemId);
+    if (!Number.isFinite(attemptId) || !Number.isFinite(problemId)) {
+      res.status(400).json({ error: "invalid id" });
+      return;
+    }
+
+    const [attempt] = await db
+      .select()
+      .from(attemptsTable)
+      .where(eq(attemptsTable.id, attemptId));
+    if (!attempt) {
+      res.status(404).json({ error: "attempt not found" });
+      return;
+    }
+    if (attempt.status !== "in_progress") {
+      res.status(400).json({ error: "attempt already submitted" });
+      return;
+    }
+
+    const [problem] = await db
+      .select()
+      .from(problemsTable)
+      .where(
+        and(
+          eq(problemsTable.id, problemId),
+          eq(problemsTable.assignmentId, attempt.assignmentId),
+        ),
+      );
+    if (!problem) {
+      res.status(404).json({ error: "problem not found in this attempt" });
+      return;
+    }
+
+    const [saved] = await db
+      .select()
+      .from(answersTable)
+      .where(
+        and(
+          eq(answersTable.attemptId, attemptId),
+          eq(answersTable.problemId, problemId),
+        ),
+      );
+    const userAnswer = saved?.answer ?? "";
+    if (!userAnswer.trim()) {
+      res.status(400).json({ error: "save an answer before grading it" });
+      return;
+    }
+
+    const graded =
+      problem.responseType === "multiple_choice"
+        ? {
+            correct: userAnswer.trim() === problem.correctAnswer.trim(),
+            explanation:
+              userAnswer.trim() === problem.correctAnswer.trim()
+                ? "Correct."
+                : `The strongest answer is: ${problem.correctAnswer}`,
+          }
+        : await gradeAnswer({
+            prompt: problem.prompt,
+            correctAnswer: problem.correctAnswer,
+            userAnswer,
+          });
+    const score = graded.correct ? 1 : 0;
+    res.json(
+      GradeAttemptProblemResponse.parse({
+        problemId,
+        correct: graded.correct,
+        score,
+        total: 1,
+        percent: score * 100,
+        explanation: graded.explanation,
+      }),
+    );
+  },
+);
 
 router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise<void> => {
   const id = parseIdParam(req.params.attemptId);

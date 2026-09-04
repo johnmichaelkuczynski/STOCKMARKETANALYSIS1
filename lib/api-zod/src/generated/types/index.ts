@@ -39,6 +39,7 @@ export * from './graderLabCase';
 export * from './graderLabInput';
 export * from './graderLabResult';
 export * from './healthStatus';
+export * from './immediateProblemGrade';
 export * from './keystrokeTrace';
 export * from './lecture';
 export * from './lectureRef';

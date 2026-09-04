@@ -38,6 +38,7 @@ type AssignmentProofEvent = {
   exactStoredMatch?: boolean;
   exactGradedMatch?: boolean;
   gradedCorrect?: boolean;
+  gradePercent?: number;
   graderExplanation?: string;
   score?: number;
   total?: number;
@@ -400,6 +401,8 @@ export default function Diagnostics() {
                             Grader-input match: <strong>{verification.exactGradedMatch ? "PASS" : "FAIL"}</strong>
                             {" · "}
                             Graded result: <strong>{verification.gradedCorrect ? "correct" : "incorrect"}</strong>
+                            {" · "}
+                            Numerical grade: <strong>{verification.gradePercent}%</strong>
                           </div>
                           <div className="mt-2 text-sm text-muted-foreground">
                             Grader explanation: {verification.graderExplanation}

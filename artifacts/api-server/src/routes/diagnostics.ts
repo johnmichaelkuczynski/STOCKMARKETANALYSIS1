@@ -390,6 +390,7 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
         exactStoredMatch,
         exactGradedMatch,
         gradedCorrect: graded?.correct ?? false,
+        gradePercent: graded?.correct ? 100 : 0,
         graderExplanation: graded?.explanation ?? "No grader result was returned.",
       });
     }

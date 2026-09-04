@@ -11,7 +11,7 @@ import { logger } from "./logger";
 
 // Bump whenever curriculum content changes. A mismatch transactionally replaces
 // stale course and diagnostic rows, allowing existing databases to self-heal.
-const SEED_CONTENT_VERSION = "2026-09-04-one-day-certification-v8";
+const SEED_CONTENT_VERSION = "2026-09-04-one-day-certification-v9";
 
 type SeedTopic = {
   slug: string;
@@ -276,14 +276,20 @@ const ASSIGNMENTS: SeedAssignment[] = [
     weekNumber: 1,
     isTimed: true,
     timeLimitMinutes: 15,
-    instructions: "Timed cumulative final. It contains one brief integrative response and one multiple-choice case. The written response is the only longer answer in the certification.",
+    instructions: "Timed cumulative final. Choose the best answer for both cases.",
     problems: [
       {
         topicSlug: "resistance-working-through",
-        responseType: "essay",
-        prompt: "Mina agrees that success evokes rivalry with her mother but then arrives late, dismisses the interpretation, idealizes a new mentor, and devalues her team. In one short paragraph, integrate resistance, working through, ambivalence, transference, and object relations.",
+        responseType: "multiple_choice",
+        prompt: "Mina agrees that success evokes rivalry with her mother but then arrives late, dismisses the interpretation, idealizes a new mentor, and devalues her team. Which answer best integrates resistance, working through, ambivalence, transference, and object relations?",
+        options: [
+          "Her lateness and dismissal express resistance, her idealization and devaluation enact ambivalence toward internalized objects in transference, and working through repeatedly examines this pattern.",
+          "Her lateness is unrelated to treatment, while idealization proves that her rivalry has been resolved.",
+          "Working through requires the analyst to accept her devaluation as an accurate judgment of the team.",
+          "Object relations applies only to childhood, so her current mentor and team cannot participate in transference."
+        ],
         correctAnswer: "Mina's lateness and dismissal express resistance, her idealization and devaluation enact unresolved ambivalence toward internalized objects in the transference, and working through repeatedly brings this pattern into conscious understanding.",
-        explanation: "Full credit briefly connects resistance, ambivalence, object relations, transference, and working through.",
+        explanation: "The best answer connects resistance, ambivalence, object relations, transference, and working through in one formulation.",
       },
       {
         topicSlug: "psychoanalysis-modern-mind-sciences",

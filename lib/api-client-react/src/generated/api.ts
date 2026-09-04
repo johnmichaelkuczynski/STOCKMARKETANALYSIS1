@@ -37,6 +37,7 @@ import type {
   GraderLabInput,
   GraderLabResult,
   HealthStatus,
+  ImmediateProblemGrade,
   Lecture,
   NextProblemInput,
   PracticeAnswerInput,
@@ -1046,6 +1047,78 @@ export const useSaveAnswer = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getSaveAnswerMutationOptions(options));
+    }
+
+export const getGradeAttemptProblemUrl = (attemptId: number,
+    problemId: number,) => {
+
+
+
+
+  return `/api/assignments/attempts/${attemptId}/problems/${problemId}/grade`
+}
+
+/**
+ * @summary Grade one saved answer immediately without finalizing the attempt
+ */
+export const gradeAttemptProblem = async (attemptId: number,
+    problemId: number, options?: RequestInit): Promise<ImmediateProblemGrade> => {
+
+  return customFetch<ImmediateProblemGrade>(getGradeAttemptProblemUrl(attemptId,problemId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getGradeAttemptProblemMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof gradeAttemptProblem>>, TError,{attemptId: number;problemId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof gradeAttemptProblem>>, TError,{attemptId: number;problemId: number}, TContext> => {
+
+const mutationKey = ['gradeAttemptProblem'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof gradeAttemptProblem>>, {attemptId: number;problemId: number}> = (props) => {
+          const {attemptId,problemId} = props ?? {};
+
+          return  gradeAttemptProblem(attemptId,problemId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GradeAttemptProblemMutationResult = NonNullable<Awaited<ReturnType<typeof gradeAttemptProblem>>>
+
+    export type GradeAttemptProblemMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Grade one saved answer immediately without finalizing the attempt
+ */
+export const useGradeAttemptProblem = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof gradeAttemptProblem>>, TError,{attemptId: number;problemId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof gradeAttemptProblem>>,
+        TError,
+        {attemptId: number;problemId: number},
+        TContext
+      > => {
+      return useMutation(getGradeAttemptProblemMutationOptions(options));
     }
 
 export const getSubmitAttemptUrl = (attemptId: number,) => {

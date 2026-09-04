@@ -208,6 +208,15 @@ export interface AnswerSaved {
   ok: boolean;
 }
 
+export interface ImmediateProblemGrade {
+  problemId: number;
+  correct: boolean;
+  score: number;
+  total: number;
+  percent: number;
+  explanation: string;
+}
+
 export interface SubmitAttemptInput {
   /** Final authoritative answer snapshot used for grading. */
   answers: AnswerInput[];

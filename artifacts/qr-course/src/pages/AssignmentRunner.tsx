@@ -6,8 +6,10 @@ import {
   useStartAssignmentAttempt, 
   useGetAttempt, 
   useSaveAnswer, 
+  useGradeAttemptProblem,
   useSubmitAttempt,
   AttemptResult,
+  ImmediateProblemGrade,
   KeystrokeTrace
 } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
@@ -40,6 +42,7 @@ export default function AssignmentRunner() {
   });
   
   const saveAnswer = useSaveAnswer();
+  const gradeProblem = useGradeAttemptProblem();
 
   const [currentProblemIdx, setCurrentProblemIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -53,6 +56,7 @@ export default function AssignmentRunner() {
   const [navigationPending, setNavigationPending] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
+  const [questionGrades, setQuestionGrades] = useState<Record<number, ImmediateProblemGrade>>({});
 
   useEffect(() => {
     if (assignment && assignmentId && !attemptId && !startAttempt.isPending && !result) {
@@ -200,6 +204,11 @@ export default function AssignmentRunner() {
       );
     }
     setAnswers(nextAnswers);
+    setQuestionGrades((previous) => {
+      const nextGrades = { ...previous };
+      delete nextGrades[problemId];
+      return nextGrades;
+    });
     setSaveError(null);
     setSaveStates((previous) => ({
       ...previous,
@@ -210,6 +219,18 @@ export default function AssignmentRunner() {
       },
     }));
     scheduleAnswerSave(problemId);
+  };
+
+  const handleGradeProblem = async (problemId: number) => {
+    if (!attemptId || !(answersRef.current[problemId] ?? "").trim()) return;
+    setSubmitError(null);
+    try {
+      await flushAnswerSave(problemId);
+      const grade = await gradeProblem.mutateAsync({ attemptId, problemId });
+      setQuestionGrades((previous) => ({ ...previous, [problemId]: grade }));
+    } catch (error) {
+      setSubmitError(`This answer could not be graded: ${(error as Error).message}`);
+    }
   };
 
   const handleProblemNavigation = async (nextIndex: number) => {
@@ -458,6 +479,38 @@ export default function AssignmentRunner() {
                   {saveStates[currentProblem.id].message}
                 </div>
               )}
+              <Button
+                onClick={() => void handleGradeProblem(currentProblem.id)}
+                disabled={
+                  gradeProblem.isPending ||
+                  !(answers[currentProblem.id] ?? "").trim() ||
+                  !!questionGrades[currentProblem.id]
+                }
+                className="self-start"
+              >
+                {gradeProblem.isPending
+                  ? "Grading…"
+                  : questionGrades[currentProblem.id]
+                    ? "Answer graded"
+                    : "Submit answer for grade"}
+              </Button>
+              {questionGrades[currentProblem.id] && (
+                <div
+                  className={`rounded-lg border p-4 ${
+                    questionGrades[currentProblem.id].correct
+                      ? "border-emerald-300 bg-emerald-50"
+                      : "border-amber-300 bg-amber-50"
+                  }`}
+                  data-testid="immediate-question-grade"
+                >
+                  <div className="text-xl font-bold">
+                    Grade: {questionGrades[currentProblem.id].percent}%
+                  </div>
+                  <div className="mt-1 text-sm">
+                    {questionGrades[currentProblem.id].explanation}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="flex justify-between mt-8 pt-4 border-t">
@@ -472,7 +525,7 @@ export default function AssignmentRunner() {
               {currentProblemIdx < assignment.problems.length - 1 ? (
                 <Button 
                   onClick={() => void handleProblemNavigation(Math.min(assignment.problems.length - 1, currentProblemIdx + 1))}
-                  disabled={navigationPending}
+                  disabled={navigationPending || !questionGrades[currentProblem.id]}
                 >
                   {navigationPending ? "Saving…" : "Next"}
                 </Button>
@@ -480,7 +533,7 @@ export default function AssignmentRunner() {
                 <Button 
                   onClick={handleSubmit}
                   className="bg-chart-2 hover:bg-chart-2/90 text-white"
-                  disabled={submitAttempt.isPending}
+                  disabled={submitAttempt.isPending || !questionGrades[currentProblem.id]}
                 >
                   {submitAttempt.isPending ? "Submitting..." : "Submit Assignment"}
                 </Button>

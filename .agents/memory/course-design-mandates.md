@@ -21,16 +21,19 @@ trace, or legitimate symbol use false-flags the AI-authorship detector.
 
 ## Questions must require operational reasoning, never recitation
 ALL questions must pose a specific concrete scenario. The entire graded certification
-contains exactly 7 multiple-choice questions, 1 exactly-one-sentence response, and
-1 brief integrative paragraph. Generated assignment practice and adaptive topic practice
+contains exactly 8 multiple-choice questions and 1 exactly-one-sentence response, with
+no essays or paragraphs. Generated assignment practice and adaptive topic practice
 are four-option multiple choice so learners can answer in about one minute. Never add
 further long responses, one-word/single-term answers, bare yes/no, definitions, or
 abstract recitation.
+Each graded question must be saved in full and return an explicit percentage as soon as
+the student submits that answer; do not defer all grading to the end or substitute a
+qualitative label for the numerical grade.
 
 **Why:** This is a one-day certification. The user rejected hour-long answers and harsh
 free-response practice grading while preserving operational understanding.
-**How to apply:** New practice generation must use four concise choices. For the two
-graded written items, capturing the central psychoanalytic mechanism earns credit even
+**How to apply:** New practice generation must use four concise choices. For the single
+graded written item, capturing the central psychoanalytic mechanism earns credit even
 if a secondary detail is missing; note omissions briefly rather than assigning zero.
 
 ## Teach psychoanalysis affirmatively

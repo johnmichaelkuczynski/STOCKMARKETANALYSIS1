@@ -336,6 +336,24 @@ export const SaveAnswerResponse = zod.object({
 
 
 /**
+ * @summary Grade one saved answer immediately without finalizing the attempt
+ */
+export const GradeAttemptProblemParams = zod.object({
+  "attemptId": zod.coerce.number(),
+  "problemId": zod.coerce.number()
+})
+
+export const GradeAttemptProblemResponse = zod.object({
+  "problemId": zod.number(),
+  "correct": zod.boolean(),
+  "score": zod.number(),
+  "total": zod.number(),
+  "percent": zod.number(),
+  "explanation": zod.string()
+})
+
+
+/**
  * @summary Submit the attempt for grading (also runs AI + diachronic detection)
  */
 export const SubmitAttemptParams = zod.object({
