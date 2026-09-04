@@ -12,6 +12,23 @@ interface MarkdownRendererProps {
 function normalize(src: string): string {
   let s = src.replace(/\r\n/g, "\n");
 
+  // Currency amounts such as "$1,500" are prose, not opening LaTeX delimiters.
+  // Without escaping them, remark-math consumes everything up to the next dollar
+  // amount as one formula, collapsing spaces and exposing Markdown asterisks.
+  s = s.replace(
+    /(^|[^\\$])\$(?=\d[\d,]*(?:\.\d{2})?(?:\s|[A-Za-z]))/g,
+    "$1\\$",
+  );
+
+  // Accept the unambiguous LaTeX delimiters models commonly produce.
+  s = s.replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner: string) => {
+    const collapsed = inner.replace(/\s+/g, " ").trim();
+    return `\n\n$$\n${collapsed}\n$$\n\n`;
+  });
+  s = s.replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner: string) => {
+    return `\n\n$$\n${inner.replace(/\s+/g, " ").trim()}\n$$\n\n`;
+  });
+
   s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_m, inner: string) => {
     const collapsed = inner.replace(/\s+/g, " ").trim();
     return `\n\n$$\n${collapsed}\n$$\n\n`;
@@ -31,7 +48,10 @@ export function MarkdownRenderer({ content, inverted = false }: MarkdownRenderer
   return (
     <div className={`${base} ${theme}`}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkMath]}
+        remarkPlugins={[
+          remarkGfm,
+          [remarkMath, { singleDollarTextMath: false }],
+        ]}
         rehypePlugins={[[rehypeKatex, { strict: false, throwOnError: false, output: "html" }]]}
       >
         {normalized}
