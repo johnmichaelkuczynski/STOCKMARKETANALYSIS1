@@ -5,8 +5,11 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { AnswerInput } from './answerInput';
 
 export interface SubmitAttemptInput {
+  /** Final authoritative answer snapshot used for grading. */
+  answers: AnswerInput[];
   /** Admin mode — grade the attempt but skip AI/diachronic detection. */
   skipDetection?: boolean;
 }

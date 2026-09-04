@@ -1120,6 +1120,76 @@ export const useSubmitAttempt = <TError = ErrorType<unknown>,
       return useMutation(getSubmitAttemptMutationOptions(options));
     }
 
+export const getRunAssignmentAnswerProofUrl = () => {
+
+
+
+
+  return `/api/diagnostics/assignment-answer-proof`
+}
+
+/**
+ * @summary Stream a live proof that five-paragraph assignment answers are preserved and graded
+ */
+export const runAssignmentAnswerProof = async ( options?: RequestInit): Promise<Response> => {
+
+  return customFetch<Response>(getRunAssignmentAnswerProofUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { Accept: 'application/x-ndjson', ...options?.headers }
+
+  }
+);}
+
+
+
+
+export const getRunAssignmentAnswerProofMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runAssignmentAnswerProof>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof runAssignmentAnswerProof>>, TError,void, TContext> => {
+
+const mutationKey = ['runAssignmentAnswerProof'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof runAssignmentAnswerProof>>, void> = () => {
+
+
+          return  runAssignmentAnswerProof(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RunAssignmentAnswerProofMutationResult = NonNullable<Awaited<ReturnType<typeof runAssignmentAnswerProof>>>
+
+    export type RunAssignmentAnswerProofMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Stream a live proof that five-paragraph assignment answers are preserved and graded
+ */
+export const useRunAssignmentAnswerProof = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runAssignmentAnswerProof>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof runAssignmentAnswerProof>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getRunAssignmentAnswerProofMutationOptions(options));
+    }
+
 export const getRunGraderLabUrl = () => {
 
 

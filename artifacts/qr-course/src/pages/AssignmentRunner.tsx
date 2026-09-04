@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { useParams, Link } from "wouter";
 import { 
@@ -15,6 +15,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AnswerInput } from "@/components/AnswerInput";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { isAdminMode } from "@/lib/adminMode";
+
+type AnswerSaveState = {
+  state: "device" | "saving" | "saved" | "error";
+  chars: number;
+  message: string;
+};
+
+function draftKey(attemptId: number, problemId: number): string {
+  return `assignment-draft:${attemptId}:${problemId}`;
+}
 
 export default function AssignmentRunner() {
   const params = useParams();
@@ -33,48 +43,247 @@ export default function AssignmentRunner() {
 
   const [currentProblemIdx, setCurrentProblemIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const answersRef = useRef<Record<number, string>>({});
+  const tracesRef = useRef<Record<number, KeystrokeTrace>>({});
+  const saveTimersRef = useRef<Record<number, number>>({});
+  const saveChainsRef = useRef<Record<number, Promise<unknown>>>({});
+  const submittingRef = useRef(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveStates, setSaveStates] = useState<Record<number, AnswerSaveState>>({});
+  const [navigationPending, setNavigationPending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
 
   useEffect(() => {
-    if (assignmentId && !attemptId && !startAttempt.isPending && !result) {
+    if (assignment && assignmentId && !attemptId && !startAttempt.isPending && !result) {
       startAttempt.mutate({ assignmentId }, {
         onSuccess: (data) => {
           setAttemptId(data.id);
           const initialAnswers: Record<number, string> = {};
+          const serverAnswers = new Map(data.answers.map((answer) => [answer.problemId, answer]));
+          const initialTraces: Record<number, KeystrokeTrace> = {};
+          const initialSaveStates: Record<number, AnswerSaveState> = {};
+          for (const problem of assignment?.problems ?? []) {
+            const serverAnswer = serverAnswers.get(problem.id);
+            let answer = serverAnswer?.answer ?? "";
+            let trace: KeystrokeTrace = {
+              keystrokeCount: serverAnswer?.keystrokeCount ?? 0,
+              eraseCount: serverAnswer?.eraseCount ?? 0,
+              bulkInsertCount: serverAnswer?.bulkInsertCount ?? 0,
+              longestBulkInsertChars: serverAnswer?.longestBulkInsertChars ?? 0,
+              rewriteSegments: serverAnswer?.rewriteSegments ?? 0,
+              durationMs: serverAnswer?.durationMs ?? 0,
+            };
+            const localDraft = window.localStorage.getItem(draftKey(data.id, problem.id));
+            if (localDraft) {
+              try {
+                const parsed = JSON.parse(localDraft) as {
+                  answer?: string;
+                  trace?: KeystrokeTrace;
+                };
+                if (typeof parsed.answer === "string") answer = parsed.answer;
+                if (parsed.trace) trace = parsed.trace;
+              } catch {
+                answer = localDraft;
+              }
+            }
+            initialAnswers[problem.id] = answer;
+            initialTraces[problem.id] = trace;
+            initialSaveStates[problem.id] = {
+              state: localDraft ? "device" : "saved",
+              chars: answer.length,
+              message: localDraft
+                ? `${answer.length} characters recovered from this device; waiting for server save.`
+                : `${answer.length} characters loaded from the server.`,
+            };
+          }
           data.answers.forEach(a => {
-            initialAnswers[a.problemId] = a.answer;
+            if (initialAnswers[a.problemId] == null) initialAnswers[a.problemId] = a.answer;
+            if (initialTraces[a.problemId] == null) initialTraces[a.problemId] = {
+              keystrokeCount: a.keystrokeCount,
+              eraseCount: a.eraseCount,
+              bulkInsertCount: a.bulkInsertCount,
+              longestBulkInsertChars: a.longestBulkInsertChars,
+              rewriteSegments: a.rewriteSegments,
+              durationMs: a.durationMs,
+            };
           });
+          answersRef.current = initialAnswers;
+          tracesRef.current = initialTraces;
           setAnswers(initialAnswers);
+          setSaveStates(initialSaveStates);
         }
       });
     }
-  }, [assignmentId, attemptId, startAttempt, result]);
+  }, [assignment, assignmentId, attemptId, startAttempt, result]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(saveTimersRef.current).forEach(window.clearTimeout);
+    };
+  }, []);
+
+  const flushAnswerSave = async (problemId: number) => {
+    if (!attemptId || submittingRef.current) return;
+    window.clearTimeout(saveTimersRef.current[problemId]);
+    const answer = answersRef.current[problemId] ?? "";
+    const trace = tracesRef.current[problemId] ?? {
+      keystrokeCount: 0,
+      eraseCount: 0,
+      bulkInsertCount: 0,
+      longestBulkInsertChars: 0,
+      rewriteSegments: 0,
+      durationMs: 0,
+    };
+    setSaveStates((previous) => ({
+      ...previous,
+      [problemId]: {
+        state: "saving",
+        chars: answer.length,
+        message: `Saving all ${answer.length} characters to the server…`,
+      },
+    }));
+
+    const previous = saveChainsRef.current[problemId] ?? Promise.resolve();
+    const next = previous
+      .catch(() => undefined)
+      .then(() =>
+        saveAnswer.mutateAsync({
+          attemptId,
+          data: { problemId, answer, trace },
+        }),
+      );
+    saveChainsRef.current[problemId] = next;
+    try {
+      await next;
+      if (answersRef.current[problemId] === answer) {
+        window.localStorage.removeItem(draftKey(attemptId, problemId));
+        setSaveStates((previousStates) => ({
+          ...previousStates,
+          [problemId]: {
+            state: "saved",
+            chars: answer.length,
+            message: `Server confirmed all ${answer.length} characters saved.`,
+          },
+        }));
+      }
+    } catch (error) {
+      const message = `Your answer could not be saved to the server: ${(error as Error).message}`;
+      setSaveError(message);
+      setSaveStates((previousStates) => ({
+        ...previousStates,
+        [problemId]: {
+          state: "error",
+          chars: answer.length,
+          message: `${answer.length} characters remain safe on this device. Server save failed.`,
+        },
+      }));
+      throw error;
+    }
+  };
+
+  const scheduleAnswerSave = (problemId: number) => {
+    window.clearTimeout(saveTimersRef.current[problemId]);
+    saveTimersRef.current[problemId] = window.setTimeout(() => {
+      void flushAnswerSave(problemId).catch(() => undefined);
+    }, 500);
+  };
 
   const handleAnswerChange = (problemId: number, val: string, trace: KeystrokeTrace) => {
-    setAnswers(prev => ({ ...prev, [problemId]: val }));
+    const nextAnswers = { ...answersRef.current, [problemId]: val };
+    answersRef.current = nextAnswers;
+    tracesRef.current = { ...tracesRef.current, [problemId]: trace };
     if (attemptId) {
-      saveAnswer.mutate({
-        attemptId,
-        data: { problemId, answer: val, trace }
-      });
+      window.localStorage.setItem(
+        draftKey(attemptId, problemId),
+        JSON.stringify({ answer: val, trace }),
+      );
+    }
+    setAnswers(nextAnswers);
+    setSaveError(null);
+    setSaveStates((previous) => ({
+      ...previous,
+      [problemId]: {
+        state: "device",
+        chars: val.length,
+        message: `${val.length} characters saved immediately on this device.`,
+      },
+    }));
+    scheduleAnswerSave(problemId);
+  };
+
+  const handleProblemNavigation = async (nextIndex: number) => {
+    const currentProblem = assignment?.problems[currentProblemIdx];
+    if (!currentProblem) return;
+    setNavigationPending(true);
+    try {
+      await flushAnswerSave(currentProblem.id);
+      setCurrentProblemIdx(nextIndex);
+    } catch {
+      // Keep the student on the current answer until the server confirms it.
+    } finally {
+      setNavigationPending(false);
     }
   };
 
   const handleSubmit = () => {
-    if (!attemptId) return;
-    submitAttempt.mutate({ attemptId, data: { skipDetection: isAdminMode() } }, {
+    if (!attemptId || !assignment) return;
+    submittingRef.current = true;
+    setSubmitError(null);
+    Object.values(saveTimersRef.current).forEach(window.clearTimeout);
+    saveTimersRef.current = {};
+
+    const finalAnswers = assignment.problems.map((problem) => ({
+      problemId: problem.id,
+      answer: answersRef.current[problem.id] ?? "",
+      trace: tracesRef.current[problem.id] ?? {
+        keystrokeCount: 0,
+        eraseCount: 0,
+        bulkInsertCount: 0,
+        longestBulkInsertChars: 0,
+        rewriteSegments: 0,
+        durationMs: 0,
+      },
+    }));
+    submitAttempt.mutate({ attemptId, data: {
+      answers: finalAnswers,
+      skipDetection: isAdminMode(),
+    } }, {
       onSuccess: (data) => {
+        for (const problem of assignment.problems) {
+          window.localStorage.removeItem(draftKey(attemptId, problem.id));
+        }
         setResult(data);
-      }
+      },
+      onError: (error) => {
+        submittingRef.current = false;
+        setSubmitError(`The assignment could not be submitted: ${error.message}`);
+      },
     });
   };
 
-  if (isLoadingAssignment || !assignment) {
+  if (startAttempt.isError) {
+    return (
+      <Layout>
+        <div className="p-8 max-w-4xl mx-auto w-full">
+          <div className="rounded-md border border-destructive/50 bg-destructive/5 p-5 text-destructive">
+            The assignment could not be opened safely, so the answer box was not
+            enabled. Reload the page to try again.
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
+  if (isLoadingAssignment || !assignment || !attemptId) {
     return (
       <Layout>
         <div className="p-8 max-w-4xl mx-auto w-full flex flex-col gap-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-64 w-full" />
+          <p className="text-sm text-muted-foreground">
+            Opening a protected answer draft…
+          </p>
         </div>
       </Layout>
     );
@@ -100,7 +309,9 @@ export default function AssignmentRunner() {
                 <h3 className="font-medium mb-2">Problem {idx + 1}</h3>
                 <div className="mb-4">
                   <span className="text-sm font-semibold">Your Answer:</span>
-                  <div className="font-mono mt-1">{pr.userAnswer || "No answer"}</div>
+                  <div className="mt-1 whitespace-pre-wrap leading-relaxed">
+                    {pr.userAnswer || "No answer"}
+                  </div>
                 </div>
                 {!pr.correct && pr.correctAnswer && (
                   <div className="mb-4 text-primary">
@@ -163,28 +374,103 @@ export default function AssignmentRunner() {
             <div className="prose prose-slate dark:prose-invert max-w-none text-lg">
               <MarkdownRenderer content={currentProblem.prompt} />
             </div>
+            <div className="text-sm font-medium text-muted-foreground">
+              {currentProblem.responseType === "multiple_choice"
+                ? "Choose one answer."
+                : "Answer in exactly one sentence."}
+            </div>
             
             <div className="flex flex-col gap-4">
-              <AnswerInput 
-                value={answers[currentProblem.id] || ""}
-                onChange={(val, trace) => handleAnswerChange(currentProblem.id, val, trace)}
-              />
+              {saveError && (
+                <div className="rounded-md border border-destructive/50 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+                  {saveError}
+                </div>
+              )}
+              {submitError && (
+                <div className="rounded-md border border-destructive/50 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+                  {submitError}
+                </div>
+              )}
+              {currentProblem.responseType === "multiple_choice" ? (
+                <fieldset className="flex flex-col gap-3">
+                  <legend className="sr-only">Choose one answer</legend>
+                  {(currentProblem.options ?? []).map((option, optionIndex) => {
+                    const selected = answers[currentProblem.id] === option;
+                    return (
+                      <label
+                        key={option}
+                        className={`flex items-start gap-3 rounded-lg border p-4 cursor-pointer ${
+                          selected
+                            ? "border-primary bg-primary/5"
+                            : "border-border bg-card hover:bg-secondary/40"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={`problem-${currentProblem.id}`}
+                          value={option}
+                          checked={selected}
+                          onChange={() =>
+                            handleAnswerChange(currentProblem.id, option, {
+                              keystrokeCount: 1,
+                              eraseCount: 0,
+                              bulkInsertCount: 0,
+                              longestBulkInsertChars: 0,
+                              rewriteSegments: 0,
+                              durationMs: 0,
+                            })
+                          }
+                          className="mt-1"
+                        />
+                        <span>
+                          <span className="font-semibold mr-2">
+                            {String.fromCharCode(65 + optionIndex)}.
+                          </span>
+                          {option}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : (
+                <AnswerInput
+                  value={answers[currentProblem.id] || ""}
+                  onChange={(val, trace) => handleAnswerChange(currentProblem.id, val, trace)}
+                  compact
+                  placeholder="Write exactly one sentence."
+                />
+              )}
+              {saveStates[currentProblem.id] && (
+                <div
+                  className={`rounded-md border px-3 py-2 text-sm ${
+                    saveStates[currentProblem.id].state === "error"
+                      ? "border-destructive/50 bg-destructive/5 text-destructive"
+                      : saveStates[currentProblem.id].state === "saved"
+                        ? "border-chart-2/40 bg-chart-2/5 text-foreground"
+                        : "border-border bg-secondary/40 text-muted-foreground"
+                  }`}
+                  data-testid="answer-save-receipt"
+                >
+                  {saveStates[currentProblem.id].message}
+                </div>
+              )}
             </div>
 
             <div className="flex justify-between mt-8 pt-4 border-t">
               <Button 
                 variant="outline" 
-                onClick={() => setCurrentProblemIdx(p => Math.max(0, p - 1))}
-                disabled={currentProblemIdx === 0}
+                  onClick={() => void handleProblemNavigation(Math.max(0, currentProblemIdx - 1))}
+                  disabled={currentProblemIdx === 0 || navigationPending}
               >
-                Previous
+                  {navigationPending ? "Saving…" : "Previous"}
               </Button>
               
               {currentProblemIdx < assignment.problems.length - 1 ? (
                 <Button 
-                  onClick={() => setCurrentProblemIdx(p => Math.min(assignment.problems.length - 1, p + 1))}
+                  onClick={() => void handleProblemNavigation(Math.min(assignment.problems.length - 1, currentProblemIdx + 1))}
+                  disabled={navigationPending}
                 >
-                  Next
+                  {navigationPending ? "Saving…" : "Next"}
                 </Button>
               ) : (
                 <Button 

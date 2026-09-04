@@ -213,6 +213,8 @@ export default function PracticeAssignment() {
                         setTraces((prev) => ({ ...prev, [p.id]: trace }));
                       }}
                       disabled={!!results}
+                      compact
+                      placeholder="Write exactly one sentence."
                     />
 
                     {r && (

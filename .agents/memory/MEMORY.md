@@ -11,3 +11,4 @@
 - [Bundled session store](bundled-session-store.md) — connect-pg-simple createTableIfMissing reads table.sql from dist/ under esbuild; build must copy it or sessions fail on fresh DBs.
 - [OpenAPI adjacent-op edits](openapi-adjacent-op-edits.md) — inserting an op before another can orphan its response `content` block & flip a generated client return type; include the full responses block in old_string and verify generated Promise<…> after codegen.
 - [Video content verification](video-content-verification.md) — screenshots reload a video-js artifact to scene 0; verify multi-scene walkthroughs by grepping Scene*.tsx for required real copy, not screenshots.
+- [Assignment answer finalization](assignment-answer-finalization.md) — autosaves may race; grading must use a locked, authoritative final snapshot submitted with the attempt.

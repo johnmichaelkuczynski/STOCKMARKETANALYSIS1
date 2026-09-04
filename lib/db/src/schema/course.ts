@@ -69,6 +69,8 @@ export const problemsTable = pgTable("problems", {
     .references(() => topicsTable.id),
   position: integer("position").notNull(),
   prompt: text("prompt").notNull(),
+  responseType: text("response_type").notNull().default("essay"), // essay | short_answer | multiple_choice
+  options: jsonb("options").$type<string[] | null>(),
   correctAnswer: text("correct_answer").notNull(),
   explanation: text("explanation").notNull(),
   hint: text("hint"),
@@ -133,6 +135,8 @@ export const practiceProblemsTable = pgTable("practice_problems", {
     .references(() => practiceSessionsTable.id, { onDelete: "cascade" }),
   topicId: integer("topic_id").notNull(),
   prompt: text("prompt").notNull(),
+  responseType: text("response_type").notNull().default("short_answer"), // short_answer | multiple_choice
+  options: jsonb("options").$type<string[] | null>(),
   correctAnswer: text("correct_answer").notNull(),
   explanation: text("explanation").notNull(),
   difficulty: doublePrecision("difficulty").notNull(),

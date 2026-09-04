@@ -24,7 +24,7 @@ const WEEK_TITLES: Record<number, { title: string; summary: string }> = {
   1: {
     title: "Basic Tenets of Psychoanalysis",
     summary:
-      "A formal, rigorous course in thirty foundational topics, from the dynamic unconscious, conflict, development, dreams, and analytic technique through post-Freudian revisions, scientific status, and dialogue with modern mind sciences.",
+      "A formal, rigorous course in thirty foundational topics, from the dynamic unconscious, conflict, development, dreams, and analytic technique through post-Freudian revisions, the analytic frame, and contemporary psychoanalytic listening.",
   },
 };
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
-import { CheckCircle2, XCircle, Loader2, PlayCircle, Activity, ShieldCheck } from "lucide-react";
+import { CheckCircle2, XCircle, Loader2, PlayCircle, Activity, ShieldCheck, FileCheck2 } from "lucide-react";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
 type Step = {
   name: string;
@@ -13,6 +14,34 @@ type RunResult = {
   ok: boolean;
   generatedAt: string;
   steps: Step[];
+};
+
+type AssignmentProofEvent = {
+  type: string;
+  ok?: boolean;
+  problemId?: number;
+  index?: number;
+  prompt?: string;
+  answer?: string;
+  source?: string;
+  chars?: number;
+  paragraphs?: number;
+  hash?: string;
+  detail?: string;
+  error?: string;
+  generatedChars?: number;
+  storedChars?: number;
+  gradedChars?: number;
+  generatedHash?: string;
+  storedHash?: string;
+  gradedHash?: string;
+  exactStoredMatch?: boolean;
+  exactGradedMatch?: boolean;
+  gradedCorrect?: boolean;
+  graderExplanation?: string;
+  score?: number;
+  total?: number;
+  percent?: number;
 };
 
 const API = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/api`.replace(
@@ -76,12 +105,15 @@ export default function Diagnostics() {
   const [sysBusy, setSysBusy] = useState(false);
   const [synthBusy, setSynthBusy] = useState(false);
   const [qcBusy, setQcBusy] = useState(false);
+  const [proofBusy, setProofBusy] = useState(false);
   const [sysResult, setSysResult] = useState<RunResult | null>(null);
   const [synthResult, setSynthResult] = useState<RunResult | null>(null);
   const [qcResult, setQcResult] = useState<RunResult | null>(null);
   const [sysError, setSysError] = useState<string | null>(null);
   const [synthError, setSynthError] = useState<string | null>(null);
   const [qcError, setQcError] = useState<string | null>(null);
+  const [proofError, setProofError] = useState<string | null>(null);
+  const [proofEvents, setProofEvents] = useState<AssignmentProofEvent[]>([]);
 
   async function runSystem() {
     setSysBusy(true);
@@ -135,6 +167,49 @@ export default function Diagnostics() {
       setQcBusy(false);
     }
   }
+
+  async function runAssignmentProof() {
+    setProofBusy(true);
+    setProofError(null);
+    setProofEvents([]);
+    try {
+      const response = await fetch(apiUrl("/diagnostics/assignment-answer-proof"), {
+        method: "POST",
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.body) throw new Error("The diagnostic stream did not open");
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        buffer += decoder.decode(value, { stream: !done });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = JSON.parse(line) as AssignmentProofEvent;
+          setProofEvents((previous) => [...previous, event]);
+          if (event.type === "failed") {
+            setProofError(event.error ?? "The proof test failed");
+          }
+        }
+        if (done) break;
+      }
+      if (buffer.trim()) {
+        const event = JSON.parse(buffer) as AssignmentProofEvent;
+        setProofEvents((previous) => [...previous, event]);
+      }
+    } catch (error) {
+      setProofError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setProofBusy(false);
+    }
+  }
+
+  const proofAnswers = proofEvents.filter((event) => event.type === "answer");
+  const proofComplete = proofEvents.findLast((event) => event.type === "complete");
 
   return (
     <Layout>
@@ -206,7 +281,162 @@ export default function Diagnostics() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="font-serif text-xl flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5" /> Diagnostic 3 — Answer-key quality control
+                <FileCheck2 className="w-5 h-5" /> Diagnostic 3 — Live five-paragraph answer proof
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Writes fresh five-paragraph answers for a real assignment and displays them
+                immediately. It deliberately saves short obsolete fragments first, submits
+                the complete answers through the real grading endpoint, and then proves that
+                the generated, stored, and graded text match character-for-character. The
+                isolated test attempt is deleted automatically.
+              </p>
+            </div>
+            <button
+              onClick={runAssignmentProof}
+              disabled={proofBusy}
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground font-medium disabled:opacity-60"
+              data-testid="button-run-assignment-proof"
+            >
+              {proofBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlayCircle className="w-4 h-4" />}
+              {proofBusy ? "Writing and grading…" : "Run live answer proof"}
+            </button>
+          </div>
+
+          {proofError && (
+            <div className="rounded-md border border-red-700/40 bg-red-50 p-4 text-sm text-red-700 font-mono">
+              FAIL: {proofError}
+            </div>
+          )}
+
+          {proofEvents.length > 0 && (
+            <div className="space-y-4" aria-live="polite">
+              <div className="rounded-lg border border-border bg-card p-4 space-y-2">
+                <div className="font-medium">Live activity</div>
+                {proofEvents
+                  .filter((event) => !["answer", "verification"].includes(event.type))
+                  .map((event, index) => (
+                    <div key={index} className="flex items-start gap-2 text-sm">
+                      {event.type === "failed" || event.ok === false ? (
+                        <XCircle className="w-4 h-4 text-red-700 mt-0.5 shrink-0" />
+                      ) : event.type === "complete" ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-700 mt-0.5 shrink-0" />
+                      ) : (
+                        <Loader2 className={`w-4 h-4 mt-0.5 shrink-0 ${proofBusy ? "animate-spin" : ""}`} />
+                      )}
+                      <span>{event.detail ?? event.type}</span>
+                    </div>
+                  ))}
+              </div>
+
+              {proofAnswers.map((answerEvent) => {
+                const verification = proofEvents.find(
+                  (event) =>
+                    event.type === "verification" &&
+                    event.problemId === answerEvent.problemId,
+                );
+                return (
+                  <div
+                    key={answerEvent.problemId}
+                    className="rounded-lg border border-border bg-card overflow-hidden"
+                    data-testid={`assignment-proof-${answerEvent.problemId}`}
+                  >
+                    <div className="border-b border-border px-5 py-3">
+                      <div className="font-serif text-lg">
+                        Live answer {(answerEvent.index ?? 0) + 1}
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        {answerEvent.chars} characters · {answerEvent.paragraphs} paragraphs ·
+                        hash {answerEvent.hash} · {answerEvent.source}
+                      </div>
+                    </div>
+                    <div className="p-5 space-y-4">
+                      <div>
+                        <div className="text-sm font-semibold mb-1">Real assignment question</div>
+                        <div className="text-sm">
+                          <MarkdownRenderer content={answerEvent.prompt ?? ""} />
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold mb-1">
+                          Answer written on the spot
+                        </div>
+                        <div className="whitespace-pre-wrap text-sm leading-relaxed rounded-md bg-secondary/40 border border-border p-4">
+                          {answerEvent.answer}
+                        </div>
+                      </div>
+                      {verification ? (
+                        <div
+                          className={`rounded-md border p-4 ${
+                            verification.exactStoredMatch && verification.exactGradedMatch
+                              ? "border-green-700/40 bg-green-50"
+                              : "border-red-700/40 bg-red-50"
+                          }`}
+                        >
+                          <div className="font-semibold flex items-center gap-2">
+                            {verification.exactStoredMatch && verification.exactGradedMatch ? (
+                              <CheckCircle2 className="w-5 h-5 text-green-700" />
+                            ) : (
+                              <XCircle className="w-5 h-5 text-red-700" />
+                            )}
+                            Character-for-character verification
+                          </div>
+                          <div className="grid sm:grid-cols-3 gap-3 mt-3 text-sm">
+                            <div>
+                              Generated: <strong>{verification.generatedChars}</strong> chars
+                              <div className="font-mono text-xs">{verification.generatedHash}</div>
+                            </div>
+                            <div>
+                              Stored: <strong>{verification.storedChars}</strong> chars
+                              <div className="font-mono text-xs">{verification.storedHash}</div>
+                            </div>
+                            <div>
+                              Graded: <strong>{verification.gradedChars}</strong> chars
+                              <div className="font-mono text-xs">{verification.gradedHash}</div>
+                            </div>
+                          </div>
+                          <div className="mt-3 text-sm">
+                            Database match: <strong>{verification.exactStoredMatch ? "PASS" : "FAIL"}</strong>
+                            {" · "}
+                            Grader-input match: <strong>{verification.exactGradedMatch ? "PASS" : "FAIL"}</strong>
+                            {" · "}
+                            Graded result: <strong>{verification.gradedCorrect ? "correct" : "incorrect"}</strong>
+                          </div>
+                          <div className="mt-2 text-sm text-muted-foreground">
+                            Grader explanation: {verification.graderExplanation}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          Waiting for storage and grading verification…
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {proofComplete && (
+                <div
+                  className={`rounded-lg border p-5 text-lg font-semibold ${
+                    proofComplete.ok
+                      ? "border-green-700/40 bg-green-50 text-green-900"
+                      : "border-red-700/40 bg-red-50 text-red-900"
+                  }`}
+                  data-testid="assignment-proof-result"
+                >
+                  {proofComplete.detail} Score: {proofComplete.score}/{proofComplete.total}.
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        <section className="space-y-3">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h2 className="font-serif text-xl flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5" /> Diagnostic 4 — Answer-key quality control
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
                 Uses OpenAI to independently re-derive the answer to a sample of course

@@ -36,7 +36,7 @@ function isValidReasoningProblem(problem: {
   return (
     prompt.length >= 80 &&
     answer.length >= 100 &&
-    sentenceCount >= 2 &&
+    sentenceCount === 1 &&
     !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
       prompt,
     )
@@ -175,7 +175,7 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
     }>(
       `You generate a single practice problem for the course Basic Tenets of Psychoanalysis. The problem MUST be on the topic "${topic.title}" and at difficulty "${difficultyLabel}" (${difficulty.toFixed(
         1,
-       )}/5). Test practical understanding of psychoanalytic theory, not recall of any particular reading. The question MUST be fully self-contained: do NOT reference "the lecture", "the text", "the course", "the example", or "the case"; state every fact needed to reason about the situation.\n\nSTRICT QUESTION RULES (no exceptions):\n- Present a SPECIFIC, realistic, NAMED, tasteful clinical, research, developmental, or everyday scenario. Ask the student to APPLY the topic by identifying decisive observations, proposing a bounded psychoanalytic formulation, and stating an alternative or evidential limit.\n- NEVER ask for a definition, abstract comparison, term, or what something is "called"; NEVER ask the student to recite terminology.\n- NEVER diagnose a real person or make sexuality graphic. Treat interpretation as revisable and distinguish observations from inferences.\n- NEVER write a question whose answer is a single word, a single term, or a bare "yes"/"no". Require a reasoned 2-4 sentence answer tied to the scenario.\n- The "correctAnswer" must be a 2-4 sentence model answer showing the evidential reasoning for THIS scenario. The "explanation" briefly says what earns full credit.\n\nRespond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}. Avoid these recent prompts: ${JSON.stringify(
+       )}/5). Test practical understanding of psychoanalytic theory, not recall of any particular reading. The question MUST be fully self-contained: do NOT reference "the lecture", "the text", "the course", "the example", or "the case"; state every fact needed to reason about the situation.\n\nSTRICT QUESTION RULES (no exceptions):\n- Present a SPECIFIC, realistic, NAMED, tasteful clinical, research, developmental, or everyday scenario.\n- Require exactly ONE reasoned sentence that directly applies "${topic.title}" to the named scenario by linking its decisive details to the operative psychoanalytic process.\n- NEVER ask for a definition, abstract comparison, term, terminology recall, a single word, or bare yes/no.\n- NEVER diagnose a real person or make sexuality graphic; teach the named psychoanalytic concept directly and respectfully.\n- The "correctAnswer" must be exactly one sentence showing the psychoanalytic reasoning for THIS scenario. The "explanation" briefly says what earns full credit.\n\nRespond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}. Avoid these recent prompts: ${JSON.stringify(
         lastProblems.map((p) => p.prompt),
       )}.`,
       userRequest || `Generate a new ${difficultyLabel} problem on ${topic.title}.`,
@@ -185,9 +185,9 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
     }
   } catch {
     generated = {
-      prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship. Apply "${topic.title}" to formulate what the pattern may mean, which observation is decisive, and what alternative or further evidence Maya should consider. Justify your answer in 2-4 sentences.`,
+      prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship; in exactly one sentence, apply "${topic.title}" by linking the decisive observation to the operative psychoanalytic process.`,
       correctAnswer:
-        `A strong answer applies "${topic.title}" to the observed sequence, separates evidence from interpretation, and identifies a competing explanation or further evidence that could test the formulation. It reasons from the scenario rather than merely naming a concept.`,
+        `Maya applies "${topic.title}" by connecting the recurring shift in affect and behavior to the unconscious wish, conflict, defense, or relationship pattern organized by that concept.`,
       explanation:
         "Full credit reasons about the specific situation and shows operational understanding; restating a definition does not earn credit.",
     };
@@ -199,6 +199,8 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       sessionId,
       topicId: topic.id,
       prompt: generated.prompt,
+      responseType: "short_answer",
+      options: null,
       correctAnswer: generated.correctAnswer,
       explanation: generated.explanation,
       difficulty,
@@ -216,6 +218,8 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       topicId: topic.id,
       topicTitle: topic.title,
       difficulty,
+      responseType: "short_answer",
+      options: null,
     }),
   );
 });
@@ -278,7 +282,7 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
     try {
       tutorTip = (
         await chatJson<{ tip: string }>(
-          "You are a kind, concise psychoanalytic theory tutor. Given a case problem, the model answer, and the student's wrong attempt, give ONE focused next-step tip about linking observation to a revisable formulation (2 sentences max). Respond as strict JSON: {\"tip\": string}.",
+          "You are a kind, concise psychoanalytic theory tutor. Given a case problem, the model answer, and the student's wrong attempt, give ONE focused next-step tip about accurately applying the named psychoanalytic concept to the scenario (2 sentences max). Respond as strict JSON: {\"tip\": string}.",
           JSON.stringify({
             prompt: problem.prompt,
             correctAnswer: problem.correctAnswer,

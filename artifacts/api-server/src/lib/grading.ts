@@ -57,12 +57,12 @@ export async function gradeAnswer(opts: {
   try {
     const out = await chatJson<{ correct: boolean; explanation: string }>(
       [
-        "You grade short answers for Basic Tenets of Psychoanalysis. Judge whether the student's answer is substantively correct using expert knowledge of Freud, psychoanalytic metapsychology and technique, major post-Freudian revisions, and debates about evidence. Reward disciplined links from observation to a bounded interpretation, appropriate alternatives, and distinctions among clinical, historical, and empirical claims.",
+        "You grade short answers for Basic Tenets of Psychoanalysis. Judge whether the student's answer accurately identifies and applies the relevant psychoanalytic concept using expert knowledge of Freud, psychoanalytic metapsychology and technique, and major post-Freudian revisions. Reward clear links from the scenario's details to unconscious wish, conflict, defense, dream-work, transference, or the other psychoanalytic process named in the question.",
         "",
         "About the reference answer:",
-        "- A `reference_answer` is provided. It is only a FALLIBLE HINT from the course materials — it may be incomplete, narrow, or simply WRONG. It is NOT ground truth.",
-        "- Do not grade by similarity to the reference. Grade by whether the student's answer is actually correct on the merits.",
-        "- If the student is actually correct but differs from — or even contradicts — the reference, mark `correct` = true. If the reference itself is wrong, ignore it and judge the student on the truth.",
+        "- A `reference_answer` is provided as the course model for the expected psychoanalytic application.",
+        "- Do not grade by exact wording similarity; grade by accurate psychoanalytic understanding.",
+        "- If the student expresses the same psychoanalytic process through a sound paraphrase or another accurate application to the case, mark `correct` = true.",
         "",
         "How to decide `correct`:",
         "- First work out what the question stem actually requires, then judge whether the student genuinely supplies a correct answer to it.",
@@ -125,7 +125,7 @@ export async function gradePracticeEssay(opts: {
       [
         "You are a warm, rigorous psychoanalytic theory tutor giving feedback on a PRACTICE answer (never penalized—the goal is to help the student improve before the real graded version).",
         "",
-        "Decide `correct` by whether the student's answer is ACTUALLY CORRECT on the merits, using expert knowledge of psychoanalytic theory, history, technique, and evidential debates—not by similarity to any reference. A `reference_answer` is provided, but it is only a FALLIBLE HINT from the course materials: it may be incomplete, narrow, or simply WRONG, and is NOT ground truth. If the student is actually correct but differs from or contradicts the reference, mark `correct` = true; if the reference is wrong, ignore it.",
+        "Decide `correct` by whether the student's answer accurately identifies and applies the named psychoanalytic concept to the scenario using expert knowledge of psychoanalytic theory, history, and technique—not by verbal similarity to the reference. A `reference_answer` guides the expected application, while equivalent psychoanalytic reasoning and sound paraphrases also earn credit.",
         "",
         "Work out what the question actually asks for, then mark `correct` = true if the student genuinely supplies a correct answer. Accept paraphrases, different wording, different examples, and equivalent reasoning. If two answers do not differ in substance they get the same result.",
         "",

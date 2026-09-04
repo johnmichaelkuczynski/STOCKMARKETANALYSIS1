@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { PracticeAssignmentProblemResponseType } from './practiceAssignmentProblemResponseType';
 
 export interface PracticeAssignmentProblem {
   id: number;
@@ -12,4 +13,7 @@ export interface PracticeAssignmentProblem {
   topicId: number;
   /** @nullable */
   topicTitle?: string | null;
+  responseType: PracticeAssignmentProblemResponseType;
+  /** @nullable */
+  options?: string[] | null;
 }

@@ -9,8 +9,10 @@
 export interface SavedAnswer {
   problemId: number;
   answer: string;
-  /** @nullable */
-  keystrokeCount?: number | null;
-  /** @nullable */
-  eraseCount?: number | null;
+  keystrokeCount: number;
+  eraseCount: number;
+  bulkInsertCount: number;
+  longestBulkInsertChars: number;
+  rewriteSegments: number;
+  durationMs: number;
 }

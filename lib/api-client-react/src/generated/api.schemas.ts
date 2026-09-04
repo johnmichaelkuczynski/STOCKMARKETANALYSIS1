@@ -122,6 +122,15 @@ export const AssignmentKind = {
   final: 'final',
 } as const;
 
+export type ProblemResponseType = typeof ProblemResponseType[keyof typeof ProblemResponseType];
+
+
+export const ProblemResponseType = {
+  essay: 'essay',
+  short_answer: 'short_answer',
+  multiple_choice: 'multiple_choice',
+} as const;
+
 export interface Problem {
   id: number;
   position: number;
@@ -131,6 +140,9 @@ export interface Problem {
   topicTitle?: string | null;
   /** @nullable */
   hint?: string | null;
+  responseType: ProblemResponseType;
+  /** @nullable */
+  options?: string[] | null;
 }
 
 export interface Assignment {
@@ -157,10 +169,12 @@ export const AttemptStateStatus = {
 export interface SavedAnswer {
   problemId: number;
   answer: string;
-  /** @nullable */
-  keystrokeCount?: number | null;
-  /** @nullable */
-  eraseCount?: number | null;
+  keystrokeCount: number;
+  eraseCount: number;
+  bulkInsertCount: number;
+  longestBulkInsertChars: number;
+  rewriteSegments: number;
+  durationMs: number;
 }
 
 export interface AttemptState {
@@ -195,6 +209,8 @@ export interface AnswerSaved {
 }
 
 export interface SubmitAttemptInput {
+  /** Final authoritative answer snapshot used for grading. */
+  answers: AnswerInput[];
   /** Admin mode — grade the attempt but skip AI/diachronic detection. */
   skipDetection?: boolean;
 }
@@ -291,12 +307,23 @@ export interface NextProblemInput {
   topicId?: number | null;
 }
 
+export type PracticeProblemResponseType = typeof PracticeProblemResponseType[keyof typeof PracticeProblemResponseType];
+
+
+export const PracticeProblemResponseType = {
+  short_answer: 'short_answer',
+  multiple_choice: 'multiple_choice',
+} as const;
+
 export interface PracticeProblem {
   id: number;
   prompt: string;
   topicId: number;
   topicTitle?: string;
   difficulty: number;
+  responseType: PracticeProblemResponseType;
+  /** @nullable */
+  options?: string[] | null;
 }
 
 export interface PracticeAnswerInput {
@@ -315,12 +342,23 @@ export interface PracticeGrade {
   tutorTip?: string | null;
 }
 
+export type PracticeAssignmentProblemResponseType = typeof PracticeAssignmentProblemResponseType[keyof typeof PracticeAssignmentProblemResponseType];
+
+
+export const PracticeAssignmentProblemResponseType = {
+  short_answer: 'short_answer',
+  multiple_choice: 'multiple_choice',
+} as const;
+
 export interface PracticeAssignmentProblem {
   id: number;
   prompt: string;
   topicId: number;
   /** @nullable */
   topicTitle?: string | null;
+  responseType: PracticeAssignmentProblemResponseType;
+  /** @nullable */
+  options?: string[] | null;
 }
 
 export interface PracticeAssignmentSet {

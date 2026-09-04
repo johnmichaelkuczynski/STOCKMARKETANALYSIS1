@@ -43,7 +43,7 @@ const features = [
   {
     icon: BarChart3,
     title: "One Intensive Day, 30 Topics",
-    body: "From the unconscious through psychoanalysis and the modern mind sciences.",
+    body: "From the unconscious through the analytic frame and contemporary psychoanalytic listening.",
   },
 ];
 
@@ -112,7 +112,7 @@ export default function Landing() {
         <div className="flex-1 min-w-0">
         <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
-            A one-day intensive course in the fundamental concepts, methods, and contemporary significance of psychoanalysis.
+            A one-day intensive course in psychoanalytic theory, technique, and clinical interpretation.
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <CourseEntryButton

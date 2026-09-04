@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ProblemResponseType } from './problemResponseType';
 
 export interface Problem {
   id: number;
@@ -15,4 +16,7 @@ export interface Problem {
   topicTitle?: string | null;
   /** @nullable */
   hint?: string | null;
+  responseType: ProblemResponseType;
+  /** @nullable */
+  options?: string[] | null;
 }

@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
-import { asc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
+import { createHash } from "node:crypto";
 import {
   db,
   topicsTable,
@@ -156,6 +157,281 @@ function syntheticTrace(text: string, durationMs = 12_000) {
     durationMs,
   };
 }
+
+function answerHash(text: string): string {
+  return createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
+}
+
+function fallbackFiveParagraphAnswer(correctAnswer: string): string {
+  return [
+    `${correctAnswer} This directly answers the central issue raised by the scenario rather than merely naming a psychoanalytic term.`,
+    `The interpretation should remain tied to the observable facts in the vignette. ${correctAnswer} This makes the proposed explanation a reasoned formulation rather than an unsupported assertion.`,
+    `A careful psychoanalytic response also distinguishes present evidence from inference. ${correctAnswer} The formulation can therefore be useful without being treated as certain or exhaustive.`,
+    `Plausible alternatives and the actual interpersonal context still require attention. ${correctAnswer} Additional associations, repetitions, affects, and changes over time would strengthen or weaken that account.`,
+    `The conclusion is consequently provisional, collaborative, and open to revision. ${correctAnswer} That approach preserves the insight of the concept while avoiding a circular claim that disagreement itself proves the interpretation.`,
+  ].join("\n\n");
+}
+
+async function generateFiveParagraphAnswer(
+  prompt: string,
+  correctAnswer: string,
+): Promise<{ answer: string; source: "live AI" | "deterministic fallback" }> {
+  const generated = await chatText(
+    [
+      "Write a substantive student answer to the supplied psychoanalysis assignment question.",
+      "Use the supplied model answer as the factual standard.",
+      "Return exactly five paragraphs separated by blank lines.",
+      "Each paragraph must contain at least two complete sentences.",
+      "Do not use headings, labels, bullets, or a preface.",
+      "Preserve uncertainty and distinguish observation from inference.",
+    ].join(" "),
+    JSON.stringify({ question: prompt, modelAnswer: correctAnswer }),
+    FAST_MODEL,
+  );
+  const paragraphs = generated
+    .trim()
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  if (paragraphs.length === 5) {
+    return { answer: paragraphs.join("\n\n"), source: "live AI" };
+  }
+  return {
+    answer: fallbackFiveParagraphAnswer(correctAnswer),
+    source: "deterministic fallback",
+  };
+}
+
+type AssignmentProofResult = {
+  attemptId: number;
+  score: number;
+  total: number;
+  percent: number;
+  perProblem: Array<{
+    problemId: number;
+    correct: boolean;
+    userAnswer: string;
+    correctAnswer: string;
+    explanation: string;
+  }>;
+};
+
+type AssignmentProofState = {
+  answers: Array<{
+    problemId: number;
+    answer: string;
+  }>;
+};
+
+async function internalJson<T>(
+  path: string,
+  init?: RequestInit,
+): Promise<{ status: number; data: T }> {
+  const port = process.env.PORT ?? "8080";
+  const response = await fetch(`http://127.0.0.1:${port}/api${path}`, init);
+  const text = await response.text();
+  let data: T;
+  try {
+    data = JSON.parse(text) as T;
+  } catch {
+    throw new Error(`HTTP ${response.status} returned non-JSON: ${text.slice(0, 200)}`);
+  }
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${text.slice(0, 500)}`);
+  }
+  return { status: response.status, data };
+}
+
+// ---------- Diagnostic 3: live five-paragraph assignment proof ----------
+router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
+  res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("X-Accel-Buffering", "no");
+  res.flushHeaders();
+  res.setTimeout(5 * 60 * 1000);
+
+  const send = (event: Record<string, unknown>) => {
+    if (!res.writableEnded) res.write(`${JSON.stringify(event)}\n`);
+  };
+
+  let attemptId: number | null = null;
+  let cleaned = false;
+  try {
+    const [assignment] = await db
+      .select()
+      .from(assignmentsTable)
+      .orderBy(desc(assignmentsTable.id))
+      .limit(1);
+    if (!assignment) throw new Error("No assignment is available for the proof test");
+
+    const problems = await db
+      .select()
+      .from(problemsTable)
+      .where(eq(problemsTable.assignmentId, assignment.id))
+      .orderBy(asc(problemsTable.position));
+    if (problems.length === 0) throw new Error("The selected assignment has no problems");
+
+    const [created] = await db
+      .insert(attemptsTable)
+      .values({ assignmentId: assignment.id, status: "in_progress" })
+      .returning();
+    if (!created) throw new Error("Could not create an isolated proof-test attempt");
+    attemptId = created.id;
+
+    send({
+      type: "started",
+      assignmentTitle: assignment.title,
+      problemCount: problems.length,
+      detail: "Created an isolated attempt that will be deleted when the test finishes.",
+    });
+
+    const finalAnswers = [];
+    for (const [index, problem] of problems.entries()) {
+      const generated = await generateFiveParagraphAnswer(
+        problem.prompt,
+        problem.correctAnswer,
+      );
+      const paragraphs = generated.answer.split(/\n\s*\n/).filter(Boolean).length;
+      const proof = {
+        problemId: problem.id,
+        answer: generated.answer,
+        trace: syntheticTrace(generated.answer, 5 * 60_000),
+      };
+      finalAnswers.push(proof);
+      send({
+        type: "answer",
+        problemId: problem.id,
+        index,
+        prompt: problem.prompt,
+        answer: generated.answer,
+        chars: generated.answer.length,
+        paragraphs,
+        hash: answerHash(generated.answer),
+        source: generated.source,
+      });
+
+      const staleFragment = generated.answer.slice(0, 28);
+      await internalJson<{ ok: boolean }>(
+        `/assignments/attempts/${attemptId}/answer`,
+        {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            problemId: problem.id,
+            answer: staleFragment,
+            trace: syntheticTrace(staleFragment, 1_000),
+          }),
+        },
+      );
+      send({
+        type: "fragment",
+        problemId: problem.id,
+        detail: `Deliberately saved an obsolete ${staleFragment.length}-character fragment before final submission.`,
+      });
+    }
+
+    send({
+      type: "submitting",
+      detail: "Sending the complete live answers through the real assignment submission endpoint.",
+    });
+    const submitted = await internalJson<AssignmentProofResult>(
+      `/assignments/attempts/${attemptId}/submit`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ answers: finalAnswers, skipDetection: true }),
+      },
+    );
+    const stored = await internalJson<AssignmentProofState>(
+      `/assignments/attempts/${attemptId}`,
+    );
+
+    const lateSave = await fetch(
+      `http://127.0.0.1:${process.env.PORT ?? "8080"}/api/assignments/attempts/${attemptId}/answer`,
+      {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          problemId: problems[0]!.id,
+          answer: "late stale fragment",
+          trace: syntheticTrace("late stale fragment", 1_000),
+        }),
+      },
+    );
+
+    let allExact = lateSave.status === 400;
+    for (const proof of finalAnswers) {
+      const storedAnswer =
+        stored.data.answers.find((answer) => answer.problemId === proof.problemId)
+          ?.answer ?? "";
+      const graded = submitted.data.perProblem.find(
+        (result) => result.problemId === proof.problemId,
+      );
+      const gradedAnswer = graded?.userAnswer ?? "";
+      const exactStoredMatch = storedAnswer === proof.answer;
+      const exactGradedMatch = gradedAnswer === proof.answer;
+      const fiveParagraphs = proof.answer.split(/\n\s*\n/).filter(Boolean).length === 5;
+      allExact =
+        allExact && exactStoredMatch && exactGradedMatch && fiveParagraphs && !!graded;
+
+      send({
+        type: "verification",
+        problemId: proof.problemId,
+        generatedAnswer: proof.answer,
+        storedAnswer,
+        gradedAnswer,
+        generatedChars: proof.answer.length,
+        storedChars: storedAnswer.length,
+        gradedChars: gradedAnswer.length,
+        generatedHash: answerHash(proof.answer),
+        storedHash: answerHash(storedAnswer),
+        gradedHash: answerHash(gradedAnswer),
+        paragraphs: proof.answer.split(/\n\s*\n/).filter(Boolean).length,
+        exactStoredMatch,
+        exactGradedMatch,
+        gradedCorrect: graded?.correct ?? false,
+        graderExplanation: graded?.explanation ?? "No grader result was returned.",
+      });
+    }
+
+    send({
+      type: "late-save",
+      ok: lateSave.status === 400,
+      status: lateSave.status,
+      detail:
+        lateSave.status === 400
+          ? "A late stale fragment was rejected after finalization."
+          : "A late stale fragment was not rejected.",
+    });
+
+    await db.delete(attemptsTable).where(eq(attemptsTable.id, attemptId));
+    cleaned = true;
+    send({
+      type: "complete",
+      ok: allExact,
+      score: submitted.data.score,
+      total: submitted.data.total,
+      percent: submitted.data.percent,
+      detail: allExact
+        ? "PASS: every generated character was stored and graded exactly."
+        : "FAIL: at least one stored or graded answer differed from what was generated.",
+    });
+  } catch (error) {
+    send({
+      type: "failed",
+      ok: false,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  } finally {
+    if (attemptId != null && !cleaned) {
+      await db
+        .delete(attemptsTable)
+        .where(eq(attemptsTable.id, attemptId))
+        .catch(() => undefined);
+    }
+    if (!res.writableEnded) res.end();
+  }
+});
 
 router.post("/diagnostics/synthetic-run", async (_req, res) => {
   const steps: Step[] = [];

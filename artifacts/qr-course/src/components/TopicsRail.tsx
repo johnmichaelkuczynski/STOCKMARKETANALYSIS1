@@ -15,7 +15,7 @@ export const COURSE_TOPIC_TITLES = [
   "Symptom formation: the symptom as compromise",
   "Dreams as wish fulfillment: manifest content and latent content",
   "Dream work: condensation, displacement, symbolization, secondary revision",
-  "Parapraxes: slips, errors, and forgetting as evidence",
+  "Parapraxes: slips, errors, and forgetting",
   "Free association and the fundamental rule",
   "Transference: the past replayed on the analyst",
   "Countertransference",
@@ -29,8 +29,8 @@ export const COURSE_TOPIC_TITLES = [
   "Civilization and the cost of instinctual renunciation",
   "The unconscious in everyday life: jokes, art, and religion",
   "Post-Freudian revisions: Jung, Adler, Klein, Lacan",
-  "The scientific status of psychoanalysis: evidence, testability, critique",
-  "Psychoanalysis and the modern mind sciences",
+  "The psychoanalytic setting and analytic frame",
+  "Psychoanalytic listening in contemporary practice",
 ];
 
 export function useCourseTopicTitles(): string[] {
@@ -42,7 +42,7 @@ const courseText = [
   "A formal, rigorous course",
   "",
   "Course method",
-  "Each topic is studied through conceptual distinctions, clinical or everyday scenarios, competing interpretations, and reasoned written analysis. Questions require explanation and evidence rather than one-word recall.",
+  "Each topic is studied through conceptual distinctions, clinical or everyday scenarios, and direct psychoanalytic application. Questions require explanation rather than one-word recall.",
   "",
   "CURRICULUM",
   ...COURSE_TOPIC_TITLES.flatMap((title, index) => [
@@ -51,7 +51,7 @@ const courseText = [
     "",
   ]),
   "Assessment standard",
-  "Strong answers define the operative concepts in context, connect claims to details of the scenario, consider alternatives, and state what further evidence could revise the conclusion.",
+  "Strong answers identify the operative concepts and connect them directly to the details of the scenario.",
 ].join("\n");
 
 function escapePdfText(value: string): string {

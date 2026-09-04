@@ -26,20 +26,20 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   const buildUserPrompt = (extra: string) =>
     extra +
     `From the lecture below, write 6 starter questions that make the student APPLY the lecture's ideas to a CONCRETE NAMED SCENARIO. Every question must name a person, organization, product, or deployed feature and ask the student to reason about that case.\n\n` +
-    `THE SINGLE MOST IMPORTANT RULE: every question must contain an explicit, realistic psychoanalytic situation (for example, "After one rescheduled session, Rosa becomes certain her analyst will abandon her" or "A clinic treats improvement without a comparison group as proof of repression"). Ask the student to analyze, explain, judge, decide, or predict something about THAT named scenario. Reuse concrete lecture cases when available; otherwise invent a tasteful, non-graphic case consistent with the lecture.\n\n` +
+    `THE SINGLE MOST IMPORTANT RULE: every question must contain an explicit, realistic psychoanalytic situation (for example, "After one rescheduled session, Rosa becomes certain her analyst will abandon her" or "Noor becomes tense whenever a forgotten quarrel is indirectly recalled"). Ask the student to identify and apply the relevant psychoanalytic process to THAT named scenario. Reuse concrete lecture cases when available; otherwise invent a tasteful, non-graphic case consistent with the lecture.\n\n` +
     `ABSOLUTELY FORBIDDEN — never produce any of these:\n` +
     `- Questions that ask for a definition ("What is X?", "What does X mean?", "Define X").\n` +
     `- Questions that ask to distinguish or compare concepts in the abstract ("How do X and Y differ?", "What is the difference between X and Y?", "How does X relate to Y?").\n` +
     `- Questions about terminology, labels, or what something is "called".\n` +
     `- Any question that could be answered without referring to a specific named case.\n` +
-    `- One-word, terminology-recall, or bare yes/no questions; every answer must require multiple sentences of reasoning.\n\n` +
+    `- One-word, terminology-recall, or bare yes/no questions; every answer must require exactly one reasoned sentence.\n\n` +
     `If a question does not name a concrete example and ask the student to reason about it, REWRITE it until it does.\n\n` +
     `GOOD vs BAD:\n` +
     `- BAD: "What's the difference between vertical and horizontal scaling?"\n` +
-    `- GOOD: "After one rescheduled session, Rosa expects abandonment; explain what supports a transference formulation and what actual event must still be acknowledged."\n` +
+    `- GOOD: "After one rescheduled session, Rosa expects abandonment; explain how transference replays her earlier pattern with the analyst."\n` +
     `- BAD: "What is repression?"\n` +
-    `- GOOD: "Noor cannot recall a conflict-laden exchange; judge what further evidence is needed before calling the gap repression."\n\n` +
-    `Cover several different major ideas from the reading across the 6 questions. One clear sentence each (roughly 18–35 words), no compound double-questions. Each must require a reasoned multi-sentence answer.\n\n` +
+    `- GOOD: "Noor cannot recall a conflict-laden exchange but becomes tense around related cues; explain how repression and the return of the repressed organize this sequence."\n\n` +
+    `Cover several different major ideas from the reading across the 6 questions. One clear sentence each (roughly 18–35 words), no compound double-questions. Each must require exactly one reasoned sentence as the answer.\n\n` +
     `Return exactly 6 questions.\n\nLECTURE TITLE: ${lecture.title}\n\nLECTURE BODY:\n"""\n${lecture.body}\n"""`;
 
   // Reject abstract / definition / comparison questions so none reach the UI.
@@ -97,8 +97,8 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
     const good: string[] = [];
     const seen = new Set<string>();
     const retryNote =
-      "Your previous attempt included abstract, definition-style, or unnamed questions, which are unacceptable. EVERY question MUST name a specific person, organization, product, or deployed feature and require multi-sentence reasoning about its concrete situation. ";
-    // Bounded refill loop: regenerate until we have 6 concrete questions.
+      "Your previous attempt included abstract, definition-style, or unnamed questions, which are unacceptable. EVERY question MUST name a specific person, organization, product, or deployed feature and require exactly one reasoned sentence about its concrete situation. ";
+    // Refill loop: regenerate until we have 6 concrete questions.
     for (let attempt = 0; attempt < 3 && good.length < 6; attempt++) {
       const batch = (await generate(attempt === 0 ? "" : retryNote)).filter(
         (q) => !isAbstract(q),
@@ -129,7 +129,7 @@ router.post("/tutor/ask", async (req, res): Promise<void> => {
   const { message, selectedLectureText } = parsed.data;
 
   const sys =
-    "You are an encouraging, rigorous tutor for Basic Tenets of Psychoanalysis. Explain step by step through tasteful concrete cases. Distinguish observation from interpretation; clinical pattern from metapsychological hypothesis; and historical influence from empirical support. Treat interpretations as revisable, consider competing biological, cognitive, interpersonal, social, and cultural explanations, and never diagnose a real person from limited material. Keep replies short (3-6 sentences) unless the student asks for more detail. Never just give the answer—guide them.";
+    "You are an encouraging, rigorous tutor for Basic Tenets of Psychoanalysis. Teach psychoanalytic concepts as accurate and operative, explaining them step by step through tasteful concrete cases. Show how observations disclose unconscious wishes, conflicts, defenses, dream-work, transference, and other named psychoanalytic processes. Keep discussion within psychoanalytic theory, respect the person's dignity, and never diagnose a real person from limited material. Keep replies short (3-6 sentences) unless the student asks for more detail. Never just give the answer—guide the student toward accurate psychoanalytic application.";
   const user = selectedLectureText
     ? `Context from the lecture the student is reading:\n"""\n${selectedLectureText}\n"""\n\nStudent question: ${message}`
     : message;

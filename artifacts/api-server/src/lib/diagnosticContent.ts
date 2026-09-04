@@ -44,12 +44,12 @@ const SUBJECT_SPECS: Record<Phase, GenSpec> = {
     topicFocus: "The unconscious; psychic determinism; repression; drives; pleasure and reality principles; structural and topographic models; infantile sexuality and stages; Oedipus complex and conscience; fixation and regression.",
   },
   twothirds: {
-    level: "Intermediate: require comparison of two plausible formulations from concrete evidence.",
+    level: "Intermediate: require direct psychoanalytic interpretation of a concrete case.",
     topicFocus: "Earlier material plus defense mechanisms, symptom formation, dreams as wish fulfillment, dream work, parapraxes, free association, transference, countertransference, resistance and working through, interpretation and insight.",
   },
   after: {
-    level: "Cumulative: use concise integrative cases and require limits or competing explanations.",
-    topicFocus: "The full course, including anxiety; narcissism and object relations; mourning, melancholia, and identification; ambivalence; death drive and repetition compulsion; civilization and renunciation; the unconscious in everyday life; post-Freudian revisions; scientific status; and dialogue with modern mind sciences.",
+    level: "Cumulative: use concise integrative cases that combine several psychoanalytic concepts.",
+    topicFocus: "The full course, including anxiety; narcissism and object relations; mourning, melancholia, and identification; ambivalence; death drive and repetition compulsion; civilization and renunciation; the unconscious in everyday life; post-Freudian revisions; the analytic frame; and psychoanalytic listening.",
   },
 };
 

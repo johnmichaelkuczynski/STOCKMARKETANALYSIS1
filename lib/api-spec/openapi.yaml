@@ -292,6 +292,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/AttemptResult"
 
+  /diagnostics/assignment-answer-proof:
+    post:
+      operationId: runAssignmentAnswerProof
+      tags: [diagnostics]
+      summary: Stream a live proof that five-paragraph assignment answers are preserved and graded
+      responses:
+        "200":
+          description: Newline-delimited progress and verification events
+          content:
+            application/x-ndjson:
+              schema:
+                type: string
+
   /admin/grader-lab:
     post:
       operationId: runGraderLab
@@ -722,7 +735,7 @@ components:
 
     Problem:
       type: object
-      required: [id, position, prompt, topicId]
+      required: [id, position, prompt, topicId, responseType]
       properties:
         id: { type: integer }
         position: { type: integer }
@@ -730,6 +743,12 @@ components:
         topicId: { type: integer }
         topicTitle: { type: ["string", "null"] }
         hint: { type: ["string", "null"] }
+        responseType:
+          type: string
+          enum: [essay, short_answer, multiple_choice]
+        options:
+          type: ["array", "null"]
+          items: { type: string }
 
     AttemptState:
       type: object
@@ -750,12 +769,24 @@ components:
 
     SavedAnswer:
       type: object
-      required: [problemId, answer]
+      required:
+        - problemId
+        - answer
+        - keystrokeCount
+        - eraseCount
+        - bulkInsertCount
+        - longestBulkInsertChars
+        - rewriteSegments
+        - durationMs
       properties:
         problemId: { type: integer }
         answer: { type: string }
-        keystrokeCount: { type: ["integer", "null"] }
-        eraseCount: { type: ["integer", "null"] }
+        keystrokeCount: { type: integer }
+        eraseCount: { type: integer }
+        bulkInsertCount: { type: integer }
+        longestBulkInsertChars: { type: integer }
+        rewriteSegments: { type: integer }
+        durationMs: { type: integer }
 
     AnswerInput:
       type: object
@@ -785,7 +816,13 @@ components:
 
     SubmitAttemptInput:
       type: object
+      required: [answers]
       properties:
+        answers:
+          type: array
+          description: Final authoritative answer snapshot used for grading.
+          items:
+            $ref: "#/components/schemas/AnswerInput"
         skipDetection:
           type: boolean
           default: false
@@ -882,13 +919,19 @@ components:
 
     PracticeProblem:
       type: object
-      required: [id, prompt, topicId, difficulty]
+      required: [id, prompt, topicId, difficulty, responseType]
       properties:
         id: { type: integer }
         prompt: { type: string }
         topicId: { type: integer }
         topicTitle: { type: string }
         difficulty: { type: number }
+        responseType:
+          type: string
+          enum: [short_answer, multiple_choice]
+        options:
+          type: ["array", "null"]
+          items: { type: string }
 
     PracticeAnswerInput:
       type: object
@@ -926,12 +969,18 @@ components:
 
     PracticeAssignmentProblem:
       type: object
-      required: [id, prompt, topicId]
+      required: [id, prompt, topicId, responseType]
       properties:
         id: { type: integer }
         prompt: { type: string }
         topicId: { type: integer }
         topicTitle: { type: ["string", "null"] }
+        responseType:
+          type: string
+          enum: [short_answer, multiple_choice]
+        options:
+          type: ["array", "null"]
+          items: { type: string }
 
     PracticeAssignmentGradeInput:
       type: object

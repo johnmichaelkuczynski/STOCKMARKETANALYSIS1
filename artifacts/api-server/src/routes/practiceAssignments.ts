@@ -34,7 +34,7 @@ function isValidReasoningProblem(problem: {
   return (
     prompt.length >= 80 &&
     answer.length >= 100 &&
-    sentenceCount >= 2 &&
+    sentenceCount === 1 &&
     !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
       prompt,
     )
@@ -99,7 +99,7 @@ router.post(
           explanation: string;
         }>;
       }>(
-        `You write a PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". You are given the real assignment's problems as templates. Produce EXACTLY ${templates.length} NEW problems, one per template, in the same order. Each new problem must: (1) cover the SAME topic and test the SAME psychoanalytic distinction as its template, (2) use a clearly DIFFERENT, specific, realistic named clinical, research, developmental, or everyday scenario, (3) require multi-sentence reasoning from observation to a bounded interpretation, including an alternative or evidential limit, and (4) be fully self-contained. Keep cases tasteful and non-graphic; do not diagnose real people. NEVER ask for a definition, abstract comparison, terminology recall, one-word answer, or bare yes/no. For each problem write a multi-sentence model "correctAnswer" and a short "explanation" of what earns full credit. Respond as strict JSON: {"problems": [{"prompt": string, "correctAnswer": string, "explanation": string}, ...]} with exactly ${templates.length} items.`,
+        `You write a PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". You are given the real assignment's problems as templates. Produce EXACTLY ${templates.length} NEW problems, one per template, in the same order. Each problem must cover the same topic in a different, specific, realistic named scenario and require exactly ONE sentence that directly applies the named psychoanalytic concept by linking decisive details to its operative process. The wording must make the roles unmistakable: the named person is the case being examined, while the template's psychoanalytic topic is the concept the student must apply. Prefer direct wording such as “Using Mateo's case details, explain how repression keeps the conflict outside awareness and returns through his symptom.” Keep cases tasteful and self-contained; do not diagnose real people. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Each model "correctAnswer" must also be exactly one sentence. Respond as strict JSON: {"problems": [{"prompt": string, "correctAnswer": string, "explanation": string}, ...]} with exactly ${templates.length} items.`,
         JSON.stringify({
           assignmentKind: assignment.kind,
           assignmentTitle: assignment.title,
@@ -141,7 +141,7 @@ router.post(
         prompt: t.prompt,
         correctAnswer: t.correctAnswer,
         explanation:
-          "Apply the relevant psychoanalytic concept to the observations, distinguish inference from fact, and justify the formulation in multiple sentences.",
+          "Apply the relevant psychoanalytic concept directly to the observed sequence in exactly one sentence.",
       };
     });
 
@@ -169,6 +169,8 @@ router.post(
           sessionId: session.id,
           topicId: p.topicId,
           prompt: p.prompt,
+          responseType: "short_answer",
+          options: null,
           correctAnswer: p.correctAnswer,
           explanation: p.explanation,
           difficulty: 2.5,
@@ -186,12 +188,14 @@ router.post(
         assignmentId: assignment.id,
         title: assignment.title,
         kind: assignment.kind,
-        instructions: assignment.instructions ?? null,
+        instructions: "Answer every practice problem in exactly one sentence.",
         problems: inserted.map((p) => ({
           id: p.id,
           prompt: p.prompt,
           topicId: p.topicId,
           topicTitle: topicTitleById.get(p.topicId) ?? null,
+          responseType: "short_answer",
+          options: null,
         })),
       }),
     );

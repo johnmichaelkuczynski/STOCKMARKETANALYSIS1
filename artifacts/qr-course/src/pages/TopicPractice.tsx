@@ -228,6 +228,8 @@ export default function TopicPractice() {
               setAnswer(val);
               setTrace(t);
             }}
+            compact
+            placeholder="Write exactly one sentence."
             disabled={!!grade || !problem}
           />
         </div>

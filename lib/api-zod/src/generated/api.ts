@@ -245,7 +245,9 @@ export const GetAssignmentResponse = zod.object({
   "prompt": zod.string(),
   "topicId": zod.number(),
   "topicTitle": zod.string().nullish(),
-  "hint": zod.string().nullish()
+  "hint": zod.string().nullish(),
+  "responseType": zod.enum(['essay', 'short_answer', 'multiple_choice']),
+  "options": zod.array(zod.string()).nullish()
 }))
 })
 
@@ -267,8 +269,12 @@ export const StartAssignmentAttemptResponse = zod.object({
   "answers": zod.array(zod.object({
   "problemId": zod.number(),
   "answer": zod.string(),
-  "keystrokeCount": zod.number().nullish(),
-  "eraseCount": zod.number().nullish()
+  "keystrokeCount": zod.number(),
+  "eraseCount": zod.number(),
+  "bulkInsertCount": zod.number(),
+  "longestBulkInsertChars": zod.number(),
+  "rewriteSegments": zod.number(),
+  "durationMs": zod.number()
 }))
 })
 
@@ -290,8 +296,12 @@ export const GetAttemptResponse = zod.object({
   "answers": zod.array(zod.object({
   "problemId": zod.number(),
   "answer": zod.string(),
-  "keystrokeCount": zod.number().nullish(),
-  "eraseCount": zod.number().nullish()
+  "keystrokeCount": zod.number(),
+  "eraseCount": zod.number(),
+  "bulkInsertCount": zod.number(),
+  "longestBulkInsertChars": zod.number(),
+  "rewriteSegments": zod.number(),
+  "durationMs": zod.number()
 }))
 })
 
@@ -332,9 +342,24 @@ export const SubmitAttemptParams = zod.object({
   "attemptId": zod.coerce.number()
 })
 
+export const submitAttemptBodyAnswersItemTraceBulkInsertCountDefault = 0;
+export const submitAttemptBodyAnswersItemTraceLongestBulkInsertCharsDefault = 0;
+export const submitAttemptBodyAnswersItemTraceRewriteSegmentsDefault = 0;
 export const submitAttemptBodySkipDetectionDefault = false;
 
 export const SubmitAttemptBody = zod.object({
+  "answers": zod.array(zod.object({
+  "problemId": zod.number(),
+  "answer": zod.string(),
+  "trace": zod.object({
+  "keystrokeCount": zod.number(),
+  "eraseCount": zod.number(),
+  "bulkInsertCount": zod.number().default(submitAttemptBodyAnswersItemTraceBulkInsertCountDefault),
+  "longestBulkInsertChars": zod.number().default(submitAttemptBodyAnswersItemTraceLongestBulkInsertCharsDefault),
+  "rewriteSegments": zod.number().default(submitAttemptBodyAnswersItemTraceRewriteSegmentsDefault),
+  "durationMs": zod.number()
+})
+})).describe('Final authoritative answer snapshot used for grading.'),
   "skipDetection": zod.boolean().default(submitAttemptBodySkipDetectionDefault).describe('Admin mode — grade the attempt but skip AI\/diachronic detection.')
 })
 
@@ -402,7 +427,9 @@ export const GeneratePracticeAssignmentResponse = zod.object({
   "id": zod.number(),
   "prompt": zod.string(),
   "topicId": zod.number(),
-  "topicTitle": zod.string().nullish()
+  "topicTitle": zod.string().nullish(),
+  "responseType": zod.enum(['short_answer', 'multiple_choice']),
+  "options": zod.array(zod.string()).nullish()
 }))
 })
 
@@ -488,7 +515,9 @@ export const NextPracticeProblemResponse = zod.object({
   "prompt": zod.string(),
   "topicId": zod.number(),
   "topicTitle": zod.string().optional(),
-  "difficulty": zod.number()
+  "difficulty": zod.number(),
+  "responseType": zod.enum(['short_answer', 'multiple_choice']),
+  "options": zod.array(zod.string()).nullish()
 })
 
 

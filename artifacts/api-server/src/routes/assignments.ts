@@ -15,6 +15,7 @@ import {
   StartAssignmentAttemptResponse,
   GetAttemptResponse,
   SubmitAttemptResponse,
+  SubmitAttemptBody,
 } from "@workspace/api-zod";
 import { gradeAnswer } from "../lib/grading";
 import { detect } from "../lib/detection";
@@ -90,6 +91,8 @@ router.get("/assignments/:assignmentId", async (req, res): Promise<void> => {
       topicId: problemsTable.topicId,
       topicTitle: topicsTable.title,
       hint: problemsTable.hint,
+      responseType: problemsTable.responseType,
+      options: problemsTable.options,
     })
     .from(problemsTable)
     .leftJoin(topicsTable, eq(problemsTable.topicId, topicsTable.id))
@@ -131,6 +134,10 @@ async function loadAttempt(attemptId: number) {
       answer: x.answer,
       keystrokeCount: x.keystrokeCount,
       eraseCount: x.eraseCount,
+      bulkInsertCount: x.bulkInsertCount,
+      longestBulkInsertChars: x.longestBulkInsertChars,
+      rewriteSegments: x.rewriteSegments,
+      durationMs: x.durationMs,
     })),
   };
 }
@@ -201,44 +208,54 @@ router.put("/assignments/attempts/:attemptId/answer", async (req, res): Promise<
   }
   const { problemId, answer, trace } = parsed.data;
 
-  const [attempt] = await db
-    .select()
-    .from(attemptsTable)
-    .where(eq(attemptsTable.id, id));
-  if (!attempt) {
+  const outcome = await db.transaction(async (tx) => {
+    const [attempt] = await tx
+      .select()
+      .from(attemptsTable)
+      .where(eq(attemptsTable.id, id))
+      .for("update");
+    if (!attempt) return "not_found" as const;
+    if (attempt.status !== "in_progress") return "submitted" as const;
+    if (attempt.deadlineAt && new Date() > attempt.deadlineAt) {
+      return "expired" as const;
+    }
+
+    const [existing] = await tx
+      .select()
+      .from(answersTable)
+      .where(and(eq(answersTable.attemptId, id), eq(answersTable.problemId, problemId)));
+
+    const values = {
+      attemptId: id,
+      problemId,
+      answer,
+      keystrokeCount: trace.keystrokeCount,
+      eraseCount: trace.eraseCount,
+      bulkInsertCount: trace.bulkInsertCount ?? 0,
+      longestBulkInsertChars: trace.longestBulkInsertChars ?? 0,
+      rewriteSegments: trace.rewriteSegments ?? 0,
+      durationMs: trace.durationMs,
+      updatedAt: new Date(),
+    };
+    if (existing) {
+      await tx.update(answersTable).set(values).where(eq(answersTable.id, existing.id));
+    } else {
+      await tx.insert(answersTable).values(values);
+    }
+    return "saved" as const;
+  });
+
+  if (outcome === "not_found") {
     res.status(404).json({ error: "attempt not found" });
     return;
   }
-  if (attempt.status !== "in_progress") {
+  if (outcome === "submitted") {
     res.status(400).json({ error: "attempt already submitted" });
     return;
   }
-  if (attempt.deadlineAt && new Date() > attempt.deadlineAt) {
+  if (outcome === "expired") {
     res.status(403).json({ error: "time limit exceeded" });
     return;
-  }
-
-  const [existing] = await db
-    .select()
-    .from(answersTable)
-    .where(and(eq(answersTable.attemptId, id), eq(answersTable.problemId, problemId)));
-
-  const values = {
-    attemptId: id,
-    problemId,
-    answer,
-    keystrokeCount: trace.keystrokeCount,
-    eraseCount: trace.eraseCount,
-    bulkInsertCount: trace.bulkInsertCount ?? 0,
-    longestBulkInsertChars: trace.longestBulkInsertChars ?? 0,
-    rewriteSegments: trace.rewriteSegments ?? 0,
-    durationMs: trace.durationMs,
-    updatedAt: new Date(),
-  };
-  if (existing) {
-    await db.update(answersTable).set(values).where(eq(answersTable.id, existing.id));
-  } else {
-    await db.insert(answersTable).values(values);
   }
   res.json({ ok: true });
 });
@@ -249,21 +266,85 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
     res.status(400).json({ error: "invalid id" });
     return;
   }
-  const skipDetection =
-    (req.body as { skipDetection?: boolean } | undefined)?.skipDetection === true;
-  const [attempt] = await db
-    .select()
-    .from(attemptsTable)
-    .where(eq(attemptsTable.id, id));
-  if (!attempt) {
+  const parsed = SubmitAttemptBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+  const { answers: finalAnswers, skipDetection } = parsed.data;
+
+  const submission = await db.transaction(async (tx) => {
+    const [attempt] = await tx
+      .select()
+      .from(attemptsTable)
+      .where(eq(attemptsTable.id, id))
+      .for("update");
+    if (!attempt) return null;
+    if (
+      attempt.status === "in_progress" &&
+      attempt.deadlineAt &&
+      new Date() > attempt.deadlineAt
+    ) {
+      return { expired: true as const, attempt, problems: [] };
+    }
+
+    const problems = await tx
+      .select()
+      .from(problemsTable)
+      .where(eq(problemsTable.assignmentId, attempt.assignmentId))
+      .orderBy(asc(problemsTable.position));
+    const validProblemIds = new Set(problems.map((problem) => problem.id));
+    const existingAnswers = await tx
+      .select()
+      .from(answersTable)
+      .where(eq(answersTable.attemptId, id));
+    const existingByProblem = new Map(
+      existingAnswers.map((answerRow) => [answerRow.problemId, answerRow]),
+    );
+    const finalByProblem = new Map(
+      finalAnswers
+        .filter((answerInput) => validProblemIds.has(answerInput.problemId))
+        .map((answerInput) => [answerInput.problemId, answerInput]),
+    );
+
+    for (const [problemId, answerInput] of finalByProblem) {
+      const values = {
+        attemptId: id,
+        problemId,
+        answer: answerInput.answer,
+        keystrokeCount: answerInput.trace.keystrokeCount,
+        eraseCount: answerInput.trace.eraseCount,
+        bulkInsertCount: answerInput.trace.bulkInsertCount ?? 0,
+        longestBulkInsertChars: answerInput.trace.longestBulkInsertChars ?? 0,
+        rewriteSegments: answerInput.trace.rewriteSegments ?? 0,
+        durationMs: answerInput.trace.durationMs,
+        updatedAt: new Date(),
+      };
+      const existing = existingByProblem.get(problemId);
+      if (existing) {
+        await tx.update(answersTable).set(values).where(eq(answersTable.id, existing.id));
+      } else {
+        await tx.insert(answersTable).values(values);
+      }
+    }
+
+    await tx
+      .update(attemptsTable)
+      .set({ status: "submitted", submittedAt: new Date() })
+      .where(eq(attemptsTable.id, id));
+
+    return { expired: false as const, attempt, problems };
+  });
+
+  if (!submission) {
     res.status(404).json({ error: "attempt not found" });
     return;
   }
-  const problems = await db
-    .select()
-    .from(problemsTable)
-    .where(eq(problemsTable.assignmentId, attempt.assignmentId))
-    .orderBy(asc(problemsTable.position));
+  if (submission.expired) {
+    res.status(403).json({ error: "time limit exceeded" });
+    return;
+  }
+  const { problems } = submission;
   const answers = await db
     .select()
     .from(answersTable)
@@ -276,11 +357,20 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
   for (const p of problems) {
     const a = byProblem.get(p.id);
     const userAnswer = a?.answer ?? "";
-    const graded = await gradeAnswer({
-      prompt: p.prompt,
-      correctAnswer: p.correctAnswer,
-      userAnswer,
-    });
+    const graded =
+      p.responseType === "multiple_choice"
+        ? {
+            correct: userAnswer.trim() === p.correctAnswer.trim(),
+            explanation:
+              userAnswer.trim() === p.correctAnswer.trim()
+                ? p.explanation
+                : `The strongest answer is: ${p.correctAnswer} ${p.explanation}`,
+          }
+        : await gradeAnswer({
+            prompt: p.prompt,
+            correctAnswer: p.correctAnswer,
+            userAnswer,
+          });
     if (graded.correct) score += 1;
     perProblem.push({
       problemId: p.id,

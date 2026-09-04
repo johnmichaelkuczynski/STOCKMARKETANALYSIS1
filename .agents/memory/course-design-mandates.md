@@ -1,5 +1,5 @@
 ---
-name: Course design mandates (Data Detective)
+name: Course design mandates (Basic Tenets of Psychoanalysis)
 description: Non-obvious user mandates about the AI course UX that look removable but are intentional and must be preserved.
 ---
 
@@ -21,13 +21,29 @@ trace, or legitimate symbol use false-flags the AI-authorship detector.
 
 ## Questions must require operational reasoning, never recitation
 ALL questions — homeworks, unit test, final, practice assignments, AND the adaptive
-topic drill — must pose a specific concrete scenario and require a multi-sentence
-reasoned answer. Never a one-word/single-term/"yes-no" answer, never "define X" or
-"recite the abstract formulation from the text."
+topic drill — must pose a specific concrete scenario. Written responses must require
+exactly one reasoned sentence; graded coursework must mix those with scenario-based
+multiple choice. Never require essays, multi-paragraph responses, one-word/single-term
+answers, bare yes/no, definitions, or abstract recitation.
 
-**Why:** Repeated, emphatic user mandate — answers must be "hard to share" and prove
-operational understanding, not memorization. The adaptive drill previously generated
-single-word concept-ID questions and was the one place that violated this.
+**Why:** The user required the prior 3–7 sentence workload to be reduced by 80% and
+explicitly rejected an essay-only course, while preserving operational understanding.
 **How to apply:** Any new question-generation prompt must forbid definitions/one-word
-answers and demand a concrete case + reasoned answer. The semantic `gradeAnswer` grader
-already handles reasoned answers, so longer answers are safe to grade.
+answers and demand a concrete case plus either one reasoned sentence or four plausible
+scenario-based choices. Do not raise written response length again without an explicit
+user request.
+
+## Teach psychoanalysis affirmatively
+The entire course teaches psychoanalytic concepts as accurate and operative. Lectures,
+assignments, practice, tutoring, and grading must ask students to understand and apply
+the concepts—not defend the field, challenge whether it is true, reduce interpretations
+to tentative hypotheses, or supply non-psychoanalytic rebuttals. Do not include
+scientific-status, testability, critique, neuroscience-comparison, or other apologetic
+topics; use substantive psychoanalytic material such as the analytic frame and
+psychoanalytic listening instead.
+
+**Why:** The user explicitly rejected recurring debunking, falsifiability, provisional,
+and “only a hypothesis” framing as contrary to the purpose of a course in psychoanalysis.
+**How to apply:** New content generators and graders should reward correct psychoanalytic
+application. Preserve distinctions within psychoanalytic theory, but never add material
+whose purpose is to defend, validate, compare, critique, or question psychoanalysis.

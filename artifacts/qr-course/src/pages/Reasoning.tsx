@@ -27,7 +27,7 @@ const INSTRUMENT_LABELS: Record<Instrument, string> = {
 
 const INSTRUMENT_BLURBS: Record<Instrument, string> = {
   subject:
-    "Interpret realistic clinical and everyday scenarios by identifying the deciding concepts and evidence.",
+    "Interpret realistic clinical and everyday scenarios by identifying and applying the decisive psychoanalytic concepts.",
   general:
     "Apply analysis, inference, evaluation, deduction, and induction to questions about mind and behavior.",
 };
