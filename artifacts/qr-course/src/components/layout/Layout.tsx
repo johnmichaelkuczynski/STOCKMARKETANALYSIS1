@@ -64,7 +64,7 @@ export function Sidebar() {
 
       <div className="p-4 border-t border-border text-xs text-muted-foreground text-center flex flex-col gap-2">
         <a
-          href="mailto:johnmichaelkuczynski@gmail.com"
+          href="mailto:contact@zhisystems.ai"
           className="font-medium text-foreground hover:underline"
         >
           Contact Us

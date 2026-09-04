@@ -92,7 +92,7 @@ export default function Landing() {
         </div>
         <div className="flex items-center gap-2">
           <a
-            href="mailto:johnmichaelkuczynski@gmail.com"
+            href="mailto:contact@zhisystems.ai"
             className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors"
           >
             Contact Us
