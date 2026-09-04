@@ -8,7 +8,11 @@ import {
   ShieldCheck,
   Download,
 } from "lucide-react";
-import TopicsRail, { pdfUrl, txtUrl } from "@/components/TopicsRail";
+import TopicsRail, {
+  COURSE_TOPIC_TITLES,
+  pdfUrl,
+  txtUrl,
+} from "@/components/TopicsRail";
 
 const features = [
   {
@@ -38,29 +42,15 @@ const features = [
   },
   {
     icon: BarChart3,
-    title: "One Intensive Day, 4 Topics",
-    body: "From cloud building blocks through resilient, secure architecture decisions.",
+    title: "One Intensive Day, 30 Topics",
+    body: "From the unconscious through psychoanalysis and the modern mind sciences.",
   },
 ];
 
-const topics = [
-  {
-    session: "Topic",
-    title: "The building blocks",
-  },
-  {
-    session: "Topic",
-    title: "Designing for real use",
-  },
-  {
-    session: "Reasoning primer",
-    title: "How to reason about cloud-architecture cases",
-  },
-  {
-    session: "Reasoning primer",
-    title: "Core reasoning skills",
-  },
-];
+const topics = COURSE_TOPIC_TITLES.map((title) => ({
+  session: "Topic",
+  title,
+}));
 
 function CourseEntryButton({
   label,
@@ -97,7 +87,7 @@ export default function Landing() {
             />
           </a>
           <span className="font-serif font-semibold text-lg tracking-tight">
-            Cloud Architecture (AWS/Azure)
+            Basic Tenets of Psychoanalysis
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -122,7 +112,7 @@ export default function Landing() {
         <div className="flex-1 min-w-0">
         <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
-            A one-day intensive course on designing reliable, secure cloud architectures with AWS and Azure.
+            A one-day intensive course in the fundamental concepts, methods, and contemporary significance of psychoanalysis.
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <CourseEntryButton
@@ -132,19 +122,21 @@ export default function Landing() {
             />
             <a
               href={pdfUrl}
+              download="basic-tenets-of-psychoanalysis.pdf"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-base font-medium border border-border hover:bg-secondary transition-colors"
               data-testid="button-download-pdf"
             >
               <Download className="w-5 h-5" />
-              Download Cloud Architecture (PDF)
+              Download Psychoanalysis (PDF)
             </a>
             <a
               href={txtUrl}
+              download="basic-tenets-of-psychoanalysis.txt"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-base font-medium border border-border hover:bg-secondary transition-colors"
               data-testid="button-download-txt"
             >
               <Download className="w-5 h-5" />
-              Cloud Architecture (TXT)
+              Psychoanalysis (TXT)
             </a>
           </div>
         </section>
@@ -171,11 +163,11 @@ export default function Landing() {
             Topics Covered in This Course
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-            One intensive day, four topics — every lecture readable free online, or{" "}
-            <a href={pdfUrl} className="underline hover:text-foreground" data-testid="link-download-pdf">
+             One intensive day, 30 topics — every lecture readable free online, or{" "}
+            <a href={pdfUrl} download="basic-tenets-of-psychoanalysis.pdf" className="underline hover:text-foreground" data-testid="link-download-pdf">
               download the course as a PDF
             </a>{" "}
-            (short lectures plus sample homework and exams).
+             (the complete curriculum plus scenario-based analysis guidance).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {topics.map((t) => (
@@ -195,7 +187,7 @@ export default function Landing() {
       </main>
 
       <footer className="border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">
-        Cloud Architecture (AWS/Azure)
+        Basic Tenets of Psychoanalysis
       </footer>
     </div>
   );

@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Cloud Architecture (AWS/Azure)"
+title = "Basic Tenets of Psychoanalysis"
 version = "1.0.0"
 id = "artifacts/qr-course"
 router = "path"

@@ -1,14 +1,14 @@
-# Generative AI Integration — App Blueprint
+# Basic Tenets of Psychoanalysis — App Blueprint
 
-A complete architectural blueprint for the Generative AI Integration one-day intensive course. This document is the single reference for what the app does, how it is wired, and the contracts between pieces. For day-to-day commands and gotchas see `replit.md`.
+A complete architectural blueprint for the Basic Tenets of Psychoanalysis course. This document is the reference for backend behavior, data contracts, and operational mechanics. For day-to-day commands and gotchas see `replit.md`.
 
 ---
 
 ## 1. Product summary
 
-Generative AI Integration is a self-paced, single-user, no-login web course covering two sessions. **Models as tools** explains the model API surface: prompts and tokens, message roles, context-window budgets, sampling controls, structured output, tool calling, streaming, latency, pricing, and the responsibilities of an integration layer. **Building with generation** covers prompt contracts, retrieval-augmented generation, agents and tool-use loops, evaluation, guardrails, and deployment through an end-to-end grounded support assistant. Students read AI-rewritten lecture notes at three lengths, ask an AI tutor scoped to the section they are reading, drill on adaptive practice problems, and submit homework, a course test, and a final that are AI-graded and AI-detection-screened.
+Basic Tenets of Psychoanalysis is a self-paced, single-user, no-login web course with exactly thirty curriculum topics: The unconscious: most of the mind is hidden from the mind; Psychic determinism: nothing mental is accidental; Repression: the mind actively keeps knowledge from itself; Drives: wish, want, and the engine of mental life; The pleasure principle and the reality principle; Id, ego, superego: the structural model; Conscious, preconscious, unconscious: the topographic model; Infantile sexuality and the stages of development; The Oedipus complex and the formation of conscience; Fixation and regression; Defense mechanisms: denial, projection, reaction formation, sublimation, rationalization; Symptom formation: the symptom as compromise; Dreams as wish fulfillment: manifest content and latent content; Dream work: condensation, displacement, symbolization, secondary revision; Parapraxes: slips, errors, and forgetting as evidence; Free association and the fundamental rule; Transference: the past replayed on the analyst; Countertransference; Resistance and working through; Interpretation and insight as the mechanism of cure; Anxiety: signal anxiety and its sources; Narcissism and object relations; Mourning, melancholia, and identification; Ambivalence and the conflict of opposed wishes; The death drive and repetition compulsion; Civilization and the cost of instinctual renunciation; The unconscious in everyday life: jokes, art, and religion; Post-Freudian revisions: Jung, Adler, Klein, Lacan; The scientific status of psychoanalysis: evidence, testability, critique; Psychoanalysis and the modern mind sciences. Students read lectures at three lengths, ask a section-grounded AI tutor, drill on adaptive practice, and submit homework, a course test, and a final that are AI-graded and AI-detection-screened.
 
-Two diagnostic primers accompany the sessions. The subject primer asks students to identify the concept and deciding evidence in concrete integration failures rather than defaulting to a better-prompt explanation. The general primer applies analysis, inference, evaluation, deduction, and induction to AI systems, with particular attention to what outputs prove, what architecture guarantees, and why a demonstration does not establish reliability.
+Two auxiliary diagnostic primers accompany the curriculum. The subject primer asks students to reason from concrete, tasteful psychoanalytic cases, separating observation from interpretation and identifying alternatives or evidential limits. The general primer applies analysis, inference, evaluation, deduction, and induction to neutral cases. Primer records occupy positions 900 and 901 and are excluded from the fixed thirty-topic curriculum count.
 
 The product surface is two deployable artifacts in one pnpm monorepo:
 
@@ -180,7 +180,7 @@ Steps:
 
 1. **Environment** — `DATABASE_URL` present.
 2. **Database** — `SELECT 1` round-trip.
-3. **Database** — course content is seeded (≥2 topics, ≥1 lecture / assignment / problem).
+3. **Database** — course content is seeded (exactly 30 curriculum topics, ≥30 lectures, ≥1 assignment / problem).
 4. **OpenAI** — fast-model chat completion returns non-empty text.
 5. **OpenAI** — JSON mode returns `{ ok: true }`.
 6. **Detection** — heuristic+scoring pipeline returns numbers for a benign sentence.

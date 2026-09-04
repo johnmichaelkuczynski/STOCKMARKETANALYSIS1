@@ -1,138 +1,69 @@
-# 🚀 Cloud Architecture (AWS/Azure)
+# Basic Tenets of Psychoanalysis
 
-<div align="center">
+A formal, rigorous, self-paced course for adult learners entering psychoanalytic theory, history, technique, and debates about evidence.
 
-### From cloud building blocks to dependable systems.
+## Curriculum
 
-<strong>A rigorous, self-paced, AI-powered cloud architecture course for researchers, professionals, and teams designing reliable, secure systems with AWS and Azure.</strong>
+The curriculum contains exactly thirty course topics:
 
-<br />
-<br />
+1. The unconscious: most of the mind is hidden from the mind
+2. Psychic determinism: nothing mental is accidental
+3. Repression: the mind actively keeps knowledge from itself
+4. Drives: wish, want, and the engine of mental life
+5. The pleasure principle and the reality principle
+6. Id, ego, superego: the structural model
+7. Conscious, preconscious, unconscious: the topographic model
+8. Infantile sexuality and the stages of development
+9. The Oedipus complex and the formation of conscience
+10. Fixation and regression
+11. Defense mechanisms: denial, projection, reaction formation, sublimation, rationalization
+12. Symptom formation: the symptom as compromise
+13. Dreams as wish fulfillment: manifest content and latent content
+14. Dream work: condensation, displacement, symbolization, secondary revision
+15. Parapraxes: slips, errors, and forgetting as evidence
+16. Free association and the fundamental rule
+17. Transference: the past replayed on the analyst
+18. Countertransference
+19. Resistance and working through
+20. Interpretation and insight as the mechanism of cure
+21. Anxiety: signal anxiety and its sources
+22. Narcissism and object relations
+23. Mourning, melancholia, and identification
+24. Ambivalence and the conflict of opposed wishes
+25. The death drive and repetition compulsion
+26. Civilization and the cost of instinctual renunciation
+27. The unconscious in everyday life: jokes, art, and religion
+28. Post-Freudian revisions: Jung, Adler, Klein, Lacan
+29. The scientific status of psychoanalysis: evidence, testability, critique
+30. Psychoanalysis and the modern mind sciences
 
-[![Course](https://img.shields.io/badge/course-one--day%20intensive-2563EB?style=for-the-badge&logo=bookstack&logoColor=white)](#-the-learning-journey)
-[![Lessons](https://img.shields.io/badge/lessons-short%20%7C%20medium%20%7C%20long-7C3AED?style=for-the-badge&logo=readme&logoColor=white)](#-learn-at-your-pace)
-[![Access](https://img.shields.io/badge/access-no%20account%20required-059669?style=for-the-badge&logo=checkmarx&logoColor=white)](#-built-for-real-learning)
-[![Stack](https://img.shields.io/badge/stack-react%20%2B%20typescript-F97316?style=for-the-badge&logo=react&logoColor=white)](#-under-the-hood)
+Each lecture is available at Short, Medium, and Long depth. The treatment is historically informed and conceptually exacting: it distinguishes observation from interpretation, clinical pattern from metapsychological hypothesis, and therapeutic outcome from evidence for a proposed mechanism.
 
-</div>
+## Learning and assessment
 
-<br />
+- Section-scoped AI tutoring grounded in the lecture being read
+- Adaptive practice by topic and persistent difficulty
+- Two homework sets, a timed course test, and a cumulative final
+- Concrete, multi-sentence case analysis rather than definition recall
+- Subject and General Reasoning diagnostics in multiple formats, lengths, and phases
+- Semantic grading with per-problem rationale
+- Static and diachronic keystroke-pattern AI-authorship screening
+- Public PDF and TXT course readers with no account required
+- Analytics for assignment performance and topic mastery
 
-![Cloud Architecture (AWS/Azure) course preview](screenshots/cloud-architecture-home.jpg)
+All freeform answer and tutor inputs retain the existing math keyboard. Routes, public access, API data shapes, grading mechanics, and diagnostic mechanics remain unchanged.
 
-> **The hard part of cloud architecture is not only choosing a service.**
-> It is connecting compute, storage, network, identity, resilience, security, cost, and human decisions into one system you can trust.
+## Technical architecture
 
----
+- Contract-first Express API with OpenAPI-generated Zod validators and React Query hooks
+- PostgreSQL and Drizzle for curriculum, attempts, practice, diagnostics, and analytics
+- Server-Sent Events and model-backed tutoring/generation
+- Transactional curriculum reseeding through a versioned `seed_meta` marker
+- GPTZero-backed static detection with non-blocking fallbacks, plus keystroke-trace analysis
 
-## ✨ Why this course?
+The seed contains thirty curriculum topics plus two diagnostic-primer records. The system diagnostic verifies the fixed thirty-topic curriculum count.
 
-Cloud Architecture (AWS/Azure) is a **one-day web course taught, tutored, drilled, and graded by AI**. It turns cloud design decisions into a structured learning experience with concrete cases, adaptive practice, grounded tutoring, and built-in academic-integrity screening.
-
-No vague “just use the cloud” advice. No definition-only quizzes. Every assessment asks the learner to reason from evidence and make an architectural decision.
-
-## 🧭 The learning journey
-
-| Session | What you will work through | The question it answers |
-| --- | --- | --- |
-| 🟦 **The building blocks** | Renting instead of owning; compute, storage, network, and identity; virtual machines, containers, serverless functions, databases, regions, availability zones, virtual networks, subnets, and least privilege. | **Which cloud primitives does this system need, and why?** |
-| 🟪 **Designing for real use** | Scaling, load balancing, statelessness, failure design, redundancy, backup, cost, managed services, infrastructure as code, observability, encryption, secrets, and shared responsibility. | **Will this architecture remain reliable, secure, and practical under real conditions?** |
-
-### The reasoning primers
-
-Two ungraded primers make the course more than a checklist:
-
-- 🧪 **How to reason about cloud-architecture cases** — identify the architectural idea that decides a concrete deployment scenario.
-- 🧠 **Core reasoning skills** — practice analysis, inference, evaluation, deduction, and induction in a domain-neutral format.
-
----
-
-## 🎯 Built for real learning
-
-<table>
-<tr>
-<td width="50%">
-
-### 📚 Learn at your pace
-
-Every lecture is available in **Short, Medium, or Long** depth while keeping the same examples and learning objectives.
-
-</td>
-<td width="50%">
-
-### 💬 Ask a grounded tutor
-
-The section-scoped AI tutor streams answers grounded in the exact lecture passage on screen.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 🧩 Practice adaptively
-
-Generated scenario problems adjust difficulty based on recent answers, so practice responds to the learner.
-
-</td>
-<td width="50%">
-
-### ✍️ Reason, do not recite
-
-Homework, tests, practice, and diagnostics require multi-step application to realistic production cases.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 🏁 See what you know
-
-Two homework sets, a timed course test, and a cumulative final receive semantic grading, per-problem results, and written rationale.
-
-</td>
-<td width="50%">
-
-### 🛡️ Protect assessment integrity
-
-Every submission is checked by both a static text detector and diachronic keystroke-pattern analysis.
-
-</td>
-</tr>
-</table>
-
-## 📦 What is included
-
-- **One intensive day** organized around four core topics
-- **Three lecture depths**: Short, Medium, and Long
-- **Section-scoped AI tutoring** with streamed responses
-- **Adaptive topic practice** with persistent difficulty
-- **Four graded checkpoints**: two homework sets, a course test, and a final
-- **Ungraded diagnostic checks** across multiple formats, lengths, and course phases
-- **Live analytics** for KPIs, topic mastery, activity, and weak areas
-- **Free PDF and TXT course downloads** with no sign-in
-- **A built-in product walkthrough video**
-
-## 👥 Designed for
-
-| Audience | Takeaway |
-| --- | --- |
-| 🔬 **Researchers and professionals entering cloud architecture** | A foundational but substantial introduction compressed into one focused day. |
-| 🛠️ **Product and engineering teams** | A shared language for cloud primitives, resilience, security, cost, and operational design. |
-| 🎓 **Instructors and curriculum designers** | A working example of AI-taught, AI-graded coursework with integrity controls. |
-| 🔎 **Academic-integrity researchers** | A live demonstration of layered authorship screening in an educational product. |
-
-## ⚙️ Under the hood
-
-- **Contract-first API** — OpenAPI is the source of truth; React Query hooks and Zod validators are generated from the same contract.
-- **Streaming tutor** — Server-Sent Events deliver section-scoped tutor responses token by token.
-- **Adaptive practice engine** — Per-session difficulty persists and changes after correct and incorrect attempts.
-- **Two-layer detection** — GPTZero-backed text detection is blended with structural signals, while keystroke analysis evaluates paste-and-rewrite behavior and sustained input patterns.
-- **Diagnostic self-tests** — Operator controls verify the database, course seed, model completion, JSON mode, detection pipeline, practice loop, grading loop, and analytics.
-- **Auto-reseeded curriculum** — A content marker detects a subject change and replaces stale course material transactionally.
-
-## 🧑‍💻 Run it locally
-
-This is a pnpm workspace with separate artifacts for the course, API server, and walkthrough video.
+## Run locally
 
 ```bash
 pnpm install
@@ -141,18 +72,4 @@ pnpm --filter @workspace/api-server run dev
 pnpm --filter @workspace/qr-course run dev
 ```
 
-The course and API require the environment variables documented in the deployment setup. Secrets are never committed to the repository.
-
-## 🌈 The promise
-
-> **Learn the architecture, not just the service.**
-
-Cloud Architecture (AWS/Azure) gives learners a practical mental model for system design: **compute → storage → network → identity → resilience → observability → security → cost**.
-
-<div align="center">
-
-### Ready to move from “it runs” to “this architecture can support real use”?
-
-**Start with the course. Build the habit of asking what the evidence actually proves.**
-
-</div>
+The course and API require the environment variables documented in `replit.md`. Secrets are never committed to the repository.

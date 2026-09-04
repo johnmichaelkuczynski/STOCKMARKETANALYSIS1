@@ -4,8 +4,10 @@ import { AppShell } from '../AppShell';
 
 export function Scene8() {
   const topicsList = [
-    { name: 'The building blocks', acc: '98%', status: 'Strong', color: 'text-[#10B981]', bg: 'bg-[#10B981]/10' },
-    { name: 'Designing for real use', acc: '85%', status: 'Proficient', color: 'text-[#10B981]', bg: 'bg-[#10B981]/10' },
+    { name: 'The Topographic Model', acc: '98%', status: 'Strong', color: 'text-[#10B981]', bg: 'bg-[#10B981]/10' },
+    { name: 'The Structural Model', acc: '85%', status: 'Proficient', color: 'text-[#10B981]', bg: 'bg-[#10B981]/10' },
+    { name: 'Psychosexual Development', acc: '72%', status: 'Review', color: 'text-[#E76E50]', bg: 'bg-[#E76E50]/10' },
+    { name: 'Defense Mechanisms', acc: '92%', status: 'Strong', color: 'text-[#10B981]', bg: 'bg-[#10B981]/10' },
   ];
 
   return (

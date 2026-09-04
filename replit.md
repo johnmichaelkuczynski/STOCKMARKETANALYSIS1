@@ -1,63 +1,69 @@
-# Cloud Architecture (AWS/Azure)
+# Basic Tenets of Psychoanalysis
 
-**A rigorous, one-day introduction to designing reliable, secure cloud architectures with AWS and Azure for adult researchers and professionals.**
+**A formal, rigorous course in foundational psychoanalytic theory, technique, historical development, and scientific debate for adult researchers, professionals, and advanced students.**
 
----
+## Product
 
-## Overview
+- Thirty curriculum topics, exactly matching this sequence: **The unconscious: most of the mind is hidden from the mind; Psychic determinism: nothing mental is accidental; Repression: the mind actively keeps knowledge from itself; Drives: wish, want, and the engine of mental life; The pleasure principle and the reality principle; Id, ego, superego: the structural model; Conscious, preconscious, unconscious: the topographic model; Infantile sexuality and the stages of development; The Oedipus complex and the formation of conscience; Fixation and regression; Defense mechanisms: denial, projection, reaction formation, sublimation, rationalization; Symptom formation: the symptom as compromise; Dreams as wish fulfillment: manifest content and latent content; Dream work: condensation, displacement, symbolization, secondary revision; Parapraxes: slips, errors, and forgetting as evidence; Free association and the fundamental rule; Transference: the past replayed on the analyst; Countertransference; Resistance and working through; Interpretation and insight as the mechanism of cure; Anxiety: signal anxiety and its sources; Narcissism and object relations; Mourning, melancholia, and identification; Ambivalence and the conflict of opposed wishes; The death drive and repetition compulsion; Civilization and the cost of instinctual renunciation; The unconscious in everyday life: jokes, art, and religion; Post-Freudian revisions: Jung, Adler, Klein, Lacan; The scientific status of psychoanalysis: evidence, testability, critique; Psychoanalysis and the modern mind sciences**
+- Short, Medium, and Long versions of every curriculum lecture
+- Section-scoped AI tutor and generated starter questions grounded in the current lecture
+- Adaptive topic practice, two homework sets, a timed course test, and a cumulative final
+- Subject and General Reasoning diagnostics in multiple-choice, hybrid, and written formats at four course phases
+- Semantic grading, static AI detection, and diachronic keystroke-pattern detection
+- Public course access and PDF/TXT downloads without login
+- Analytics for assignment results, topic mastery, and recent activity
 
-Cloud Architecture (AWS/Azure) is a self-paced, single-user web course taught, tutored, drilled, and graded by AI, with built-in academic-integrity enforcement.
+All assessment content uses concrete, tasteful clinical, developmental, research, or everyday cases. Questions require multi-sentence reasoning from observation to a bounded formulation, not definitions or unsupported labels. Course materials distinguish observation from interpretation, clinical formulations from metapsychological hypotheses, and efficacy evidence from mechanism evidence.
 
-The curriculum has **one intensive day with four topics**:
+The two reasoning primers are stored as auxiliary topic records at positions 900 and 901. The formal curriculum itself has exactly thirty topics; the backend system diagnostic checks that fixed count.
 
-1. **The building blocks** — Renting instead of owning; compute, storage, network, and identity; virtual machines, containers, serverless functions, databases, regions, availability zones, virtual networks, subnets, and least-privilege access.
-2. **Designing for real use** — Scaling, load balancing, statelessness, failure design, redundancy, backup, cost, managed services, infrastructure as code, observability, encryption, secrets, and the shared responsibility model.
-3. **How to reason about cloud-architecture cases** — A concrete deployment scenario asks which architectural idea decides the outcome.
-4. **Core reasoning skills** — Analysis, inference, evaluation, deduction, and induction in a domain-neutral format.
+## Commands
 
-The subject reasoning primer uses concrete deployment scenarios and asks for the architectural concept and scene detail that explain each case. The general primer applies analysis, inference, evaluation, deduction, and induction.
+```bash
+pnpm install
+pnpm run typecheck
+pnpm run typecheck:libs
+pnpm --filter @workspace/api-server run typecheck
+pnpm --filter @workspace/db run push
+pnpm --filter @workspace/api-spec run codegen
+```
 
-The course is designed for **researchers and professionals entering the discipline, product and engineering teams, instructors evaluating AI-taught coursework, and researchers studying AI academic integrity**.
+Do not run `pnpm dev` at the workspace root. Artifact services are managed by Replit workflows.
 
----
+## Required environment
 
-## What It Does
+- `DATABASE_URL`
+- `GPTZERO_API_KEY` for the primary static detector; absence is non-fatal
+- `SESSION_SECRET` where session infrastructure requires it
+- OpenAI access uses Replit AI Integrations
 
-- **One-Day Intensive Curriculum** — Four topics with lessons, two homework sets, a timed course test, and a cumulative final exam.
-- **Three-Depth Lessons** — Every lesson is available at Short, Medium, or Long length while preserving its examples and learning objectives.
-- **Section-Scoped AI Tutor** — Answers stream token by token and remain grounded in the lecture section being read.
-- **Adaptive Topic Practice** — Generated scenario problems adjust difficulty after correct and incorrect answers.
-- **AI-Graded Assignments** — Homework, course-test, and final answers receive semantic grading, per-problem correctness, and written rationale.
-- **Two-Layer AI Detection on Every Submission** — A static text classifier and a diachronic keystroke-pattern detector each produce a verdict with rationale.
-- **Diagnostic Reasoning Checks** — Integration-case and General Reasoning instruments are available in multiple-choice, hybrid, and written formats; Short, Medium, and Long lengths; and before, one-third, two-thirds, and after phases. They are unlimited, freshly generated, ungraded practice.
-- **Live Analytics** — Dashboard KPIs, per-topic mastery, and recent activity expose progress and weak areas.
-- **Operator Diagnostics** — System-health and synthetic-student controls verify the database, model integration, detection pipeline, and practice and grading loops.
+## Architecture map
 
----
+- OpenAPI source: `lib/api-spec/openapi.yaml`
+- Generated server validators: `lib/api-zod/src/generated/`
+- Generated React Query client: `lib/api-client-react/src/generated/`
+- Drizzle schema: `lib/db/src/schema/`
+- API routes: `artifacts/api-server/src/routes/`
+- Seeded curriculum and assignments: `artifacts/api-server/src/lib/seed.ts`
+- Diagnostic curriculum: `artifacts/api-server/src/lib/diagnosticContent.ts`
+- Retake generation and diagnostic grading: `artifacts/api-server/src/lib/reasoning.ts`
+- General grading: `artifacts/api-server/src/lib/grading.ts`
+- Detection: `artifacts/api-server/src/lib/detection.ts`
+- AI wrapper: `artifacts/api-server/src/lib/ai.ts`
 
-## Technical Features
+## Architecture decisions
 
-- **Two-Layer AI-Authorship Detection**
-  - **Static (GPTZero):** Each submitted answer is sent to GPTZero's `predict/text` endpoint. The final score blends `0.85 × GPTZero + 0.15 × structural heuristic`. If GPTZero is unavailable, an LLM scorer plus heuristic provides the non-blocking fallback.
-  - **Diachronic (Keystroke Pattern):** Textareas capture keystroke count, erase count, bulk-insert events, longest bulk insert, rewrite segments, and duration. The scorer evaluates paste-and-rewrite behavior, keystroke-to-output ratios, and implausible sustained input speed.
-- **Diagnostic Self-Tests**
-  - **System Diagnostic** (`/diagnostics/system`): Checks environment, database round-trip, course-seed integrity, model chat completion, JSON mode, detection pipeline, AI-positive control, and GPTZero connectivity.
-  - **Synthetic-Student Diagnostic** (`/diagnostics/synthetic-run`): Runs practice difficulty adjustment, assignment submission, grading, detection, and analytics verification.
-- **Contract-First API** — OpenAPI is the source of truth. React Query hooks and Zod validators are generated from the same contract.
-- **Streaming AI Tutor** — Server-Sent Events stream section-scoped tutor responses.
-- **Adaptive Practice Engine** — Per-session difficulty persists and controls on-demand problem generation.
-- **Operator Console** — The Diagnostics page exposes self-tests, status rows, timings, and raw errors.
-- **Living Documentation** — This file, `README.md`, and `BLUEPRINT.md` describe the same product and architecture at different levels.
+- OpenAPI remains the source of truth. Never hand-edit generated Zod or React Query files.
+- Preserve all existing route paths and API data shapes.
+- Server handlers validate generated request and response schemas.
+- Use `req.log` in handlers and the singleton `logger` elsewhere; never add `console.log` to server code.
+- Seed version `2026-08-25-basic-tenets-psychoanalysis-v2` transactionally replaces stale curriculum and diagnostic rows.
+- Model prompts require case-based reasoning and explicit evidential limits. They must not diagnose real people or use graphic/sensational examples.
+- GPTZero failure does not block grading; static fallback and diachronic scoring remain available.
 
----
+## Invariants
 
-## User Preferences
-
-- Convert the existing app in place when changing subjects. Preserve its routes, components, page structure, topic rail, download buttons, math keyboards, course mechanics, diagnostic controls, visual design, and functionality.
-- The audience is adults, typically researchers, professionals, PhD students, and professors entering a new discipline. Describe the course as foundational, substantial, and rigorous.
-- The app name must remain the literal title **Cloud Architecture (AWS/Azure)** everywhere relevant.
-- Use plain, descriptive copy. Do not add slogans, jokes, cute framing, or unnecessary claims.
-- The “Topics Covered in This Course” list remains a small vertical left-hand rail on the landing page and dashboard, without unit, week, or number markers, and with Cloud Architecture PDF and TXT download buttons beneath it.
-- Math keyboards remain present on every freeform answer and tutor input, regardless of whether a prompt appears to require notation. Math-keyboard insertions count as genuine keystrokes rather than bulk insertions.
-- Every homework, test, final, practice, and diagnostic question must use a concrete scenario and require reasoned application rather than definition recitation or a one-word answer.
-- The YouTube title must remain exactly **Cloud Architecture (AWS/Azure) — AI-Powered Course**.
+- Preserve public access, mechanics, grading, diagnostics, analytics, and data shapes when changing content.
+- Math keyboards remain on every freeform answer and tutor input. Math-keyboard insertions count as genuine keystrokes.
+- The “Topics Covered in This Course” rail remains compact and unnumbered, with PDF and TXT download controls beneath it.
+- Do not change frontend or video files as part of backend curriculum maintenance unless explicitly requested.

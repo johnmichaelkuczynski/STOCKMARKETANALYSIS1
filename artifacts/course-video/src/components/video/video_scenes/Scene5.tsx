@@ -4,8 +4,8 @@ import { AppShell } from '../AppShell';
 
 export function Scene5() {
   const [phase, setPhase] = useState(0);
-  const question = "Why should we use managed database services instead of hosting our own?";
-  const answer = "Because of the shared responsibility model. A managed database handles backups, patching, and failover, so you focus on the schema rather than the infrastructure.";
+  const question = "Why did Freud think dreams were important for understanding the unconscious?";
+  const answer = "Because dreams are the 'royal road to the unconscious.' During sleep, ego defenses relax, allowing repressed material to surface in disguised forms via dream work.";
   const [typedQ, setTypedQ] = useState("");
   const [typedA, setTypedA] = useState("");
 

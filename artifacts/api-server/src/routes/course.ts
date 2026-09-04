@@ -16,14 +16,15 @@ import {
   GenerateLectureExamplesBody,
 } from "@workspace/api-zod";
 import { chatText } from "../lib/ai";
+import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
 
 const WEEK_TITLES: Record<number, { title: string; summary: string }> = {
   1: {
-    title: "Cloud Architecture (AWS/Azure): A One-Day Intensive",
+    title: "Basic Tenets of Psychoanalysis",
     summary:
-      "One intensive day, two sessions. The first builds a provider-neutral foundation in compute, storage, networking, identity, regions, availability zones, and managed data services. The second applies those primitives to scaling, load balancing, failure, redundancy, backups, recovery objectives, cost, infrastructure as code, observability, security, and shared responsibility.",
+      "A formal, rigorous course in thirty foundational topics, from the dynamic unconscious, conflict, development, dreams, and analytic technique through post-Freudian revisions, scientific status, and dialogue with modern mind sciences.",
   },
 };
 
@@ -112,7 +113,7 @@ router.get("/course/overview", async (_req, res) => {
 
   res.json(
     GetCourseOverviewResponse.parse({
-      title: "Cloud Architecture (AWS/Azure)",
+      title: "Basic Tenets of Psychoanalysis",
       weeks,
       totals: { assignmentsCompleted, assignmentsTotal, practiceCount },
     }),
@@ -203,14 +204,14 @@ router.post(
     const sourceBody = (base && base.trim().length > 0 ? base : lecture.body).trim();
 
     const sys =
-      "You are a Cloud Architecture (AWS/Azure) lecturer revising your own lecture at a student's request. " +
+      "You are a psychoanalytic theory lecturer revising your own lecture at a student's request. " +
       "You are given the CURRENT lecture and ONE instruction from the student about how to revise it. " +
       "Apply the instruction faithfully. ABSOLUTE RULES, no exceptions:\n" +
       "1. KEEP every concept, claim, and learning objective from the current lecture. Never drop material or change what the lecture teaches — only adjust how it is presented per the instruction.\n" +
       "2. Preserve the existing examples; you may add to or clarify them, but do not silently replace them with different ones unless the instruction explicitly asks you to.\n" +
       "3. Keep headings and section order intact. You may add sub-sections (e.g. extra examples) when the instruction calls for it.\n" +
-      "4. Stay accurate to the source material and to production cloud architecture across AWS and Azure. Do not invent fake facts, citations, or quotations.\n" +
-      "5. Use clear Markdown. Preserve any code, JSON, or API examples accurately.\n" +
+      "4. Preserve distinctions among observation, clinical inference, metapsychological hypothesis, historical claim, and empirical evidence. Do not invent facts, citations, case outcomes, or quotations.\n" +
+      "5. Use clear, formal Markdown and maintain ethical uncertainty in clinical examples.\n" +
       "6. Return ONLY the rewritten Markdown lecture body — no preface, no commentary, no surrounding code fences.";
     const user =
       `LECTURE TITLE: ${lecture.title}\n\n` +
@@ -314,13 +315,13 @@ router.post(
     const sourceBody = (base && base.trim().length > 0 ? base : lecture.body).trim();
 
     const sys =
-      "You are a Cloud Architecture (AWS/Azure) lecturer adding illustrations to your own lecture. " +
+      "You are a psychoanalytic theory lecturer adding illustrations to your own lecture. " +
       "You are given the CURRENT lecture. Return the SAME lecture, unchanged in what it teaches, but with vivid illustrations added. ABSOLUTE RULES, no exceptions:\n" +
       "1. KEEP every concept, claim, heading, section, and learning objective exactly as they are, in the same order. Do not remove, reorder, or rewrite the existing explanation — only ADD to it.\n" +
       "2. For EVERY distinct point the lecture makes, add AT LEAST ONE concrete, vivid illustration that makes the point easy to picture: a short scenario, a real-to-life case sketch, an everyday analogy, or a worked example. Keep illustrations tasteful and age-appropriate — never graphic or sensational.\n" +
       "3. Set off each illustration so it reads as an example (e.g. a short *Example:* sentence or a brief italicized vignette) rather than blending into the original text.\n" +
-      "4. Stay accurate to the source material and to production cloud architecture across AWS and Azure. Do not invent fake facts, statistics, citations, or quotations; keep examples plausibly illustrative, not presented as documented cases.\n" +
-      "5. Use clear Markdown. Preserve any code, JSON, or API examples accurately.\n" +
+      "4. Preserve distinctions among observation, clinical inference, metapsychological hypothesis, historical claim, and empirical evidence. Do not invent facts, statistics, citations, case outcomes, or quotations; identify examples as illustrative.\n" +
+      "5. Use clear, formal Markdown and keep clinical examples tasteful, non-diagnostic, and ethically cautious.\n" +
       "6. Return ONLY the augmented Markdown lecture body — no preface, no commentary, no surrounding code fences.";
     const user =
       `LECTURE TITLE: ${lecture.title}\n\n` +
@@ -434,10 +435,10 @@ router.get("/course/download-txt", async (_req, res) => {
 
     const lines: string[] = [];
     const rule = "=".repeat(72);
-    lines.push("CLOUD ARCHITECTURE (AWS/AZURE)");
-    lines.push("From Model to Operated Product — Course Reader");
+    lines.push("BASIC TENETS OF PSYCHOANALYSIS");
+    lines.push("Formal Course Reader");
     lines.push(
-      "Both session lectures of the one-day intensive, with sample homework problems and exam questions.",
+      "Thirty topic lectures with sample homework problems and exam questions.",
     );
     lines.push(rule, "", "TOPICS COVERED", "");
     for (const t of topics) lines.push(`  ${t.slug}  ${t.title}`);
@@ -470,11 +471,11 @@ router.get("/course/download-txt", async (_req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="cloud-architecture-aws-azure-course.txt"',
+      'attachment; filename="basic-tenets-of-psychoanalysis-course.txt"',
     );
     res.send(lines.join("\n"));
   } catch (err) {
-    console.error("TXT export error:", err);
+    logger.error({ err }, "TXT export error");
     res.status(500).json({ error: "Failed to generate course text file" });
   }
 });
@@ -489,25 +490,25 @@ router.get("/course/download-pdf", async (_req, res) => {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="cloud-architecture-aws-azure-course.pdf"',
+      'attachment; filename="basic-tenets-of-psychoanalysis-course.pdf"',
     );
 
     const doc = new PDFDocument({ margin: 54, bufferPages: true });
     doc.pipe(res);
 
     // Title page
-    doc.font("Times-Bold").fontSize(30).text("Cloud Architecture (AWS/Azure)", { align: "center" });
+    doc.font("Times-Bold").fontSize(30).text("Basic Tenets of Psychoanalysis", { align: "center" });
     doc.moveDown(0.5);
     doc
       .font("Times-Roman")
       .fontSize(14)
-      .text("From Model to Operated Product — Course Reader", { align: "center" });
+      .text("Formal Course Reader", { align: "center" });
     doc.moveDown(0.3);
     doc
       .fontSize(11)
       .fillColor("#555555")
       .text(
-        "Both session lectures of the one-day intensive, with sample homework problems and exam questions.",
+        "Thirty topic lectures with sample homework problems and exam questions.",
         { align: "center" },
       );
     doc.fillColor("black");
@@ -566,12 +567,12 @@ router.get("/course/download-pdf", async (_req, res) => {
       .fontSize(10)
       .fillColor("#555555")
       .text(
-        "Answers, AI tutoring, adaptive practice, and graded assignments are available in the online Cloud Architecture (AWS/Azure) course.",
+        "Answers, AI tutoring, adaptive practice, and graded assignments are available in the online Basic Tenets of Psychoanalysis course.",
       );
 
     doc.end();
   } catch (err) {
-    console.error("Course PDF error:", err);
+    logger.error({ err }, "Course PDF error");
     if (!res.headersSent) {
       res.status(500).json({ error: "Failed to generate course PDF" });
     } else {

@@ -99,13 +99,13 @@ router.post(
           explanation: string;
         }>;
       }>(
-        `You write a PRACTICE version of a Cloud Architecture (AWS/Azure) ${assignment.kind} titled "${assignment.title}". You are given the real assignment's problems as templates. Produce EXACTLY ${templates.length} NEW problems, one per template, in the same order. Each new problem must: (1) cover the SAME topic and test the SAME cloud-architecture concept as its template, (2) use a clearly DIFFERENT, specific, realistic named cloud-system scenario (never copy the template), (3) require the student to analyze evidence and justify an architectural or operational decision in a multi-sentence answer, and (4) be fully self-contained — do NOT reference "the lecture", "the text", or "the course"; state all relevant facts from the scenario in the problem. NEVER ask for a definition, abstract comparison, terminology recall, a one-word answer, or bare yes/no. For each problem also write a multi-sentence model "correctAnswer" showing the case-specific reasoning and a short "explanation" of what earns full credit. Respond as strict JSON: {"problems": [{"prompt": string, "correctAnswer": string, "explanation": string}, ...]} with exactly ${templates.length} items.`,
+        `You write a PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". You are given the real assignment's problems as templates. Produce EXACTLY ${templates.length} NEW problems, one per template, in the same order. Each new problem must: (1) cover the SAME topic and test the SAME psychoanalytic distinction as its template, (2) use a clearly DIFFERENT, specific, realistic named clinical, research, developmental, or everyday scenario, (3) require multi-sentence reasoning from observation to a bounded interpretation, including an alternative or evidential limit, and (4) be fully self-contained. Keep cases tasteful and non-graphic; do not diagnose real people. NEVER ask for a definition, abstract comparison, terminology recall, one-word answer, or bare yes/no. For each problem write a multi-sentence model "correctAnswer" and a short "explanation" of what earns full credit. Respond as strict JSON: {"problems": [{"prompt": string, "correctAnswer": string, "explanation": string}, ...]} with exactly ${templates.length} items.`,
         JSON.stringify({
           assignmentKind: assignment.kind,
           assignmentTitle: assignment.title,
           templates: templates.map((t, i) => ({
             number: i + 1,
-            topic: t.topicTitle ?? "cloud architecture",
+            topic: t.topicTitle ?? "psychoanalytic theory",
             promptStyleExample: t.prompt,
             modelAnswerExample: t.correctAnswer,
           })),
@@ -141,7 +141,7 @@ router.post(
         prompt: t.prompt,
         correctAnswer: t.correctAnswer,
         explanation:
-          "Apply the relevant integration concept to the specific facts in the scenario and justify the operational conclusion in multiple sentences.",
+          "Apply the relevant psychoanalytic concept to the observations, distinguish inference from fact, and justify the formulation in multiple sentences.",
       };
     });
 

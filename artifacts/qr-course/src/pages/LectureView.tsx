@@ -142,7 +142,7 @@ export default function LectureView() {
     "Use shorter, simpler sentences",
     "Add more examples to the hardest section",
     "Illustrate the key principle with a concrete case",
-    "Explain it like I'm new to philosophy",
+    "Explain it like I'm new to psychoanalytic theory",
   ];
 
   async function submitRewrite() {
@@ -411,7 +411,7 @@ export default function LectureView() {
                         submitRewrite();
                       }
                     }}
-                    placeholder="e.g. Add two more worked examples to the section on intrinsic vs. instrumental goodness, and use shorter sentences throughout."
+                    placeholder="e.g. Add two contrasting case examples to the section on repression and resistance, and use shorter sentences throughout."
                     rows={3}
                     maxLength={1000}
                     disabled={rewrite.isPending}

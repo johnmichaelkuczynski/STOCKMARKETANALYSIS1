@@ -36,7 +36,7 @@ export function Scene1() {
               transition={{ duration: 0.8 }}
               className="text-[4vw] font-display font-bold text-[#1A2B3D] leading-tight"
             >
-              Cloud Architecture (AWS/Azure)
+              Basic Tenets of Psychoanalysis
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -44,7 +44,7 @@ export function Scene1() {
               transition={{ duration: 0.8 }}
               className="text-[1.5vw] text-[#4A5568] max-w-2xl mt-6"
             >
-              A foundational course on building robust, scalable cloud systems. <br/>
+              A foundational course on the mechanics of the unconscious mind. <br/>
               Taught, tutored, and graded by AI.
             </motion.p>
           </motion.div>

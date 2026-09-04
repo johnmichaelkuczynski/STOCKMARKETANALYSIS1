@@ -64,8 +64,10 @@ router.get("/diagnostics/system", async (_req, res) => {
       const l = await db.select().from(lecturesTable);
       const a = await db.select().from(assignmentsTable);
       const p = await db.select().from(problemsTable);
-      if (t.length < 4) throw new Error(`only ${t.length} topics`);
-      if (l.length < 1) throw new Error("no lectures");
+      const courseTopics = t.filter((topic) => topic.position < 900);
+      if (courseTopics.length !== 30)
+        throw new Error(`expected 30 curriculum topics, found ${courseTopics.length}`);
+      if (l.length < 30) throw new Error(`only ${l.length} lectures`);
       if (a.length < 1) throw new Error("no assignments");
       if (p.length < 1) throw new Error("no problems");
       return `${t.length} topics · ${l.length} lectures · ${a.length} assignments · ${p.length} problems`;
@@ -116,7 +118,7 @@ router.get("/diagnostics/system", async (_req, res) => {
       if (!process.env.GPTZERO_API_KEY)
         throw new Error("GPTZERO_API_KEY is not set");
       const score = await gptzeroAiScore(
-        "In conclusion, the multifaceted tapestry of cloud architecture is paramount to navigating the labyrinthine landscape of compute, storage, networking, identity, resilience, recovery, observability, and shared responsibility.",
+        "In conclusion, the multifaceted tapestry of psychoanalytic metapsychology is paramount to navigating the labyrinthine landscape of unconscious conflict, defense, transference, ambivalence, and psychic development.",
       );
       if (score == null)
         throw new Error("GPTZero returned no score (key invalid or API down)");
@@ -128,13 +130,13 @@ router.get("/diagnostics/system", async (_req, res) => {
     await run("Grader: equivalence check", async () => {
       const g = await gradeAnswer({
         prompt:
-          "At Northstar Support, the assistant invents a refund policy because no policy passage was supplied. Explain what the integration should add and why.",
+          "After one rescheduled session, Rosa expects abandonment and withdraws, but her analyst says this is entirely transference. Explain what the analyst must also acknowledge and why.",
         correctAnswer:
-          "The integration should retrieve the relevant help-center passage and include it as grounded context before generation. It should also validate or refuse unsupported answers so plausible wording is not mistaken for policy evidence.",
+          "The analyst should acknowledge that rescheduling was a real event with an actual impact while exploring whether Rosa's disproportionate expectation repeats an abandonment pattern. Transference does not make the present interaction unreal or remove the analyst's contribution.",
         userAnswer:
-          "Retrieve the matching refund-policy passage into the prompt, then validate that the answer is supported. The model's fluent output alone does not prove it used company policy.",
+          "The schedule change really happened, so its impact and the analyst's role must be recognized. The recurring intensity may still support a tentative transference formulation.",
       });
-      if (!g.correct) throw new Error("equivalent grounded-integration answer was rejected");
+      if (!g.correct) throw new Error("equivalent psychoanalytic answer was rejected");
       return "semantic equivalence ok";
     }),
   );
@@ -334,7 +336,7 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
           correctAnswer: string;
           explanation: string;
         }>(
-          `You generate a single Cloud Architecture (AWS/Azure) practice problem on "${topic.title}" at easy difficulty. Use a specific realistic named cloud-system scenario and require a reasoned 2-4 sentence answer that applies the topic to decisive facts. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Respond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}.`,
+          `You generate a single Basic Tenets of Psychoanalysis practice problem on "${topic.title}" at easy difficulty. Use a specific, realistic, tasteful named case and require a reasoned 2-4 sentence answer that links decisive observations to a bounded interpretation and considers an alternative. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Do not diagnose a real person. Respond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}.`,
           `New problem on ${topic.title}.`,
         );
         const [stored] = await db
@@ -373,7 +375,7 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
       const ctx = (lectures[0]?.body ?? "").slice(0, 400);
       const txt = await chatText(
         "You are a concise tutor. Reply in 2 sentences.",
-        `Context from a lecture:\n"""${ctx}"""\n\nStudent question: Northstar Support's chat demo works, but its production service has no conversation state, retries, or schema validation. Which detail from this lecture should Maya address first, and why?`,
+        `Context from a lecture:\n"""${ctx}"""\n\nStudent question: In Maya's case conference, a recurring behavior appears only when criticism is anticipated. Which observation supports the lecture's formulation, what remains inferential, and why?`,
       );
       if (!txt) throw new Error("tutor returned nothing");
       return `${txt.length} chars`;
@@ -383,7 +385,7 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
   steps.push(
     await run("AI detection scan (pasted-style text should flag)", async () => {
       const r = await detect(
-        "In conclusion, the multifaceted tapestry of cloud architecture is paramount to navigating the labyrinthine landscape of compute, storage, networking, identity, resilience, recovery, observability, and shared responsibility.",
+        "In conclusion, the multifaceted tapestry of psychoanalytic metapsychology is paramount to navigating the labyrinthine landscape of unconscious conflict, defense, transference, ambivalence, and psychic development.",
         {
           keystrokeCount: 8,
           eraseCount: 0,
@@ -550,7 +552,7 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
           // The course is grounded in a specific source text, whose framework and
           // terminology can differ from mainstream treatments. The check judges
           // keys against what the course actually teaches — not generic textbook
-            // cloud architecture. Homework is scoped to its own topic's lecture, but
+            // psychoanalytic theory. Homework is scoped to its own topic's lecture, but
           // cumulative assessments (test/midterm/final) draw on examples from
           // across the whole unit, so they are grounded in every lecture in the
           // unit; otherwise a correct key citing a sibling topic's example
@@ -568,7 +570,7 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
           // course's own lecture material, blind to the seeded key, so the
           // verdict can't just rubber-stamp the key.
           const derived = await chatText(
-            "You are a strong Cloud Architecture (AWS/Azure) student answering a scenario-based problem. " +
+            "You are a strong student in Basic Tenets of Psychoanalysis answering a scenario-based problem. " +
               `Base your answer on ${sourceLabel} provided, using its framework and terminology rather than outside theories. ` +
               "Answer the prompt directly with concise, multi-sentence reasoning tied to the scenario. " +
               "Do not restate the prompt or add commentary.\n\n=== COURSE LECTURE MATERIAL ===\n" +
@@ -584,7 +586,7 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
             confidence: number;
             rationale: string;
           }>(
-            "You are an academic quality-control reviewer for the course Cloud Architecture (AWS/Azure). " +
+            "You are an academic quality-control reviewer for Basic Tenets of Psychoanalysis. " +
               `You are given ${sourceLabel} the problem is drawn from, a problem prompt, the SHORT answer key the course grades students against, and an independently derived answer produced without seeing the key. ` +
               "Judge the key ONLY against what the provided course material teaches — its definitions, framework, terminology, and examples — not against outside or mainstream treatments that the course does not use. " +
               "When the provided material contains multiple lectures, an example or term taught in ANY of them counts as taught by the course; do not flag a key merely because the example appears in a different lecture than the one most associated with the prompt. " +
@@ -683,21 +685,21 @@ router.post("/diagnostics/expand-lectures", async (req, res) => {
   const ratio = level === "long" ? "roughly 2x to 3x the length of the SHORT version" : "roughly 1.5x to 2x the length of the SHORT version";
   const moreExamples =
     level === "long"
-      ? "At least TWO additional worked-through integration cases for every concept beyond what the short version has — pick contrasting deployments, edge cases, and common failure modes."
+      ? "At least TWO additional worked-through psychoanalytic cases for every concept beyond what the short version has—use contrasting observations, alternative formulations, and evidential limits."
       : "At least ONE additional fully worked example for every concept beyond what the short version has.";
   const moreExplanation =
     level === "long"
-      ? "Considerably more explanation: motivate every design choice, explain WHY it works, name common pitfalls, and add brief validation checks after each worked case."
-      : "Noticeably more explanation: clarify each concept, motivate each design choice, and add a short 'why this works' note where useful.";
+       ? "Considerably more explanation: motivate each inference, explain why it is warranted, name common interpretive errors, and add a brief evidential check after each worked case."
+       : "Noticeably more explanation: clarify each concept, motivate each inference, and add a short evidential-limits note where useful.";
 
   const sys =
-    `You are a Cloud Architecture (AWS/Azure) lecturer producing the ${level.toUpperCase()} version of a lecture. ` +
+    `You are a psychoanalytic theory lecturer producing the ${level.toUpperCase()} version of a lecture. ` +
     "You are given the SHORT version of the lecture. Rewrite it as a longer teaching version. RULES, no exceptions:\n" +
     "1. KEEP every heading and every concept from the SHORT version, in the same order, with the same names. You may add new sub-sections only when needed to introduce additional examples — but no new top-level topics.\n" +
     `2. ${moreExplanation}\n` +
     `3. ${moreExamples} Use \`## Example\` / \`### Example 1\`, \`### Example 2\` headings, with clear thought experiments and worked-through cases.\n` +
     `4. Length target: ${ratio}.\n` +
-    "5. Friendly, plain English. No filler, no hedging, no 'in conclusion'. Examples carry the load.\n" +
+    "5. Formal, clear English. No filler and no 'in conclusion'. Preserve distinctions among observation, inference, historical claim, and empirical evidence; examples carry the load.\n" +
     "6. Return ONLY the rewritten Markdown lecture body. No preface, no commentary, no code fences around the whole thing.";
 
   let updated = 0;

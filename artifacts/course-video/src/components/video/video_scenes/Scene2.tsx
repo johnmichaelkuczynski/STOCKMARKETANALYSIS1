@@ -52,7 +52,7 @@ export function Scene2() {
               <h3 className="font-display font-bold text-lg mb-4">Current Day</h3>
               <div className="bg-[#1A2B3D] text-white p-6 rounded-md mb-4">
                 <div className="text-xs font-mono mb-2 opacity-80">DAY 1</div>
-                <div className="text-xl font-display font-bold">Cloud Architecture</div>
+                <div className="text-xl font-display font-bold">Structure of the Unconscious</div>
                 <div className="mt-6 flex justify-between items-end">
                   <div className="w-2/3">
                     <div className="h-2 bg-white/20 rounded-full overflow-hidden">
@@ -72,12 +72,16 @@ export function Scene2() {
             >
               <h3 className="font-display font-bold text-lg mb-4">Recent Activity</h3>
               <div className="space-y-4">
-                {[1,2,3].map(i => (
+                {[
+                  { title: 'Practice: Defense Mechanisms', score: 'Score: 10/10 • 2h ago' },
+                  { title: 'Reading: Dream Work', score: 'Completed • 5h ago' },
+                  { title: 'Assessment: Topographic Model', score: 'Score: 9/10 • 1d ago' }
+                ].map((act, i) => (
                   <div key={i} className="flex gap-3 items-start">
                     <div className="w-2 h-2 rounded-full bg-[#10B981] mt-1.5" />
                     <div>
-                      <div className="text-sm font-medium text-[#1A2B3D]">Practice: IAM Permissions</div>
-                      <div className="text-xs text-[#718096]">Score: 10/10 • 2h ago</div>
+                      <div className="text-sm font-medium text-[#1A2B3D]">{act.title}</div>
+                      <div className="text-xs text-[#718096]">{act.score}</div>
                     </div>
                   </div>
                 ))}

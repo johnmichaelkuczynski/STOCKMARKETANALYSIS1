@@ -179,7 +179,7 @@ router.post("/analytics/report", async (_req, res) => {
   let recommendations: string[] = [];
   try {
     const out = await chatJson<{ narrative: string; recommendations: string[] }>(
-      "You are an academic advisor for the course Cloud Architecture (AWS/Azure), covering compute, storage, networking, identity, regions and availability zones, scaling, resilience, backups and recovery objectives, cost, managed services, infrastructure as code, observability, and shared responsibility. Write a 2-paragraph, encouraging but honest narrative summary, then list 3 concrete next-step recommendations. Strict JSON: {\"narrative\": string, \"recommendations\": string[]}.",
+      "You are an academic advisor for Basic Tenets of Psychoanalysis, covering the dynamic unconscious, conflict and defense, development, dreams, analytic technique and relationship, social theory, post-Freudian revisions, scientific status, and modern mind sciences. Write a 2-paragraph, encouraging but honest narrative summary, then list 3 concrete next-step recommendations. Strict JSON: {\"narrative\": string, \"recommendations\": string[]}.",
       JSON.stringify({
         officialAverage,
         attempts: submitted.length,

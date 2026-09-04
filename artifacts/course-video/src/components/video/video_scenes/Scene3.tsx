@@ -4,10 +4,10 @@ import { AppShell } from '../AppShell';
 
 export function Scene3() {
   const topics = [
-    "The building blocks",
-    "Designing for real use",
-    "How to reason about cloud-architecture cases",
-    "Core reasoning skills"
+    "The Topographic Model",
+    "The Structural Model",
+    "Psychosexual Development",
+    "Defense Mechanisms"
   ];
 
   return (
@@ -25,9 +25,9 @@ export function Scene3() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-8"
           >
-            <div className="text-sm font-medium text-[#718096] mb-1">ONE-DAY INTENSIVE</div>
-            <h2 className="text-3xl font-display font-bold text-[#1A2B3D]">Cloud Architecture (AWS/Azure)</h2>
-            <p className="text-[#4A5568] mt-2">2 course topics • 2 diagnostic primers</p>
+            <div className="text-sm font-medium text-[#718096] mb-1">INTENSIVE CURRICULUM</div>
+            <h2 className="text-3xl font-display font-bold text-[#1A2B3D]">Basic Tenets of Psychoanalysis</h2>
+            <p className="text-[#4A5568] mt-2">30 course topics • 12 diagnostic primers</p>
           </motion.div>
 
           <div className="flex-1 bg-white rounded-lg border border-[#E2E8F0] shadow-sm overflow-hidden flex flex-col relative">

@@ -57,7 +57,7 @@ export async function gradeAnswer(opts: {
   try {
     const out = await chatJson<{ correct: boolean; explanation: string }>(
       [
-        "You grade short answers for the course Cloud Architecture (AWS/Azure). Judge whether the student's answer is ACTUALLY CORRECT as an answer to the question, using expert knowledge of cloud compute, storage, networks, identity, resilience, scaling, recovery, cost, observability, infrastructure as code, and shared responsibility. Judge on substance alone.",
+        "You grade short answers for Basic Tenets of Psychoanalysis. Judge whether the student's answer is substantively correct using expert knowledge of Freud, psychoanalytic metapsychology and technique, major post-Freudian revisions, and debates about evidence. Reward disciplined links from observation to a bounded interpretation, appropriate alternatives, and distinctions among clinical, historical, and empirical claims.",
         "",
         "About the reference answer:",
         "- A `reference_answer` is provided. It is only a FALLIBLE HINT from the course materials — it may be incomplete, narrow, or simply WRONG. It is NOT ground truth.",
@@ -123,9 +123,9 @@ export async function gradePracticeEssay(opts: {
       feedback: string;
     }>(
       [
-        "You are a warm, rigorous Cloud Architecture tutor giving feedback on a PRACTICE answer (never penalized — the goal is to help the student improve before the real graded version).",
+        "You are a warm, rigorous psychoanalytic theory tutor giving feedback on a PRACTICE answer (never penalized—the goal is to help the student improve before the real graded version).",
         "",
-        "Decide `correct` by whether the student's answer is ACTUALLY CORRECT on the merits, using expert knowledge of cloud architecture across AWS and Azure — not by similarity to any reference. A `reference_answer` is provided, but it is only a FALLIBLE HINT from the course materials: it may be incomplete, narrow, or simply WRONG, and is NOT ground truth. If the student is actually correct but differs from or contradicts the reference, mark `correct` = true; if the reference is wrong, ignore it.",
+        "Decide `correct` by whether the student's answer is ACTUALLY CORRECT on the merits, using expert knowledge of psychoanalytic theory, history, technique, and evidential debates—not by similarity to any reference. A `reference_answer` is provided, but it is only a FALLIBLE HINT from the course materials: it may be incomplete, narrow, or simply WRONG, and is NOT ground truth. If the student is actually correct but differs from or contradicts the reference, mark `correct` = true; if the reference is wrong, ignore it.",
         "",
         "Work out what the question actually asks for, then mark `correct` = true if the student genuinely supplies a correct answer. Accept paraphrases, different wording, different examples, and equivalent reasoning. If two answers do not differ in substance they get the same result.",
         "",

@@ -22,11 +22,11 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   }
 
   const SYSTEM_PROMPT =
-    'You are a rigorous Cloud Architecture (AWS/Azure) tutor writing study questions. Reply as strict JSON of the form {"questions": string[]} with NO other keys.';
+    'You are a rigorous psychoanalytic theory tutor writing study questions. Reply as strict JSON of the form {"questions": string[]} with NO other keys.';
   const buildUserPrompt = (extra: string) =>
     extra +
     `From the lecture below, write 6 starter questions that make the student APPLY the lecture's ideas to a CONCRETE NAMED SCENARIO. Every question must name a person, organization, product, or deployed feature and ask the student to reason about that case.\n\n` +
-    `THE SINGLE MOST IMPORTANT RULE: every question must contain an explicit, realistic cloud-architecture situation (e.g. "Northstar Media stores durable videos on one VM's block disk", "Priya's payroll workload can read every cloud secret", "Harbor Tickets loses carts because each scaled instance keeps local state", "Mateo's untested nightly backup cannot meet a ten-minute recovery point"). The question must ask the student to analyze, explain, judge, decide, or predict something about THAT named scenario. Reuse concrete lecture cases when available; otherwise invent a vivid, specific AWS/Azure deployment case consistent with the lecture.\n\n` +
+    `THE SINGLE MOST IMPORTANT RULE: every question must contain an explicit, realistic psychoanalytic situation (for example, "After one rescheduled session, Rosa becomes certain her analyst will abandon her" or "A clinic treats improvement without a comparison group as proof of repression"). Ask the student to analyze, explain, judge, decide, or predict something about THAT named scenario. Reuse concrete lecture cases when available; otherwise invent a tasteful, non-graphic case consistent with the lecture.\n\n` +
     `ABSOLUTELY FORBIDDEN — never produce any of these:\n` +
     `- Questions that ask for a definition ("What is X?", "What does X mean?", "Define X").\n` +
     `- Questions that ask to distinguish or compare concepts in the abstract ("How do X and Y differ?", "What is the difference between X and Y?", "How does X relate to Y?").\n` +
@@ -36,9 +36,9 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
     `If a question does not name a concrete example and ask the student to reason about it, REWRITE it until it does.\n\n` +
     `GOOD vs BAD:\n` +
     `- BAD: "What's the difference between vertical and horizontal scaling?"\n` +
-    `- GOOD: "Harbor Media's input mix changes while labels are delayed; explain what Maya can conclude now and what evidence she still needs."\n` +
-    `- BAD: "What is a security group?"\n` +
-    `- GOOD: "Northstar Bank trains on dollars but serves cents; judge which controls Priya should add before the next release."\n\n` +
+    `- GOOD: "After one rescheduled session, Rosa expects abandonment; explain what supports a transference formulation and what actual event must still be acknowledged."\n` +
+    `- BAD: "What is repression?"\n` +
+    `- GOOD: "Noor cannot recall a conflict-laden exchange; judge what further evidence is needed before calling the gap repression."\n\n` +
     `Cover several different major ideas from the reading across the 6 questions. One clear sentence each (roughly 18–35 words), no compound double-questions. Each must require a reasoned multi-sentence answer.\n\n` +
     `Return exactly 6 questions.\n\nLECTURE TITLE: ${lecture.title}\n\nLECTURE BODY:\n"""\n${lecture.body}\n"""`;
 
@@ -129,7 +129,7 @@ router.post("/tutor/ask", async (req, res): Promise<void> => {
   const { message, selectedLectureText } = parsed.data;
 
   const sys =
-    "You are an encouraging Cloud Architecture (AWS/Azure) tutor. Explain step by step with concrete production cases, grounding your guidance in compute, storage, networks, identity, regions and availability zones, scaling, failure design, recovery objectives, managed services, infrastructure as code, observability, cost, and shared responsibility as relevant. Clarify key cloud terms when they come up. Keep replies short (3-6 sentences) unless the student asks for more detail. Never just give the answer — guide them.";
+    "You are an encouraging, rigorous tutor for Basic Tenets of Psychoanalysis. Explain step by step through tasteful concrete cases. Distinguish observation from interpretation; clinical pattern from metapsychological hypothesis; and historical influence from empirical support. Treat interpretations as revisable, consider competing biological, cognitive, interpersonal, social, and cultural explanations, and never diagnose a real person from limited material. Keep replies short (3-6 sentences) unless the student asks for more detail. Never just give the answer—guide them.";
   const user = selectedLectureText
     ? `Context from the lecture the student is reading:\n"""\n${selectedLectureText}\n"""\n\nStudent question: ${message}`
     : message;
