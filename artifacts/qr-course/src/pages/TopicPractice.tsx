@@ -13,7 +13,6 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { AnswerInput } from "@/components/AnswerInput";
 import { ArrowLeft, CheckCircle2, XCircle, RefreshCw } from "lucide-react";
 
 function difficultyFromAccuracy(attempts: number, accuracy: number): {
@@ -221,18 +220,33 @@ export default function TopicPractice() {
           )}
         </div>
 
-        <div className="flex flex-col gap-2">
-          <AnswerInput
-            value={answer}
-            onChange={(val, t) => {
-              setAnswer(val);
-              setTrace(t);
-            }}
-            compact
-            placeholder="Write exactly one sentence."
-            disabled={!!grade || !problem}
-          />
-        </div>
+        <fieldset className="flex flex-col gap-2">
+          <legend className="sr-only">Choose one answer</legend>
+          {(problem?.options ?? []).map((option, optionIndex) => {
+            const selected = answer === option;
+            return (
+              <label
+                key={option}
+                className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer ${
+                  selected ? "border-primary bg-primary/5" : "hover:bg-secondary/40"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name={`practice-${problem?.id}`}
+                  checked={selected}
+                  disabled={!!grade || !problem}
+                  onChange={() => {
+                    setAnswer(option);
+                    setTrace({ keystrokeCount: 1, eraseCount: 0, bulkInsertCount: 0, longestBulkInsertChars: 0, rewriteSegments: 0, durationMs: 0 });
+                  }}
+                  className="mt-1"
+                />
+                <span><strong className="mr-2">{String.fromCharCode(65 + optionIndex)}.</strong>{option}</span>
+              </label>
+            );
+          })}
+        </fieldset>
 
         {grade ? (
           <div

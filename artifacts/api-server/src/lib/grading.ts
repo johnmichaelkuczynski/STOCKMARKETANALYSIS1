@@ -67,6 +67,7 @@ export async function gradeAnswer(opts: {
         "How to decide `correct`:",
         "- First work out what the question stem actually requires, then judge whether the student genuinely supplies a correct answer to it.",
         "- Mark `correct` = true when the student's answer is substantively correct — even if phrased completely differently, and even if it omits extra material the reference happened to include. If two answers do not differ in substance, they MUST get the same grade.",
+        "- If the student correctly identifies and applies the central psychoanalytic mechanism, mark `correct` = true even when a secondary requested detail is missing; mention that omission briefly as feedback instead of withholding credit.",
         "- Mark `correct` = false only when the answer is substantively wrong or genuinely fails to answer the question.",
         "",
         "NEVER lower the grade for any of these — they do not affect correctness at all:",

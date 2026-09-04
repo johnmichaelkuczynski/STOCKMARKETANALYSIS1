@@ -11,7 +11,7 @@ import { logger } from "./logger";
 
 // Bump whenever curriculum content changes. A mismatch transactionally replaces
 // stale course and diagnostic rows, allowing existing databases to self-heal.
-const SEED_CONTENT_VERSION = "2026-09-04-psychoanalysis-without-apologetics-v6";
+const SEED_CONTENT_VERSION = "2026-09-04-one-day-certification-v8";
 
 type SeedTopic = {
   slug: string;
@@ -161,14 +161,20 @@ const ASSIGNMENTS: SeedAssignment[] = [
     weekNumber: 1,
     isTimed: false,
     timeLimitMinutes: null,
-    instructions: "This homework mixes a one-sentence response and multiple choice. Apply the psychoanalytic concepts directly to each case.",
+    instructions: "Choose the best answer for each case. This homework should take only a few minutes.",
     problems: [
       {
         topicSlug: "repression",
-        responseType: "short_answer",
-        prompt: "After a bitter dispute with her sister, Amara cannot recall the final conversation but becomes tense whenever the sister's neighborhood is mentioned; in exactly one sentence, explain how this illustrates repression and the return of repressed material.",
+        responseType: "multiple_choice",
+        prompt: "After a bitter dispute with her sister, Amara cannot recall the final conversation but becomes tense whenever the sister's neighborhood is mentioned. Which answer best explains the sequence?",
+        options: [
+          "Repression keeps the conflict-laden conversation outside awareness while related cues allow it to return indirectly as tension.",
+          "Amara consciously decides to forget the conversation and deliberately produces tension.",
+          "The memory gap proves the conversation had no continuing psychic importance.",
+          "The neighborhood causes tension independently of the dispute."
+        ],
         correctAnswer: "Amara's conflict-laden conversation is kept outside awareness through repression while her tension when related cues appear shows the excluded material returning indirectly through affect.",
-        explanation: "Full credit uses one sentence to connect the memory gap with repression and the cue-triggered tension with indirect return.",
+        explanation: "The best answer connects the memory gap with repression and the cue-triggered tension with indirect return.",
       },
       {
         topicSlug: "defense-mechanisms",
@@ -191,7 +197,7 @@ const ASSIGNMENTS: SeedAssignment[] = [
     weekNumber: 1,
     isTimed: false,
     timeLimitMinutes: null,
-    instructions: "This homework contains multiple choice and one one-sentence response. Use the supplied associations and interactional sequence rather than fixed-symbol decoding.",
+    instructions: "Choose the best answer for each case. This homework should take only a few minutes.",
     problems: [
       {
         topicSlug: "dream-work",
@@ -208,10 +214,16 @@ const ASSIGNMENTS: SeedAssignment[] = [
       },
       {
         topicSlug: "transference",
-        responseType: "short_answer",
-        prompt: "After her analyst reschedules one appointment, Rosa becomes certain she is unwanted and prepares to leave as she has left close friendships before; in exactly one sentence, explain how this repetition demonstrates transference.",
+        responseType: "multiple_choice",
+        prompt: "After her analyst reschedules one appointment, Rosa becomes certain she is unwanted and prepares to leave as she has left close friendships before. Which answer best explains this repetition?",
+        options: [
+          "Rosa transfers an established expectation of rejection onto the analyst and repeats her pattern of leaving before she can be abandoned.",
+          "Rosa responds only to the scheduling change, with no connection to earlier relationships.",
+          "Transference means that the analyst has unconsciously rejected Rosa.",
+          "Leaving treatment prevents any previous relationship pattern from recurring."
+        ],
         correctAnswer: "Rosa transfers her established expectation of rejection from earlier close relationships onto the analyst and repeats her defensive pattern of leaving before she can be abandoned.",
-        explanation: "Full credit uses one sentence to connect the earlier relationship pattern with its repetition in treatment.",
+        explanation: "The best answer connects Rosa's earlier relationship pattern with its repetition in treatment.",
       },
     ],
   },
@@ -220,15 +232,21 @@ const ASSIGNMENTS: SeedAssignment[] = [
     title: "Course Test — Basic Tenets of Psychoanalysis",
     weekNumber: 1,
     isTimed: true,
-    timeLimitMinutes: 20,
-    instructions: "Timed. This test contains two one-sentence responses and one multiple-choice case. Follow the format shown for each item. Pasting is disabled; written responses are screened for AI use.",
+    timeLimitMinutes: 10,
+    instructions: "Timed. This test contains two multiple-choice cases and one exactly-one-sentence response.",
     problems: [
       {
         topicSlug: "symptom-formation",
-        responseType: "short_answer",
-        prompt: "Mateo repeatedly loses his voice before lectures that could bring recognition over a senior colleague, fears retaliation, and feels relief when they are cancelled; in exactly one sentence, explain how the symptom functions as a compromise formation.",
+        responseType: "multiple_choice",
+        prompt: "Mateo repeatedly loses his voice before lectures that could bring recognition over a senior colleague, fears retaliation, and feels relief when they are cancelled. Which answer best explains the symptom as a compromise formation?",
+        options: [
+          "The lost voice both expresses Mateo's wish for recognition and protects him from feared rivalry by preventing the lecture.",
+          "The lost voice expresses only his wish for recognition and serves no defensive purpose.",
+          "His relief means the symptom has no relation to conflict.",
+          "A compromise formation occurs only when two people consciously negotiate."
+        ],
         correctAnswer: "Mateo's lost voice compromises between his wish for recognition and his fear of rivalrous retaliation by preventing the lecture while still expressing the conflict and producing relief.",
-        explanation: "Full credit uses one sentence to connect wish, prohibition, symptom, and relief.",
+        explanation: "The best answer connects wish, fear, symptom, and relief.",
       },
       {
         topicSlug: "countertransference",
@@ -257,22 +275,28 @@ const ASSIGNMENTS: SeedAssignment[] = [
     title: "Final — Basic Tenets of Psychoanalysis",
     weekNumber: 1,
     isTimed: true,
-    timeLimitMinutes: 30,
-    instructions: "Timed cumulative final. Answer each case in exactly one sentence by applying and integrating the named psychoanalytic tenets. Pasting is disabled; responses are screened for AI use.",
+    timeLimitMinutes: 15,
+    instructions: "Timed cumulative final. It contains one brief integrative response and one multiple-choice case. The written response is the only longer answer in the certification.",
     problems: [
       {
         topicSlug: "resistance-working-through",
-        responseType: "short_answer",
-        prompt: "Mina agrees that success evokes rivalry with her mother but then arrives late, dismisses the interpretation, idealizes a new mentor, and devalues her team; in exactly one sentence, integrate resistance, working through, ambivalence, transference, and object relations.",
+        responseType: "essay",
+        prompt: "Mina agrees that success evokes rivalry with her mother but then arrives late, dismisses the interpretation, idealizes a new mentor, and devalues her team. In one short paragraph, integrate resistance, working through, ambivalence, transference, and object relations.",
         correctAnswer: "Mina's lateness and dismissal express resistance, her idealization and devaluation enact unresolved ambivalence toward internalized objects in the transference, and working through repeatedly brings this pattern into conscious understanding.",
-        explanation: "Full credit uses one sentence to connect resistance, ambivalence, object relations, transference, and working through.",
+        explanation: "Full credit briefly connects resistance, ambivalence, object relations, transference, and working through.",
       },
       {
         topicSlug: "psychoanalysis-modern-mind-sciences",
-        responseType: "short_answer",
-        prompt: "Mara describes a painful separation in polished detail but changes the subject whenever anger appears and then worries that the analyst is bored; in exactly one sentence, explain what psychoanalytic listening detects in this sequence.",
+        responseType: "multiple_choice",
+        prompt: "Mara describes a painful separation in polished detail but changes the subject whenever anger appears and then worries that the analyst is bored. What does psychoanalytic listening detect in this sequence?",
+        options: [
+          "Her polished narrative, missing anger, topic changes, and fear of boring the analyst form a sequence of defense, displaced affect, and transference.",
+          "Only the factual accuracy of Mara's separation story matters.",
+          "Changing the subject means that anger is absent from the treatment.",
+          "Concern about the analyst's boredom has no relation to the treatment relationship."
+        ],
         correctAnswer: "Psychoanalytic listening connects Mara's polished narrative, disappearance of anger, defensive topic changes, and fear of boring the analyst as one sequence of defense, displaced affect, and transference.",
-        explanation: "Full credit uses one sentence to connect spoken content, missing affect, defensive form, and the treatment relationship.",
+        explanation: "The best answer connects spoken content, missing affect, defensive form, and the treatment relationship.",
       },
     ],
   },

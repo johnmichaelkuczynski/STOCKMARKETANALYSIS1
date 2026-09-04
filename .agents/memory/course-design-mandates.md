@@ -20,18 +20,18 @@ must count as `keystrokeCount` (not bulk-insert) in the keystroke
 trace, or legitimate symbol use false-flags the AI-authorship detector.
 
 ## Questions must require operational reasoning, never recitation
-ALL questions — homeworks, unit test, final, practice assignments, AND the adaptive
-topic drill — must pose a specific concrete scenario. Written responses must require
-exactly one reasoned sentence; graded coursework must mix those with scenario-based
-multiple choice. Never require essays, multi-paragraph responses, one-word/single-term
-answers, bare yes/no, definitions, or abstract recitation.
+ALL questions must pose a specific concrete scenario. The entire graded certification
+contains exactly 7 multiple-choice questions, 1 exactly-one-sentence response, and
+1 brief integrative paragraph. Generated assignment practice and adaptive topic practice
+are four-option multiple choice so learners can answer in about one minute. Never add
+further long responses, one-word/single-term answers, bare yes/no, definitions, or
+abstract recitation.
 
-**Why:** The user required the prior 3–7 sentence workload to be reduced by 80% and
-explicitly rejected an essay-only course, while preserving operational understanding.
-**How to apply:** Any new question-generation prompt must forbid definitions/one-word
-answers and demand a concrete case plus either one reasoned sentence or four plausible
-scenario-based choices. Do not raise written response length again without an explicit
-user request.
+**Why:** This is a one-day certification. The user rejected hour-long answers and harsh
+free-response practice grading while preserving operational understanding.
+**How to apply:** New practice generation must use four concise choices. For the two
+graded written items, capturing the central psychoanalytic mechanism earns credit even
+if a secondary detail is missing; note omissions briefly rather than assigning zero.
 
 ## Teach psychoanalysis affirmatively
 The entire course teaches psychoanalytic concepts as accurate and operative. Lectures,

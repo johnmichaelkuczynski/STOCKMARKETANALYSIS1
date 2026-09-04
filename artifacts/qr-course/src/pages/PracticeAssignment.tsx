@@ -11,7 +11,6 @@ import {
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AnswerInput } from "@/components/AnswerInput";
 import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import {
@@ -149,7 +148,7 @@ export default function PracticeAssignment() {
             </h1>
             <div className="mt-3 rounded-lg border border-chart-2/40 bg-chart-2/5 p-3 text-sm text-foreground">
               Drill this as many times as you want — every set is brand new.
-              Submit for detailed feedback, then talk it through with the tutor on
+              Submit for instant feedback, then talk it through with the tutor on
               the right. <strong>Practice here until you're confident before you
               take the real graded {set?.kind ?? "assignment"}.</strong>
             </div>
@@ -206,16 +205,36 @@ export default function PracticeAssignment() {
                       <MarkdownRenderer content={p.prompt} />
                     </div>
 
-                    <AnswerInput
-                      value={answers[p.id] ?? ""}
-                      onChange={(val, trace) => {
-                        setAnswers((prev) => ({ ...prev, [p.id]: val }));
-                        setTraces((prev) => ({ ...prev, [p.id]: trace }));
-                      }}
-                      disabled={!!results}
-                      compact
-                      placeholder="Write exactly one sentence."
-                    />
+                    <fieldset className="flex flex-col gap-2">
+                      <legend className="sr-only">Choose one answer</legend>
+                      {(p.options ?? []).map((option, optionIndex) => {
+                        const selected = answers[p.id] === option;
+                        return (
+                          <label
+                            key={option}
+                            className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer ${
+                              selected ? "border-primary bg-primary/5" : "hover:bg-secondary/40"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name={`problem-${p.id}`}
+                              checked={selected}
+                              disabled={!!results}
+                              onChange={() => {
+                                setAnswers((prev) => ({ ...prev, [p.id]: option }));
+                                setTraces((prev) => ({
+                                  ...prev,
+                                  [p.id]: { keystrokeCount: 1, eraseCount: 0, bulkInsertCount: 0, longestBulkInsertChars: 0, rewriteSegments: 0, durationMs: 0 },
+                                }));
+                              }}
+                              className="mt-1"
+                            />
+                            <span><strong className="mr-2">{String.fromCharCode(65 + optionIndex)}.</strong>{option}</span>
+                          </label>
+                        );
+                      })}
+                    </fieldset>
 
                     {r && (
                       <div

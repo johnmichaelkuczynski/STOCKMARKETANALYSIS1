@@ -15,7 +15,6 @@ import {
   GradePracticeAssignmentResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
-import { gradePracticeEssay } from "../lib/grading";
 
 const router: IRouter = Router();
 
@@ -27,14 +26,16 @@ function parseIdParam(raw: unknown): number {
 function isValidReasoningProblem(problem: {
   prompt: string;
   correctAnswer: string;
+  options: string[];
 }): boolean {
   const prompt = problem.prompt.trim();
   const answer = problem.correctAnswer.trim();
-  const sentenceCount = answer.split(/[.!?]+(?:\s|$)/).filter(Boolean).length;
   return (
     prompt.length >= 80 &&
-    answer.length >= 100 &&
-    sentenceCount === 1 &&
+    Array.isArray(problem.options) &&
+    problem.options.length === 4 &&
+    problem.options.every((option) => typeof option === "string" && option.trim().length > 0) &&
+    problem.options.includes(answer) &&
     !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
       prompt,
     )
@@ -68,6 +69,7 @@ router.post(
       .select({
         prompt: problemsTable.prompt,
         correctAnswer: problemsTable.correctAnswer,
+        options: problemsTable.options,
         topicId: problemsTable.topicId,
         topicTitle: topicsTable.title,
         position: problemsTable.position,
@@ -90,6 +92,7 @@ router.post(
       prompt: string;
       correctAnswer: string;
       explanation: string;
+      options: string[];
     }> = [];
     try {
       const out = await chatJson<{
@@ -97,9 +100,10 @@ router.post(
           prompt: string;
           correctAnswer: string;
           explanation: string;
+          options: string[];
         }>;
       }>(
-        `You write a PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". You are given the real assignment's problems as templates. Produce EXACTLY ${templates.length} NEW problems, one per template, in the same order. Each problem must cover the same topic in a different, specific, realistic named scenario and require exactly ONE sentence that directly applies the named psychoanalytic concept by linking decisive details to its operative process. The wording must make the roles unmistakable: the named person is the case being examined, while the template's psychoanalytic topic is the concept the student must apply. Prefer direct wording such as “Using Mateo's case details, explain how repression keeps the conflict outside awareness and returns through his symptom.” Keep cases tasteful and self-contained; do not diagnose real people. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Each model "correctAnswer" must also be exactly one sentence. Respond as strict JSON: {"problems": [{"prompt": string, "correctAnswer": string, "explanation": string}, ...]} with exactly ${templates.length} items.`,
+        `Write a fast multiple-choice PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". Produce EXACTLY ${templates.length} NEW scenario-based questions in the same order. Each must test direct application of the same psychoanalytic topic in a different named case, provide exactly four plausible answer options, and have exactly one best answer. Keep the question and options concise enough to answer in about one minute. Never require writing. Set "correctAnswer" to the exact text of one option and keep "explanation" to one short sentence. Respond as strict JSON: {"problems": [{"prompt": string, "options": [string,string,string,string], "correctAnswer": string, "explanation": string}, ...]}.`,
         JSON.stringify({
           assignmentKind: assignment.kind,
           assignmentTitle: assignment.title,
@@ -108,6 +112,7 @@ router.post(
             topic: t.topicTitle ?? "psychoanalytic theory",
             promptStyleExample: t.prompt,
             modelAnswerExample: t.correctAnswer,
+            optionStyleExamples: t.options,
           })),
         }),
       );
@@ -131,6 +136,7 @@ router.post(
           topicId: t.topicId,
           prompt: g.prompt.trim(),
           correctAnswer: g.correctAnswer.trim(),
+          options: g.options.map((option) => option.trim()),
           explanation:
             (g.explanation ?? "").trim() ||
             "Explain your reasoning using the core concept this problem targets.",
@@ -140,8 +146,11 @@ router.post(
         topicId: t.topicId,
         prompt: t.prompt,
         correctAnswer: t.correctAnswer,
+        options: Array.isArray(t.options) && t.options.length === 4
+          ? t.options
+          : [t.correctAnswer, "The case shows only a conscious decision.", "The behavior has no relation to the named concept.", "The named concept applies without reference to the case details."],
         explanation:
-          "Apply the relevant psychoanalytic concept directly to the observed sequence in exactly one sentence.",
+          "The best answer directly applies the relevant psychoanalytic concept to the observed sequence.",
       };
     });
 
@@ -169,8 +178,8 @@ router.post(
           sessionId: session.id,
           topicId: p.topicId,
           prompt: p.prompt,
-          responseType: "short_answer",
-          options: null,
+          responseType: "multiple_choice",
+          options: p.options,
           correctAnswer: p.correctAnswer,
           explanation: p.explanation,
           difficulty: 2.5,
@@ -188,14 +197,14 @@ router.post(
         assignmentId: assignment.id,
         title: assignment.title,
         kind: assignment.kind,
-        instructions: "Answer every practice problem in exactly one sentence.",
+        instructions: "Choose the best answer for each question. Each should take about one minute.",
         problems: inserted.map((p) => ({
           id: p.id,
           prompt: p.prompt,
           topicId: p.topicId,
           topicTitle: topicTitleById.get(p.topicId) ?? null,
-          responseType: "short_answer",
-          options: null,
+          responseType: "multiple_choice",
+          options: p.options,
         })),
       }),
     );
@@ -248,11 +257,13 @@ router.post(
       problems.map(async (problem) => {
         const submitted = answerByProblem.get(problem.id);
         const answer = submitted?.answer ?? "";
-        const graded = await gradePracticeEssay({
-          prompt: problem.prompt,
-          correctAnswer: problem.correctAnswer,
-          userAnswer: answer,
-        });
+        const correct = answer.trim() === problem.correctAnswer.trim();
+        const graded = {
+          correct,
+          feedback: correct
+            ? "Correct."
+            : `The best answer is: ${problem.correctAnswer}`,
+        };
 
         await db.insert(practiceAttemptsTable).values({
           sessionId,

@@ -16,7 +16,6 @@ import {
   GradePracticeAnswerResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
-import { gradeAnswer } from "../lib/grading";
 
 const router: IRouter = Router();
 
@@ -29,14 +28,16 @@ function isValidReasoningProblem(problem: {
   prompt: string;
   correctAnswer: string;
   explanation: string;
+  options: string[];
 }): boolean {
   const prompt = problem.prompt.trim();
   const answer = problem.correctAnswer.trim();
-  const sentenceCount = answer.split(/[.!?]+(?:\s|$)/).filter(Boolean).length;
   return (
     prompt.length >= 80 &&
-    answer.length >= 100 &&
-    sentenceCount === 1 &&
+    Array.isArray(problem.options) &&
+    problem.options.length === 4 &&
+    problem.options.every((option) => typeof option === "string" && option.trim().length > 0) &&
+    problem.options.includes(answer) &&
     !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
       prompt,
     )
@@ -166,16 +167,17 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       : "challenging";
 
   const userRequest = parsed.data.request?.trim() || "";
-  let generated: { prompt: string; correctAnswer: string; explanation: string };
+  let generated: { prompt: string; correctAnswer: string; explanation: string; options: string[] };
   try {
     generated = await chatJson<{
       prompt: string;
       correctAnswer: string;
       explanation: string;
+      options: string[];
     }>(
-      `You generate a single practice problem for the course Basic Tenets of Psychoanalysis. The problem MUST be on the topic "${topic.title}" and at difficulty "${difficultyLabel}" (${difficulty.toFixed(
+      `You generate a single fast multiple-choice practice problem for Basic Tenets of Psychoanalysis. It MUST be on "${topic.title}" at difficulty "${difficultyLabel}" (${difficulty.toFixed(
         1,
-       )}/5). Test practical understanding of psychoanalytic theory, not recall of any particular reading. The question MUST be fully self-contained: do NOT reference "the lecture", "the text", "the course", "the example", or "the case"; state every fact needed to reason about the situation.\n\nSTRICT QUESTION RULES (no exceptions):\n- Present a SPECIFIC, realistic, NAMED, tasteful clinical, research, developmental, or everyday scenario.\n- Require exactly ONE reasoned sentence that directly applies "${topic.title}" to the named scenario by linking its decisive details to the operative psychoanalytic process.\n- NEVER ask for a definition, abstract comparison, term, terminology recall, a single word, or bare yes/no.\n- NEVER diagnose a real person or make sexuality graphic; teach the named psychoanalytic concept directly and respectfully.\n- The "correctAnswer" must be exactly one sentence showing the psychoanalytic reasoning for THIS scenario. The "explanation" briefly says what earns full credit.\n\nRespond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}. Avoid these recent prompts: ${JSON.stringify(
+       )}/5). Present a concise, named, realistic scenario that tests application rather than recall. Provide exactly four plausible options and exactly one best answer. The learner must be able to answer in about one minute without writing. "correctAnswer" must exactly equal one option. "explanation" must be one short sentence.\n\nRespond as strict JSON: {"prompt": string, "options": [string,string,string,string], "correctAnswer": string, "explanation": string}. Avoid these recent prompts: ${JSON.stringify(
         lastProblems.map((p) => p.prompt),
       )}.`,
       userRequest || `Generate a new ${difficultyLabel} problem on ${topic.title}.`,
@@ -188,8 +190,14 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship; in exactly one sentence, apply "${topic.title}" by linking the decisive observation to the operative psychoanalytic process.`,
       correctAnswer:
         `Maya applies "${topic.title}" by connecting the recurring shift in affect and behavior to the unconscious wish, conflict, defense, or relationship pattern organized by that concept.`,
+      options: [
+        `Maya applies "${topic.title}" by connecting the recurring shift to the unconscious conflict or relationship pattern organized by that concept.`,
+        "The change is irrelevant because only conscious statements matter.",
+        "The behavior should be interpreted without considering its context.",
+        "The named concept applies only when the person explicitly recognizes it.",
+      ],
       explanation:
-        "Full credit reasons about the specific situation and shows operational understanding; restating a definition does not earn credit.",
+        "The best answer links the observed pattern directly to the named psychoanalytic concept.",
     };
   }
 
@@ -198,9 +206,9 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
     .values({
       sessionId,
       topicId: topic.id,
-      prompt: generated.prompt,
-      responseType: "short_answer",
-      options: null,
+      prompt: generated.prompt.replace(/; in exactly one sentence.*$/i, "?"),
+      responseType: "multiple_choice",
+      options: generated.options,
       correctAnswer: generated.correctAnswer,
       explanation: generated.explanation,
       difficulty,
@@ -218,8 +226,8 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       topicId: topic.id,
       topicTitle: topic.title,
       difficulty,
-      responseType: "short_answer",
-      options: null,
+      responseType: "multiple_choice",
+      options: stored.options,
     }),
   );
 });
@@ -254,11 +262,13 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
     return;
   }
 
-  const graded = await gradeAnswer({
-    prompt: problem.prompt,
-    correctAnswer: problem.correctAnswer,
-    userAnswer: answer,
-  });
+  const correct = answer.trim() === problem.correctAnswer.trim();
+  const graded = {
+    correct,
+    explanation: correct
+      ? "Correct."
+      : `The best answer is: ${problem.correctAnswer}`,
+  };
 
   await db.insert(practiceAttemptsTable).values({
     sessionId,

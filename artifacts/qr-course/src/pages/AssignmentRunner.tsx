@@ -436,8 +436,12 @@ export default function AssignmentRunner() {
                 <AnswerInput
                   value={answers[currentProblem.id] || ""}
                   onChange={(val, trace) => handleAnswerChange(currentProblem.id, val, trace)}
-                  compact
-                  placeholder="Write exactly one sentence."
+                  compact={currentProblem.responseType === "short_answer"}
+                  placeholder={
+                    currentProblem.responseType === "essay"
+                      ? "Write one short paragraph."
+                      : "Write exactly one sentence."
+                  }
                 />
               )}
               {saveStates[currentProblem.id] && (
