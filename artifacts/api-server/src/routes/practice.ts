@@ -17,7 +17,7 @@ import {
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
 import { shuffle } from "../lib/shuffle";
-import { metered } from "../lib/usage";
+import { requireAiAllowance } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -85,7 +85,7 @@ async function pickTopicId(
   return { id: choice.id, title: choice.title, weekNumber: choice.weekNumber };
 }
 
-router.post("/practice/sessions", metered("practice_start"), async (req, res): Promise<void> => {
+router.post("/practice/sessions", async (req, res): Promise<void> => {
   const parsed = StartPracticeSessionBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -171,6 +171,7 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
 
   const userRequest = parsed.data.request?.trim() || "";
   let generated: { prompt: string; correctAnswer: string; explanation: string; options: string[] };
+  if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
   try {
     generated = await chatJson<{
       prompt: string;
@@ -236,7 +237,7 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
   );
 });
 
-router.post("/practice/sessions/:sessionId/grade", metered("practice_answer"), async (req, res): Promise<void> => {
+router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<void> => {
   const sessionId = parseIdParam(req.params.sessionId);
   const parsed = GradePracticeAnswerBody.safeParse(req.body);
   if (!parsed.success) {
@@ -274,6 +275,14 @@ router.post("/practice/sessions/:sessionId/grade", metered("practice_answer"), a
       : `The best answer is: ${problem.correctAnswer}`,
   };
 
+  const shouldGenerateTutorTip = session.tutorEnabled && !graded.correct;
+  if (
+    shouldGenerateTutorTip &&
+    !(await requireAiAllowance(req, res, "ai_feedback"))
+  ) {
+    return;
+  }
+
   await db.insert(practiceAttemptsTable).values({
     sessionId,
     problemId,
@@ -292,7 +301,7 @@ router.post("/practice/sessions/:sessionId/grade", metered("practice_answer"), a
     .where(eq(practiceSessionsTable.id, sessionId));
 
   let tutorTip: string | null = null;
-  if (session.tutorEnabled && !graded.correct) {
+  if (shouldGenerateTutorTip) {
     try {
       tutorTip = (
         await chatJson<{ tip: string }>(

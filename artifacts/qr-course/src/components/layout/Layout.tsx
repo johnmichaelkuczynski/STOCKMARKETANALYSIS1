@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck, LogOut } from "lucide-react";
+import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAdminMode } from "@/lib/adminMode";
 import { PaymentButton } from "@/components/PaymentButton";
-import { Show, useClerk, useUser } from "@clerk/react";
+import { AuthButton } from "@/components/AuthButton";
+import { useUser } from "@clerk/react";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -152,7 +153,6 @@ function TopBar() {
 
   return (
     <div className="sticky top-0 z-10 flex items-center justify-end gap-2 px-6 py-3 border-b border-border bg-background/80 backdrop-blur">
-      <PaymentButton className="px-3 py-1.5 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm" />
       <button
         onClick={handleExpandLectures}
         disabled={expanding}
@@ -202,24 +202,8 @@ function TopBar() {
       </button>
 
       <PaymentButton className="px-3 py-1.5 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
-      <LogoutButton />
+      <AuthButton className="px-3 py-1.5 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
     </div>
-  );
-}
-
-function LogoutButton() {
-  const { signOut } = useClerk();
-  return (
-    <Show when="signed-in">
-      <button
-        onClick={() => signOut({ redirectUrl: basePath || "/" })}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium border border-border hover:bg-secondary text-destructive hover:text-destructive transition-colors ml-2"
-        title="Log out"
-      >
-        <LogOut className="w-4 h-4" />
-        Log out
-      </button>
-    </Show>
   );
 }
 

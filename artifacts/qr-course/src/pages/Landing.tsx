@@ -17,6 +17,7 @@ import TopicsRail, {
   txtUrl,
 } from "@/components/TopicsRail";
 import { PaymentButton } from "@/components/PaymentButton";
+import { AuthButton } from "@/components/AuthButton";
 
 const features = [
   {
@@ -132,6 +133,7 @@ export default function Landing() {
             Contact Us
           </a>
           <PaymentButton className="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
+          <AuthButton className="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
           <Link href="/dashboard">
             <button
               className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"

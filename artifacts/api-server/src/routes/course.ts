@@ -17,7 +17,7 @@ import {
 } from "@workspace/api-zod";
 import { chatText } from "../lib/ai";
 import { logger } from "../lib/logger";
-import { metered } from "../lib/usage";
+import { requireAiAllowance } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -134,7 +134,7 @@ router.get("/course/weeks/:weekNumber", async (req, res): Promise<void> => {
   res.json(GetWeekResponse.parse(week));
 });
 
-router.get("/course/lectures/:lectureId", metered("lecture_open"), async (req, res): Promise<void> => {
+router.get("/course/lectures/:lectureId", async (req, res): Promise<void> => {
   const raw = Array.isArray(req.params.lectureId)
     ? req.params.lectureId[0]
     : req.params.lectureId;
@@ -218,6 +218,8 @@ router.post(
       `LECTURE TITLE: ${lecture.title}\n\n` +
       `STUDENT INSTRUCTION:\n"""\n${instruction}\n"""\n\n` +
       `CURRENT LECTURE:\n"""\n${sourceBody}\n"""`;
+
+    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     let rewritten = "";
     try {
@@ -327,6 +329,8 @@ router.post(
     const user =
       `LECTURE TITLE: ${lecture.title}\n\n` +
       `CURRENT LECTURE:\n"""\n${sourceBody}\n"""`;
+
+    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     let augmented = "";
     try {

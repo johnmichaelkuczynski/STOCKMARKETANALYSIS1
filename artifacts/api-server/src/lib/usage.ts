@@ -8,12 +8,8 @@ import { retrieveSubscription } from "./stripeClient";
 export const ANON_USAGE_LIMIT = 5;
 export const SIGNED_IN_USAGE_LIMIT = 10;
 export type MeteredAction =
-  | "lecture_open"
-  | "tutor_message"
-  | "practice_start"
-  | "practice_answer"
-  | "problem_grade"
-  | "graded_assignment_start";
+  | "ai_feedback"
+  | "ai_generation";
 
 declare global {
   namespace Express {
@@ -121,7 +117,10 @@ export async function reserveUsage(req: Request, action: MeteredAction): Promise
     `);
     if (inserted.rows.length === 0) return "allowed";
     const count = await tx.execute(sql`
-      select count(*)::int as count from usage_events where subject = ${subject}
+      select count(*)::int as count
+      from usage_events
+      where subject = ${subject}
+        and action in ('ai_feedback', 'ai_generation')
     `);
     const used = Number((count.rows[0] as { count?: number } | undefined)?.count ?? 0);
     const limit = signedIn ? SIGNED_IN_USAGE_LIMIT : ANON_USAGE_LIMIT;
@@ -131,15 +130,15 @@ export async function reserveUsage(req: Request, action: MeteredAction): Promise
   });
 }
 
-export function metered(action: MeteredAction) {
-  return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    const outcome = await reserveUsage(req, action);
-    if (outcome !== "allowed") {
-      res
-        .status(outcome === "login_required" ? 401 : 402)
-        .json({ error: outcome, code: outcome });
-      return;
-    }
-    next();
-  };
+export async function requireAiAllowance(
+  req: Request,
+  res: Response,
+  action: MeteredAction,
+): Promise<boolean> {
+  const outcome = await reserveUsage(req, action);
+  if (outcome === "allowed") return true;
+  res
+    .status(outcome === "login_required" ? 401 : 402)
+    .json({ error: outcome, code: outcome });
+  return false;
 }

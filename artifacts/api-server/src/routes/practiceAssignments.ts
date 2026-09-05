@@ -16,7 +16,7 @@ import {
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
 import { shuffle } from "../lib/shuffle";
-import { metered } from "../lib/usage";
+import { requireAiAllowance } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -52,7 +52,6 @@ function isValidReasoningProblem(problem: {
 // finals before sitting the real one.
 router.post(
   "/assignments/:assignmentId/practice",
-  metered("practice_start"),
   async (req, res): Promise<void> => {
     const assignmentId = parseIdParam(req.params.assignmentId);
     if (!Number.isFinite(assignmentId)) {
@@ -98,6 +97,7 @@ router.post(
       explanation: string;
       options: string[];
     }> = [];
+    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
     try {
       const out = await chatJson<{
         problems: Array<{
@@ -232,7 +232,6 @@ router.post(
 // informational so the student can see if they're ready for the real thing.
 router.post(
   "/practice/assignment-sessions/:sessionId/grade",
-  metered("practice_answer"),
   async (req, res): Promise<void> => {
     const sessionId = parseIdParam(req.params.sessionId);
     if (!Number.isFinite(sessionId)) {

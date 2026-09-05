@@ -21,7 +21,7 @@ import {
 import { gradeAnswer } from "../lib/grading";
 import { detect } from "../lib/detection";
 import { gradeMultipleChoice } from "../lib/multipleChoiceGrading";
-import { metered } from "../lib/usage";
+import { requireAiAllowance } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -145,7 +145,7 @@ async function loadAttempt(attemptId: number) {
   };
 }
 
-router.post("/assignments/:assignmentId/start", metered("graded_assignment_start"), async (req, res): Promise<void> => {
+router.post("/assignments/:assignmentId/start", async (req, res): Promise<void> => {
   const id = parseIdParam(req.params.assignmentId);
   if (!Number.isFinite(id)) {
     res.status(400).json({ error: "invalid id" });
@@ -265,7 +265,6 @@ router.put("/assignments/attempts/:attemptId/answer", async (req, res): Promise<
 
 router.post(
   "/assignments/attempts/:attemptId/problems/:problemId/grade",
-  metered("problem_grade"),
   async (req, res): Promise<void> => {
     const attemptId = parseIdParam(req.params.attemptId);
     const problemId = parseIdParam(req.params.problemId);
@@ -320,19 +319,22 @@ router.post(
       problem.responseType === "multiple_choice"
         ? gradeMultipleChoice(problem, userAnswer)
         : null;
-    const graded =
-      multipleChoiceGrade
-        ? {
-            correct: multipleChoiceGrade.correct,
-            explanation: multipleChoiceGrade.correct
-              ? "Correct."
-              : `The strongest answer is: ${multipleChoiceGrade.displayedCorrectAnswer}`,
-          }
-        : await gradeAnswer({
-            prompt: problem.prompt,
-            correctAnswer: problem.correctAnswer,
-            userAnswer,
-          });
+    let graded;
+    if (multipleChoiceGrade) {
+      graded = {
+        correct: multipleChoiceGrade.correct,
+        explanation: multipleChoiceGrade.correct
+          ? "Correct."
+          : `The strongest answer is: ${multipleChoiceGrade.displayedCorrectAnswer}`,
+      };
+    } else {
+      if (!(await requireAiAllowance(req, res, "ai_feedback"))) return;
+      graded = await gradeAnswer({
+        prompt: problem.prompt,
+        correctAnswer: problem.correctAnswer,
+        userAnswer,
+      });
+    }
     const score = graded.correct ? 1 : 0;
     res.json(
       GradeAttemptProblemResponse.parse({
