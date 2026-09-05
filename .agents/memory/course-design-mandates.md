@@ -29,6 +29,9 @@ abstract recitation.
 Each graded question must be saved in full and return an explicit percentage as soon as
 the student submits that answer; do not defer all grading to the end or substitute a
 qualitative label for the numerical grade.
+Multiple-choice correct positions must not cluster in A: balance seeded graded items
+evenly across A–D and unbiasedly shuffle generated practice options. Every stored
+correct answer must exactly match one and only one of the four displayed options.
 
 **Why:** This is a one-day certification. The user rejected hour-long answers and harsh
 free-response practice grading while preserving operational understanding.

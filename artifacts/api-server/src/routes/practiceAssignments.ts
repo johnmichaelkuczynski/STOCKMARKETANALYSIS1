@@ -15,6 +15,7 @@ import {
   GradePracticeAssignmentResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
+import { shuffle } from "../lib/shuffle";
 
 const router: IRouter = Router();
 
@@ -29,13 +30,14 @@ function isValidReasoningProblem(problem: {
   options: string[];
 }): boolean {
   const prompt = problem.prompt.trim();
-  const answer = problem.correctAnswer.trim();
   return (
     prompt.length >= 80 &&
+    typeof problem.correctAnswer === "string" &&
+    problem.correctAnswer.trim().length > 0 &&
     Array.isArray(problem.options) &&
     problem.options.length === 4 &&
     problem.options.every((option) => typeof option === "string" && option.trim().length > 0) &&
-    problem.options.includes(answer) &&
+    problem.options.filter((option) => option === problem.correctAnswer).length === 1 &&
     !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
       prompt,
     )
@@ -135,20 +137,32 @@ router.post(
         return {
           topicId: t.topicId,
           prompt: g.prompt.trim(),
-          correctAnswer: g.correctAnswer.trim(),
-          options: g.options.map((option) => option.trim()),
+          correctAnswer: g.correctAnswer,
+          options: shuffle(g.options),
           explanation:
             (g.explanation ?? "").trim() ||
             "Explain your reasoning using the core concept this problem targets.",
         };
       }
+      const sourceOptions =
+        Array.isArray(t.options) &&
+        t.options.length === 4 &&
+        t.options.filter((option) => option === t.correctAnswer).length === 1
+          ? t.options
+          : [
+              "The case shows only a conscious decision.",
+              "The behavior has no relation to the named concept.",
+              "The named concept applies without reference to the case details.",
+              "The case cannot be understood using psychoanalytic concepts.",
+            ]
+              .filter((option) => option !== t.correctAnswer)
+              .slice(0, 3)
+              .concat(t.correctAnswer);
       return {
         topicId: t.topicId,
         prompt: t.prompt,
         correctAnswer: t.correctAnswer,
-        options: Array.isArray(t.options) && t.options.length === 4
-          ? t.options
-          : [t.correctAnswer, "The case shows only a conscious decision.", "The behavior has no relation to the named concept.", "The named concept applies without reference to the case details."],
+        options: sourceOptions,
         explanation:
           "The best answer directly applies the relevant psychoanalytic concept to the observed sequence.",
       };

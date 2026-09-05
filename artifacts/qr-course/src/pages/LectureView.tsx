@@ -21,6 +21,7 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { AnswerInput } from "@/components/AnswerInput";
 import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 import { StarterQuestionCard } from "@/components/StarterQuestionCard";
+import { ResponsiveResizablePanels } from "@/components/ResponsiveResizablePanels";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, MessageSquare, Sparkles, Send, X, RefreshCw, CheckCircle2, XCircle, Wand2, RotateCcw } from "lucide-react";
 
@@ -249,9 +250,11 @@ export default function LectureView() {
         </Link>
       </div>
 
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-0">
-        {/* LEFT: lecture */}
-        <div className="overflow-y-auto px-8 pb-16 border-r border-border">
+      <ResponsiveResizablePanels
+        storageKey="lecture"
+        defaultLeftSize={62}
+        left={
+        <div className="h-full overflow-y-auto px-8 pb-16 border-r border-border">
           {isLoading ? (
             <div className="flex flex-col gap-6 mt-4">
               <Skeleton className="h-12 w-3/4" />
@@ -566,9 +569,10 @@ export default function LectureView() {
             <div className="mt-8">Lecture not found.</div>
           )}
         </div>
+        }
 
-        {/* RIGHT: practice + tutor */}
-        <div className="flex flex-col min-h-0 bg-secondary/20">
+        right={
+        <div className="flex h-full flex-col min-h-0 bg-secondary/20">
           <div className="flex items-center justify-between border-b border-border bg-background px-4 py-2">
             <div className="flex gap-1">
               <button
@@ -624,7 +628,8 @@ export default function LectureView() {
             />
           )}
         </div>
-      </div>
+        }
+      />
     </Layout>
   );
 }

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { ResponsiveResizablePanels } from "@/components/ResponsiveResizablePanels";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -135,9 +136,11 @@ export default function PracticeAssignment() {
         )}
       </div>
 
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-0">
-        {/* LEFT: practice problems + feedback */}
-        <div className="overflow-y-auto px-6 lg:px-8 pb-16 border-r border-border">
+      <ResponsiveResizablePanels
+        storageKey="assignment-practice"
+        defaultLeftSize={48}
+        left={
+        <div className="h-full overflow-y-auto px-6 lg:px-8 pb-16 border-r border-border">
           <div className="mt-2 mb-4">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-chart-2 mb-2">
               <Sparkles className="w-4 h-4" />
@@ -310,14 +313,16 @@ export default function PracticeAssignment() {
             </div>
           )}
         </div>
+        }
 
-        {/* RIGHT: live tutor — always on-screen during practice */}
-        <TutorPane
-          history={history}
-          pending={ask.isPending}
-          onSend={sendToTutor}
-        />
-      </div>
+        right={
+          <TutorPane
+            history={history}
+            pending={ask.isPending}
+            onSend={sendToTutor}
+          />
+        }
+      />
     </Layout>
   );
 }

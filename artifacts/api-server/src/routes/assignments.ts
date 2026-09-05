@@ -20,6 +20,7 @@ import {
 } from "@workspace/api-zod";
 import { gradeAnswer } from "../lib/grading";
 import { detect } from "../lib/detection";
+import { gradeMultipleChoice } from "../lib/multipleChoiceGrading";
 
 const router: IRouter = Router();
 
@@ -313,14 +314,17 @@ router.post(
       return;
     }
 
-    const graded =
+    const multipleChoiceGrade =
       problem.responseType === "multiple_choice"
+        ? gradeMultipleChoice(problem, userAnswer)
+        : null;
+    const graded =
+      multipleChoiceGrade
         ? {
-            correct: userAnswer.trim() === problem.correctAnswer.trim(),
-            explanation:
-              userAnswer.trim() === problem.correctAnswer.trim()
-                ? "Correct."
-                : `The strongest answer is: ${problem.correctAnswer}`,
+            correct: multipleChoiceGrade.correct,
+            explanation: multipleChoiceGrade.correct
+              ? "Correct."
+              : `The strongest answer is: ${multipleChoiceGrade.displayedCorrectAnswer}`,
           }
         : await gradeAnswer({
             prompt: problem.prompt,
@@ -438,14 +442,17 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
   for (const p of problems) {
     const a = byProblem.get(p.id);
     const userAnswer = a?.answer ?? "";
-    const graded =
+    const multipleChoiceGrade =
       p.responseType === "multiple_choice"
+        ? gradeMultipleChoice(p, userAnswer)
+        : null;
+    const graded =
+      multipleChoiceGrade
         ? {
-            correct: userAnswer.trim() === p.correctAnswer.trim(),
-            explanation:
-              userAnswer.trim() === p.correctAnswer.trim()
-                ? p.explanation
-                : `The strongest answer is: ${p.correctAnswer} ${p.explanation}`,
+            correct: multipleChoiceGrade.correct,
+            explanation: multipleChoiceGrade.correct
+              ? p.explanation
+              : `The strongest answer is: ${multipleChoiceGrade.displayedCorrectAnswer} ${p.explanation}`,
           }
         : await gradeAnswer({
             prompt: p.prompt,
@@ -457,7 +464,8 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
       problemId: p.id,
       correct: graded.correct,
       userAnswer,
-      correctAnswer: p.correctAnswer,
+      correctAnswer:
+        multipleChoiceGrade?.displayedCorrectAnswer ?? p.correctAnswer,
       explanation: graded.explanation || p.explanation,
     });
 

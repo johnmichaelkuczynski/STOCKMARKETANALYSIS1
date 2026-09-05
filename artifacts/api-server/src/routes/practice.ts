@@ -16,6 +16,7 @@ import {
   GradePracticeAnswerResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
+import { shuffle } from "../lib/shuffle";
 
 const router: IRouter = Router();
 
@@ -31,13 +32,14 @@ function isValidReasoningProblem(problem: {
   options: string[];
 }): boolean {
   const prompt = problem.prompt.trim();
-  const answer = problem.correctAnswer.trim();
   return (
     prompt.length >= 80 &&
+    typeof problem.correctAnswer === "string" &&
+    problem.correctAnswer.trim().length > 0 &&
     Array.isArray(problem.options) &&
     problem.options.length === 4 &&
     problem.options.every((option) => typeof option === "string" && option.trim().length > 0) &&
-    problem.options.includes(answer) &&
+    problem.options.filter((option) => option === problem.correctAnswer).length === 1 &&
     !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
       prompt,
     )
@@ -189,7 +191,7 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
     generated = {
       prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship; in exactly one sentence, apply "${topic.title}" by linking the decisive observation to the operative psychoanalytic process.`,
       correctAnswer:
-        `Maya applies "${topic.title}" by connecting the recurring shift in affect and behavior to the unconscious wish, conflict, defense, or relationship pattern organized by that concept.`,
+        `Maya applies "${topic.title}" by connecting the recurring shift to the unconscious conflict or relationship pattern organized by that concept.`,
       options: [
         `Maya applies "${topic.title}" by connecting the recurring shift to the unconscious conflict or relationship pattern organized by that concept.`,
         "The change is irrelevant because only conscious statements matter.",
@@ -200,6 +202,7 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
         "The best answer links the observed pattern directly to the named psychoanalytic concept.",
     };
   }
+  generated.options = shuffle(generated.options);
 
   const [stored] = await db
     .insert(practiceProblemsTable)
