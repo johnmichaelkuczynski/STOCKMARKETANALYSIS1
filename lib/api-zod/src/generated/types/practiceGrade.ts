@@ -5,10 +5,12 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { PracticeGradePercent } from './practiceGradePercent';
 
 export interface PracticeGrade {
   problemId: number;
   correct: boolean;
+  percent: PracticeGradePercent;
   correctAnswer?: string;
   explanation: string;
   newDifficulty: number;

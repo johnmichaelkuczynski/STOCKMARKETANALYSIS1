@@ -8,6 +8,57 @@ import {
 import { desc, eq, gte, sql } from "drizzle-orm";
 
 export const storage = {
+  // External Neon databases can contain an earlier version of this app's
+  // schema. Keep legacy columns intact and add only the current runtime
+  // columns/tables so connecting an existing database never destroys data.
+  async ensureCurrentSchemaCompatibility(): Promise<void> {
+    await db.execute(sql`
+      alter table problems
+        add column if not exists response_type text not null default 'essay',
+        add column if not exists options jsonb
+    `);
+    await db.execute(sql`
+      alter table practice_problems
+        add column if not exists response_type text not null default 'short_answer',
+        add column if not exists options jsonb
+    `);
+    await db.execute(sql`
+      create table if not exists usage_identities (
+        subject text primary key,
+        kind text not null,
+        created_at timestamptz not null default now()
+      )
+    `);
+    await db.execute(sql`
+      create table if not exists usage_events (
+        id integer generated always as identity primary key,
+        subject text not null,
+        action text not null,
+        request_key text not null,
+        created_at timestamptz not null default now()
+      )
+    `);
+    await db.execute(sql`
+      create unique index if not exists usage_events_request_key_unique
+        on usage_events (request_key)
+    `);
+    await db.execute(sql`
+      create table if not exists entitlements (
+        clerk_user_id text primary key,
+        stripe_customer_id text,
+        stripe_subscription_id text,
+        status text not null default 'inactive',
+        updated_at timestamptz not null default now()
+      )
+    `);
+    await db.execute(sql`
+      create table if not exists stripe_events (
+        event_id text primary key,
+        processed_at timestamptz not null default now()
+      )
+    `);
+  },
+
   async getUserById(id: number): Promise<User | undefined> {
     const [user] = await db
       .select()
@@ -91,6 +142,62 @@ export const storage = {
     await db.execute(sql`
       alter table unique_visitors
         add column if not exists ai_tokens integer not null default 0
+    `);
+  },
+
+  // Graded questions are generated per attempt.  Provision these tables using
+  // idempotent SQL because interactive drizzle migrations are unavailable in
+  // the hosted runtime.  This runs before the server begins accepting routes.
+  async ensureAssignmentQuestionTables(): Promise<void> {
+    await db.execute(sql`
+      create table if not exists attempt_problem_snapshots (
+        id serial primary key,
+        attempt_id integer not null references attempts(id) on delete cascade,
+        problem_id integer not null references problems(id),
+        assignment_id integer references assignments(id) on delete cascade,
+        topic_id integer references topics(id),
+        purpose text not null default 'assignment',
+        position integer not null,
+        prompt text not null,
+        response_type text not null,
+        options jsonb,
+        correct_answer text not null,
+        explanation text not null,
+        hint text,
+        semantic_fingerprint text not null,
+        created_at timestamptz not null default now(),
+        unique (attempt_id, problem_id)
+      )
+    `);
+    await db.execute(sql`
+      create table if not exists fresh_question_history (
+        id serial primary key,
+        assignment_id integer not null references assignments(id) on delete cascade,
+        topic_id integer not null references topics(id),
+        response_type text not null,
+        semantic_fingerprint text not null,
+        prompt text not null,
+        created_at timestamptz not null default now()
+      )
+    `);
+    // Existing databases were initially provisioned for assignment-only
+    // history. Make the shared novelty corpus usable by practice, starters,
+    // and diagnostics without requiring an interactive migration. This must
+    // follow CREATE TABLE so a fresh database never attempts to ALTER a table
+    // that does not yet exist.
+    await db.execute(sql`
+      alter table fresh_question_history
+        alter column assignment_id drop not null,
+        alter column topic_id drop not null,
+        add column if not exists purpose text not null default 'assignment'
+    `);
+    await db.execute(sql`
+      create index if not exists attempt_problem_snapshots_attempt_position_idx
+        on attempt_problem_snapshots (attempt_id, position)
+    `);
+    await db.execute(sql`
+      create index if not exists fresh_question_history_recent_idx
+        on fresh_question_history (created_at desc)
     `);
   },
 

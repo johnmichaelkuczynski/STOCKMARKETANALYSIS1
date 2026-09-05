@@ -41,6 +41,22 @@ export interface Topic {
   blurb?: string | null;
 }
 
+export type AssignmentReferenceKind = typeof AssignmentReferenceKind[keyof typeof AssignmentReferenceKind];
+
+
+export const AssignmentReferenceKind = {
+  homework: 'homework',
+  test: 'test',
+  midterm: 'midterm',
+  final: 'final',
+} as const;
+
+export interface AssignmentReference {
+  id: number;
+  title: string;
+  kind: AssignmentReferenceKind;
+}
+
 export interface Lecture {
   id: number;
   topicId: number;
@@ -83,6 +99,13 @@ export interface Lecture {
      * @nullable
      */
   bodyLongExamples?: string | null;
+  /** Assignments containing problems for this lecture's topic. */
+  relatedAssignments?: AssignmentReference[];
+}
+
+export interface LectureBulletPoints {
+  /** Markdown composed exclusively of unordered list items using hyphens. */
+  body: string;
 }
 
 export interface LectureRef {
@@ -209,6 +232,8 @@ export interface AttemptState {
   submittedAt?: string | null;
   /** @nullable */
   deadlineAt?: string | null;
+  /** Immutable fresh question snapshots for this attempt. */
+  problems: Problem[];
   answers: SavedAnswer[];
 }
 
@@ -345,6 +370,7 @@ export type PracticeProblemResponseType = typeof PracticeProblemResponseType[key
 export const PracticeProblemResponseType = {
   short_answer: 'short_answer',
   multiple_choice: 'multiple_choice',
+  essay: 'essay',
 } as const;
 
 export interface PracticeProblem {
@@ -364,9 +390,18 @@ export interface PracticeAnswerInput {
   trace: KeystrokeTrace;
 }
 
+export type PracticeGradePercent = typeof PracticeGradePercent[keyof typeof PracticeGradePercent];
+
+
+export const PracticeGradePercent = {
+  NUMBER_0: 0,
+  NUMBER_100: 100,
+} as const;
+
 export interface PracticeGrade {
   problemId: number;
   correct: boolean;
+  percent: PracticeGradePercent;
   correctAnswer?: string;
   explanation: string;
   newDifficulty: number;
@@ -380,6 +415,7 @@ export type PracticeAssignmentProblemResponseType = typeof PracticeAssignmentPro
 export const PracticeAssignmentProblemResponseType = {
   short_answer: 'short_answer',
   multiple_choice: 'multiple_choice',
+  essay: 'essay',
 } as const;
 
 export interface PracticeAssignmentProblem {
@@ -410,6 +446,10 @@ export interface PracticeAssignmentAnswer {
 }
 
 export interface PracticeAssignmentGradeInput {
+  /**
+     * Submit one answered problem for immediate feedback. Multiple entries remain supported for compatibility and only submitted problem IDs are graded.
+     * @minItems 1
+     */
   answers: PracticeAssignmentAnswer[];
 }
 

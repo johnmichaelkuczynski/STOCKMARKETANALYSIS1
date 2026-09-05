@@ -11,7 +11,7 @@ import { logger } from "./logger";
 
 // Bump whenever curriculum content changes. A mismatch transactionally replaces
 // stale course and diagnostic rows, allowing existing databases to self-heal.
-const SEED_CONTENT_VERSION = "2026-09-05-four-to-six-hours-distribution-v13";
+const SEED_CONTENT_VERSION = "2026-09-06-untimed-nano-preparation-v14";
 
 type SeedTopic = {
   slug: string;
@@ -259,10 +259,10 @@ const ASSIGNMENTS: SeedAssignment[] = [
     kind: "test",
     title: "Course Test — Basic Tenets of Psychoanalysis",
     weekNumber: 1,
-    isTimed: true,
-    timeLimitMinutes: 10,
+    isTimed: false,
+    timeLimitMinutes: null,
     instructions:
-      "Timed. Complete 13 scenario-based questions using the response length stated in each prompt.",
+      "Complete 13 scenario-based questions using the response length stated in each prompt.",
     problems: buildSeedProblems(24, [
       ...Array<SeedResponseFormat>(8).fill("multiple_choice"),
       ...Array<SeedResponseFormat>(4).fill("one_sentence"),
@@ -273,10 +273,10 @@ const ASSIGNMENTS: SeedAssignment[] = [
     kind: "final",
     title: "Final — Basic Tenets of Psychoanalysis",
     weekNumber: 1,
-    isTimed: true,
-    timeLimitMinutes: 15,
+    isTimed: false,
+    timeLimitMinutes: null,
     instructions:
-      "Timed cumulative final. Complete 13 scenario-based questions using the response length stated in each prompt.",
+      "Complete 13 scenario-based questions using the response length stated in each prompt.",
     problems: buildSeedProblems(37, [
       ...Array<SeedResponseFormat>(8).fill("multiple_choice"),
       ...Array<SeedResponseFormat>(3).fill("one_sentence"),

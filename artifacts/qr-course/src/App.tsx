@@ -26,6 +26,8 @@ import AdminMode from "@/pages/AdminMode";
 import Checkout from "@/pages/Checkout";
 import { CheckoutSuccess, CheckoutCancel } from "@/pages/CheckoutStatus";
 import { LoginGate, PaymentGate } from "@/components/Gates";
+import { PaymentButton } from "@/components/PaymentButton";
+import { AuthButton } from "@/components/AuthButton";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -99,12 +101,51 @@ const clerkAppearance = {
 function SignInPage() {
   return (
     <div className="google-only-auth flex min-h-[100dvh] items-center justify-center bg-background px-4">
+      <StandaloneTopControls />
       <SignIn
         routing="path"
         path={`${basePath}/sign-in`}
         fallbackRedirectUrl={`${basePath}/dashboard`}
       />
     </div>
+  );
+}
+
+function StandaloneTopControls() {
+  const controlClass =
+    "px-4 py-2 rounded-md text-sm font-medium border border-border bg-background hover:bg-secondary transition-colors shadow-sm";
+  return (
+    <div className="fixed right-4 top-4 z-50 flex items-center gap-2">
+      <PaymentButton className={controlClass} />
+      <AuthButton className={controlClass} />
+    </div>
+  );
+}
+
+function CheckoutPage() {
+  return (
+    <>
+      <StandaloneTopControls />
+      <Checkout />
+    </>
+  );
+}
+
+function CheckoutSuccessPage() {
+  return (
+    <>
+      <StandaloneTopControls />
+      <CheckoutSuccess />
+    </>
+  );
+}
+
+function CheckoutCancelPage() {
+  return (
+    <>
+      <StandaloneTopControls />
+      <CheckoutCancel />
+    </>
   );
 }
 
@@ -179,9 +220,9 @@ function Router() {
       <Route path="/" component={HomeRedirect} />
       <Route path="/sign-in/*?" component={SignInPage} />
       <Route path="/sign-up/*?" component={SignUpPage} />
-      <Route path="/checkout" component={Checkout} />
-      <Route path="/checkout/success" component={CheckoutSuccess} />
-      <Route path="/checkout/cancel" component={CheckoutCancel} />
+      <Route path="/checkout" component={CheckoutPage} />
+      <Route path="/checkout/success" component={CheckoutSuccessPage} />
+      <Route path="/checkout/cancel" component={CheckoutCancelPage} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/assignments" component={Assignments} />
       <Route path="/assignments/:id/practice" component={PracticeAssignment} />

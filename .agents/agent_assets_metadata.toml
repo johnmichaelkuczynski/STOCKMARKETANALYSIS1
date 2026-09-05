@@ -33,3 +33,17 @@ uri = "file://artifacts/course-video/public/audio/bg_music.mp3"
 type = "audio"
 title = "background music"
 logical_id = "c293f880-625a-4534-bf49-6ceb17e64a8d"
+
+[[outputs]]
+id = "YzGCrRcWg5XwLG1ewEl5c"
+uri = "file://screenshots/final-course-app.jpg"
+type = "image"
+title = "Final Basic Tenets of Psychoanalysis course"
+description = "Rendered landing page after final builds and live API verification."
+logical_id = "19ad3be9-1cb7-4f3f-af9a-bac936e7c979"
+content_hash = "sha256:b5370249bfa767f8c5388edf6b0d784286b7c60951516d4c6206c0567a628927"
+size = 172283
+mtime_ms = 1788638529426
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:c6d499c1-a3aa-45d3-b918-dc6c956f762f/19ad3be9-1cb7-4f3f-af9a-bac936e7c979/57098049-8aa2-4612-8dc6-fd8fec6e572d"
+storage_version_token = "1788638571788152"
+content_type = "image/jpeg"

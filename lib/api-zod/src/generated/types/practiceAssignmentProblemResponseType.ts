@@ -12,4 +12,5 @@ export type PracticeAssignmentProblemResponseType = typeof PracticeAssignmentPro
 export const PracticeAssignmentProblemResponseType = {
   short_answer: 'short_answer',
   multiple_choice: 'multiple_choice',
+  essay: 'essay',
 } as const;

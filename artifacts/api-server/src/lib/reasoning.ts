@@ -2,6 +2,14 @@ import { chatText, chatJson } from "./ai";
 import { gradeAnswer } from "./grading";
 import { logger } from "./logger";
 import { genSpecFor, type SkillArea, type Phase } from "./diagnosticContent";
+import { asc, desc, eq, isNull } from "drizzle-orm";
+import {
+  db,
+  diagnosticItemsTable,
+  freshQuestionHistoryTable,
+  lecturesTable,
+  topicsTable,
+} from "@workspace/db";
 
 // Shape of a persisted diagnostic item row (payload/scoring are jsonb).
 export interface DiagnosticItemRow {
@@ -313,8 +321,8 @@ export async function generateFeedback(
 // --- Retake variant generation ------------------------------------------
 // On a retake we generate a fresh set of items of the SAME KIND as the seeded
 // template (same instrument, item count, and answer structure) but with
-// different scenarios/questions. If the model is unavailable or returns an
-// unusable shape, we fall back to the template items so a retake never blocks.
+// different scenarios/questions. If generation is unavailable or invalid, the
+// caller fails closed rather than exposing a seeded template.
 
 // Content of an item ready to be inserted (no id / attemptId / position yet).
 export interface GeneratedItemContent {
@@ -322,6 +330,29 @@ export interface GeneratedItemContent {
   prompt: string;
   payload: unknown;
   scoring: unknown;
+  semanticFingerprint: string;
+}
+
+function validSemanticFingerprint(fingerprint: unknown, prompt: string): fingerprint is string {
+  if (typeof fingerprint !== "string") return false;
+  const normalized = fingerprint.trim();
+  if (normalized.length < 80 || normalized.split(/\s+/).length < 12) return false;
+  // Requiring each dimension makes this an abstract case-model rather than a
+  // short alias or a copied question.
+  if (
+    !/\bstructure\s*:/i.test(normalized) ||
+    !/\brelationships?\s*:/i.test(normalized) ||
+    !/\bsequence\s*:/i.test(normalized) ||
+    !/\bdecisive evidence\s*:/i.test(normalized) ||
+    !/\breasoning task\s*:/i.test(normalized)
+  )
+    return false;
+  // Do not infer names from capitalization: sentence-start words such as
+  // "During", "Explain", "His", and "She" are otherwise false positives.
+  // The exact labeled fields make the fingerprint structural, and the
+  // generation contract independently forbids names and cosmetic details.
+  void prompt;
+  return true;
 }
 
 function rotateOptions(options: string[]): { options: string[]; correctIndex: number } {
@@ -334,44 +365,63 @@ function rotateOptions(options: string[]): { options: string[]; correctIndex: nu
   return { options: rotated, correctIndex: off };
 }
 
-function templateContent(items: DiagnosticItemRow[]): GeneratedItemContent[] {
-  return items.map((it) => ({
-    type: it.type,
-    prompt: it.prompt,
-    payload: it.payload,
-    scoring: it.scoring,
-  }));
+function normalizePrompt(prompt: string): string {
+  return prompt.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+}
+
+function exactPromptCollisionIndices(
+  candidates: GeneratedItemContent[],
+  comparisonPrompts: string[],
+  newlyGeneratedIndices: Set<number>,
+): number[] {
+  const external = new Set(comparisonPrompts.map(normalizePrompt));
+  const collisions = new Set<number>();
+  const batchGroups = new Map<string, number[]>();
+  candidates.forEach((candidate, index) => {
+    const normalized = normalizePrompt(candidate.prompt);
+    if (external.has(normalized)) collisions.add(index);
+    const group = batchGroups.get(normalized) ?? [];
+    group.push(index);
+    batchGroups.set(normalized, group);
+  });
+  for (const group of batchGroups.values()) {
+    if (group.length < 2) continue;
+    const retained = group.find((index) => !newlyGeneratedIndices.has(index));
+    const keeper = retained ?? group[0]!;
+    for (const index of group) {
+      if (index !== keeper) collisions.add(index);
+    }
+  }
+  return [...collisions].sort((a, b) => a - b);
 }
 
 async function generateGeneralVariant(
-  items: DiagnosticItemRow[],
-  count: number,
+  skills: SkillArea[],
   phase: Phase,
+  comparisonFingerprints: string[],
+  repairReasons: { candidatePosition: number; reason: string }[],
 ): Promise<GeneratedItemContent[]> {
-  // Build a skill-area list of the requested length by cycling the template's
-  // skill areas (falling back to the five canonical reasoning skills).
-  const pool = items.map((it) => itemScoring(it).skillArea ?? "analysis");
-  const base =
-    pool.length > 0
-      ? pool
-      : ["analysis", "inference", "evaluation", "deduction", "induction"];
-  const skills = Array.from({ length: count }, (_, i) => base[i % base.length]!);
-  const examplePrompts = items.slice(0, 3).map((it) => it.prompt);
   const spec = genSpecFor("general", phase);
   const system =
     "You are an assessment author writing ORIGINAL general-reasoning multiple-choice questions. " +
-    "Each question must measure genuine reasoning (not recall, and NOT mere agreement with authority), have exactly four answer options with one unambiguously best answer, and target the requested skill area. " +
-    "List the CORRECT option FIRST, followed by three plausible but wrong distractors. " +
-    "Write fresh questions on varied, neutral everyday topics — do NOT reuse the example wording. " +
+    "Each question must measure genuine reasoning (not recall, and NOT mere agreement with authority), have either two or three distinct nonempty answer options with one unambiguously best answer, and target the requested skill area. " +
+    "List the CORRECT option FIRST, followed by one or two plausible but wrong distractors. " +
+    "Write fresh questions on varied, neutral everyday topics. " +
+    "Every question must be fully answerable from the facts stated in its case. Do not require the learner to know the name of any law, rule, theory, principle, test, fallacy, or technical label. If a label is indispensable, define it plainly inside the question. " +
+    "Use generic roles instead of unnecessary personal names, organizations, products, or invented named entities. " +
     `Difficulty: ${spec.level} ` +
-    'Respond ONLY as JSON of the form {"items":[{"prompt":"...","options":["correct","wrong","wrong","wrong"],"skillArea":"analysis"}]}.';
+    "For every item include semanticFingerprint using exactly these abstract fields: " +
+    "`structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ...`. " +
+    "It must describe the underlying reasoning pattern, not quote the prompt, and must exclude all names and cosmetic wording. " +
+    'Respond ONLY as JSON of the form {"items":[{"prompt":"...","options":["correct","wrong","wrong"],"skillArea":"analysis","semanticFingerprint":"structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ..."}]}.';
   const user =
     `Write ${skills.length} new questions, one per skill area in THIS exact order: ${JSON.stringify(skills)}.\n` +
     `Skill areas mean: analysis (identify assumptions/claims/conclusions), inference (what the evidence supports), evaluation (judge argument quality/sources), deduction (what necessarily follows), induction (strength of generalization/causal/analogy).\n` +
-    `For style only (do NOT copy these): ${JSON.stringify(examplePrompts)}.`;
+    `Avoid substantial overlap with these recent same-instrument-and-phase and retained same-batch abstract fingerprints. Sharing only a concept or question format is allowed; use different roles/dynamics, event sequence, decisive evidence, and inference:\n${JSON.stringify(comparisonFingerprints)}\n` +
+    `Repair these original candidate positions using the abstract rejection guidance, if any:\n${JSON.stringify(repairReasons)}`;
   const out = await chatJson<{
-    items?: { prompt?: unknown; options?: unknown; skillArea?: unknown }[];
-  }>(system, user);
+    items?: { prompt?: unknown; options?: unknown; skillArea?: unknown; semanticFingerprint?: unknown }[];
+  }>(system, user, undefined, 16_000);
   const raw = out.items;
   if (!Array.isArray(raw) || raw.length !== skills.length) {
     throw new Error("general variant: wrong item count");
@@ -385,10 +435,14 @@ async function generateGeneralVariant(
     }
     if (
       !Array.isArray(options) ||
-      options.length !== 4 ||
-      !options.every((o) => typeof o === "string" && o.trim().length > 0)
+        (options.length !== 2 && options.length !== 3) ||
+        !options.every((o) => typeof o === "string" && o.trim().length > 0) ||
+        new Set(options).size !== options.length
     ) {
       throw new Error("general variant: bad options");
+    }
+    if (!validSemanticFingerprint(q.semanticFingerprint, prompt)) {
+      throw new Error("general variant: invalid semantic fingerprint");
     }
     const correctText = (options[0] as string).trim();
     const { options: rotated, correctIndex } = rotateOptions(options as string[]);
@@ -396,6 +450,7 @@ async function generateGeneralVariant(
       type: "mcq" as const,
       prompt: prompt.trim(),
       payload: { options: rotated },
+      semanticFingerprint: q.semanticFingerprint.trim(),
       scoring: {
         correctIndex,
         skillArea: expectedSkill,
@@ -408,25 +463,35 @@ async function generateGeneralVariant(
 async function generateSubjectVariant(
   count: number,
   phase: Phase,
-  examplePrompts: string[],
+  comparisonFingerprints: string[],
+  repairReasons: { candidatePosition: number; reason: string }[],
+  antecedentMaterial: string,
 ): Promise<GeneratedItemContent[]> {
   const spec = genSpecFor("subject", phase);
   const system =
     "You are an assessment author writing ORIGINAL questions for Basic Tenets of Psychoanalysis. " +
     "Every question must be a brief, realistic, tasteful CASE stated in at least two sentences and reward REASONING from a decisive observation, never definition recall or a one-word fact. The model answer must explain the inference and its limit in 2-4 sentences. " +
-    "Each has exactly four answer options with one clearly best, well-supported answer. " +
-    "List the CORRECT option FIRST, followed by three plausible but worse distractors (an over-simple single-cause claim, an 'obvious'/sensational answer, or an irrelevant one). " +
+    "Each has either two or three distinct nonempty answer options with one clearly best, well-supported answer. " +
+    "List the CORRECT option FIRST, followed by one or two plausible but worse distractors (such as an over-simple single-cause claim or an irrelevant one). " +
     "Also write a 2-4 sentence model answer explaining why the first option is best, which observation is decisive, and what remains uncertain. " +
+    "Every prompt, option, and model answer must be completely supportable from the supplied ANTECEDENT MATERIAL plus the facts stated in the case; never require outside knowledge. Test the underlying idea instead of asking for the name of a law, rule, theory, principle, mechanism, stage, or technical label. Minimize named labels even when introduced. If an unfamiliar label is absolutely necessary and absent from the antecedent material, define it plainly inside the question before asking the learner to use it. " +
+    "Never ask which concept, idea, principle, formulation, mechanism, or stage a case illustrates. Ask which complete plain-language explanation is best supported. Options must be self-contained explanations, not bare labels or label-led clues. " +
+    "Use generic roles instead of unnecessary personal names, organizations, products, or invented named entities. " +
     "Keep the subject matter tasteful and age-appropriate—never graphic, sensational, or diagnostic of a real person. Preserve uncertainty, distinguish observation from inference, and include plausible alternatives. " +
     `Difficulty: ${spec.level} ` +
     `Stay strictly within this scope: ${spec.topicFocus} ` +
-    'Respond ONLY as JSON of the form {"items":[{"prompt":"multi-sentence case ending in a question","options":["best","worse","worse","worse"],"modelAnswer":"2-4 sentence evidential explanation"}]}.';
+    "For every item include semanticFingerprint using exactly these abstract fields: " +
+    "`structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ...`. " +
+    "It must describe the underlying case pattern, not quote the case, and must exclude all names and cosmetic wording. " +
+    'Respond ONLY as JSON of the form {"items":[{"prompt":"multi-sentence case ending in a question","options":["best","worse","worse"],"modelAnswer":"2-4 sentence evidential explanation","semanticFingerprint":"structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ..."}]}.';
   const user =
     `Write ${count} new, distinct psychoanalytic case questions within the scope above.\n` +
-    `For style only (do NOT copy these): ${JSON.stringify(examplePrompts)}.`;
+    `ANTECEDENT MATERIAL ALREADY AVAILABLE TO THE LEARNER:\n${antecedentMaterial}\n` +
+    `Avoid substantial overlap with these recent same-instrument-and-phase and retained same-batch abstract fingerprints. Sharing only a concept or question format is allowed; use different roles/dynamics, event sequence, decisive evidence, and inference:\n${JSON.stringify(comparisonFingerprints)}\n` +
+    `Repair these original candidate positions using the abstract rejection guidance, if any:\n${JSON.stringify(repairReasons)}`;
   const out = await chatJson<{
-    items?: { prompt?: unknown; options?: unknown; modelAnswer?: unknown }[];
-  }>(system, user);
+    items?: { prompt?: unknown; options?: unknown; modelAnswer?: unknown; semanticFingerprint?: unknown }[];
+  }>(system, user, undefined, 16_000);
   const raw = out.items;
   if (!Array.isArray(raw) || raw.length !== count) {
     throw new Error("subject variant: wrong item count");
@@ -440,21 +505,26 @@ async function generateSubjectVariant(
     }
     if (
       !Array.isArray(options) ||
-      options.length !== 4 ||
-      !options.every((o) => typeof o === "string" && o.trim().length > 0)
+        (options.length !== 2 && options.length !== 3) ||
+        !options.every((o) => typeof o === "string" && o.trim().length > 0) ||
+        new Set(options).size !== options.length
     ) {
       throw new Error("subject variant: bad options");
     }
     const correctText = (options[0] as string).trim();
-    const model =
-      typeof modelAnswer === "string" && modelAnswer.trim().length > 0
-        ? modelAnswer.trim()
-        : correctText;
+    if (typeof modelAnswer !== "string" || modelAnswer.trim().length < 20) {
+      throw new Error("subject variant: bad model answer");
+    }
+    if (!validSemanticFingerprint(q.semanticFingerprint, prompt)) {
+      throw new Error("subject variant: invalid semantic fingerprint");
+    }
+    const model = modelAnswer.trim();
     const { options: rotated, correctIndex } = rotateOptions(options as string[]);
     return {
       type: "mcq" as const,
       prompt: prompt.trim(),
       payload: { options: rotated },
+      semanticFingerprint: q.semanticFingerprint.trim(),
       scoring: { correctIndex, modelAnswer: model },
     };
   });
@@ -465,38 +535,340 @@ export async function generateVariantItems(
   phase: Phase,
   templateItems: DiagnosticItemRow[],
   count: number,
+  assessmentScope?: string,
 ): Promise<GeneratedItemContent[]> {
   if (count <= 0) return [];
+  const historyPurpose = assessmentScope
+    ? `reasoning_assessment:${assessmentScope}`
+    : `reasoning_assessment:${instrument}:${phase}`;
+  const counters = {
+    rounds: 0,
+    generatedItems: 0,
+    generationFailures: 0,
+    exactCollisionRejections: 0,
+    groundingRejections: 0,
+    semanticRejections: 0,
+    malformedJudgeResponses: 0,
+  };
+  let allGeneratedPrompts: { prompt: string }[];
+  let semanticHistory: { semanticFingerprint: string }[];
+  let templates: { prompt: string }[];
+  let subjectAntecedentMaterial = "";
   try {
-    const generated =
-      instrument === "general"
-        ? await generateGeneralVariant(templateItems, count, phase)
-        : await generateSubjectVariant(
-            count,
-            phase,
-            templateItems.slice(0, 3).map((it) => it.prompt),
-          );
-    if (generated.length === count) return generated;
+    [allGeneratedPrompts, semanticHistory, templates] = await Promise.all([
+      db
+        .select({ prompt: freshQuestionHistoryTable.prompt })
+        .from(freshQuestionHistoryTable),
+      db
+        .select({ semanticFingerprint: freshQuestionHistoryTable.semanticFingerprint })
+        .from(freshQuestionHistoryTable)
+        .where(eq(freshQuestionHistoryTable.purpose, historyPurpose))
+        .orderBy(desc(freshQuestionHistoryTable.createdAt))
+        .limit(120),
+      db
+        .select({ prompt: diagnosticItemsTable.prompt })
+        .from(diagnosticItemsTable)
+        .where(isNull(diagnosticItemsTable.attemptId)),
+    ]);
+    if (instrument === "subject") {
+      const readings = await db
+        .select({
+          position: topicsTable.position,
+          title: topicsTable.title,
+          body: lecturesTable.body,
+        })
+        .from(lecturesTable)
+        .innerJoin(topicsTable, eq(topicsTable.id, lecturesTable.topicId))
+        .orderBy(asc(topicsTable.position));
+      const phaseFraction: Record<Phase, number> = {
+        before: 0,
+        third: 1 / 3,
+        twothirds: 2 / 3,
+        after: 1,
+      };
+      const availableCount = Math.ceil(readings.length * phaseFraction[phase]);
+      subjectAntecedentMaterial =
+        availableCount === 0
+          ? "No course reading precedes this assessment. Therefore every question must define all psychoanalytic ideas needed to answer it and must be solvable entirely from the case facts and definitions inside the question."
+          : readings
+              .slice(0, availableCount)
+              .map(
+                (reading) =>
+                  `READING: ${reading.title}\n${reading.body}`,
+              )
+              .join("\n\n");
+    }
+  } catch {
     logger.warn(
-      { instrument, phase, want: count, got: generated.length },
-      "Reasoning variant: count mismatch, using template",
+      { instrument, phase, count, failureKind: "history_lookup" },
+      "Fresh reasoning generation failed",
     );
-  } catch (err) {
-    logger.warn(
-      { instrument, phase, err: err instanceof Error ? err.message : String(err) },
-      "Reasoning variant generation failed, using template items",
-    );
+    throw new Error("Unable to load novelty history for a fresh diagnostic assessment");
   }
-  // Fallback: cycle the seeded template items up/down to the requested length.
-  return cycleToLength(templateContent(templateItems), count);
-}
+  const recentFingerprints = semanticHistory.map(({ semanticFingerprint }) => semanticFingerprint);
+  const exactComparisonPrompts = [
+    ...allGeneratedPrompts.map(({ prompt }) => prompt),
+    ...templates.map(({ prompt }) => prompt),
+  ];
+  const skillPool: SkillArea[] = templateItems.map(
+    (item) => itemScoring(item).skillArea ?? "analysis",
+  );
+  const fallbackSkills: SkillArea[] = [
+    "analysis",
+    "inference",
+    "evaluation",
+    "deduction",
+    "induction",
+  ];
+  const skillSource = skillPool.length > 0 ? skillPool : fallbackSkills;
+  const requiredSkills = Array.from(
+    { length: count },
+    (_, index) => skillSource[index % skillSource.length]!,
+  );
+  const slots: Array<GeneratedItemContent | undefined> = Array.from({
+    length: count,
+  });
+  const acceptedIndices = new Set<number>();
+  const rejectionReasons = new Map<number, string>();
 
-function cycleToLength(
-  items: GeneratedItemContent[],
-  count: number,
-): GeneratedItemContent[] {
-  if (items.length === 0) return [];
-  return Array.from({ length: count }, (_, i) => items[i % items.length]!);
+  for (let round = 0; round < 8; round++) {
+    counters.rounds = round + 1;
+    const missingIndices = slots
+      .map((item, index) => (item === undefined ? index : -1))
+      .filter((index) => index >= 0);
+    try {
+      if (missingIndices.length > 0) {
+        const retainedFingerprints = slots.flatMap((item) =>
+          item ? [item.semanticFingerprint] : [],
+        );
+        const comparisonFingerprints = [
+          ...recentFingerprints,
+          ...retainedFingerprints,
+        ];
+        const repairGuidance = missingIndices.flatMap((index) => {
+          const reason = rejectionReasons.get(index);
+          return reason
+            ? [{ candidatePosition: index + 1, reason }]
+            : [];
+        });
+        const replacements =
+          instrument === "general"
+            ? await generateGeneralVariant(
+                missingIndices.map((index) => requiredSkills[index]!),
+                phase,
+                comparisonFingerprints,
+                repairGuidance,
+              )
+            : await generateSubjectVariant(
+                missingIndices.length,
+                phase,
+                comparisonFingerprints,
+                repairGuidance,
+                 subjectAntecedentMaterial,
+              );
+        if (replacements.length !== missingIndices.length) {
+          throw new Error("replacement count mismatch");
+        }
+        missingIndices.forEach((index, replacementIndex) => {
+          slots[index] = replacements[replacementIndex]!;
+          rejectionReasons.delete(index);
+        });
+        counters.generatedItems += replacements.length;
+      }
+
+      if (slots.some((item) => item === undefined)) {
+        counters.generationFailures++;
+        continue;
+      }
+      const merged = slots as GeneratedItemContent[];
+      const exactCollisions = exactPromptCollisionIndices(
+        merged,
+        exactComparisonPrompts,
+        new Set(missingIndices),
+      );
+      if (exactCollisions.length > 0) {
+        counters.exactCollisionRejections += exactCollisions.length;
+        for (const index of exactCollisions) {
+          slots[index] = undefined;
+          acceptedIndices.delete(index);
+          rejectionReasons.set(
+            index,
+            "The normalized prompt exactly duplicates an existing or same-batch prompt.",
+          );
+        }
+      }
+      let reviewIndices = missingIndices.filter(
+        (index) => !exactCollisions.includes(index),
+      );
+      if (reviewIndices.length === 0) continue;
+
+      const novelty = await chatJson<unknown>(
+        'You are a strict grounding and semantic-novelty judge. Return JSON exactly shaped {"accepted":boolean,"rejections":[{"candidateIndex":number,"kind":"grounding"|"novelty","matchedDimensions":string[],"reason":string}]}.',
+        JSON.stringify({
+          task:
+            "Judge only the supplied candidate groups; retained candidates appear only as comparators and must not be re-judged. Accept only if grounding and novelty pass. For subject candidates, grounding fails if a prompt, option, or model answer requires information outside the supplied antecedent material and case facts, asks which concept/idea/principle/formulation/mechanism/stage a case illustrates, asks for terminology/name recall, or gratuitously invokes a named label even when introduced. Options must be complete plain-language explanations; a remembered label cannot be the clue that selects the answer. A subject label absent from the antecedent material is allowed only when the question immediately defines it plainly. For all candidates, reject unnecessary personal names, organizations, products, or invented named entities when a generic role would work. For before-course subject items and all general-reasoning items, every fact and reasoning rule needed for the answer must be in the case. Prefer testing ideas without names. Novelty fails only when one comparator substantially matches at least three exact dimensions: relationships, sequence, decisive evidence, reasoning task. Sharing a concept, skill, format, general role, or broad inference is not duplication. For grounding rejection use kind=grounding and matchedDimensions=[]. For novelty rejection use kind=novelty and list at least three exact dimension names. Return no rejection for an accepted candidate.",
+          instrument,
+          antecedentMaterial:
+            instrument === "subject" ? subjectAntecedentMaterial : null,
+          comparisonGroups: reviewIndices.map((index) => ({
+            candidatePosition: index + 1,
+            candidateIndex: index,
+            candidatePrompt: merged[index]!.prompt,
+            candidateOptions: (merged[index]!.payload as ItemPayload).options,
+            candidateModelAnswer: (merged[index]!.scoring as ItemScoring).modelAnswer,
+            candidateFingerprint: merged[index]!.semanticFingerprint,
+            recentSameInstrumentAndPhaseFingerprints: recentFingerprints,
+            otherSameBatchCandidates: merged
+              .map((other, otherIndex) => ({
+                candidatePosition: otherIndex + 1,
+                candidateIndex: otherIndex,
+                semanticFingerprint: other.semanticFingerprint,
+              }))
+              .filter(({ candidateIndex }) => candidateIndex !== index),
+          })),
+          response: { accepted: true, rejections: [] },
+        }),
+      );
+      const candidateResponse =
+        typeof novelty === "object" &&
+        novelty !== null &&
+        !Array.isArray(novelty) &&
+        Object.keys(novelty).length === 2 &&
+        typeof (novelty as { accepted?: unknown }).accepted === "boolean" &&
+        Array.isArray((novelty as { rejections?: unknown }).rejections)
+          ? (novelty as {
+              accepted: boolean;
+              rejections: unknown[];
+            })
+          : null;
+      const parsedRejections: Array<{
+        candidateIndex: number;
+        kind: "grounding" | "novelty";
+        matchedDimensions: string[];
+        reason: string;
+      }> = [];
+      const seenIndices = new Set<number>();
+      const allowedDimensions = new Set([
+        "relationships",
+        "sequence",
+        "decisive evidence",
+        "reasoning task",
+      ]);
+      let validResponse = candidateResponse !== null;
+      if (candidateResponse) {
+        for (const rejection of candidateResponse.rejections) {
+          if (
+            typeof rejection !== "object" ||
+            rejection === null ||
+            Array.isArray(rejection) ||
+            Object.keys(rejection).length !== 4
+          ) {
+            validResponse = false;
+            break;
+          }
+          const { candidateIndex, kind, matchedDimensions, reason } = rejection as {
+            candidateIndex?: unknown;
+            kind?: unknown;
+            matchedDimensions?: unknown;
+            reason?: unknown;
+          };
+          if (
+            !Number.isInteger(candidateIndex) ||
+            (candidateIndex as number) < 0 ||
+            (candidateIndex as number) >= count ||
+            !reviewIndices.includes(candidateIndex as number) ||
+            seenIndices.has(candidateIndex as number) ||
+            (kind !== "grounding" && kind !== "novelty") ||
+            !Array.isArray(matchedDimensions) ||
+            (kind === "grounding" && matchedDimensions.length !== 0) ||
+            (kind === "novelty" &&
+              (matchedDimensions.length < 3 ||
+                new Set(matchedDimensions).size !== matchedDimensions.length ||
+                !matchedDimensions.every(
+                  (dimension) =>
+                    typeof dimension === "string" &&
+                    allowedDimensions.has(dimension),
+                ))) ||
+            typeof reason !== "string" ||
+            reason.trim().length === 0
+          ) {
+            validResponse = false;
+            break;
+          }
+          seenIndices.add(candidateIndex as number);
+          parsedRejections.push({
+            candidateIndex: candidateIndex as number,
+            kind,
+            matchedDimensions: matchedDimensions as string[],
+            reason: reason.trim(),
+          });
+        }
+        if (
+          (candidateResponse.accepted && parsedRejections.length !== 0) ||
+          (!candidateResponse.accepted && parsedRejections.length === 0)
+        ) {
+          validResponse = false;
+        }
+      }
+      if (!validResponse || !candidateResponse) {
+        counters.malformedJudgeResponses++;
+        for (const index of reviewIndices) {
+          slots[index] = undefined;
+          acceptedIndices.delete(index);
+        }
+        continue;
+      }
+      if (candidateResponse.accepted && parsedRejections.length === 0) {
+        reviewIndices.forEach((index) => acceptedIndices.add(index));
+        if (acceptedIndices.size === count) return merged;
+        continue;
+      }
+      const rejectedIndices = new Set(
+        parsedRejections.map(({ candidateIndex }) => candidateIndex),
+      );
+      for (const index of reviewIndices) {
+        if (!rejectedIndices.has(index)) acceptedIndices.add(index);
+      }
+      counters.groundingRejections += parsedRejections.filter(
+        ({ kind }) => kind === "grounding",
+      ).length;
+      counters.semanticRejections += parsedRejections.filter(
+        ({ kind }) => kind === "novelty",
+      ).length;
+      for (const { candidateIndex, kind, matchedDimensions, reason } of parsedRejections) {
+        slots[candidateIndex] = undefined;
+        acceptedIndices.delete(candidateIndex);
+        rejectionReasons.set(
+          candidateIndex,
+          kind === "novelty"
+            ? `${reason} Change the matched dimensions: ${matchedDimensions.join(", ")}.`
+            : reason,
+        );
+      }
+    } catch {
+      counters.generationFailures++;
+      slots.forEach((_item, index) => {
+        if (!acceptedIndices.has(index)) slots[index] = undefined;
+      });
+    }
+  }
+  logger.warn(
+    {
+      instrument,
+      phase,
+      count,
+      failureKind: "generation_exhausted",
+      ...counters,
+      remainingPositions: slots.filter((item) => item === undefined).length,
+    },
+    "Fresh reasoning generation failed",
+  );
+  throw new Error(
+    `Unable to produce a fresh diagnostic assessment after ${counters.rounds} rounds ` +
+      `(generated=${counters.generatedItems}, generationFailures=${counters.generationFailures}, ` +
+      `exactCollisions=${counters.exactCollisionRejections}, groundingRejections=${counters.groundingRejections}, semanticRejections=${counters.semanticRejections}, ` +
+      `malformedJudgments=${counters.malformedJudgeResponses})`,
+  );
 }
 
 // --- Review ---------------------------------------------------------------

@@ -42,6 +42,7 @@ import type {
   HealthStatus,
   ImmediateProblemGrade,
   Lecture,
+  LectureBulletPoints,
   NextProblemInput,
   PracticeAnswerInput,
   PracticeAssignmentGrade,
@@ -601,6 +602,77 @@ export const useGenerateLectureExamples = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getGenerateLectureExamplesMutationOptions(options));
+    }
+
+export const getGenerateLectureBulletPointsUrl = (lectureId: number,) => {
+
+
+
+
+  return `/api/course/lectures/${lectureId}/bullet-points`
+}
+
+/**
+ * Produces a server-generated study variant containing Markdown unordered bullet points only. The response never contains headings or numbered lists.
+ * @summary Generate a concise unordered-bullet version of a lecture
+ */
+export const generateLectureBulletPoints = async (lectureId: number, options?: RequestInit): Promise<LectureBulletPoints> => {
+
+  return customFetch<LectureBulletPoints>(getGenerateLectureBulletPointsUrl(lectureId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getGenerateLectureBulletPointsMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof generateLectureBulletPoints>>, TError,{lectureId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof generateLectureBulletPoints>>, TError,{lectureId: number}, TContext> => {
+
+const mutationKey = ['generateLectureBulletPoints'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof generateLectureBulletPoints>>, {lectureId: number}> = (props) => {
+          const {lectureId} = props ?? {};
+
+          return  generateLectureBulletPoints(lectureId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GenerateLectureBulletPointsMutationResult = NonNullable<Awaited<ReturnType<typeof generateLectureBulletPoints>>>
+
+    export type GenerateLectureBulletPointsMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Generate a concise unordered-bullet version of a lecture
+ */
+export const useGenerateLectureBulletPoints = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof generateLectureBulletPoints>>, TError,{lectureId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof generateLectureBulletPoints>>,
+        TError,
+        {lectureId: number},
+        TContext
+      > => {
+      return useMutation(getGenerateLectureBulletPointsMutationOptions(options));
     }
 
 export const getListTopicsUrl = () => {
@@ -1206,7 +1278,7 @@ export const getRunAssignmentAnswerProofUrl = () => {
 }
 
 /**
- * @summary Stream a live proof that five-paragraph assignment answers are preserved and graded
+ * @summary Stream generated written and multiple-choice answers with preservation, grading, and detection-bypass proof
  */
 export const runAssignmentAnswerProof = async ( options?: RequestInit): Promise<Response> => {
 
@@ -1254,7 +1326,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RunAssignmentAnswerProofMutationError = ErrorType<unknown>
 
     /**
- * @summary Stream a live proof that five-paragraph assignment answers are preserved and graded
+ * @summary Stream generated written and multiple-choice answers with preservation, grading, and detection-bypass proof
  */
 export const useRunAssignmentAnswerProof = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runAssignmentAnswerProof>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -1417,7 +1489,7 @@ export const getGradePracticeAssignmentUrl = (sessionId: number,) => {
 }
 
 /**
- * @summary Grade all answers in a practice-assignment set with rich coaching feedback
+ * @summary Grade submitted practice-assignment answers immediately, one problem at a time
  */
 export const gradePracticeAssignment = async (sessionId: number,
     practiceAssignmentGradeInput: PracticeAssignmentGradeInput, options?: RequestInit): Promise<PracticeAssignmentGrade> => {
@@ -1467,7 +1539,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type GradePracticeAssignmentMutationError = ErrorType<unknown>
 
     /**
- * @summary Grade all answers in a practice-assignment set with rich coaching feedback
+ * @summary Grade submitted practice-assignment answers immediately, one problem at a time
  */
 export const useGradePracticeAssignment = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof gradePracticeAssignment>>, TError,{sessionId: number;data: BodyType<PracticeAssignmentGradeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}

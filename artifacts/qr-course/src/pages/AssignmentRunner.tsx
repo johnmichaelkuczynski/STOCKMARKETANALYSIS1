@@ -37,9 +37,10 @@ export default function AssignmentRunner() {
   const submitAttempt = useSubmitAttempt();
   
   const [attemptId, setAttemptId] = useState<number | null>(null);
-  const { data: attempt, refetch: refetchAttempt } = useGetAttempt(attemptId || 0, {
+  const { data: loadedAttempt } = useGetAttempt(attemptId || 0, {
     query: { enabled: !!attemptId, queryKey: ['attempt', attemptId] }
   });
+  const attempt = loadedAttempt ?? startAttempt.data;
   
   const saveAnswer = useSaveAnswer();
   const gradeProblem = useGradeAttemptProblem();
@@ -57,6 +58,7 @@ export default function AssignmentRunner() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
   const [questionGrades, setQuestionGrades] = useState<Record<number, ImmediateProblemGrade>>({});
+  const problems = attempt?.problems ?? [];
 
   useEffect(() => {
     if (assignment && assignmentId && !attemptId && !startAttempt.isPending && !result) {
@@ -67,7 +69,7 @@ export default function AssignmentRunner() {
           const serverAnswers = new Map(data.answers.map((answer) => [answer.problemId, answer]));
           const initialTraces: Record<number, KeystrokeTrace> = {};
           const initialSaveStates: Record<number, AnswerSaveState> = {};
-          for (const problem of assignment?.problems ?? []) {
+          for (const problem of data.problems) {
             const serverAnswer = serverAnswers.get(problem.id);
             let answer = serverAnswer?.answer ?? "";
             let trace: KeystrokeTrace = {
@@ -234,7 +236,7 @@ export default function AssignmentRunner() {
   };
 
   const handleProblemNavigation = async (nextIndex: number) => {
-    const currentProblem = assignment?.problems[currentProblemIdx];
+    const currentProblem = problems[currentProblemIdx];
     if (!currentProblem) return;
     setNavigationPending(true);
     try {
@@ -254,7 +256,7 @@ export default function AssignmentRunner() {
     Object.values(saveTimersRef.current).forEach(window.clearTimeout);
     saveTimersRef.current = {};
 
-    const finalAnswers = assignment.problems.map((problem) => ({
+    const finalAnswers = problems.map((problem) => ({
       problemId: problem.id,
       answer: answersRef.current[problem.id] ?? "",
       trace: tracesRef.current[problem.id] ?? {
@@ -271,7 +273,7 @@ export default function AssignmentRunner() {
       skipDetection: isAdminMode(),
     } }, {
       onSuccess: (data) => {
-        for (const problem of assignment.problems) {
+        for (const problem of problems) {
           window.localStorage.removeItem(draftKey(attemptId, problem.id));
         }
         setResult(data);
@@ -296,14 +298,14 @@ export default function AssignmentRunner() {
     );
   }
 
-  if (isLoadingAssignment || !assignment || !attemptId) {
+  if (isLoadingAssignment || !assignment || !attemptId || !attempt || problems.length === 0) {
     return (
       <Layout>
         <div className="p-8 max-w-4xl mx-auto w-full flex flex-col gap-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-64 w-full" />
           <p className="text-sm text-muted-foreground">
-            Opening a protected answer draft…
+            Generating a fresh, protected question set and opening your answer draft…
           </p>
         </div>
       </Layout>
@@ -360,7 +362,7 @@ export default function AssignmentRunner() {
     );
   }
 
-  const currentProblem = assignment.problems[currentProblemIdx];
+  const currentProblem = problems[currentProblemIdx];
 
   return (
     <Layout>
@@ -368,13 +370,8 @@ export default function AssignmentRunner() {
         <div className="flex justify-between items-center border-b pb-4">
           <div>
             <h1 className="text-2xl font-serif font-bold text-primary">{assignment.title}</h1>
-            <p className="text-sm text-muted-foreground">Problem {currentProblemIdx + 1} of {assignment.problems.length}</p>
+            <p className="text-sm text-muted-foreground">Problem {currentProblemIdx + 1} of {problems.length}</p>
           </div>
-          {attempt?.deadlineAt && (
-            <div className="text-destructive font-mono font-bold px-3 py-1 rounded bg-destructive/10 border border-destructive/20">
-              Deadline: {new Date(attempt.deadlineAt).toLocaleTimeString()}
-            </div>
-          )}
         </div>
 
         <div className="rounded-lg border border-chart-2/40 bg-chart-2/5 p-4 flex flex-wrap items-center justify-between gap-3">
@@ -524,9 +521,9 @@ export default function AssignmentRunner() {
                   {navigationPending ? "Saving…" : "Previous"}
               </Button>
               
-              {currentProblemIdx < assignment.problems.length - 1 ? (
+              {currentProblemIdx < problems.length - 1 ? (
                 <Button 
-                  onClick={() => void handleProblemNavigation(Math.min(assignment.problems.length - 1, currentProblemIdx + 1))}
+                  onClick={() => void handleProblemNavigation(Math.min(problems.length - 1, currentProblemIdx + 1))}
                   disabled={navigationPending || !questionGrades[currentProblem.id]}
                 >
                   {navigationPending ? "Saving…" : "Next"}

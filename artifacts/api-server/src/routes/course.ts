@@ -5,6 +5,7 @@ import {
   topicsTable,
   lecturesTable,
   assignmentsTable,
+  problemsTable,
   attemptsTable,
 } from "@workspace/db";
 import {
@@ -25,7 +26,7 @@ const WEEK_TITLES: Record<number, { title: string; summary: string }> = {
   1: {
     title: "Basic Tenets of Psychoanalysis",
     summary:
-      "A formal, rigorous course in thirty foundational topics, from the dynamic unconscious, conflict, development, dreams, and analytic technique through post-Freudian revisions, the analytic frame, and contemporary psychoanalytic listening.",
+      "A focused 4–6 hour course in thirty foundational topics—from unconscious conflict and dreams to transference, the analytic frame, and contemporary listening. It establishes the concepts and case-based reasoning needed for the later Nano Evolutionary Psychology course.",
   },
 };
 
@@ -151,7 +152,32 @@ router.get("/course/lectures/:lectureId", async (req, res): Promise<void> => {
     res.status(404).json({ error: "lecture not found" });
     return;
   }
-  res.json(GetLectureResponse.parse(lecture));
+  const relatedAssignments = await db
+    .select({
+      id: assignmentsTable.id,
+      title: assignmentsTable.title,
+      kind: assignmentsTable.kind,
+      position: assignmentsTable.position,
+    })
+    .from(problemsTable)
+    .innerJoin(assignmentsTable, eq(problemsTable.assignmentId, assignmentsTable.id))
+    .where(eq(problemsTable.topicId, lecture.topicId))
+    .groupBy(
+      assignmentsTable.id,
+      assignmentsTable.title,
+      assignmentsTable.kind,
+      assignmentsTable.position,
+    )
+    .orderBy(asc(assignmentsTable.position));
+  res.json(
+    GetLectureResponse.parse({
+      ...lecture,
+      relatedAssignments: relatedAssignments.map(({ position: _position, ...assignment }) => ({
+        ...assignment,
+        kind: assignment.kind as "homework" | "test" | "midterm" | "final",
+      })),
+    }),
+  );
 });
 
 function parseLectureId(req: { params: { lectureId?: string | string[] } }): number | null {
@@ -359,6 +385,71 @@ router.post(
   },
 );
 
+function normalizeBulletPoints(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, "")
+    .split(/\r?\n/)
+    .map((line) =>
+      line
+        .trim()
+        .replace(/^#{1,6}\s+/, "")
+        .replace(/^(?:[-*+]|\d+[.)])\s+/, "")
+        .trim(),
+    )
+    .filter(Boolean)
+    .map((line) => `- ${line}`)
+    .join("\n");
+}
+
+// A concise, server-generated study variant. Normalization at the boundary is
+// deliberate: it guarantees the renderer receives unordered Markdown bullets,
+// even if the model returns headings or numbered-list markers.
+router.post(
+  "/course/lectures/:lectureId/bullet-points",
+  async (req, res): Promise<void> => {
+    const lectureId = parseLectureId(req);
+    if (lectureId === null) {
+      res.status(400).json({ error: "invalid lectureId" });
+      return;
+    }
+    const [lecture] = await db
+      .select()
+      .from(lecturesTable)
+      .where(eq(lecturesTable.id, lectureId));
+    if (!lecture) {
+      res.status(404).json({ error: "lecture not found" });
+      return;
+    }
+    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
+
+    const sys =
+      "You create concise study notes for a psychoanalytic theory lecture. " +
+      "Return only 6 to 12 standalone Markdown unordered list items. " +
+      "Every non-empty line must begin with '- '. Never use headings, numbered lists, prose outside a bullet, or code fences. " +
+      "Use select illustrative details when useful, retain the lecture's core principles and important distinctions, and do not invent facts.";
+    let generated = "";
+    try {
+      generated = (await chatText(
+        sys,
+        `LECTURE TITLE: ${lecture.title}\n\nLECTURE:\n"""\n${lecture.body}\n"""`,
+      )).trim();
+    } catch {
+      res.status(502).json({
+        error: "The bulletin-points service is unavailable right now. Please try again in a moment.",
+      });
+      return;
+    }
+    const body = normalizeBulletPoints(generated);
+    if (!body) {
+      res.status(502).json({
+        error: "The model returned unusable bulletin points. Please try again in a moment.",
+      });
+      return;
+    }
+    res.json({ body });
+  },
+);
+
 router.get("/course/topics", async (_req, res) => {
   const rows = await db
     .select()
@@ -401,49 +492,20 @@ async function loadCourseReaderData() {
     .orderBy(asc(lecturesTable.id));
   const lectureByTopic = new Map(lectures.map((l) => [l.topicId, l]));
 
-  const problemRows = await db.execute(sql`
-    select p.prompt, p.topic_id, a.kind, a.title as assignment_title, p.position
-    from problems p
-    join assignments a on a.id = p.assignment_id
-    order by a.kind, p.topic_id, p.position
-  `);
-  const allProblems = problemRows.rows as Array<{
-    prompt: string;
-    topic_id: number;
-    kind: string;
-    assignment_title: string;
-    position: number;
-  }>;
-  // Two homework problems per topic, and up to ten exam questions.
-  const homework: typeof allProblems = [];
-  const perTopic = new Map<number, number>();
-  for (const p of allProblems.filter((x) => x.kind === "homework")) {
-    const n = perTopic.get(p.topic_id) ?? 0;
-    if (n < 2) {
-      homework.push(p);
-      perTopic.set(p.topic_id, n + 1);
-    }
-  }
-  const exam = allProblems
-    .filter((x) => x.kind === "test" || x.kind === "midterm" || x.kind === "final")
-    .filter((_, i) => i % 2 === 0)
-    .slice(0, 10);
-
-  return { topics, lectureByTopic, homework, exam };
+  return { topics, lectureByTopic };
 }
 
 // --- Public course TXT download (no auth, no AI) ---
 router.get("/course/download-txt", async (_req, res) => {
   try {
-    const { topics, lectureByTopic, homework, exam } =
-      await loadCourseReaderData();
+    const { topics, lectureByTopic } = await loadCourseReaderData();
 
     const lines: string[] = [];
     const rule = "=".repeat(72);
     lines.push("BASIC TENETS OF PSYCHOANALYSIS");
     lines.push("Formal Course Reader");
     lines.push(
-      "Thirty topic lectures with sample homework problems and exam questions.",
+      "Thirty topic lectures. Online questions are freshly generated for each attempt.",
     );
     lines.push(rule, "", "TOPICS COVERED", "");
     for (const t of topics) lines.push(`  ${t.slug}  ${t.title}`);
@@ -457,20 +519,8 @@ router.get("/course/download-txt", async (_req, res) => {
       lines.push("", rule);
     }
 
-    if (homework.length) {
-      lines.push("", "SAMPLE HOMEWORK PROBLEMS", "");
-      homework.forEach((p, i) => {
-        lines.push(`${i + 1}. [${p.assignment_title}]`, mdToPlain(p.prompt), "");
-      });
-      lines.push(rule);
-    }
-    if (exam.length) {
-      lines.push("", "SAMPLE EXAM QUESTIONS", "");
-      exam.forEach((p, i) => {
-        lines.push(`${i + 1}. [${p.assignment_title}]`, mdToPlain(p.prompt), "");
-      });
-      lines.push(rule);
-    }
+    lines.push("", "ONLINE PRACTICE AND ASSESSMENTS", "");
+    lines.push("Questions are generated freshly online for each attempt and are not included in this reader.", rule);
     lines.push("", "End of course reader.");
 
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -489,8 +539,7 @@ router.get("/course/download-pdf", async (_req, res) => {
   try {
     const { default: PDFDocument } = await import("pdfkit");
 
-    const { topics, lectureByTopic, homework, exam } =
-      await loadCourseReaderData();
+    const { topics, lectureByTopic } = await loadCourseReaderData();
 
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
@@ -513,7 +562,7 @@ router.get("/course/download-pdf", async (_req, res) => {
       .fontSize(11)
       .fillColor("#555555")
       .text(
-        "Thirty topic lectures with sample homework problems and exam questions.",
+        "Thirty topic lectures. Online questions are freshly generated for each attempt.",
         { align: "center" },
       );
     doc.fillColor("black");
@@ -540,32 +589,16 @@ router.get("/course/download-pdf", async (_req, res) => {
       }
     }
 
-    // Homework sampler
+    // Online questions are intentionally omitted: seeded prompts must never be
+    // distributed as learner-visible material.
     doc.addPage();
-    doc.font("Times-Bold").fontSize(18).text("Practice Homework (Sampler)");
+    doc.font("Times-Bold").fontSize(18).text("Online Practice and Assessments");
     doc.moveDown(0.6);
     doc.font("Times-Roman").fontSize(11.5);
-    let hn = 1;
-    for (const p of homework) {
-      const topic = topics.find((t) => t.id === p.topic_id);
-      doc.font("Times-Bold").text(`Problem ${hn}${topic ? ` (Topic ${topic.slug})` : ""}`);
-      doc.font("Times-Roman").text(mdToPlain(p.prompt), { align: "justify" });
-      doc.moveDown(0.8);
-      hn++;
-    }
-
-    // Exam sampler
-    doc.addPage();
-    doc.font("Times-Bold").fontSize(18).text("Sample Exam Questions");
-    doc.moveDown(0.6);
-    doc.font("Times-Roman").fontSize(11.5);
-    let en = 1;
-    for (const p of exam) {
-      doc.font("Times-Bold").text(`Question ${en} (${p.assignment_title})`);
-      doc.font("Times-Roman").text(mdToPlain(p.prompt), { align: "justify" });
-      doc.moveDown(0.8);
-      en++;
-    }
+    doc.text(
+      "Practice, graded assignments, and diagnostic assessments are available online. Each question is generated freshly for its attempt, so question samplers are intentionally omitted from this download.",
+      { align: "justify" },
+    );
 
     doc
       .moveDown(1.5)

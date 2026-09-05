@@ -8,6 +8,7 @@ import {
   diagnosticItemsTable,
   diagnosticAttemptsTable,
   diagnosticResponsesTable,
+  freshQuestionHistoryTable,
 } from "@workspace/db";
 import {
   ListReasoningAssessmentsResponse,
@@ -48,6 +49,17 @@ function parseIdParam(raw: unknown): number {
 type Instrument = "subject" | "general";
 type Phase = "before" | "third" | "twothirds" | "after";
 
+// Attempt length was not historically stored on the attempt row. A snapshot is
+// complete when its item count matches any supported length for its instrument;
+// a non-retake open must resume that snapshot regardless of the new request's
+// omitted/default length.
+function isCompleteAttemptSnapshot(instrument: Instrument, itemCount: number): boolean {
+  const validCounts = (["short", "medium", "long"] as const).map((length) =>
+    itemCountFor(instrument, length),
+  );
+  return validCounts.includes(itemCount);
+}
+
 type ItemRowRaw = typeof diagnosticItemsTable.$inferSelect;
 
 function mapItemRows(rows: ItemRowRaw[]): DiagnosticItemRow[] {
@@ -78,8 +90,7 @@ async function loadTemplateItems(assessmentId: number): Promise<DiagnosticItemRo
   return mapItemRows(rows);
 }
 
-// The items to present/score for a specific attempt: its own generated items if
-// it has any (retakes), otherwise the seeded template (first take).
+// Attempt items are immutable fresh snapshots. Seed rows are never presentable.
 async function loadItemsForAttempt(
   assessmentId: number,
   attemptId: number,
@@ -89,8 +100,7 @@ async function loadItemsForAttempt(
     .from(diagnosticItemsTable)
     .where(eq(diagnosticItemsTable.attemptId, attemptId))
     .orderBy(asc(diagnosticItemsTable.position));
-  if (rows.length > 0) return mapItemRows(rows);
-  return loadTemplateItems(assessmentId);
+  return mapItemRows(rows);
 }
 
 // Persist freshly generated items, tagged to an attempt.
@@ -173,7 +183,6 @@ router.get("/reasoning/assessments/:assessmentId", async (req, res): Promise<voi
     return;
   }
   const format = a.format as DiagFormat;
-  const items = await loadTemplateItems(id);
   const attempts = await db
     .select()
     .from(diagnosticAttemptsTable)
@@ -195,12 +204,15 @@ router.get("/reasoning/assessments/:assessmentId", async (req, res): Promise<voi
       subtitle: a.subtitle,
       instructions: a.instructions,
       status,
-      items: items.map((it) => publicItem(it, format)),
+      // Seed rows are blueprint-only. Questions arrive only after /start
+      // creates and persists this learner's fresh immutable attempt.
+      items: [],
     }),
   );
 });
 
 router.post("/reasoning/assessments/:assessmentId/start", async (req, res): Promise<void> => {
+  res.setTimeout(5 * 60 * 1000);
   const id = parseIdParam(req.params.assessmentId);
   if (!Number.isFinite(id)) {
     res.status(400).json({ error: "invalid id" });
@@ -222,6 +234,10 @@ router.post("/reasoning/assessments/:assessmentId/start", async (req, res): Prom
     return;
   }
   const format = a.format as DiagFormat;
+  const length = (parsedBody.data.length ?? "medium") as TestLength;
+  const instrument = a.instrument as Instrument;
+  const phase = a.phase as Phase;
+  const count = itemCountFor(instrument, length);
 
   // On a normal open we resume an in-progress attempt (so a refresh mid-test
   // never loses progress) or surface an already-passed attempt for review.
@@ -243,10 +259,43 @@ router.post("/reasoning/assessments/:assessmentId/start", async (req, res): Prom
         .where(eq(diagnosticAttemptsTable.id, att.id));
     }
   }
-  const reusable = retake
+  let reusable = retake
     ? undefined
     : existing.find((x) => x.status === "in_progress") ??
       existing.find((x) => x.status === "submitted");
+  if (reusable) {
+    const items = await loadItemsForAttempt(id, reusable.id);
+    // Legacy attempts can predate immutable attempt-owned item snapshots.
+    // They must never produce an empty test/review or fall back to seed rows.
+    // Non-retake opens preserve any complete supported snapshot even when the
+    // request omits length (and therefore defaults differently). Only legacy
+    // zero/partial snapshots are unusable and replaced.
+    if (!isCompleteAttemptSnapshot(instrument, items.length)) {
+      if (reusable.status === "in_progress") {
+        try {
+          await db.transaction(async (tx) => {
+            await tx
+              .delete(diagnosticResponsesTable)
+              .where(eq(diagnosticResponsesTable.attemptId, reusable!.id));
+            await tx
+              .delete(diagnosticItemsTable)
+              .where(eq(diagnosticItemsTable.attemptId, reusable!.id));
+            await tx
+              .delete(diagnosticAttemptsTable)
+              .where(eq(diagnosticAttemptsTable.id, reusable!.id));
+          });
+        } catch {
+          res.status(503).json({
+            error: "Fresh assessment questions are temporarily unavailable. Please try again.",
+          });
+          return;
+        }
+      }
+      // Keep a submitted legacy record for audit/history, but do not expose an
+      // empty or incomplete review from the normal start flow.
+      reusable = undefined;
+    }
+  }
   if (reusable) {
     const items = await loadItemsForAttempt(id, reusable.id);
     const reviewed = reusable.status === "submitted";
@@ -279,27 +328,58 @@ router.post("/reasoning/assessments/:assessmentId/start", async (req, res): Prom
     return;
   }
 
-  const [created] = await db
-    .insert(diagnosticAttemptsTable)
-    .values({ assessmentId: id, status: "in_progress" })
-    .returning();
+  let created: typeof diagnosticAttemptsTable.$inferSelect | undefined;
+  try {
+    [created] = await db
+      .insert(diagnosticAttemptsTable)
+      .values({ assessmentId: id, status: "in_progress" })
+      .returning();
+  } catch {
+    res.status(503).json({
+      error: "Fresh assessment questions are temporarily unavailable. Please try again.",
+    });
+    return;
+  }
   if (!created) {
-    res.status(500).json({ error: "failed to create" });
+    res.status(503).json({
+      error: "Fresh assessment questions are temporarily unavailable. Please try again.",
+    });
     return;
   }
 
   // Every occurrence of the assessment presents freshly generated questions of
   // the same kind (different scenarios/items) — including the very first take
   // and any take after a course reset. The seeded template is only the
-  // structural blueprint, and the fallback if generation fails.
-  const length = (parsedBody.data.length ?? "medium") as TestLength;
-  const instrument = a.instrument as Instrument;
-  const phase = a.phase as Phase;
-  const count = itemCountFor(instrument, length);
+  // structural blueprint only; generation failures fail closed rather than
+  // exposing a seeded template.
   const template = await loadTemplateItems(id);
-  const variant = await generateVariantItems(instrument, phase, template, count);
-  await insertAttemptItems(id, created.id, variant);
+  let variant: GeneratedItemContent[];
+  try {
+    variant = await generateVariantItems(instrument, phase, template, count, String(id));
+    if (variant.length !== count) throw new Error("wrong generated item count");
+    await insertAttemptItems(id, created.id, variant);
+    await db.insert(freshQuestionHistoryTable).values(
+      variant.map((item) => ({
+        assignmentId: null,
+        topicId: null,
+        purpose: `reasoning_assessment:${id}`,
+        responseType: "multiple_choice",
+        semanticFingerprint: item.semanticFingerprint,
+        prompt: item.prompt,
+      })),
+    );
+  } catch {
+    await db.delete(diagnosticItemsTable).where(eq(diagnosticItemsTable.attemptId, created.id));
+    await db.delete(diagnosticAttemptsTable).where(eq(diagnosticAttemptsTable.id, created.id));
+    res.status(503).json({ error: "Fresh assessment questions are temporarily unavailable. Please try again." });
+    return;
+  }
   const items = await loadItemsForAttempt(id, created.id);
+  if (items.length !== count) {
+    await db.delete(diagnosticAttemptsTable).where(eq(diagnosticAttemptsTable.id, created.id));
+    res.status(503).json({ error: "Fresh assessment questions are temporarily unavailable. Please try again." });
+    return;
+  }
 
   res.json(
     StartReasoningAttemptResponse.parse({
@@ -337,11 +417,8 @@ router.post("/reasoning/assessments/:assessmentId/submit", async (req, res): Pro
 
   const responses = parsed.data.responses as ResponseInput[];
 
-  // Attach to the in-progress attempt if present, else create one. Score
-  // against THAT attempt's own generated items. Prefer the in-progress attempt;
-  // if none (e.g. a resubmit), fall back to the most recent attempt for this
-  // assessment. The seeded template is used only when the assessment has never
-  // been attempted (in which case the client has no generated item IDs anyway).
+  // Attach only to an existing immutable fresh attempt. A caller must start an
+  // assessment before submitting; seed rows are never a grading fallback.
   // Order DESC so we always target the NEWEST attempt: a length restart deletes
   // the prior in-progress attempt, but if a race ever leaves more than one, the
   // student is answering the most recently generated items, so grade against
@@ -354,9 +431,15 @@ router.post("/reasoning/assessments/:assessmentId/submit", async (req, res): Pro
   const target =
     attempts.find((x) => x.status === "in_progress") ?? attempts[0];
 
-  const items = target
-    ? await loadItemsForAttempt(id, target.id)
-    : await loadTemplateItems(id);
+  if (!target) {
+    res.status(409).json({ error: "Start a fresh assessment attempt before submitting." });
+    return;
+  }
+  const items = await loadItemsForAttempt(id, target.id);
+  if (items.length === 0) {
+    res.status(409).json({ error: "This assessment attempt has no fresh questions." });
+    return;
+  }
   const instrument = a.instrument as Instrument;
   const format = a.format as DiagFormat;
   // Grade the attempt format-aware: mcq/hybrid by chosen option (critical uses

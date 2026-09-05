@@ -8,5 +8,9 @@
 import type { PracticeAssignmentAnswer } from './practiceAssignmentAnswer';
 
 export interface PracticeAssignmentGradeInput {
+  /**
+     * Submit one answered problem for immediate feedback. Multiple entries remain supported for compatibility and only submitted problem IDs are graded.
+     * @minItems 1
+     */
   answers: PracticeAssignmentAnswer[];
 }

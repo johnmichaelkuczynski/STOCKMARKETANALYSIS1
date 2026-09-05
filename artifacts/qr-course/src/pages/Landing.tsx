@@ -48,7 +48,7 @@ const features = [
   {
     icon: BarChart3,
     title: "A Focused 4–6 Hour Course",
-    body: "Thirty topics from the unconscious through the analytic frame and contemporary psychoanalytic listening.",
+    body: "Thirty topics from unconscious conflict and dreams to transference and contemporary listening—designed as preparation for Nano Evolutionary Psychology.",
   },
 ];
 
@@ -130,7 +130,7 @@ export default function Landing() {
             href="mailto:contact@zhisystems.ai"
             className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors"
           >
-            Contact Us
+            CONTACT@ZHISYSTEMS.AI
           </a>
           <PaymentButton className="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
           <AuthButton className="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
@@ -154,6 +154,10 @@ export default function Landing() {
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
             A focused 4–6 hour course in psychoanalytic theory, technique, and clinical interpretation.
           </h1>
+          <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
+            Build the core principles with select clinical illustrations, then carry
+            that foundation into the later Nano Evolutionary Psychology course.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/dashboard">
               <button

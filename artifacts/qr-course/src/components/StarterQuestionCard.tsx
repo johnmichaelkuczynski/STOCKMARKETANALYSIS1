@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 
 interface Props {
   index: number;
@@ -29,6 +30,20 @@ export function StarterQuestionCard({
     onSubmitAttempt(value);
     setValue("");
     setOpen(false);
+  }
+
+  function handleMathInsert(text: string, cursorBack = 0) {
+    const textarea = taRef.current;
+    if (!textarea) {
+      setValue((current) => current + text);
+      return;
+    }
+    const { value: nextValue, cursor } = insertAtTextareaCursor(textarea, text, cursorBack);
+    setValue(nextValue);
+    requestAnimationFrame(() => {
+      textarea.focus();
+      textarea.setSelectionRange(cursor, cursor);
+    });
   }
 
   return (
@@ -82,6 +97,7 @@ export function StarterQuestionCard({
             data-testid={`input-attempt-${index}`}
             autoFocus
           />
+          <MathKeyboard onInsert={handleMathInsert} />
           <div className="flex justify-end">
             <Button
               size="sm"

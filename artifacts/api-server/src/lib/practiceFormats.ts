@@ -22,13 +22,14 @@ export function formatInstruction(format: PracticeResponseFormat): string {
   if (format === "one_sentence") return "Answer in exactly one sentence.";
   if (format === "one_to_three_sentences") return "Answer in one to three sentences.";
   if (format === "one_paragraph") {
-    return "Answer in one paragraph of five to seven sentences.";
+    return "Write one paragraph of five to seven sentences.";
   }
-  return "Choose the single best answer from exactly four options.";
+  return "Choose the single best answer from two or three options.";
 }
 
 export function practiceResponseType(
   format: PracticeResponseFormat,
-): "multiple_choice" | "short_answer" {
-  return format === "multiple_choice" ? "multiple_choice" : "short_answer";
+): "multiple_choice" | "short_answer" | "essay" {
+  if (format === "multiple_choice") return "multiple_choice";
+  return format === "one_paragraph" ? "essay" : "short_answer";
 }

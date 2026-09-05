@@ -23,6 +23,9 @@ type AssignmentProofEvent = {
   index?: number;
   prompt?: string;
   answer?: string;
+  expectedAnswer?: string;
+  responseType?: string;
+  gradingPath?: string;
   source?: string;
   chars?: number;
   paragraphs?: number;
@@ -40,6 +43,8 @@ type AssignmentProofEvent = {
   gradedCorrect?: boolean;
   gradePercent?: number;
   graderExplanation?: string;
+  detectionBypassed?: boolean;
+  detectionProof?: string;
   score?: number;
   total?: number;
   percent?: number;
@@ -282,14 +287,14 @@ export default function Diagnostics() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="font-serif text-xl flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5" /> Diagnostic 3 — Live five-paragraph answer proof
+                <FileCheck2 className="w-5 h-5" /> Diagnostic 3 — Live answer and grading proof
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                Writes fresh five-paragraph answers for a real assignment and displays them
-                immediately. It deliberately saves short obsolete fragments first, submits
-                the complete answers through the real grading endpoint, and then proves that
-                the generated, stored, and graded text match character-for-character. The
-                isolated test attempt is deleted automatically.
+                Writes substantive answers for a real assignment in real time, including a
+                flexibly graded written answer and a deterministically graded multiple-choice
+                answer. It displays the question, expected answer, numerical grade, feedback,
+                and proof that each saved answer was the text graded. The isolated test attempt
+                is deleted automatically.
               </p>
             </div>
             <button
@@ -346,7 +351,7 @@ export default function Diagnostics() {
                         Live answer {(answerEvent.index ?? 0) + 1}
                       </div>
                       <div className="text-xs text-muted-foreground mt-1">
-                        {answerEvent.chars} characters · {answerEvent.paragraphs} paragraphs ·
+                         {answerEvent.responseType?.replace("_", " ")} · {answerEvent.gradingPath} · {answerEvent.chars} characters · {answerEvent.paragraphs} paragraphs ·
                         hash {answerEvent.hash} · {answerEvent.source}
                       </div>
                     </div>
@@ -363,6 +368,12 @@ export default function Diagnostics() {
                         </div>
                         <div className="whitespace-pre-wrap text-sm leading-relaxed rounded-md bg-secondary/40 border border-border p-4">
                           {answerEvent.answer}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold mb-1">Expected answer</div>
+                        <div className="whitespace-pre-wrap text-sm leading-relaxed rounded-md bg-secondary/40 border border-border p-4">
+                          {answerEvent.expectedAnswer}
                         </div>
                       </div>
                       {verification ? (
@@ -400,13 +411,22 @@ export default function Diagnostics() {
                             {" · "}
                             Grader-input match: <strong>{verification.exactGradedMatch ? "PASS" : "FAIL"}</strong>
                             {" · "}
-                            Graded result: <strong>{verification.gradedCorrect ? "correct" : "incorrect"}</strong>
+                            Graded result: <strong>{verification.gradedCorrect ? "PASS (correct)" : "FAIL (incorrect)"}</strong>
                             {" · "}
                             Numerical grade: <strong>{verification.gradePercent}%</strong>
                           </div>
                           <div className="mt-2 text-sm text-muted-foreground">
                             Grader explanation: {verification.graderExplanation}
                           </div>
+                          {verification.responseType === "multiple_choice" && (
+                            <div
+                              className={`mt-3 text-sm font-medium ${
+                                verification.detectionBypassed ? "text-green-800" : "text-red-700"
+                              }`}
+                            >
+                              {verification.detectionProof}
+                            </div>
+                          )}
                         </div>
                       ) : (
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">

@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { AssignmentReference } from './assignmentReference';
 
 export interface Lecture {
   id: number;
@@ -48,4 +49,6 @@ export interface Lecture {
      * @nullable
      */
   bodyLongExamples?: string | null;
+  /** Assignments containing problems for this lecture's topic. */
+  relatedAssignments?: AssignmentReference[];
 }

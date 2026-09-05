@@ -70,7 +70,7 @@ export function Sidebar() {
           href="mailto:contact@zhisystems.ai"
           className="font-medium text-foreground hover:underline"
         >
-          Contact Us
+          CONTACT@ZHISYSTEMS.AI
         </a>
         <span>Basic Tenets of Psychoanalysis</span>
       </div>

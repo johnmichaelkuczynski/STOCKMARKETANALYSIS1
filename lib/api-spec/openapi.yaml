@@ -161,6 +161,26 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Lecture"
+  /course/lectures/{lectureId}/bullet-points:
+    post:
+      operationId: generateLectureBulletPoints
+      tags: [course]
+      summary: Generate a concise unordered-bullet version of a lecture
+      description: >-
+        Produces a server-generated study variant containing Markdown unordered
+        bullet points only. The response never contains headings or numbered lists.
+      parameters:
+        - name: lectureId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LectureBulletPoints"
 
   /course/topics:
     get:
@@ -320,7 +340,7 @@ paths:
     post:
       operationId: runAssignmentAnswerProof
       tags: [diagnostics]
-      summary: Stream a live proof that five-paragraph assignment answers are preserved and graded
+      summary: Stream generated written and multiple-choice answers with preservation, grading, and detection-bypass proof
       responses:
         "200":
           description: Newline-delimited progress and verification events
@@ -370,7 +390,7 @@ paths:
     post:
       operationId: gradePracticeAssignment
       tags: [practice]
-      summary: Grade all answers in a practice-assignment set with rich coaching feedback
+      summary: Grade submitted practice-assignment answers immediately, one problem at a time
       parameters:
         - name: sessionId
           in: path
@@ -775,6 +795,29 @@ components:
         bodyLongExamples:
           type: ["string", "null"]
           description: The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.
+        relatedAssignments:
+          type: array
+          description: Assignments containing problems for this lecture's topic.
+          items:
+            $ref: "#/components/schemas/AssignmentReference"
+
+    LectureBulletPoints:
+      type: object
+      required: [body]
+      properties:
+        body:
+          type: string
+          description: Markdown composed exclusively of unordered list items using hyphens.
+
+    AssignmentReference:
+      type: object
+      required: [id, title, kind]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        kind:
+          type: string
+          enum: [homework, test, midterm, final]
 
     Week:
       type: object
@@ -856,7 +899,7 @@ components:
 
     AttemptState:
       type: object
-      required: [id, assignmentId, status, startedAt, answers]
+      required: [id, assignmentId, status, startedAt, problems, answers]
       properties:
         id: { type: integer }
         assignmentId: { type: integer }
@@ -866,6 +909,11 @@ components:
         startedAt: { type: string, format: date-time }
         submittedAt: { type: ["string", "null"], format: date-time }
         deadlineAt: { type: ["string", "null"], format: date-time }
+        problems:
+          type: array
+          description: Immutable fresh question snapshots for this attempt.
+          items:
+            $ref: "#/components/schemas/Problem"
         answers:
           type: array
           items:
@@ -1043,7 +1091,7 @@ components:
         difficulty: { type: number }
         responseType:
           type: string
-          enum: [short_answer, multiple_choice]
+          enum: [short_answer, multiple_choice, essay]
         options:
           type: ["array", "null"]
           items: { type: string }
@@ -1059,10 +1107,11 @@ components:
 
     PracticeGrade:
       type: object
-      required: [problemId, correct, explanation, newDifficulty]
+      required: [problemId, correct, percent, explanation, newDifficulty]
       properties:
         problemId: { type: integer }
         correct: { type: boolean }
+        percent: { type: number, enum: [0, 100] }
         correctAnswer: { type: string }
         explanation: { type: string }
         newDifficulty: { type: number }
@@ -1092,7 +1141,7 @@ components:
         topicTitle: { type: ["string", "null"] }
         responseType:
           type: string
-          enum: [short_answer, multiple_choice]
+          enum: [short_answer, multiple_choice, essay]
         options:
           type: ["array", "null"]
           items: { type: string }
@@ -1103,6 +1152,8 @@ components:
       properties:
         answers:
           type: array
+          minItems: 1
+          description: Submit one answered problem for immediate feedback. Multiple entries remain supported for compatibility and only submitted problem IDs are graded.
           items:
             $ref: "#/components/schemas/PracticeAssignmentAnswer"
 

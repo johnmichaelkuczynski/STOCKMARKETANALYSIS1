@@ -3,12 +3,15 @@ import { asc, desc, eq, sql } from "drizzle-orm";
 import { createHash } from "node:crypto";
 import {
   db,
+  databaseConnectionSource,
   topicsTable,
   lecturesTable,
   assignmentsTable,
   problemsTable,
   attemptsTable,
   answersTable,
+  attemptProblemSnapshotsTable,
+  freshQuestionHistoryTable,
   practiceSessionsTable,
   practiceProblemsTable,
   practiceAttemptsTable,
@@ -17,6 +20,8 @@ import {
 import { chatText, chatJson, FAST_MODEL } from "../lib/ai";
 import { detect, gptzeroAiScore } from "../lib/detection";
 import { gradeAnswer } from "../lib/grading";
+import { gradeMultipleChoice } from "../lib/multipleChoiceGrading";
+import { generateFreshQuestions } from "../lib/freshQuestions";
 
 const router: IRouter = Router();
 
@@ -44,9 +49,11 @@ router.get("/diagnostics/system", async (_req, res) => {
   const steps: Step[] = [];
 
   steps.push(
-    await run("Environment: DATABASE_URL present", async () => {
-      if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
-      return "ok";
+    await run("Environment: database URL present", async () => {
+      if (!process.env.NEON_DATABASE_URL && !process.env.DATABASE_URL) {
+        throw new Error("NEON_DATABASE_URL and DATABASE_URL are both unset");
+      }
+      return databaseConnectionSource;
     }),
   );
 
@@ -162,17 +169,7 @@ function answerHash(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
 }
 
-function fallbackFiveParagraphAnswer(correctAnswer: string): string {
-  return [
-    `${correctAnswer} This directly answers the central issue raised by the scenario rather than merely naming a psychoanalytic term.`,
-    `The interpretation should remain tied to the observable facts in the vignette. ${correctAnswer} This makes the proposed explanation a reasoned formulation rather than an unsupported assertion.`,
-    `A careful psychoanalytic response also distinguishes present evidence from inference. ${correctAnswer} The formulation can therefore be useful without being treated as certain or exhaustive.`,
-    `Plausible alternatives and the actual interpersonal context still require attention. ${correctAnswer} Additional associations, repetitions, affects, and changes over time would strengthen or weaken that account.`,
-    `The conclusion is consequently provisional, collaborative, and open to revision. ${correctAnswer} That approach preserves the insight of the concept while avoiding a circular claim that disagreement itself proves the interpretation.`,
-  ].join("\n\n");
-}
-
-async function generateFiveParagraphAnswer(
+async function generateSubstantiveAnswer(
   prompt: string,
   correctAnswer: string,
 ): Promise<{ answer: string; source: "live AI" | "deterministic fallback" }> {
@@ -180,24 +177,21 @@ async function generateFiveParagraphAnswer(
     [
       "Write a substantive student answer to the supplied psychoanalysis assignment question.",
       "Use the supplied model answer as the factual standard.",
-      "Return exactly five paragraphs separated by blank lines.",
-      "Each paragraph must contain at least two complete sentences.",
-      "Do not use headings, labels, bullets, or a preface.",
+      "Follow the response-length instruction in the question exactly; if none is given, answer in one or two sentences.",
+      "Do not use headings, labels, bullets, a preface, or quotation marks around the answer.",
       "Preserve uncertainty and distinguish observation from inference.",
     ].join(" "),
     JSON.stringify({ question: prompt, modelAnswer: correctAnswer }),
     FAST_MODEL,
   );
-  const paragraphs = generated
-    .trim()
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-  if (paragraphs.length === 5) {
-    return { answer: paragraphs.join("\n\n"), source: "live AI" };
+  const answer = generated.trim();
+  if (answer.length >= 20) {
+    return { answer, source: "live AI" };
   }
   return {
-    answer: fallbackFiveParagraphAnswer(correctAnswer),
+    // The course's seeded model answer is a substantive, format-compliant
+    // fallback if the live model gives an empty response.
+    answer: correctAnswer,
     source: "deterministic fallback",
   };
 }
@@ -214,6 +208,7 @@ type AssignmentProofResult = {
     correctAnswer: string;
     explanation: string;
   }>;
+  detection?: Array<{ problemId: number }>;
 };
 
 type AssignmentProofState = {
@@ -242,7 +237,7 @@ async function internalJson<T>(
   return { status: response.status, data };
 }
 
-// ---------- Diagnostic 3: live five-paragraph assignment proof ----------
+// ---------- Diagnostic 3: live answer-and-grade proof ----------
 router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
   res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
   res.setHeader("Cache-Control", "no-cache, no-transform");
@@ -257,24 +252,71 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
   let attemptId: number | null = null;
   let cleaned = false;
   try {
-    const [assignment] = await db
+    const assignments = await db
       .select()
       .from(assignmentsTable)
-      .orderBy(desc(assignmentsTable.id))
-      .limit(1);
+      .orderBy(desc(assignmentsTable.id));
+    const assignment = assignments[0];
     if (!assignment) throw new Error("No assignment is available for the proof test");
+    // Start with the same genuinely generated set used by learner attempts.
+    // Canonical problems are never queried or used as proof content.
+    const fresh = await generateFreshQuestions(assignment.id);
+    let problems: Array<{
+      id: number;
+      responseType: string;
+      prompt: string;
+      correctAnswer: string;
+      options: string[] | null;
+    }> = fresh.map((question) => ({
+      id: question.problemId,
+      responseType: question.responseType,
+      prompt: question.prompt,
+      correctAnswer: question.correctAnswer,
+      options: question.options,
+    }));
+    if (problems.length === 0) throw new Error("The generated attempt has no problems");
+    if (
+      !problems.some((p) => p.responseType === "multiple_choice") ||
+      !problems.some((p) => p.responseType !== "multiple_choice")
+    ) {
+      throw new Error(
+        "The proof requires an assignment containing both written and multiple-choice questions",
+      );
+    }
 
-    const problems = await db
-      .select()
-      .from(problemsTable)
-      .where(eq(problemsTable.assignmentId, assignment.id))
-      .orderBy(asc(problemsTable.position));
-    if (problems.length === 0) throw new Error("The selected assignment has no problems");
-
-    const [created] = await db
-      .insert(attemptsTable)
-      .values({ assignmentId: assignment.id, status: "in_progress" })
-      .returning();
+    const [created] = await db.transaction(async (tx) => {
+      const [newAttempt] = await tx
+        .insert(attemptsTable)
+        .values({ assignmentId: assignment.id, status: "in_progress" })
+        .returning();
+      if (!newAttempt) return [];
+      await tx.insert(attemptProblemSnapshotsTable).values(
+        fresh.map((question) => ({
+          attemptId: newAttempt.id,
+          assignmentId: assignment.id,
+          topicId: question.topicId,
+          problemId: question.problemId,
+          position: question.position,
+          prompt: question.prompt,
+          responseType: question.responseType,
+          options: question.options,
+          correctAnswer: question.correctAnswer,
+          explanation: question.explanation,
+          hint: null,
+          semanticFingerprint: question.semanticFingerprint,
+        })),
+      );
+      await tx.insert(freshQuestionHistoryTable).values(
+        fresh.map((question) => ({
+          assignmentId: assignment.id,
+          topicId: question.topicId,
+          responseType: question.responseType,
+          prompt: question.prompt,
+          semanticFingerprint: question.semanticFingerprint,
+        })),
+      );
+      return [newAttempt];
+    });
     if (!created) throw new Error("Could not create an isolated proof-test attempt");
     attemptId = created.id;
 
@@ -282,20 +324,29 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
       type: "started",
       assignmentTitle: assignment.title,
       problemCount: problems.length,
-      detail: "Created an isolated attempt that will be deleted when the test finishes.",
+        detail:
+          "Created an isolated attempt with flexible written and deterministic multiple-choice grading; it will be deleted when the test finishes.",
     });
 
     const finalAnswers = [];
     for (const [index, problem] of problems.entries()) {
-      const generated = await generateFiveParagraphAnswer(
-        problem.prompt,
-        problem.correctAnswer,
-      );
+      const isMultipleChoice = problem.responseType === "multiple_choice";
+      const multipleChoice = isMultipleChoice
+        ? gradeMultipleChoice(problem, problem.correctAnswer)
+        : null;
+      const generated = isMultipleChoice
+        ? {
+            answer: multipleChoice!.displayedCorrectAnswer,
+            source: "deterministic correct option" as const,
+          }
+        : await generateSubstantiveAnswer(problem.prompt, problem.correctAnswer);
       const paragraphs = generated.answer.split(/\n\s*\n/).filter(Boolean).length;
       const proof = {
         problemId: problem.id,
         answer: generated.answer,
         trace: syntheticTrace(generated.answer, 5 * 60_000),
+        responseType: problem.responseType,
+        expectedAnswer: multipleChoice?.displayedCorrectAnswer ?? problem.correctAnswer,
       };
       finalAnswers.push(proof);
       send({
@@ -304,6 +355,11 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
         index,
         prompt: problem.prompt,
         answer: generated.answer,
+        expectedAnswer: multipleChoice?.displayedCorrectAnswer ?? problem.correctAnswer,
+        responseType: problem.responseType,
+        gradingPath: isMultipleChoice
+          ? "Deterministic option comparison (no GPTZero or text detection)"
+          : "Flexible semantic written-answer grading",
         chars: generated.answer.length,
         paragraphs,
         hash: answerHash(generated.answer),
@@ -339,7 +395,7 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
       {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ answers: finalAnswers, skipDetection: true }),
+        body: JSON.stringify({ answers: finalAnswers, skipDetection: false }),
       },
     );
     const stored = await internalJson<AssignmentProofState>(
@@ -370,9 +426,16 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
       const gradedAnswer = graded?.userAnswer ?? "";
       const exactStoredMatch = storedAnswer === proof.answer;
       const exactGradedMatch = gradedAnswer === proof.answer;
-      const fiveParagraphs = proof.answer.split(/\n\s*\n/).filter(Boolean).length === 5;
+      const isMultipleChoice = proof.responseType === "multiple_choice";
+      const detected = submitted.data.detection?.some(
+        (result) => result.problemId === proof.problemId,
+      );
       allExact =
-        allExact && exactStoredMatch && exactGradedMatch && fiveParagraphs && !!graded;
+        allExact &&
+        exactStoredMatch &&
+        exactGradedMatch &&
+        !!graded &&
+        (!isMultipleChoice || !detected);
 
       send({
         type: "verification",
@@ -389,6 +452,17 @@ router.post("/diagnostics/assignment-answer-proof", async (_req, res) => {
         paragraphs: proof.answer.split(/\n\s*\n/).filter(Boolean).length,
         exactStoredMatch,
         exactGradedMatch,
+        expectedAnswer: graded?.correctAnswer ?? proof.expectedAnswer,
+        responseType: proof.responseType,
+        gradingPath: isMultipleChoice
+          ? "Deterministic option comparison"
+          : "Flexible semantic written-answer grading",
+        detectionBypassed: isMultipleChoice && !detected,
+        detectionProof: isMultipleChoice
+          ? !detected
+            ? "PASS: this multiple-choice answer is absent from the detection results; production code bypassed GPTZero/text detection."
+            : "FAIL: this multiple-choice answer appeared in the detection results."
+          : "Written answer was eligible for the normal text-detection pipeline.",
         gradedCorrect: graded?.correct ?? false,
         gradePercent: graded?.correct ? 100 : 0,
         graderExplanation: graded?.explanation ?? "No grader result was returned.",
@@ -485,98 +559,114 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
       await run(
         `Assignment "${a.title}" (week ${a.weekNumber}, ${a.kind})`,
         async () => {
-          const problems = await db
-            .select()
-            .from(problemsTable)
-            .where(eq(problemsTable.assignmentId, a.id))
-            .orderBy(asc(problemsTable.position));
-          if (problems.length === 0) throw new Error("no problems");
-
-          // Start (or resume) attempt
-          const [existing] = await db
-            .select()
-            .from(attemptsTable)
-            .where(eq(attemptsTable.assignmentId, a.id));
-          let attemptId: number;
-          if (existing && existing.status === "in_progress") {
-            attemptId = existing.id;
-          } else {
-            const [created] = await db
-              .insert(attemptsTable)
-              .values({ assignmentId: a.id, status: "in_progress" })
-              .returning();
-            if (!created) throw new Error("could not start attempt");
-            attemptId = created.id;
-          }
-
-          // Save an answer for every problem
-          for (const p of problems) {
-            const synthetic = p.correctAnswer; // synthetic student "knows" the answer
-            const trace = syntheticTrace(synthetic);
-            await db
-              .insert(answersTable)
-              .values({
-                attemptId,
-                problemId: p.id,
-                answer: synthetic,
-                keystrokeCount: trace.keystrokeCount,
-                eraseCount: trace.eraseCount,
-                bulkInsertCount: trace.bulkInsertCount,
-                longestBulkInsertChars: trace.longestBulkInsertChars,
-                rewriteSegments: trace.rewriteSegments,
-                durationMs: trace.durationMs,
-              })
-              .onConflictDoNothing();
-          }
-
-          // Grade + AI/diachronic detection on every answer
-          const answers = await db
-            .select()
-            .from(answersTable)
-            .where(eq(answersTable.attemptId, attemptId));
-          const byProblem = new Map(answers.map((x) => [x.problemId, x]));
-          let score = 0;
-          for (const p of problems) {
-            const ans = byProblem.get(p.id);
-            const ua = ans?.answer ?? "";
-            const graded = await gradeAnswer({
-              prompt: p.prompt,
-              correctAnswer: p.correctAnswer,
-              userAnswer: ua,
+          // Use one disposable attempt and its own immutable snapshots. Never
+          // join a new attempt to snapshots from another learner attempt.
+          let attemptId: number | null = null;
+          try {
+            const fresh = await generateFreshQuestions(a.id);
+            const created = await db.transaction(async (tx) => {
+              const [newAttempt] = await tx
+                .insert(attemptsTable)
+                .values({ assignmentId: a.id, status: "in_progress" })
+                .returning();
+              if (!newAttempt) throw new Error("could not start diagnostic attempt");
+              await tx.insert(attemptProblemSnapshotsTable).values(
+                fresh.map((question) => ({
+                  attemptId: newAttempt.id, assignmentId: a.id, topicId: question.topicId,
+                  problemId: question.problemId, position: question.position, prompt: question.prompt,
+                  responseType: question.responseType, options: question.options,
+                  correctAnswer: question.correctAnswer, explanation: question.explanation,
+                  hint: null, semanticFingerprint: question.semanticFingerprint,
+                })),
+              );
+              await tx.insert(freshQuestionHistoryTable).values(
+                fresh.map((question) => ({
+                  assignmentId: a.id, topicId: question.topicId, responseType: question.responseType,
+                  prompt: question.prompt, semanticFingerprint: question.semanticFingerprint,
+                })),
+              );
+              return newAttempt;
             });
-            if (graded.correct) score += 1;
-            if (ans && ua.trim().length > 0) {
-              const det = await detect(ua, {
-                keystrokeCount: ans.keystrokeCount,
-                eraseCount: ans.eraseCount,
-                bulkInsertCount: ans.bulkInsertCount,
-                longestBulkInsertChars: ans.longestBulkInsertChars,
-                rewriteSegments: ans.rewriteSegments,
-                durationMs: ans.durationMs,
-              });
+            attemptId = created.id;
+            const problems = await db
+              .select()
+              .from(attemptProblemSnapshotsTable)
+              .where(eq(attemptProblemSnapshotsTable.attemptId, attemptId))
+              .orderBy(asc(attemptProblemSnapshotsTable.position));
+            if (problems.length !== fresh.length) throw new Error("diagnostic snapshots were not persisted");
+
+            // Save an answer for every problem
+            for (const p of problems) {
+              const synthetic = p.correctAnswer; // synthetic student "knows" the answer
+              const trace = syntheticTrace(synthetic);
               await db
-                .update(answersTable)
-                .set({
-                  correct: graded.correct,
-                  aiScore: det.aiScore,
-                  aiFlagged: det.aiFlagged,
-                  diachronicScore: det.diachronicScore,
-                  diachronicFlagged: det.diachronicFlagged,
-                  detectionRationale: det.rationale,
+                .insert(answersTable)
+                .values({
+                  attemptId,
+                  problemId: p.problemId,
+                  answer: synthetic,
+                  keystrokeCount: trace.keystrokeCount,
+                  eraseCount: trace.eraseCount,
+                  bulkInsertCount: trace.bulkInsertCount,
+                  longestBulkInsertChars: trace.longestBulkInsertChars,
+                  rewriteSegments: trace.rewriteSegments,
+                  durationMs: trace.durationMs,
                 })
-                .where(eq(answersTable.id, ans.id));
+                .onConflictDoNothing();
             }
+
+            // Grade + AI/diachronic detection on every answer
+            const answers = await db
+              .select()
+              .from(answersTable)
+              .where(eq(answersTable.attemptId, attemptId));
+            const byProblem = new Map(answers.map((x) => [x.problemId, x]));
+            let score = 0;
+            for (const p of problems) {
+              const ans = byProblem.get(p.problemId);
+              const ua = ans?.answer ?? "";
+              const choice = p.responseType === "multiple_choice" ? gradeMultipleChoice(p, ua) : null;
+              const graded = choice
+                ? { correct: choice.correct }
+                : await gradeAnswer({ prompt: p.prompt, correctAnswer: p.correctAnswer, userAnswer: ua });
+              if (graded.correct) score += 1;
+              if (ans && ua.trim().length > 0 && p.responseType !== "multiple_choice") {
+                const det = await detect(ua, {
+                  keystrokeCount: ans.keystrokeCount,
+                  eraseCount: ans.eraseCount,
+                  bulkInsertCount: ans.bulkInsertCount,
+                  longestBulkInsertChars: ans.longestBulkInsertChars,
+                  rewriteSegments: ans.rewriteSegments,
+                  durationMs: ans.durationMs,
+                });
+                await db
+                  .update(answersTable)
+                  .set({
+                    correct: graded.correct,
+                    aiScore: det.aiScore,
+                    aiFlagged: det.aiFlagged,
+                    diachronicScore: det.diachronicScore,
+                    diachronicFlagged: det.diachronicFlagged,
+                    detectionRationale: det.rationale,
+                  })
+                  .where(eq(answersTable.id, ans.id));
+              } else if (ans) {
+                await db.update(answersTable).set({ correct: graded.correct }).where(eq(answersTable.id, ans.id));
+              }
+            }
+            const pct = (score / problems.length) * 100;
+            await db
+              .update(attemptsTable)
+              .set({
+                status: "submitted",
+                submittedAt: new Date(),
+                scorePercent: pct,
+              })
+              .where(eq(attemptsTable.id, attemptId));
+            return `submitted ${problems.length} answers · score ${pct.toFixed(0)}%`;
+          } finally {
+            if (attemptId != null) await db.delete(attemptsTable).where(eq(attemptsTable.id, attemptId));
           }
-          const pct = (score / problems.length) * 100;
-          await db
-            .update(attemptsTable)
-            .set({
-              status: "submitted",
-              submittedAt: new Date(),
-              scorePercent: pct,
-            })
-            .where(eq(attemptsTable.id, attemptId));
-          return `submitted ${problems.length} answers · score ${pct.toFixed(0)}%`;
         },
       ),
     );
@@ -608,13 +698,18 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
       await run(`Practice problem ${i + 1}: generate + grade + adapt`, async () => {
         if (!sessionId) throw new Error("no session");
         const topic = topics[Math.floor(Math.random() * topics.length)]!;
+         const [antecedent] = await db
+           .select({ body: lecturesTable.body })
+           .from(lecturesTable)
+           .where(eq(lecturesTable.topicId, topic.id));
+         if (!antecedent) throw new Error("no antecedent lecture for practice topic");
         const gen = await chatJson<{
           prompt: string;
           correctAnswer: string;
           explanation: string;
         }>(
-          `You generate a single Basic Tenets of Psychoanalysis practice problem on "${topic.title}" at easy difficulty. Use a specific, realistic, tasteful named case and require a reasoned 2-4 sentence answer that links decisive observations to a bounded interpretation and considers an alternative. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Do not diagnose a real person. Respond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}.`,
-          `New problem on ${topic.title}.`,
+           `You generate a single Basic Tenets of Psychoanalysis practice problem on "${topic.title}" at easy difficulty. Use a specific, realistic, tasteful case with generic roles instead of unnecessary personal names, organizations, products, or invented named entities, and require a reasoned 2-4 sentence answer. Every question and answer must be fully supportable from the supplied antecedent lecture plus the case facts; never require outside knowledge. Test the underlying idea instead of asking for the name of a law, rule, theory, principle, mechanism, stage, or technical label. Never ask which concept, idea, formulation, mechanism, or stage a case illustrates. Ask for a complete plain-language explanation supported by the case. Minimize named labels; if an unfamiliar label is indispensable and absent from the lecture, define it plainly inside the question. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Do not diagnose a real person. Respond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}.`,
+           `New problem on ${topic.title}.\n\nANTECEDENT LECTURE:\n${antecedent.body}`,
         );
         const [stored] = await db
           .insert(practiceProblemsTable)
@@ -706,10 +801,9 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
 });
 
 // ---------- Diagnostic 3: OpenAI answer-legitimacy quality control ----------
-// Independently re-derives the answer to each course problem with the LLM and
-// checks that the seeded model answer is actually a legitimate, correct answer
-// to its prompt. Catches bad/ambiguous keys before a student is ever graded
-// against them.
+// Independently re-derives answers only for immutable, freshly generated
+// learner snapshots. Seeded blueprints are deliberately never displayed or
+// graded by this diagnostic.
 router.post("/diagnostics/quality-control", async (_req, res) => {
   const steps: Step[] = [];
   res.setTimeout(10 * 60 * 1000);
@@ -735,25 +829,88 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
   const CUMULATIVE_KINDS = new Set(["test", "midterm", "final"]);
 
   steps.push(
-    await run("Collect course problems for review", async () => {
-      const rows = await db
-        .select({
-          id: problemsTable.id,
-          prompt: problemsTable.prompt,
-          correctAnswer: problemsTable.correctAnswer,
-          assignmentTitle: assignmentsTable.title,
-          weekNumber: assignmentsTable.weekNumber,
-          kind: assignmentsTable.kind,
-          lectureBody: lecturesTable.body,
-        })
-        .from(problemsTable)
-        .innerJoin(
-          assignmentsTable,
-          eq(problemsTable.assignmentId, assignmentsTable.id),
-        )
-        .innerJoin(lecturesTable, eq(lecturesTable.topicId, problemsTable.topicId))
-        .orderBy(asc(assignmentsTable.weekNumber), asc(problemsTable.position));
-      if (rows.length === 0) throw new Error("no problems to review");
+    await run("Collect fresh attempt snapshots for review", async () => {
+      let disposableAttemptId: number | null = null;
+      try {
+        let rows = await db
+          .select({
+            id: attemptProblemSnapshotsTable.id,
+            prompt: attemptProblemSnapshotsTable.prompt,
+            correctAnswer: attemptProblemSnapshotsTable.correctAnswer,
+            assignmentTitle: assignmentsTable.title,
+            weekNumber: assignmentsTable.weekNumber,
+            kind: assignmentsTable.kind,
+            lectureBody: lecturesTable.body,
+          })
+          .from(attemptProblemSnapshotsTable)
+          .innerJoin(
+            assignmentsTable,
+            eq(attemptProblemSnapshotsTable.assignmentId, assignmentsTable.id),
+          )
+          .innerJoin(lecturesTable, eq(lecturesTable.topicId, attemptProblemSnapshotsTable.topicId))
+          .orderBy(asc(assignmentsTable.weekNumber), asc(attemptProblemSnapshotsTable.position));
+        if (rows.length === 0) {
+          const [assignment] = await db
+            .select()
+            .from(assignmentsTable)
+            .orderBy(asc(assignmentsTable.weekNumber), asc(assignmentsTable.position))
+            .limit(1);
+          if (!assignment) throw new Error("no assignment available for fresh snapshot review");
+          const fresh = await generateFreshQuestions(assignment.id);
+          const created = await db.transaction(async (tx) => {
+            const [attempt] = await tx
+              .insert(attemptsTable)
+              .values({ assignmentId: assignment.id, status: "in_progress" })
+              .returning();
+            if (!attempt) throw new Error("could not create quality-control attempt");
+            await tx.insert(attemptProblemSnapshotsTable).values(
+              fresh.map((question) => ({
+                attemptId: attempt.id,
+                assignmentId: assignment.id,
+                topicId: question.topicId,
+                problemId: question.problemId,
+                position: question.position,
+                prompt: question.prompt,
+                responseType: question.responseType,
+                options: question.options,
+                correctAnswer: question.correctAnswer,
+                explanation: question.explanation,
+                hint: null,
+                semanticFingerprint: question.semanticFingerprint,
+              })),
+            );
+            await tx.insert(freshQuestionHistoryTable).values(
+              fresh.map((question) => ({
+                assignmentId: assignment.id,
+                topicId: question.topicId,
+                responseType: question.responseType,
+                prompt: question.prompt,
+                semanticFingerprint: question.semanticFingerprint,
+              })),
+            );
+            return attempt;
+          });
+          disposableAttemptId = created.id;
+          rows = await db
+            .select({
+              id: attemptProblemSnapshotsTable.id,
+              prompt: attemptProblemSnapshotsTable.prompt,
+              correctAnswer: attemptProblemSnapshotsTable.correctAnswer,
+              assignmentTitle: assignmentsTable.title,
+              weekNumber: assignmentsTable.weekNumber,
+              kind: assignmentsTable.kind,
+              lectureBody: lecturesTable.body,
+            })
+            .from(attemptProblemSnapshotsTable)
+            .innerJoin(
+              assignmentsTable,
+              eq(attemptProblemSnapshotsTable.assignmentId, assignmentsTable.id),
+            )
+            .innerJoin(lecturesTable, eq(lecturesTable.topicId, attemptProblemSnapshotsTable.topicId))
+            .where(eq(attemptProblemSnapshotsTable.attemptId, disposableAttemptId))
+            .orderBy(asc(attemptProblemSnapshotsTable.position));
+          if (rows.length !== fresh.length) throw new Error("quality-control snapshots were not persisted");
+        }
 
       // Sample up to MAX_REVIEW problems with guaranteed per-unit coverage:
       // group by unit, give each unit an equal quota, then evenly stride within
@@ -812,7 +969,12 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
         unitLectures.set(week, parts.join("\n\n").slice(0, UNIT_TEXT_CAP));
       }
 
-      return `reviewing ${sample.length} of ${rows.length} problems`;
+        return `reviewing ${sample.length} of ${rows.length} problems`;
+      } finally {
+        if (disposableAttemptId != null) {
+          await db.delete(attemptsTable).where(eq(attemptsTable.id, disposableAttemptId));
+        }
+      }
     }),
   );
 

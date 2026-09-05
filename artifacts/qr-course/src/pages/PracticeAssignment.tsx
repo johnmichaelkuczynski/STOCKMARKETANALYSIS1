@@ -38,8 +38,7 @@ export default function PracticeAssignment() {
   const [set, setSet] = useState<PracticeAssignmentSet | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [traces, setTraces] = useState<Record<number, KeystrokeTrace>>({});
-  const [results, setResults] = useState<PracticeAssignmentResult[] | null>(null);
-  const [percent, setPercent] = useState<number | null>(null);
+  const [results, setResults] = useState<Record<number, PracticeAssignmentResult>>({});
 
   // Lifted tutor state so per-problem "Discuss this feedback" buttons can seed
   // the conversation while the tutor stays on-screen the whole time.
@@ -47,8 +46,7 @@ export default function PracticeAssignment() {
   const ask = useAskTutor();
 
   function newSet() {
-    setResults(null);
-    setPercent(null);
+    setResults({});
     setAnswers({});
     setTraces({});
     setSet(null);
@@ -64,19 +62,21 @@ export default function PracticeAssignment() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assignmentId]);
 
-  function submitForFeedback() {
+  function submitForFeedback(problemId: number) {
     if (!set) return;
-    const payload = set.problems.map((p) => ({
-      problemId: p.id,
-      answer: answers[p.id] ?? "",
-      trace: traces[p.id],
-    }));
+    const payload = [{
+      problemId,
+      answer: answers[problemId] ?? "",
+      trace: traces[problemId],
+    }];
     grader.mutate(
       { sessionId: set.sessionId, data: { answers: payload } },
       {
         onSuccess: (data) => {
-          setResults(data.results);
-          setPercent(data.percent);
+          const result = data.results[0];
+          if (result) {
+            setResults((current) => ({ ...current, [result.problemId]: result }));
+          }
         },
       },
     );
@@ -112,8 +112,6 @@ export default function PracticeAssignment() {
       `Walk them through what they missed and how to think about it, then check their understanding with a follow-up question.`;
     sendToTutor(backendMessage, "Can you walk me through what I missed on this one?");
   }
-
-  const resultById = new Map((results ?? []).map((r) => [r.problemId, r]));
 
   return (
     <Layout>
@@ -152,7 +150,7 @@ export default function PracticeAssignment() {
             </h1>
             <div className="mt-3 rounded-lg border border-chart-2/40 bg-chart-2/5 p-3 text-sm text-foreground">
               Drill this as many times as you want — every set is brand new.
-              Submit for instant feedback, then talk it through with the tutor on
+                Submit each answer for instant feedback, then talk it through with the tutor on
               the right. <strong>Practice here until you're confident before you
               take the real graded {set?.kind ?? "assignment"}.</strong>
             </div>
@@ -174,7 +172,7 @@ export default function PracticeAssignment() {
               )}
 
               {set.problems.map((p, idx) => {
-                const r = resultById.get(p.id);
+                const r = results[p.id];
                 return (
                   <div
                     key={p.id}
@@ -225,7 +223,7 @@ export default function PracticeAssignment() {
                               type="radio"
                               name={`problem-${p.id}`}
                               checked={selected}
-                              disabled={!!results}
+                              disabled={!!r}
                               onChange={() => {
                                 setAnswers((prev) => ({ ...prev, [p.id]: option }));
                                 setTraces((prev) => ({
@@ -248,7 +246,7 @@ export default function PracticeAssignment() {
                           setTraces((prev) => ({ ...prev, [p.id]: trace }));
                         }}
                         compact={!/five to seven sentences/i.test(p.prompt)}
-                        disabled={!!results}
+                        disabled={!!r}
                         placeholder={
                           /five to seven sentences/i.test(p.prompt)
                             ? "Write one paragraph of five to seven sentences."
@@ -257,6 +255,18 @@ export default function PracticeAssignment() {
                               : "Write exactly one sentence."
                         }
                       />
+                    )}
+
+                    {!r && (
+                      <div className="flex justify-end">
+                        <Button
+                          onClick={() => submitForFeedback(p.id)}
+                          disabled={!answers[p.id]?.trim() || grader.isPending}
+                          className="bg-chart-2 hover:bg-chart-2/90 text-white"
+                        >
+                          {grader.isPending ? "Grading…" : "Submit answer for feedback"}
+                        </Button>
+                      </div>
                     )}
 
                     {r && (
@@ -268,7 +278,7 @@ export default function PracticeAssignment() {
                         }`}
                       >
                         <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                          Feedback
+                          Feedback · {r.correct ? "100%" : "0%"}
                         </div>
                         <div className="text-sm prose prose-sm max-w-none">
                           <MarkdownRenderer content={r.feedback} />
@@ -308,27 +318,9 @@ export default function PracticeAssignment() {
                   Generate another practice set
                 </Button>
 
-                {!results ? (
-                  <Button
-                    onClick={submitForFeedback}
-                    disabled={grader.isPending}
-                    className="bg-chart-2 hover:bg-chart-2/90 text-white"
-                  >
-                    {grader.isPending ? "Getting feedback…" : "Submit for feedback"}
-                  </Button>
-                ) : (
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground">
-                      Practice score:{" "}
-                      <strong className="text-foreground">{percent}%</strong>{" "}
-                      (not graded)
-                    </span>
-                    <Button onClick={newSet} disabled={generate.isPending}>
-                      <Sparkles className="w-4 h-4 mr-2" />
-                      Practice again
-                    </Button>
-                  </div>
-                )}
+                <div className="text-sm text-muted-foreground">
+                  Each problem is scored immediately: <strong>100%</strong> or <strong>0%</strong>.
+                </div>
               </div>
             </div>
           )}

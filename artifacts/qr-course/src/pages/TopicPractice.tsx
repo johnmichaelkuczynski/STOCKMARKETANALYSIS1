@@ -286,7 +286,7 @@ export default function TopicPractice() {
               ) : (
                 <XCircle className="w-4 h-4" />
               )}
-              {grade.correct ? "Correct" : "Not quite"}
+              {grade.correct ? "Correct" : "Not quite"} — {grade.percent}%
             </div>
             <div className="text-sm prose prose-sm max-w-none">
               <MarkdownRenderer content={grade.explanation} />

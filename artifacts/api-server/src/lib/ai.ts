@@ -7,10 +7,11 @@ export async function chatText(
   system: string,
   user: string,
   model: string = TEXT_MODEL,
+  maxCompletionTokens: number = 4096,
 ): Promise<string> {
   const resp = await openai.chat.completions.create({
     model,
-    max_completion_tokens: 4096,
+    max_completion_tokens: maxCompletionTokens,
     messages: [
       { role: "system", content: system },
       { role: "user", content: user },
@@ -23,10 +24,11 @@ export async function chatJson<T = unknown>(
   system: string,
   user: string,
   model: string = TEXT_MODEL,
+  maxCompletionTokens: number = 4096,
 ): Promise<T> {
   const resp = await openai.chat.completions.create({
     model,
-    max_completion_tokens: 4096,
+    max_completion_tokens: maxCompletionTokens,
     response_format: { type: "json_object" },
     messages: [
       { role: "system", content: system },

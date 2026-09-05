@@ -7,6 +7,7 @@ import {
   timestamp,
   jsonb,
   doublePrecision,
+  unique,
 } from "drizzle-orm/pg-core";
 
 // Key/value bookkeeping for the seeder. Stores the content version of the
@@ -86,6 +87,56 @@ export const attemptsTable = pgTable("attempts", {
   submittedAt: timestamp("submitted_at", { withTimezone: true }),
   deadlineAt: timestamp("deadline_at", { withTimezone: true }),
   scorePercent: doublePrecision("score_percent"),
+});
+
+// The canonical problem is retained as the public/source id used by answers,
+// while every learner-visible and grading-sensitive field is frozen here at
+// attempt creation.  Seeded problems are consequently structural blueprints,
+// not content that can leak into a graded attempt.
+export const attemptProblemSnapshotsTable = pgTable(
+  "attempt_problem_snapshots",
+  {
+    id: serial("id").primaryKey(),
+    attemptId: integer("attempt_id")
+      .notNull()
+      .references(() => attemptsTable.id, { onDelete: "cascade" }),
+    problemId: integer("problem_id")
+      .notNull()
+      .references(() => problemsTable.id),
+    assignmentId: integer("assignment_id")
+      .notNull()
+      .references(() => assignmentsTable.id, { onDelete: "cascade" }),
+    topicId: integer("topic_id")
+      .notNull()
+      .references(() => topicsTable.id),
+    position: integer("position").notNull(),
+    prompt: text("prompt").notNull(),
+    responseType: text("response_type").notNull(),
+    options: jsonb("options").$type<string[] | null>(),
+    correctAnswer: text("correct_answer").notNull(),
+    explanation: text("explanation").notNull(),
+    hint: text("hint"),
+    semanticFingerprint: text("semantic_fingerprint").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [unique("attempt_problem_snapshots_attempt_problem_unique").on(table.attemptId, table.problemId)],
+);
+
+// Durable, cross-attempt novelty corpus.  It intentionally stores generated
+// content/fingerprints rather than treating the mutable seed bank as history.
+export const freshQuestionHistoryTable = pgTable("fresh_question_history", {
+  id: serial("id").primaryKey(),
+  assignmentId: integer("assignment_id")
+    .references(() => assignmentsTable.id, { onDelete: "cascade" }),
+  topicId: integer("topic_id")
+    .references(() => topicsTable.id),
+  // assignment, topic practice, lecture starters, and diagnostics all share
+  // the same durable novelty corpus.
+  purpose: text("purpose").notNull().default("assignment"),
+  responseType: text("response_type").notNull(),
+  semanticFingerprint: text("semantic_fingerprint").notNull(),
+  prompt: text("prompt").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const answersTable = pgTable("answers", {

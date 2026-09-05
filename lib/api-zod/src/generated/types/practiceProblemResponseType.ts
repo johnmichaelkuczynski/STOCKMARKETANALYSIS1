@@ -12,4 +12,5 @@ export type PracticeProblemResponseType = typeof PracticeProblemResponseType[key
 export const PracticeProblemResponseType = {
   short_answer: 'short_answer',
   multiple_choice: 'multiple_choice',
+  essay: 'essay',
 } as const;

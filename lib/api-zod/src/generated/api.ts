@@ -105,7 +105,12 @@ export const GetLectureResponse = zod.object({
   "customInstruction": zod.string().nullish().describe('The most recent instruction the student gave to produce bodyCustom. Null when there is no custom rewrite.'),
   "bodyShortExamples": zod.string().nullish().describe('The short version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the short length.'),
   "bodyMediumExamples": zod.string().nullish().describe('The medium version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the medium length.'),
-  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.')
+  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.'),
+  "relatedAssignments": zod.array(zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "kind": zod.enum(['homework', 'test', 'midterm', 'final'])
+})).optional().describe('Assignments containing problems for this lecture\'s topic.')
 })
 
 
@@ -138,7 +143,12 @@ export const RewriteLectureResponse = zod.object({
   "customInstruction": zod.string().nullish().describe('The most recent instruction the student gave to produce bodyCustom. Null when there is no custom rewrite.'),
   "bodyShortExamples": zod.string().nullish().describe('The short version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the short length.'),
   "bodyMediumExamples": zod.string().nullish().describe('The medium version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the medium length.'),
-  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.')
+  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.'),
+  "relatedAssignments": zod.array(zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "kind": zod.enum(['homework', 'test', 'midterm', 'final'])
+})).optional().describe('Assignments containing problems for this lecture\'s topic.')
 })
 
 
@@ -161,7 +171,12 @@ export const ClearLectureRewriteResponse = zod.object({
   "customInstruction": zod.string().nullish().describe('The most recent instruction the student gave to produce bodyCustom. Null when there is no custom rewrite.'),
   "bodyShortExamples": zod.string().nullish().describe('The short version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the short length.'),
   "bodyMediumExamples": zod.string().nullish().describe('The medium version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the medium length.'),
-  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.')
+  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.'),
+  "relatedAssignments": zod.array(zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "kind": zod.enum(['homework', 'test', 'midterm', 'final'])
+})).optional().describe('Assignments containing problems for this lecture\'s topic.')
 })
 
 
@@ -189,7 +204,25 @@ export const GenerateLectureExamplesResponse = zod.object({
   "customInstruction": zod.string().nullish().describe('The most recent instruction the student gave to produce bodyCustom. Null when there is no custom rewrite.'),
   "bodyShortExamples": zod.string().nullish().describe('The short version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the short length.'),
   "bodyMediumExamples": zod.string().nullish().describe('The medium version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the medium length.'),
-  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.')
+  "bodyLongExamples": zod.string().nullish().describe('The long version augmented with at least one vivid illustration per point. Null until the reader toggles examples on for the long length.'),
+  "relatedAssignments": zod.array(zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "kind": zod.enum(['homework', 'test', 'midterm', 'final'])
+})).optional().describe('Assignments containing problems for this lecture\'s topic.')
+})
+
+
+/**
+ * Produces a server-generated study variant containing Markdown unordered bullet points only. The response never contains headings or numbered lists.
+ * @summary Generate a concise unordered-bullet version of a lecture
+ */
+export const GenerateLectureBulletPointsParams = zod.object({
+  "lectureId": zod.coerce.number()
+})
+
+export const GenerateLectureBulletPointsResponse = zod.object({
+  "body": zod.string().describe('Markdown composed exclusively of unordered list items using hyphens.')
 })
 
 
@@ -266,6 +299,16 @@ export const StartAssignmentAttemptResponse = zod.object({
   "startedAt": zod.coerce.date(),
   "submittedAt": zod.coerce.date().nullish(),
   "deadlineAt": zod.coerce.date().nullish(),
+  "problems": zod.array(zod.object({
+  "id": zod.number(),
+  "position": zod.number(),
+  "prompt": zod.string(),
+  "topicId": zod.number(),
+  "topicTitle": zod.string().nullish(),
+  "hint": zod.string().nullish(),
+  "responseType": zod.enum(['essay', 'short_answer', 'multiple_choice']),
+  "options": zod.array(zod.string()).nullish()
+})).describe('Immutable fresh question snapshots for this attempt.'),
   "answers": zod.array(zod.object({
   "problemId": zod.number(),
   "answer": zod.string(),
@@ -293,6 +336,16 @@ export const GetAttemptResponse = zod.object({
   "startedAt": zod.coerce.date(),
   "submittedAt": zod.coerce.date().nullish(),
   "deadlineAt": zod.coerce.date().nullish(),
+  "problems": zod.array(zod.object({
+  "id": zod.number(),
+  "position": zod.number(),
+  "prompt": zod.string(),
+  "topicId": zod.number(),
+  "topicTitle": zod.string().nullish(),
+  "hint": zod.string().nullish(),
+  "responseType": zod.enum(['essay', 'short_answer', 'multiple_choice']),
+  "options": zod.array(zod.string()).nullish()
+})).describe('Immutable fresh question snapshots for this attempt.'),
   "answers": zod.array(zod.object({
   "problemId": zod.number(),
   "answer": zod.string(),
@@ -446,14 +499,14 @@ export const GeneratePracticeAssignmentResponse = zod.object({
   "prompt": zod.string(),
   "topicId": zod.number(),
   "topicTitle": zod.string().nullish(),
-  "responseType": zod.enum(['short_answer', 'multiple_choice']),
+  "responseType": zod.enum(['short_answer', 'multiple_choice', 'essay']),
   "options": zod.array(zod.string()).nullish()
 }))
 })
 
 
 /**
- * @summary Grade all answers in a practice-assignment set with rich coaching feedback
+ * @summary Grade submitted practice-assignment answers immediately, one problem at a time
  */
 export const GradePracticeAssignmentParams = zod.object({
   "sessionId": zod.coerce.number()
@@ -462,6 +515,7 @@ export const GradePracticeAssignmentParams = zod.object({
 export const gradePracticeAssignmentBodyAnswersItemTraceBulkInsertCountDefault = 0;
 export const gradePracticeAssignmentBodyAnswersItemTraceLongestBulkInsertCharsDefault = 0;
 export const gradePracticeAssignmentBodyAnswersItemTraceRewriteSegmentsDefault = 0;
+
 
 export const GradePracticeAssignmentBody = zod.object({
   "answers": zod.array(zod.object({
@@ -475,7 +529,7 @@ export const GradePracticeAssignmentBody = zod.object({
   "rewriteSegments": zod.number().default(gradePracticeAssignmentBodyAnswersItemTraceRewriteSegmentsDefault),
   "durationMs": zod.number()
 }).optional()
-}))
+})).min(1).describe('Submit one answered problem for immediate feedback. Multiple entries remain supported for compatibility and only submitted problem IDs are graded.')
 })
 
 export const GradePracticeAssignmentResponse = zod.object({
@@ -534,7 +588,7 @@ export const NextPracticeProblemResponse = zod.object({
   "topicId": zod.number(),
   "topicTitle": zod.string().optional(),
   "difficulty": zod.number(),
-  "responseType": zod.enum(['short_answer', 'multiple_choice']),
+  "responseType": zod.enum(['short_answer', 'multiple_choice', 'essay']),
   "options": zod.array(zod.string()).nullish()
 })
 
@@ -566,6 +620,7 @@ export const GradePracticeAnswerBody = zod.object({
 export const GradePracticeAnswerResponse = zod.object({
   "problemId": zod.number(),
   "correct": zod.boolean(),
+  "percent": zod.union([zod.literal(0),zod.literal(100)]),
   "correctAnswer": zod.string().optional(),
   "explanation": zod.string(),
   "newDifficulty": zod.number(),

@@ -6,6 +6,7 @@ import {
   useRewriteLecture,
   useClearLectureRewrite,
   useGenerateLectureExamples,
+  useGenerateLectureBulletPoints,
   useAskTutor,
   useStartPracticeSession,
   useNextPracticeProblem,
@@ -71,10 +72,13 @@ export default function LectureView() {
   }, []);
 
   const [tab, setTab] = useState<"tutor" | "practice">("tutor");
-  const [level, setLevel] = useState<"short" | "medium" | "long" | "custom">("short");
+  const [level, setLevel] = useState<"bullet" | "short" | "medium" | "long" | "custom">("short");
   const qc = useQueryClient();
   const [generating, setGenerating] = useState<"medium" | "long" | null>(null);
   const [genError, setGenError] = useState<string | null>(null);
+  const generateBulletPoints = useGenerateLectureBulletPoints();
+  const [bulletBody, setBulletBody] = useState<string | null>(null);
+  const [bulletError, setBulletError] = useState<string | null>(null);
 
   // "Rewrite with lots of examples" — a per-length toggle. When on, the body for
   // the current base length is shown augmented with at least one vivid example
@@ -89,7 +93,7 @@ export default function LectureView() {
   const [examplesError, setExamplesError] = useState<string | null>(null);
   // The base length the examples toggle applies to (custom has no examples mode).
   const examplesLevel: "short" | "medium" | "long" | null =
-    level === "custom" ? null : level;
+    level === "custom" || level === "bullet" ? null : level;
   const examplesField =
     examplesLevel === "long"
       ? "bodyLongExamples"
@@ -138,6 +142,7 @@ export default function LectureView() {
   const [rewriteOpen, setRewriteOpen] = useState(false);
   const [rewriteText, setRewriteText] = useState("");
   const [rewriteError, setRewriteError] = useState<string | null>(null);
+  const rewriteInputRef = useRef<HTMLTextAreaElement | null>(null);
 
   const REWRITE_PRESETS = [
     "Use shorter, simpler sentences",
@@ -154,7 +159,7 @@ export default function LectureView() {
     try {
       await rewrite.mutateAsync({
         lectureId: lecture.id,
-        data: { instruction, baseLevel: level },
+        data: { instruction, baseLevel: level === "bullet" ? "short" : level },
       });
       await qc.invalidateQueries();
       setLevel("custom");
@@ -165,6 +170,20 @@ export default function LectureView() {
         `Could not rewrite the lecture: ${(e as Error).message}. Try rephrasing your instruction.`,
       );
     }
+  }
+
+  function insertRewriteMath(text: string, cursorBack = 0) {
+    const textarea = rewriteInputRef.current;
+    if (!textarea) {
+      setRewriteText((current) => current + text);
+      return;
+    }
+    const { value, cursor } = insertAtTextareaCursor(textarea, text, cursorBack);
+    setRewriteText(value);
+    requestAnimationFrame(() => {
+      textarea.focus();
+      textarea.setSelectionRange(cursor, cursor);
+    });
   }
 
   async function revertRewrite() {
@@ -219,14 +238,39 @@ export default function LectureView() {
     }
   }
 
+  async function showBulletPoints() {
+    if (!lecture) return;
+    setBulletError(null);
+    if (bulletBody) {
+      setLevel("bullet");
+      return;
+    }
+    try {
+      const result = await generateBulletPoints.mutateAsync({ lectureId: lecture.id });
+      setBulletBody(result.body);
+      setLevel("bullet");
+    } catch (e) {
+      setBulletError(
+        `Could not generate bulletin points: ${(e as Error).message}. Please try again.`,
+      );
+    }
+  }
+
   // Each length keeps its own examples toggle; switching length just clears any
   // stale error banner (the per-length on/off state persists in state).
   useEffect(() => {
     setExamplesError(null);
   }, [level]);
 
+  useEffect(() => {
+    setBulletBody(null);
+    setBulletError(null);
+  }, [lecture?.id]);
+
   const baseBody =
-    level === "custom" && lecture?.bodyCustom
+    level === "bullet" && bulletBody
+      ? bulletBody
+      : level === "custom" && lecture?.bodyCustom
       ? lecture.bodyCustom
       : level === "long" && lecture?.bodyLong
         ? lecture.bodyLong
@@ -275,6 +319,26 @@ export default function LectureView() {
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="inline-flex rounded-md border border-border overflow-hidden text-xs">
+                      <button
+                        onClick={showBulletPoints}
+                        disabled={generateBulletPoints.isPending || !!generating}
+                        title="Generate concise Markdown unordered bullet points"
+                        className={`px-3 py-1.5 font-medium uppercase tracking-wider transition-colors disabled:opacity-60 ${
+                          level === "bullet"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-background hover:bg-secondary text-foreground"
+                        }`}
+                        data-testid="button-level-bullet"
+                      >
+                        {generateBulletPoints.isPending ? (
+                          <span className="inline-flex items-center gap-1">
+                            <RefreshCw className="w-3 h-3 animate-spin" />
+                            points…
+                          </span>
+                        ) : (
+                          "Bulletin Points"
+                        )}
+                      </button>
                       {(["short", "medium", "long", "custom"] as const).map((lvl) => {
                         // The custom pill only exists once a rewrite has been made.
                         if (lvl === "custom" && !lecture.bodyCustom) return null;
@@ -294,7 +358,7 @@ export default function LectureView() {
                           <button
                             key={lvl}
                             onClick={onClick}
-                            disabled={!!generating}
+                            disabled={!!generating || generateBulletPoints.isPending}
                             title={
                               lvl === "custom"
                                 ? "Your rewritten version"
@@ -375,6 +439,23 @@ export default function LectureView() {
                     </Button>
                   </div>
                 </div>
+                {lecture.relatedAssignments && lecture.relatedAssignments.length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-medium text-muted-foreground">
+                      Related assignments:
+                    </span>
+                    {lecture.relatedAssignments.map((assignment) => (
+                      <Link
+                        key={assignment.id}
+                        href={`/assignments/${assignment.id}`}
+                        className="rounded-md border border-border bg-background px-2 py-1 font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-secondary"
+                        data-testid={`link-related-assignment-${assignment.id}`}
+                      >
+                        {assignment.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </header>
 
               {rewriteOpen && (
@@ -406,6 +487,7 @@ export default function LectureView() {
                     ))}
                   </div>
                   <textarea
+                    ref={rewriteInputRef}
                     value={rewriteText}
                     onChange={(e) => setRewriteText(e.target.value)}
                     onKeyDown={(e) => {
@@ -421,6 +503,7 @@ export default function LectureView() {
                     className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary resize-y disabled:opacity-60"
                     data-testid="input-rewrite-instruction"
                   />
+                  <MathKeyboard onInsert={insertRewriteMath} />
                   <div className="flex items-center gap-2 mt-3">
                     <Button
                       size="sm"
@@ -486,6 +569,16 @@ export default function LectureView() {
                   {genError}
                 </div>
               )}
+                {bulletError && (
+                  <div className="mb-3 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+                    {bulletError}
+                  </div>
+                )}
+                {level === "bullet" && (
+                  <div className="mb-3 rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground">
+                    Concise server-generated study notes, rendered as unordered Markdown bullet points.
+                  </div>
+                )}
               {examplesError && (
                 <div className="mb-3 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
                   {examplesError}
