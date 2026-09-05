@@ -16,8 +16,16 @@ import {
   GradePracticeAnswerResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
+import { gradePracticeEssay } from "../lib/grading";
+import { validateAnswerFormat } from "../lib/answerFormat";
 import { shuffle } from "../lib/shuffle";
 import { requireAiAllowance } from "../lib/usage";
+import {
+  formatInstruction,
+  practiceFormatAt,
+  practiceResponseType,
+  type PracticeResponseFormat,
+} from "../lib/practiceFormats";
 
 const router: IRouter = Router();
 
@@ -30,20 +38,23 @@ function isValidReasoningProblem(problem: {
   prompt: string;
   correctAnswer: string;
   explanation: string;
-  options: string[];
-}): boolean {
+  options?: string[] | null;
+}, format: PracticeResponseFormat): boolean {
   const prompt = problem.prompt.trim();
-  return (
+  const baseValid =
     prompt.length >= 80 &&
     typeof problem.correctAnswer === "string" &&
     problem.correctAnswer.trim().length > 0 &&
+    !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
+      prompt,
+    );
+  if (!baseValid) return false;
+  if (format !== "multiple_choice") return true;
+  return (
     Array.isArray(problem.options) &&
     problem.options.length === 4 &&
     problem.options.every((option) => typeof option === "string" && option.trim().length > 0) &&
-    problem.options.filter((option) => option === problem.correctAnswer).length === 1 &&
-    !/\b(define|what (?:is|are) .+ called|what does .+ mean|difference between)\b/i.test(
-      prompt,
-    )
+    problem.options.filter((option) => option === problem.correctAnswer).length === 1
   );
 }
 
@@ -170,7 +181,20 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       : "challenging";
 
   const userRequest = parsed.data.request?.trim() || "";
-  let generated: { prompt: string; correctAnswer: string; explanation: string; options: string[] };
+  const sequenceRow = await db.execute(sql`
+    select count(*)::int as count from practice_problems
+  `);
+  const sequenceIndex = Number(
+    (sequenceRow.rows[0] as { count?: number } | undefined)?.count ?? 0,
+  );
+  const format = practiceFormatAt(sequenceIndex);
+  const requiredFormat = formatInstruction(format);
+  let generated: {
+    prompt: string;
+    correctAnswer: string;
+    explanation: string;
+    options?: string[] | null;
+  };
   if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
   try {
     generated = await chatJson<{
@@ -179,41 +203,61 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       explanation: string;
       options: string[];
     }>(
-      `You generate a single fast multiple-choice practice problem for Basic Tenets of Psychoanalysis. It MUST be on "${topic.title}" at difficulty "${difficultyLabel}" (${difficulty.toFixed(
+      `You generate a single practice problem for Basic Tenets of Psychoanalysis. It MUST be on "${topic.title}" at difficulty "${difficultyLabel}" (${difficulty.toFixed(
         1,
-       )}/5). Present a concise, named, realistic scenario that tests application rather than recall. Provide exactly four plausible options and exactly one best answer. The learner must be able to answer in about one minute without writing. "correctAnswer" must exactly equal one option. "explanation" must be one short sentence.\n\nRespond as strict JSON: {"prompt": string, "options": [string,string,string,string], "correctAnswer": string, "explanation": string}. Avoid these recent prompts: ${JSON.stringify(
+        )}/5). Present a concise, named, realistic scenario that tests application rather than recall. Required response format: ${requiredFormat} ${
+          format === "multiple_choice"
+            ? '"options" must contain exactly four plausible choices and "correctAnswer" must exactly equal one option.'
+            : '"options" must be null and "correctAnswer" must be a model response that obeys the required length.'
+        } "explanation" must be one short sentence.\n\nRespond as strict JSON: {"prompt": string, "options": string[] | null, "correctAnswer": string, "explanation": string}. Avoid these recent prompts: ${JSON.stringify(
         lastProblems.map((p) => p.prompt),
       )}.`,
-      userRequest || `Generate a new ${difficultyLabel} problem on ${topic.title}.`,
+      userRequest || `Generate a new ${difficultyLabel} ${format.replaceAll("_", " ")} problem on ${topic.title}.`,
     );
-    if (!isValidReasoningProblem(generated)) {
+    if (!isValidReasoningProblem(generated, format)) {
       throw new Error("generated problem did not meet scenario-reasoning requirements");
     }
   } catch {
-    generated = {
-      prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship; in exactly one sentence, apply "${topic.title}" by linking the decisive observation to the operative psychoanalytic process.`,
-      correctAnswer:
-        `Maya applies "${topic.title}" by connecting the recurring shift to the unconscious conflict or relationship pattern organized by that concept.`,
-      options: [
-        `Maya applies "${topic.title}" by connecting the recurring shift to the unconscious conflict or relationship pattern organized by that concept.`,
-        "The change is irrelevant because only conscious statements matter.",
-        "The behavior should be interpreted without considering its context.",
-        "The named concept applies only when the person explicitly recognizes it.",
-      ],
-      explanation:
-        "The best answer links the observed pattern directly to the named psychoanalytic concept.",
-    };
+    const correctAnswer =
+      `Maya applies "${topic.title}" by connecting the recurring shift to the unconscious conflict or relationship pattern organized by that concept.`;
+    generated =
+      format === "multiple_choice"
+        ? {
+            prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship; which answer best applies "${topic.title}" to the case?`,
+            correctAnswer,
+            options: [
+              correctAnswer,
+              "The change is irrelevant because only conscious statements matter.",
+              "The behavior should be interpreted without considering its context.",
+              "The named concept applies only when the person explicitly recognizes it.",
+            ],
+            explanation:
+              "The best answer links the observed pattern directly to the named psychoanalytic concept.",
+          }
+        : {
+            prompt: `In a supervised case conference, Maya notices a recurring change in affect and behavior around one relationship. ${requiredFormat} Apply "${topic.title}" by linking the decisive observation to the operative psychoanalytic process.`,
+            correctAnswer:
+              format === "one_paragraph"
+                ? `${correctAnswer} The recurring affect is the decisive observation. The formulation infers an unconscious conflict rather than treating the behavior as accidental. The relationship context shows where the pattern becomes active. Further inquiry should follow Maya's associations and repetitions. That inquiry would test and deepen the psychoanalytic formulation.`
+                : correctAnswer,
+            options: null,
+            explanation:
+              "A strong answer links the observed pattern directly to the named psychoanalytic concept.",
+          };
   }
-  generated.options = shuffle(generated.options);
+  const options =
+    format === "multiple_choice" && Array.isArray(generated.options)
+      ? shuffle(generated.options)
+      : null;
 
   const [stored] = await db
     .insert(practiceProblemsTable)
     .values({
       sessionId,
       topicId: topic.id,
-      prompt: generated.prompt.replace(/; in exactly one sentence.*$/i, "?"),
-      responseType: "multiple_choice",
-      options: generated.options,
+      prompt: generated.prompt,
+      responseType: practiceResponseType(format),
+      options,
       correctAnswer: generated.correctAnswer,
       explanation: generated.explanation,
       difficulty,
@@ -231,8 +275,8 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
       topicId: topic.id,
       topicTitle: topic.title,
       difficulty,
-      responseType: "multiple_choice",
-      options: stored.options,
+      responseType: practiceResponseType(format),
+      options,
     }),
   );
 });
@@ -267,15 +311,43 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
     return;
   }
 
-  const correct = answer.trim() === problem.correctAnswer.trim();
-  const graded = {
-    correct,
-    explanation: correct
-      ? "Correct."
-      : `The best answer is: ${problem.correctAnswer}`,
-  };
+  const isMultipleChoice = problem.responseType === "multiple_choice";
+  const formatCheck = validateAnswerFormat({
+    responseType: problem.responseType,
+    prompt: problem.prompt,
+    answer,
+  });
+  if (
+    !isMultipleChoice &&
+    formatCheck.valid &&
+    !(await requireAiAllowance(req, res, "ai_feedback"))
+  ) {
+    return;
+  }
+  const graded = !formatCheck.valid
+    ? {
+        correct: false,
+        explanation: formatCheck.message ?? "The response length is invalid.",
+      }
+    : isMultipleChoice
+    ? {
+        correct: answer.trim() === problem.correctAnswer.trim(),
+        explanation:
+          answer.trim() === problem.correctAnswer.trim()
+            ? "Correct."
+            : `The best answer is: ${problem.correctAnswer}`,
+      }
+    : await gradePracticeEssay({
+        prompt: problem.prompt,
+        correctAnswer: problem.correctAnswer,
+        userAnswer: answer,
+      }).then((result) => ({
+        correct: result.correct,
+        explanation: result.feedback,
+      }));
 
-  const shouldGenerateTutorTip = session.tutorEnabled && !graded.correct;
+  const shouldGenerateTutorTip =
+    isMultipleChoice && session.tutorEnabled && !graded.correct;
   if (
     shouldGenerateTutorTip &&
     !(await requireAiAllowance(req, res, "ai_feedback"))

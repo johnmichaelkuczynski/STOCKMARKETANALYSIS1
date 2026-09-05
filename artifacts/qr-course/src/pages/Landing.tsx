@@ -47,8 +47,8 @@ const features = [
   },
   {
     icon: BarChart3,
-    title: "One Intensive Day, 30 Topics",
-    body: "From the unconscious through the analytic frame and contemporary psychoanalytic listening.",
+    title: "A Focused 4–6 Hour Course",
+    body: "Thirty topics from the unconscious through the analytic frame and contemporary psychoanalytic listening.",
   },
 ];
 
@@ -152,7 +152,7 @@ export default function Landing() {
         <div className="flex-1 min-w-0">
         <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
-            A one-day intensive course in psychoanalytic theory, technique, and clinical interpretation.
+            A focused 4–6 hour course in psychoanalytic theory, technique, and clinical interpretation.
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/dashboard">
@@ -206,7 +206,7 @@ export default function Landing() {
             Topics Covered in This Course
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-             One intensive day, 30 topics — every lecture readable free online, or{" "}
+             A complete 4–6 hour course across 30 topics — every lecture readable free online, or{" "}
             <a href={pdfUrl} download="basic-tenets-of-psychoanalysis.pdf" className="underline hover:text-foreground" data-testid="link-download-pdf">
               download the course as a PDF
             </a>{" "}

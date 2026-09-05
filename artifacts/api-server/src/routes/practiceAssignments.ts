@@ -15,8 +15,16 @@ import {
   GradePracticeAssignmentResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
+import { gradePracticeEssay } from "../lib/grading";
+import { validateAnswerFormat } from "../lib/answerFormat";
 import { shuffle } from "../lib/shuffle";
 import { requireAiAllowance } from "../lib/usage";
+import {
+  formatInstruction,
+  practiceFormatAt,
+  practiceResponseType,
+  type PracticeResponseFormat,
+} from "../lib/practiceFormats";
 
 const router: IRouter = Router();
 
@@ -91,11 +99,18 @@ router.post(
     // real assignment's length up to the cap.
     const templates = sourceProblems.slice(0, 10);
 
+    const existingSets = await db
+      .select({ id: practiceSessionsTable.id })
+      .from(practiceSessionsTable)
+      .where(eq(practiceSessionsTable.mode, "assignment"));
+    const formats = templates.map((_, index) =>
+      practiceFormatAt(existingSets.length * templates.length + index),
+    );
     let generated: Array<{
       prompt: string;
       correctAnswer: string;
       explanation: string;
-      options: string[];
+      options?: string[] | null;
     }> = [];
     if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
     try {
@@ -107,7 +122,7 @@ router.post(
           options: string[];
         }>;
       }>(
-        `Write a fast multiple-choice PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". Produce EXACTLY ${templates.length} NEW scenario-based questions in the same order. Each must test direct application of the same psychoanalytic topic in a different named case, provide exactly four plausible answer options, and have exactly one best answer. Keep the question and options concise enough to answer in about one minute. Never require writing. Set "correctAnswer" to the exact text of one option and keep "explanation" to one short sentence. Respond as strict JSON: {"problems": [{"prompt": string, "options": [string,string,string,string], "correctAnswer": string, "explanation": string}, ...]}.`,
+        `Write a PRACTICE version of a Basic Tenets of Psychoanalysis ${assignment.kind} titled "${assignment.title}". Produce EXACTLY ${templates.length} NEW scenario-based questions in the same order. Each must test direct application of the same psychoanalytic topic in a different named case. Follow each requested response format exactly. Multiple-choice items need exactly four plausible options and one best answer; text items need options=null and a model answer of the required length. Keep "explanation" to one short sentence. Respond as strict JSON: {"problems": [{"prompt": string, "options": string[] | null, "correctAnswer": string, "explanation": string}, ...]}.`,
         JSON.stringify({
           assignmentKind: assignment.kind,
           assignmentTitle: assignment.title,
@@ -117,6 +132,7 @@ router.post(
             promptStyleExample: t.prompt,
             modelAnswerExample: t.correctAnswer,
             optionStyleExamples: t.options,
+            requiredResponseFormat: formatInstruction(formats[i]!),
           })),
         }),
       );
@@ -128,19 +144,32 @@ router.post(
     // Fall back to the grounded source item if generation failed/short.
     const finalProblems = templates.map((t, i) => {
       const g = generated[i];
+      const format = formats[i]!;
       if (
         g &&
         typeof g.prompt === "string" &&
         g.prompt.trim() &&
         typeof g.correctAnswer === "string" &&
         g.correctAnswer.trim() &&
-        isValidReasoningProblem(g)
+        (format === "multiple_choice"
+          ? isValidReasoningProblem({
+              ...g,
+              options: Array.isArray(g.options) ? g.options : [],
+            })
+          : true)
       ) {
         return {
           topicId: t.topicId,
-          prompt: g.prompt.trim(),
+          prompt:
+            format === "multiple_choice"
+              ? g.prompt.trim()
+              : `${g.prompt.trim()} ${formatInstruction(format)}`,
           correctAnswer: g.correctAnswer,
-          options: shuffle(g.options),
+          responseType: practiceResponseType(format),
+          options:
+            format === "multiple_choice" && Array.isArray(g.options)
+              ? shuffle(g.options)
+              : null,
           explanation:
             (g.explanation ?? "").trim() ||
             "Explain your reasoning using the core concept this problem targets.",
@@ -162,9 +191,13 @@ router.post(
               .concat(t.correctAnswer);
       return {
         topicId: t.topicId,
-        prompt: t.prompt,
+        prompt:
+          format === "multiple_choice"
+            ? t.prompt
+            : `${t.prompt} ${formatInstruction(format)}`,
         correctAnswer: t.correctAnswer,
-        options: sourceOptions,
+        responseType: practiceResponseType(format),
+        options: format === "multiple_choice" ? sourceOptions : null,
         explanation:
           "The best answer directly applies the relevant psychoanalytic concept to the observed sequence.",
       };
@@ -194,7 +227,7 @@ router.post(
           sessionId: session.id,
           topicId: p.topicId,
           prompt: p.prompt,
-          responseType: "multiple_choice",
+          responseType: p.responseType,
           options: p.options,
           correctAnswer: p.correctAnswer,
           explanation: p.explanation,
@@ -219,7 +252,7 @@ router.post(
           prompt: p.prompt,
           topicId: p.topicId,
           topicTitle: topicTitleById.get(p.topicId) ?? null,
-          responseType: "multiple_choice",
+        responseType: p.responseType,
           options: p.options,
         })),
       }),
@@ -269,17 +302,53 @@ router.post(
       parsed.data.answers.map((a) => [a.problemId, a]),
     );
 
+    const needsAiFeedback = problems.some((problem) => {
+      const answer = answerByProblem.get(problem.id)?.answer ?? "";
+      return (
+        problem.responseType !== "multiple_choice" &&
+        answer.trim().length > 0 &&
+        validateAnswerFormat({
+          responseType: problem.responseType,
+          prompt: problem.prompt,
+          answer,
+        }).valid
+      );
+    });
+    if (
+      needsAiFeedback &&
+      !(await requireAiAllowance(req, res, "ai_feedback"))
+    ) {
+      return;
+    }
+
     const results = await Promise.all(
       problems.map(async (problem) => {
         const submitted = answerByProblem.get(problem.id);
         const answer = submitted?.answer ?? "";
-        const correct = answer.trim() === problem.correctAnswer.trim();
-        const graded = {
-          correct,
-          feedback: correct
-            ? "Correct."
-            : `The best answer is: ${problem.correctAnswer}`,
-        };
+        const formatCheck = validateAnswerFormat({
+          responseType: problem.responseType,
+          prompt: problem.prompt,
+          answer,
+        });
+        const graded = !formatCheck.valid
+          ? {
+              correct: false,
+              feedback:
+                formatCheck.message ?? "The response length is invalid.",
+            }
+          : problem.responseType === "multiple_choice"
+            ? {
+                correct: answer.trim() === problem.correctAnswer.trim(),
+                feedback:
+                  answer.trim() === problem.correctAnswer.trim()
+                    ? "Correct."
+                    : `The best answer is: ${problem.correctAnswer}`,
+              }
+            : await gradePracticeEssay({
+                prompt: problem.prompt,
+                correctAnswer: problem.correctAnswer,
+                userAnswer: answer,
+              });
 
         await db.insert(practiceAttemptsTable).values({
           sessionId,

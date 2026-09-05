@@ -398,7 +398,9 @@ export default function AssignmentRunner() {
             <div className="text-sm font-medium text-muted-foreground">
               {currentProblem.responseType === "multiple_choice"
                 ? "Choose one answer."
-                : "Answer in exactly one sentence."}
+                : currentProblem.responseType === "short_answer"
+                  ? "Answer in exactly one sentence."
+                  : "Follow the response length stated in the question."}
             </div>
             
             <div className="flex flex-col gap-4">
@@ -460,7 +462,7 @@ export default function AssignmentRunner() {
                   compact={currentProblem.responseType === "short_answer"}
                   placeholder={
                     currentProblem.responseType === "essay"
-                      ? "Write one short paragraph."
+                      ? "Follow the required sentence or paragraph length."
                       : "Write exactly one sentence."
                   }
                 />

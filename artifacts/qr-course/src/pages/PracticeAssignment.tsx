@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MathKeyboard, insertAtTextareaCursor } from "@/components/MathKeyboard";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ResponsiveResizablePanels } from "@/components/ResponsiveResizablePanels";
+import { AnswerInput } from "@/components/AnswerInput";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -208,6 +209,7 @@ export default function PracticeAssignment() {
                       <MarkdownRenderer content={p.prompt} />
                     </div>
 
+                    {p.responseType === "multiple_choice" ? (
                     <fieldset className="flex flex-col gap-2">
                       <legend className="sr-only">Choose one answer</legend>
                       {(p.options ?? []).map((option, optionIndex) => {
@@ -238,6 +240,24 @@ export default function PracticeAssignment() {
                         );
                       })}
                     </fieldset>
+                    ) : (
+                      <AnswerInput
+                        value={answers[p.id] ?? ""}
+                        onChange={(value, trace) => {
+                          setAnswers((prev) => ({ ...prev, [p.id]: value }));
+                          setTraces((prev) => ({ ...prev, [p.id]: trace }));
+                        }}
+                        compact={!/five to seven sentences/i.test(p.prompt)}
+                        disabled={!!results}
+                        placeholder={
+                          /five to seven sentences/i.test(p.prompt)
+                            ? "Write one paragraph of five to seven sentences."
+                            : /one to three sentences/i.test(p.prompt)
+                              ? "Write one to three sentences."
+                              : "Write exactly one sentence."
+                        }
+                      />
+                    )}
 
                     {r && (
                       <div

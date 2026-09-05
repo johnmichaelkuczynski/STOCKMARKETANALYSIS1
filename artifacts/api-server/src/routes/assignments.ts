@@ -22,6 +22,7 @@ import { gradeAnswer } from "../lib/grading";
 import { detect } from "../lib/detection";
 import { gradeMultipleChoice } from "../lib/multipleChoiceGrading";
 import { requireAiAllowance } from "../lib/usage";
+import { validateAnswerFormat } from "../lib/answerFormat";
 
 const router: IRouter = Router();
 
@@ -314,6 +315,24 @@ router.post(
       res.status(400).json({ error: "save an answer before grading it" });
       return;
     }
+    const formatCheck = validateAnswerFormat({
+      responseType: problem.responseType,
+      prompt: problem.prompt,
+      answer: userAnswer,
+    });
+    if (!formatCheck.valid) {
+      res.json(
+        GradeAttemptProblemResponse.parse({
+          problemId,
+          correct: false,
+          score: 0,
+          total: 1,
+          percent: 0,
+          explanation: formatCheck.message,
+        }),
+      );
+      return;
+    }
 
     const multipleChoiceGrade =
       problem.responseType === "multiple_choice"
@@ -446,12 +465,21 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
   for (const p of problems) {
     const a = byProblem.get(p.id);
     const userAnswer = a?.answer ?? "";
+    const formatCheck = validateAnswerFormat({
+      responseType: p.responseType,
+      prompt: p.prompt,
+      answer: userAnswer,
+    });
     const multipleChoiceGrade =
       p.responseType === "multiple_choice"
         ? gradeMultipleChoice(p, userAnswer)
         : null;
-    const graded =
-      multipleChoiceGrade
+    const graded = !formatCheck.valid
+      ? {
+          correct: false,
+          explanation: formatCheck.message ?? "The response length is invalid.",
+        }
+      : multipleChoiceGrade
         ? {
             correct: multipleChoiceGrade.correct,
             explanation: multipleChoiceGrade.correct

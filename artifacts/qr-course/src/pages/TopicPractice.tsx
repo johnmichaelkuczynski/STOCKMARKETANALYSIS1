@@ -13,6 +13,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { AnswerInput } from "@/components/AnswerInput";
 import { ArrowLeft, CheckCircle2, XCircle, RefreshCw } from "lucide-react";
 
 function difficultyFromAccuracy(attempts: number, accuracy: number): {
@@ -220,6 +221,7 @@ export default function TopicPractice() {
           )}
         </div>
 
+        {problem?.responseType === "multiple_choice" ? (
         <fieldset className="flex flex-col gap-2">
           <legend className="sr-only">Choose one answer</legend>
           {(problem?.options ?? []).map((option, optionIndex) => {
@@ -247,6 +249,24 @@ export default function TopicPractice() {
             );
           })}
         </fieldset>
+        ) : (
+          <AnswerInput
+            value={answer}
+            onChange={(value, nextTrace) => {
+              setAnswer(value);
+              setTrace(nextTrace);
+            }}
+            compact={!/five to seven sentences/i.test(problem?.prompt ?? "")}
+            disabled={!!grade || !problem}
+            placeholder={
+              /five to seven sentences/i.test(problem?.prompt ?? "")
+                ? "Write one paragraph of five to seven sentences."
+                : /one to three sentences/i.test(problem?.prompt ?? "")
+                  ? "Write one to three sentences."
+                  : "Write exactly one sentence."
+            }
+          />
+        )}
 
         {grade ? (
           <div

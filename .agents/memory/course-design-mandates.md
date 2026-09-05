@@ -21,11 +21,10 @@ trace, or legitimate symbol use false-flags the AI-authorship detector.
 
 ## Questions must require operational reasoning, never recitation
 ALL questions must pose a specific concrete scenario. The entire graded certification
-contains exactly 8 multiple-choice questions and 1 exactly-one-sentence response, with
-no essays or paragraphs. Generated assignment practice and adaptive topic practice
-are four-option multiple choice so learners can answer in about one minute. Never add
-further long responses, one-word/single-term answers, bare yes/no, definitions, or
-abstract recitation.
+uses a course-wide distribution of 60% multiple choice, 30% exactly-one-sentence
+answers, 8% one-to-three-sentence answers, and 2% one-paragraph answers of five to
+seven sentences. The course should be presented as taking 4–6 hours. Never add
+one-word/single-term answers, bare yes/no, definitions, or abstract recitation.
 Each graded question must be saved in full and return an explicit percentage as soon as
 the student submits that answer; do not defer all grading to the end or substitute a
 qualitative label for the numerical grade.
@@ -33,11 +32,12 @@ Multiple-choice correct positions must not cluster in A: balance seeded graded i
 evenly across A–D and unbiasedly shuffle generated practice options. Every stored
 correct answer must exactly match one and only one of the four displayed options.
 
-**Why:** This is a one-day certification. The user rejected hour-long answers and harsh
-free-response practice grading while preserving operational understanding.
-**How to apply:** New practice generation must use four concise choices. For the single
-graded written item, capturing the central psychoanalytic mechanism earns credit even
-if a secondary detail is missing; note omissions briefly rather than assigning zero.
+**Why:** The owner explicitly superseded the earlier nine-question, one-day format with
+this mixed response distribution and 4–6 hour duration.
+**How to apply:** Use a 50-question graded pool when exact percentages are required:
+30 multiple choice, 15 one-sentence, 4 one-to-three-sentence, and 1 five-to-seven-
+sentence paragraph. For smaller generated sets, use the closest whole-number mix over
+time. Grade semantic understanding fairly while enforcing the displayed length.
 
 ## Teach psychoanalysis affirmatively
 The entire course teaches psychoanalytic concepts as accurate and operative. Lectures,

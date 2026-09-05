@@ -11,7 +11,7 @@ import { logger } from "./logger";
 
 // Bump whenever curriculum content changes. A mismatch transactionally replaces
 // stale course and diagnostic rows, allowing existing databases to self-heal.
-const SEED_CONTENT_VERSION = "2026-09-04-one-day-certification-v10";
+const SEED_CONTENT_VERSION = "2026-09-05-four-to-six-hours-distribution-v13";
 
 type SeedTopic = {
   slug: string;
@@ -154,78 +154,106 @@ type SeedAssignment = {
   }>;
 };
 
+type SeedResponseFormat =
+  | "multiple_choice"
+  | "one_sentence"
+  | "one_to_three_sentences"
+  | "one_paragraph";
+
+function buildSeedProblems(
+  topicOffset: number,
+  formats: SeedResponseFormat[],
+  correctOptionOffset: number,
+): SeedAssignment["problems"] {
+  let multipleChoiceIndex = 0;
+  return formats.map((format, index) => {
+    const source = TOPIC_SOURCES[(topicOffset + index) % TOPIC_SOURCES.length]!;
+    const application =
+      `${source.title} best explains the case because the observed sequence reflects the concept's operative unconscious conflict, defense, affect, or relationship pattern.`;
+    const common = {
+      topicSlug: source.slug,
+      explanation:
+        "Full credit accurately applies the named psychoanalytic concept to the concrete details of the case.",
+      hint: "Connect the observed sequence to the concept's operative wish, conflict, defense, affect, or relationship pattern.",
+    };
+
+    if (format === "multiple_choice") {
+      const distractors = [
+        "The behavior is fully explained by conscious intention, so unconscious conflict and defense are irrelevant.",
+        "The concept can be assigned from one isolated detail without examining sequence, affect, context, or relationship.",
+        "Because the person does not explicitly name the process, no psychoanalytic formulation can be made.",
+      ];
+      const options = [...distractors];
+      options.splice(
+        (correctOptionOffset + multipleChoiceIndex) % 4,
+        0,
+        application,
+      );
+      multipleChoiceIndex += 1;
+      return {
+        ...common,
+        responseType: "multiple_choice" as const,
+        prompt: `${source.caseStudy} Which answer best applies “${source.title}” to this case?`,
+        options,
+        correctAnswer: application,
+      };
+    }
+
+    if (format === "one_sentence") {
+      return {
+        ...common,
+        responseType: "short_answer" as const,
+        prompt: `${source.caseStudy} In exactly one sentence, apply “${source.title}” to the decisive details of this case.`,
+        correctAnswer: source.thesis,
+      };
+    }
+
+    if (format === "one_to_three_sentences") {
+      return {
+        ...common,
+        responseType: "essay" as const,
+        prompt: `${source.caseStudy} In one to three sentences, explain how “${source.title}” organizes the sequence and identify the most important conceptual distinction.`,
+        correctAnswer: `${source.thesis} ${source.distinctions}`,
+      };
+    }
+
+    return {
+      ...common,
+      responseType: "essay" as const,
+      prompt: `${source.caseStudy} Write one paragraph of five to seven sentences applying “${source.title}” to the case, distinguishing observation from inference, identifying the operative process, and explaining what further psychoanalytic inquiry would examine.`,
+      correctAnswer: `${source.thesis} ${source.distinctions} ${source.caseStudy} ${source.criticalNote}`,
+    };
+  });
+}
+
 const ASSIGNMENTS: SeedAssignment[] = [
   {
     kind: "homework",
-    title: "Homework 1 — Unconscious conflict and defense",
+    title: "Homework 1 — Foundations and conflict",
     weekNumber: 1,
     isTimed: false,
     timeLimitMinutes: null,
-    instructions: "Choose the best answer for each case. This homework should take only a few minutes.",
-    problems: [
-      {
-        topicSlug: "repression",
-        responseType: "multiple_choice",
-        prompt: "After a bitter dispute with her sister, Amara cannot recall the final conversation but becomes tense whenever the sister's neighborhood is mentioned. Which answer best explains the sequence?",
-        options: [
-          "Amara's conflict-laden conversation is kept outside awareness through repression while her tension when related cues appear shows the excluded material returning indirectly through affect.",
-          "Amara consciously decides to forget the conversation and deliberately produces tension.",
-          "The memory gap proves the conversation had no continuing psychic importance.",
-          "The neighborhood causes tension independently of the dispute."
-        ],
-        correctAnswer: "Amara's conflict-laden conversation is kept outside awareness through repression while her tension when related cues appear shows the excluded material returning indirectly through affect.",
-        explanation: "The best answer connects the memory gap with repression and the cue-triggered tension with indirect return.",
-      },
-      {
-        topicSlug: "defense-mechanisms",
-        responseType: "multiple_choice",
-        prompt: "When Chen receives mild criticism, he calls his supervisor unbearably hostile and then spends the day praising her judgment. Which answer best explains how projection and reaction formation operate together?",
-        options: [
-          "Chen accurately reports the supervisor's hostility, and his praise shows that the criticism no longer affects him.",
-          "Chen projects his own hostility onto the supervisor and uses exaggerated praise as reaction formation against his unacceptable negative feelings.",
-          "Projection means praising someone one dislikes, while reaction formation means correctly noticing another person's hostility.",
-          "Because two opposite reactions appear in one day, no psychoanalytic formulation can be considered."
-        ],
-        correctAnswer: "Chen projects his own hostility onto the supervisor and uses exaggerated praise as reaction formation against his unacceptable negative feelings.",
-        explanation: "The best answer correctly identifies the outward attribution as projection and the exaggerated opposite attitude as reaction formation.",
-      },
-    ],
+    instructions:
+      "Complete 12 scenario-based questions using the response length stated in each prompt.",
+    problems: buildSeedProblems(0, [
+      ...Array<SeedResponseFormat>(7).fill("multiple_choice"),
+      ...Array<SeedResponseFormat>(4).fill("one_sentence"),
+      "one_to_three_sentences",
+    ], 0),
   },
   {
     kind: "homework",
-    title: "Homework 2 — Dreams, treatment, and relationship",
+    title: "Homework 2 — Dreams, defenses, and development",
     weekNumber: 1,
     isTimed: false,
     timeLimitMinutes: null,
-    instructions: "Choose the best answer for each case. This homework should take only a few minutes.",
-    problems: [
-      {
-        topicSlug: "dream-work",
-        responseType: "multiple_choice",
-        prompt: "Before a promotion decision, Leila dreams that a teacher with her father's voice locks a tiny trophy in an enormous cupboard; her associations connect the figures with humiliation, achievement, and relief from scrutiny. Which interpretation best applies condensation and displacement?",
-        options: [
-          "A trophy always symbolizes success and a cupboard always symbolizes repression, so the dream has one universal meaning.",
-          "The father's voice means that the dream concerns only childhood and has no relation to the promotion.",
-          "The teacher-father composite condenses figures linked to judgment, while conflict about achievement is displaced onto the trophy and cupboard.",
-          "Condensation means forgetting the dream, while displacement means that the cupboard is physically larger than the trophy."
-        ],
-        correctAnswer: "The teacher-father composite condenses figures linked to judgment, while conflict about achievement is displaced onto the trophy and cupboard.",
-        explanation: "The best answer uses Leila's associations to identify condensation and displacement.",
-      },
-      {
-        topicSlug: "transference",
-        responseType: "multiple_choice",
-        prompt: "After her analyst reschedules one appointment, Rosa becomes certain she is unwanted and prepares to leave as she has left close friendships before. Which answer best explains this repetition?",
-        options: [
-          "Rosa responds only to the scheduling change, with no connection to earlier relationships.",
-          "Transference means that the analyst has unconsciously rejected Rosa.",
-          "Leaving treatment prevents any previous relationship pattern from recurring.",
-          "Rosa transfers her established expectation of rejection from earlier close relationships onto the analyst and repeats her defensive pattern of leaving before she can be abandoned."
-        ],
-        correctAnswer: "Rosa transfers her established expectation of rejection from earlier close relationships onto the analyst and repeats her defensive pattern of leaving before she can be abandoned.",
-        explanation: "The best answer connects Rosa's earlier relationship pattern with its repetition in treatment.",
-      },
-    ],
+    instructions:
+      "Complete 12 scenario-based questions using the response length stated in each prompt.",
+    problems: buildSeedProblems(12, [
+      ...Array<SeedResponseFormat>(7).fill("multiple_choice"),
+      ...Array<SeedResponseFormat>(4).fill("one_sentence"),
+      "one_to_three_sentences",
+    ], 7),
   },
   {
     kind: "test",
@@ -233,42 +261,13 @@ const ASSIGNMENTS: SeedAssignment[] = [
     weekNumber: 1,
     isTimed: true,
     timeLimitMinutes: 10,
-    instructions: "Timed. This test contains two multiple-choice cases and one exactly-one-sentence response.",
-    problems: [
-      {
-        topicSlug: "symptom-formation",
-        responseType: "multiple_choice",
-        prompt: "Mateo repeatedly loses his voice before lectures that could bring recognition over a senior colleague, fears retaliation, and feels relief when they are cancelled. Which answer best explains the symptom as a compromise formation?",
-        options: [
-          "Mateo's lost voice compromises between his wish for recognition and his fear of rivalrous retaliation by preventing the lecture while still expressing the conflict and producing relief.",
-          "The lost voice expresses only his wish for recognition and serves no defensive purpose.",
-          "His relief means the symptom has no relation to conflict.",
-          "A compromise formation occurs only when two people consciously negotiate."
-        ],
-        correctAnswer: "Mateo's lost voice compromises between his wish for recognition and his fear of rivalrous retaliation by preventing the lecture while still expressing the conflict and producing relief.",
-        explanation: "The best answer connects wish, fear, symptom, and relief.",
-      },
-      {
-        topicSlug: "countertransference",
-        responseType: "short_answer",
-        prompt: "A normally alert analyst repeatedly becomes sleepy while an energetic patient describes crises in a flat manner; in exactly one sentence, explain what this countertransference reveals and how the analyst should use it.",
-        correctAnswer: "The analyst's sleepiness registers the patient's disavowed or unrepresented affect and should be examined through reflection and supervision before being used to understand the treatment relationship.",
-        explanation: "Full credit uses one sentence to connect the analyst's reaction with the patient's unrepresented affect and responsible clinical use.",
-      },
-      {
-        topicSlug: "scientific-status",
-        responseType: "multiple_choice",
-        prompt: "An analyst maintains regular session times, clear boundaries, privacy, and consistent payment arrangements; when an upcoming break is announced, the patient arrives late and angrily questions the fee. Which answer best explains the function of the analytic frame?",
-        options: [
-          "The frame exists only to organize the analyst's calendar and has no psychic function.",
-          "The stable frame contains the treatment and makes the patient's conflict around dependence, separation, anger, and loss available in transference.",
-          "Changing the frame whenever the patient becomes angry prevents resistance from appearing.",
-          "The fee means that the patient's reaction concerns money alone rather than the treatment relationship."
-        ],
-        correctAnswer: "The stable frame contains the treatment and makes the patient's conflict around dependence, separation, anger, and loss available in transference.",
-        explanation: "The best answer identifies how consistency in the frame contains anxiety and gives transference and resistance a stable place to emerge.",
-      },
-    ],
+    instructions:
+      "Timed. Complete 13 scenario-based questions using the response length stated in each prompt.",
+    problems: buildSeedProblems(24, [
+      ...Array<SeedResponseFormat>(8).fill("multiple_choice"),
+      ...Array<SeedResponseFormat>(4).fill("one_sentence"),
+      "one_to_three_sentences",
+    ], 14),
   },
   {
     kind: "final",
@@ -276,35 +275,14 @@ const ASSIGNMENTS: SeedAssignment[] = [
     weekNumber: 1,
     isTimed: true,
     timeLimitMinutes: 15,
-    instructions: "Timed cumulative final. Choose the best answer for both cases.",
-    problems: [
-      {
-        topicSlug: "resistance-working-through",
-        responseType: "multiple_choice",
-        prompt: "Mina agrees that success evokes rivalry with her mother but then arrives late, dismisses the interpretation, idealizes a new mentor, and devalues her team. Which answer best integrates resistance, working through, ambivalence, transference, and object relations?",
-        options: [
-          "Her lateness is unrelated to treatment, while idealization proves that her rivalry has been resolved.",
-          "Working through requires the analyst to accept her devaluation as an accurate judgment of the team.",
-          "Mina's lateness and dismissal express resistance, her idealization and devaluation enact unresolved ambivalence toward internalized objects in the transference, and working through repeatedly brings this pattern into conscious understanding.",
-          "Object relations applies only to childhood, so her current mentor and team cannot participate in transference."
-        ],
-        correctAnswer: "Mina's lateness and dismissal express resistance, her idealization and devaluation enact unresolved ambivalence toward internalized objects in the transference, and working through repeatedly brings this pattern into conscious understanding.",
-        explanation: "The best answer connects resistance, ambivalence, object relations, transference, and working through in one formulation.",
-      },
-      {
-        topicSlug: "psychoanalysis-modern-mind-sciences",
-        responseType: "multiple_choice",
-        prompt: "Mara describes a painful separation in polished detail but changes the subject whenever anger appears and then worries that the analyst is bored. What does psychoanalytic listening detect in this sequence?",
-        options: [
-          "Only the factual accuracy of Mara's separation story matters.",
-          "Changing the subject means that anger is absent from the treatment.",
-          "Concern about the analyst's boredom has no relation to the treatment relationship.",
-          "Psychoanalytic listening connects Mara's polished narrative, disappearance of anger, defensive topic changes, and fear of boring the analyst as one sequence of defense, displaced affect, and transference."
-        ],
-        correctAnswer: "Psychoanalytic listening connects Mara's polished narrative, disappearance of anger, defensive topic changes, and fear of boring the analyst as one sequence of defense, displaced affect, and transference.",
-        explanation: "The best answer connects spoken content, missing affect, defensive form, and the treatment relationship.",
-      },
-    ],
+    instructions:
+      "Timed cumulative final. Complete 13 scenario-based questions using the response length stated in each prompt.",
+    problems: buildSeedProblems(37, [
+      ...Array<SeedResponseFormat>(8).fill("multiple_choice"),
+      ...Array<SeedResponseFormat>(3).fill("one_sentence"),
+      "one_to_three_sentences",
+      "one_paragraph",
+    ], 22),
   },
 ];
 
