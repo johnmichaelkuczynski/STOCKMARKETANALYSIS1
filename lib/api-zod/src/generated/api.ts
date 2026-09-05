@@ -843,3 +843,40 @@ export const GetGradebookResponse = zod.object({
 })
 
 
+/**
+ * @summary Get the signed-in learner's subscription entitlement
+ */
+export const GetBillingStatusResponse = zod.object({
+  "entitlement": zod.object({
+  "status": zod.string(),
+  "stripe_customer_id": zod.string().nullish(),
+  "stripe_subscription_id": zod.string().nullish(),
+  "updated_at": zod.coerce.date().nullish()
+})
+})
+
+
+/**
+ * @summary Reconcile subscription status with Stripe
+ */
+export const ReconcileBillingResponse = zod.object({
+  "status": zod.string()
+})
+
+
+/**
+ * @summary Create checkout for the server-configured course subscription
+ */
+export const CreateBillingCheckoutResponse = zod.object({
+  "url": zod.string().url().nullable()
+})
+
+
+/**
+ * @summary Create a Stripe billing portal session
+ */
+export const CreateBillingPortalResponse = zod.object({
+  "url": zod.string().url().nullable()
+})
+
+

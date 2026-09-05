@@ -16,6 +16,7 @@ import TopicsRail, {
   pdfUrl,
   txtUrl,
 } from "@/components/TopicsRail";
+import { PaymentButton } from "@/components/PaymentButton";
 
 const features = [
   {
@@ -130,11 +131,15 @@ export default function Landing() {
           >
             Contact Us
           </a>
-          <CourseEntryButton
-            label="Enter the course"
-            className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-            testId="button-enter-course"
-          />
+          <PaymentButton className="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
+          <Link href="/dashboard">
+            <button
+              className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              data-testid="button-enter-course"
+            >
+              Enter the course
+            </button>
+          </Link>
         </div>
       </header>
 
@@ -148,11 +153,14 @@ export default function Landing() {
             A one-day intensive course in psychoanalytic theory, technique, and clinical interpretation.
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <CourseEntryButton
-              label="Start the course"
-              className="inline-flex items-center px-6 py-3 rounded-md text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-              testId="button-cta-start"
-            />
+            <Link href="/dashboard">
+              <button
+                className="inline-flex items-center px-6 py-3 rounded-md text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                data-testid="button-cta-start"
+              >
+                Start the course
+              </button>
+            </Link>
             <a
               href={pdfUrl}
               download="basic-tenets-of-psychoanalysis.pdf"

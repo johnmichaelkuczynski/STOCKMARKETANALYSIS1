@@ -187,3 +187,10 @@
     @apply font-serif;
   }
 }
+
+.google-only-auth .cl-dividerRow,
+.google-only-auth .cl-formFieldRow,
+.google-only-auth .cl-formButtonPrimary,
+.google-only-auth .cl-footerAction {
+  display: none !important;
+}

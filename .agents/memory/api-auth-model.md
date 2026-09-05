@@ -1,12 +1,12 @@
 ---
 name: App access model
-description: Owner mandate that the course has no login system, account controls, auth prompts, or AI usage gate.
+description: Owner mandate for staged anonymous, Google-authenticated, and paid course access.
 ---
 
 # App access model
 
-The course must have no login system at all. Every page and every AI-powered feature is public. Do not add sign-in/sign-out controls, account UI, authentication routes, login prompts, token allowances, or usage-based login gates.
+Keep the landing page and course downloads public. Allow five meaningful anonymous actions, then require Google sign-in through Clerk. Signed-in users receive ten additional meaningful actions, then require an active or trialing Stripe subscription.
 
-**Why:** On 2026-08-22, the owner explicitly reversed the earlier metered Google-login policy and required all login to be removed.
+**Why:** On 2026-09-05, the owner explicitly superseded the previous fully public access rule with staged access and a live Stripe paywall.
 
-**How to apply:** New pages and AI endpoints must work anonymously without authentication middleware. Keep public PDF/TXT downloads available. The PDF library must stay external in the server bundle or its font pipeline breaks at runtime.
+**How to apply:** Enforce counted actions and paid entitlement on the server, not only in dialogs. Count lecture opens, tutor messages, practice starts/answers, answer grading, and graded-assignment starts. Preserve public landing and PDF/TXT access.

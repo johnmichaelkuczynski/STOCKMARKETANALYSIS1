@@ -17,6 +17,7 @@ import {
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
 import { shuffle } from "../lib/shuffle";
+import { metered } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -84,7 +85,7 @@ async function pickTopicId(
   return { id: choice.id, title: choice.title, weekNumber: choice.weekNumber };
 }
 
-router.post("/practice/sessions", async (req, res): Promise<void> => {
+router.post("/practice/sessions", metered("practice_start"), async (req, res): Promise<void> => {
   const parsed = StartPracticeSessionBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -235,7 +236,7 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
   );
 });
 
-router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<void> => {
+router.post("/practice/sessions/:sessionId/grade", metered("practice_answer"), async (req, res): Promise<void> => {
   const sessionId = parseIdParam(req.params.sessionId);
   const parsed = GradePracticeAnswerBody.safeParse(req.body);
   if (!parsed.success) {

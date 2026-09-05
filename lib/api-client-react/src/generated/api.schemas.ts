@@ -5,6 +5,29 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface BillingUrl {
+  /** @nullable */
+  url: string | null;
+}
+
+export interface BillingReconcile {
+  status: string;
+}
+
+export type BillingStatusEntitlement = {
+  status: string;
+  /** @nullable */
+  stripe_customer_id?: string | null;
+  /** @nullable */
+  stripe_subscription_id?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+};
+
+export interface BillingStatus {
+  entitlement: BillingStatusEntitlement;
+}
+
 export interface HealthStatus {
   status: string;
 }

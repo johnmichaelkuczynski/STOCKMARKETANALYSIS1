@@ -24,6 +24,8 @@ tags:
     description: User performance analytics and reports
   - name: reasoning
     description: Embedded diagnostic reasoning assessments and the course gradebook
+  - name: billing
+    description: Subscription checkout and entitlement management
 paths:
   /healthz:
     get:
@@ -656,8 +658,75 @@ paths:
               schema:
                 $ref: "#/components/schemas/Gradebook"
 
+  /billing/status:
+    get:
+      operationId: getBillingStatus
+      tags: [billing]
+      summary: Get the signed-in learner's subscription entitlement
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingStatus" }
+  /billing/reconcile:
+    post:
+      operationId: reconcileBilling
+      tags: [billing]
+      summary: Reconcile subscription status with Stripe
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingReconcile" }
+  /billing/checkout:
+    post:
+      operationId: createBillingCheckout
+      tags: [billing]
+      summary: Create checkout for the server-configured course subscription
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingUrl" }
+  /billing/portal:
+    post:
+      operationId: createBillingPortal
+      tags: [billing]
+      summary: Create a Stripe billing portal session
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingUrl" }
+
 components:
   schemas:
+    BillingUrl:
+      type: object
+      required: [url]
+      properties:
+        url: { type: ["string", "null"], format: uri }
+    BillingReconcile:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+    BillingStatus:
+      type: object
+      required: [entitlement]
+      properties:
+        entitlement:
+          type: object
+          required: [status]
+          properties:
+            status: { type: string }
+            stripe_customer_id: { type: ["string", "null"] }
+            stripe_subscription_id: { type: ["string", "null"] }
+            updated_at: { type: ["string", "null"], format: date-time }
     HealthStatus:
       type: object
       properties:

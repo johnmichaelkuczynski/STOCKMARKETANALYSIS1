@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db, lecturesTable } from "@workspace/db";
 import { AskTutorBody, AskTutorResponse } from "@workspace/api-zod";
 import { chatText, chatJson, FAST_MODEL } from "../lib/ai";
+import { metered } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -120,7 +121,7 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   }
 });
 
-router.post("/tutor/ask", async (req, res): Promise<void> => {
+router.post("/tutor/ask", metered("tutor_message"), async (req, res): Promise<void> => {
   const parsed = AskTutorBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });

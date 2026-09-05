@@ -39,6 +39,7 @@ export const uniqueVisitorsTable = pgTable("unique_visitors", {
     .notNull()
     .defaultNow(),
   hits: integer("hits").notNull().default(1),
+  aiTokens: integer("ai_tokens").notNull().default(0),
 });
 
 export type UniqueVisitor = typeof uniqueVisitorsTable.$inferSelect;

@@ -17,6 +17,7 @@ import {
 } from "@workspace/api-zod";
 import { chatText } from "../lib/ai";
 import { logger } from "../lib/logger";
+import { metered } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -133,7 +134,7 @@ router.get("/course/weeks/:weekNumber", async (req, res): Promise<void> => {
   res.json(GetWeekResponse.parse(week));
 });
 
-router.get("/course/lectures/:lectureId", async (req, res): Promise<void> => {
+router.get("/course/lectures/:lectureId", metered("lecture_open"), async (req, res): Promise<void> => {
   const raw = Array.isArray(req.params.lectureId)
     ? req.params.lectureId[0]
     : req.params.lectureId;
