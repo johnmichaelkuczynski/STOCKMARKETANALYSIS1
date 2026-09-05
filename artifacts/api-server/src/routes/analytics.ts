@@ -1,4 +1,5 @@
 import { Router, type IRouter } from "express";
+import { randomUUID } from "node:crypto";
 import { asc, desc, eq, sql } from "drizzle-orm";
 import {
   db,
@@ -12,10 +13,14 @@ import {
   GetTopicAnalyticsResponse,
   GetRecentActivityResponse,
   GenerateReportResponse,
+  TrackVisitorResponse,
 } from "@workspace/api-zod";
 import { chatJson } from "../lib/ai";
+import { storage } from "../storage";
 
 const router: IRouter = Router();
+const VISITOR_COOKIE = "zhi_visitor_id";
+const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
 type StrengthLabel = "strong" | "solid" | "developing" | "weak" | "untested";
 function labelFor(accuracy: number, attempts: number): StrengthLabel {
@@ -25,6 +30,34 @@ function labelFor(accuracy: number, attempts: number): StrengthLabel {
   if (accuracy >= 0.5) return "developing";
   return "weak";
 }
+
+router.post("/analytics/visitors", async (req, res): Promise<void> => {
+  const existingVisitorId =
+    typeof req.cookies?.[VISITOR_COOKIE] === "string"
+      ? req.cookies[VISITOR_COOKIE]
+      : null;
+  const recognized = existingVisitorId
+    ? await storage.touchUniqueVisitor(existingVisitorId)
+    : false;
+
+  if (!recognized) {
+    const visitorId = randomUUID();
+    await storage.createUniqueVisitor(visitorId);
+    res.cookie(VISITOR_COOKIE, visitorId, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: ONE_YEAR_MS,
+    });
+  }
+
+  const counts = await storage.countUniqueVisitors();
+  res.json(
+    TrackVisitorResponse.parse({
+      visitors: counts.allTime,
+    }),
+  );
+});
 
 async function topicStats() {
   const topics = await db

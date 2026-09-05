@@ -634,6 +634,18 @@ export const GetAnalyticsSummaryResponse = zod.object({
 
 
 /**
+ * @summary Register an anonymous visitor and return the all-time visitor count
+ */
+export const trackVisitorResponseVisitorsMin = 0;
+
+
+
+export const TrackVisitorResponse = zod.object({
+  "visitors": zod.number().min(trackVisitorResponseVisitorsMin)
+})
+
+
+/**
  * @summary Per-topic accuracy and strength/weakness ranking
  */
 export const GetTopicAnalyticsResponseItem = zod.object({

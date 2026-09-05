@@ -60,6 +60,7 @@ import type {
   TopicAnalytics,
   TutorAskInput,
   TutorReply,
+  VisitorCount,
   Week
 } from './api.schemas';
 
@@ -1909,6 +1910,76 @@ export function useGetAnalyticsSummary<TData = Awaited<ReturnType<typeof getAnal
 
 
 
+
+export const getTrackVisitorUrl = () => {
+
+
+
+
+  return `/api/analytics/visitors`
+}
+
+/**
+ * @summary Register an anonymous visitor and return the all-time visitor count
+ */
+export const trackVisitor = async ( options?: RequestInit): Promise<VisitorCount> => {
+
+  return customFetch<VisitorCount>(getTrackVisitorUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getTrackVisitorMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackVisitor>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof trackVisitor>>, TError,void, TContext> => {
+
+const mutationKey = ['trackVisitor'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof trackVisitor>>, void> = () => {
+
+
+          return  trackVisitor(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TrackVisitorMutationResult = NonNullable<Awaited<ReturnType<typeof trackVisitor>>>
+
+    export type TrackVisitorMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Register an anonymous visitor and return the all-time visitor count
+ */
+export const useTrackVisitor = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackVisitor>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof trackVisitor>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getTrackVisitorMutationOptions(options));
+    }
 
 export const getGetTopicAnalyticsUrl = () => {
 

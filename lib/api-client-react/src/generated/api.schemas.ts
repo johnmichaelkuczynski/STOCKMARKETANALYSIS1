@@ -441,6 +441,11 @@ export interface AnalyticsSummary {
   weakestTopic?: string | null;
 }
 
+export interface VisitorCount {
+  /** @minimum 0 */
+  visitors: number;
+}
+
 export type TopicAnalyticsStrengthLabel = typeof TopicAnalyticsStrengthLabel[keyof typeof TopicAnalyticsStrengthLabel];
 
 

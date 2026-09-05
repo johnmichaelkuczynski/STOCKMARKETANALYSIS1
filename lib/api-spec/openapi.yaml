@@ -506,6 +506,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/AnalyticsSummary"
 
+  /analytics/visitors:
+    post:
+      operationId: trackVisitor
+      tags: [analytics]
+      summary: Register an anonymous visitor and return the all-time visitor count
+      responses:
+        "200":
+          description: Current all-time unique visitor count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VisitorCount"
+
   /analytics/topics:
     get:
       operationId: getTopicAnalytics
@@ -1107,6 +1120,14 @@ components:
         streakDays: { type: integer }
         strongestTopic: { type: ["string", "null"] }
         weakestTopic: { type: ["string", "null"] }
+
+    VisitorCount:
+      type: object
+      required: [visitors]
+      properties:
+        visitors:
+          type: integer
+          minimum: 0
 
     TopicAnalytics:
       type: object

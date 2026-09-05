@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { trackVisitor } from "@workspace/api-client-react";
 import {
   BarChart3,
   BookOpen,
@@ -7,6 +9,7 @@ import {
   ClipboardCheck,
   ShieldCheck,
   Download,
+  UsersRound,
 } from "lucide-react";
 import TopicsRail, {
   COURSE_TOPIC_TITLES,
@@ -71,6 +74,24 @@ function CourseEntryButton({
 }
 
 export default function Landing() {
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    trackVisitor()
+      .then((result) => {
+        if (active) setVisitorCount(result.visitors);
+      })
+      .catch(() => {
+        // The course remains usable if the counter service is temporarily unavailable.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="min-h-[100dvh] bg-background text-foreground flex flex-col">
       <header className="flex items-center justify-between px-6 py-4 border-b border-border">
@@ -91,6 +112,18 @@ export default function Landing() {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 text-sm text-muted-foreground"
+            aria-live="polite"
+            data-testid="visitor-counter"
+          >
+            <UsersRound className="h-4 w-4" aria-hidden="true" />
+            {visitorCount === null
+              ? "Counting…"
+              : `${visitorCount.toLocaleString()} ${
+                  visitorCount === 1 ? "visitor" : "visitors"
+                }`}
+          </span>
           <a
             href="mailto:contact@zhisystems.ai"
             className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors"
