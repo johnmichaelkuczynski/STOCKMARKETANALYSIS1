@@ -1,13 +1,22 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import {
   db,
   assignmentsTable,
+  diagnosticItemsTable,
   freshQuestionHistoryTable,
   lecturesTable,
   problemsTable,
   topicsTable,
 } from "@workspace/db";
 import { chatJson, TEXT_MODEL } from "./ai";
+import {
+  hasSubstantiveStructuralFingerprint,
+  hasValidMultipleChoiceOptions,
+  normalizeQuestionText,
+  otherCandidates,
+  scopedComparators,
+  structuralFingerprintCollisionIndices,
+} from "./questionSafety";
 
 type Blueprint = {
   problemId: number;
@@ -95,7 +104,7 @@ function sentenceCount(value: string): number {
 }
 
 function normalizedPrompt(value: string): string {
-  return value.normalize("NFKC").toLocaleLowerCase("en-US").replace(/\s+/g, " ").trim();
+  return normalizeQuestionText(value);
 }
 
 function validateQuestion(question: FreshQuestion): string | null {
@@ -115,14 +124,8 @@ function validateQuestion(question: FreshQuestion): string | null {
     return "question must test reasoning rather than ask the learner to identify a named concept";
   }
   if (question.responseType === "multiple_choice") {
-    if (!question.options || question.options.length < 2 || question.options.length > 3)
-      return "multiple-choice questions require exactly two or three options";
-    if (new Set(question.options).size !== question.options.length)
-      return "multiple-choice options must be distinct";
-    if (question.options.some((option) => !option.trim()))
-      return "multiple-choice options must be non-empty";
-    if (!question.options.includes(question.correctAnswer))
-      return "multiple-choice key must exactly equal one displayed option";
+    if (!hasValidMultipleChoiceOptions(question.options, question.correctAnswer))
+      return "multiple-choice questions require exactly two or three distinct nonempty options and an exact displayed key";
   } else {
     if (question.options !== null) return "written questions must not include options";
     if (question.responseFormat === "one_sentence" && !/exactly one sentence/i.test(question.prompt))
@@ -151,8 +154,8 @@ function validateQuestion(question: FreshQuestion): string | null {
     )
       return "paragraph question needs a five-to-seven sentence answer key";
   }
-  if (question.semanticFingerprint.trim().split(/\s+/).length < 4)
-    return "semantic fingerprint is not substantive";
+  if (!hasSubstantiveStructuralFingerprint(question.semanticFingerprint))
+    return "semantic fingerprint must contain substantive structure, relationships, sequence, decisive evidence, and reasoning task fields";
   return null;
 }
 
@@ -164,14 +167,20 @@ function validateQuestion(question: FreshQuestion): string | null {
 export async function generateFreshQuestions(
   assignmentId: number,
   purpose: "assignment" | "assignment_practice" = "assignment",
+  dependencies: {
+    database?: typeof db;
+    generateJson?: typeof chatJson;
+  } = {},
 ): Promise<FreshQuestion[]> {
-  const [assignment] = await db
+  const database = dependencies.database ?? db;
+  const generateJson = dependencies.generateJson ?? chatJson;
+  const [assignment] = await database
     .select()
     .from(assignmentsTable)
     .where(eq(assignmentsTable.id, assignmentId));
   if (!assignment) throw new Error("assignment not found");
 
-  const seedRows = await db
+  const seedRows = await database
     .select({
       problemId: problemsTable.id,
       topicId: problemsTable.topicId,
@@ -212,23 +221,29 @@ export async function generateFreshQuestions(
     topic: row.topicTitle,
     lecture: row.lecture ?? "",
   }));
-  const legacy = await db
-    .select({ prompt: problemsTable.prompt, topicId: problemsTable.topicId })
-    .from(problemsTable)
-    .orderBy(asc(problemsTable.id));
-  const history = await db
-    .select({
-      prompt: freshQuestionHistoryTable.prompt,
-      semanticFingerprint: freshQuestionHistoryTable.semanticFingerprint,
-      topicId: freshQuestionHistoryTable.topicId,
-      purpose: freshQuestionHistoryTable.purpose,
-    })
-    .from(freshQuestionHistoryTable)
-    .orderBy(desc(freshQuestionHistoryTable.createdAt));
+  const [legacy, diagnosticLegacy, history] = await Promise.all([
+    database
+      .select({ prompt: problemsTable.prompt, topicId: problemsTable.topicId })
+      .from(problemsTable)
+      .orderBy(asc(problemsTable.id)),
+    database
+      .select({ prompt: diagnosticItemsTable.prompt })
+      .from(diagnosticItemsTable)
+      .where(isNull(diagnosticItemsTable.attemptId)),
+    database
+      .select({
+        prompt: freshQuestionHistoryTable.prompt,
+        semanticFingerprint: freshQuestionHistoryTable.semanticFingerprint,
+        topicId: freshQuestionHistoryTable.topicId,
+        purpose: freshQuestionHistoryTable.purpose,
+      })
+      .from(freshQuestionHistoryTable)
+      .orderBy(desc(freshQuestionHistoryTable.createdAt)),
+  ]);
   // Structural comparison is topic-scoped below, but literal repetition is
   // forbidden globally, including across unrelated topics and purposes.
   const globalExactPrompts = new Set(
-    [...legacy, ...history].map((row) => normalizedPrompt(row.prompt)),
+    [...legacy, ...diagnosticLegacy, ...history].map((row) => normalizedPrompt(row.prompt)),
   );
 
   const rounds = 8;
@@ -264,7 +279,7 @@ export async function generateFreshQuestions(
       const requestedBlueprints = blueprints.filter((blueprint) =>
         requestedPositions.has(blueprint.position),
       );
-      const rawGenerated = await chatJson(
+      const rawGenerated = await generateJson(
           'You create rigorous, original psychoanalysis assessment questions. Return only exactly one JSON object with this shape: {"questions":[{"position":number,"prompt":string,"options":string[]|null,"correctAnswer":string,"explanation":string,"semanticFingerprint":string}]}. Do not use alternate field names, root arrays, "items", or additional wrappers.',
           JSON.stringify({
             task:
@@ -299,10 +314,9 @@ export async function generateFreshQuestions(
             forbiddenRecentStructures: requestedBlueprints.map((blueprint) => ({
               position: blueprint.position,
               semanticFingerprints: history
-                .filter(
-                  (row) =>
-                    row.topicId === blueprint.topicId && row.purpose === purpose,
-                )
+              .filter((row) =>
+                scopedComparators(history, blueprint.topicId, purpose).includes(row),
+              )
                 .slice(0, 20)
                 .map((row) => row.semanticFingerprint),
             })),
@@ -391,8 +405,39 @@ export async function generateFreshQuestions(
         );
         continue;
       }
+      const structuralRejections = questions.flatMap((question) => {
+        const scopedHistory = scopedComparators(history, question.topicId, purpose);
+        const sameTopicOthers = otherCandidates(
+          questions,
+          question.position,
+          (candidate) => candidate.topicId === question.topicId,
+        );
+        const collision = structuralFingerprintCollisionIndices(
+          [{ semanticFingerprint: question.semanticFingerprint }],
+          [
+            ...scopedHistory.map((row) => row.semanticFingerprint),
+            ...sameTopicOthers.map((row) => row.semanticFingerprint),
+          ],
+        );
+        return collision.length
+          ? [{
+              position: question.position,
+              reason:
+                "The abstract case structure repeats same-stream history or another same-topic candidate; replace roles, sequence, evidence, and inference.",
+            }]
+          : [];
+      });
+      if (structuralRejections.length > 0) {
+        failures["novelty-rejection"] += 1;
+        failures["novelty-rejected-items"] += structuralRejections.length;
+        positionsToGenerate = structuralRejections.map(({ position }) => position);
+        repairReasons = new Map(
+          structuralRejections.map(({ position, reason }) => [position, reason]),
+        );
+        continue;
+      }
       failureStage = "model/json-parse";
-      const noveltyRaw = await chatJson<unknown>(
+      const noveltyRaw = await generateJson<unknown>(
         "You are a strict semantic novelty judge. Return JSON only.",
         JSON.stringify({
           task:
@@ -411,10 +456,10 @@ export async function generateFreshQuestions(
                (lecture) => lecture.position === question.position,
              ),
             otherSameTopicCandidates: questions
-              .filter(
-                (other) =>
-                  other.topicId === question.topicId &&
-                  other.position !== question.position,
+              .filter((other) =>
+                otherCandidates(questions, question.position, (candidate) =>
+                  candidate.topicId === question.topicId,
+                ).includes(other),
               )
               .map((other) => ({
                 position: other.position,
@@ -424,9 +469,8 @@ export async function generateFreshQuestions(
             priorComparators: {
               purpose,
               recentPurposeHistory: history
-                .filter(
-                  (row) =>
-                    row.topicId === question.topicId && row.purpose === purpose,
+                .filter((row) =>
+                  scopedComparators(history, question.topicId, purpose).includes(row),
                 )
                 .slice(0, 40)
                 .map(({ semanticFingerprint }) => ({ semanticFingerprint })),
@@ -502,19 +546,30 @@ export async function generateFreshPracticeQuestion(input: {
   format: Blueprint["responseFormat"];
   difficultyLabel: string;
   userRequest: string;
-}): Promise<FreshQuestion> {
-  const [topic] = await db.select().from(topicsTable).where(eq(topicsTable.id, input.topicId));
+}, dependencies: {
+  database?: typeof db;
+  generateJson?: typeof chatJson;
+} = {}): Promise<FreshQuestion> {
+  const database = dependencies.database ?? db;
+  const generateJson = dependencies.generateJson ?? chatJson;
+  const [topic] = await database
+    .select()
+    .from(topicsTable)
+    .where(eq(topicsTable.id, input.topicId));
   if (!topic) throw new Error("practice topic not found");
-  const [lecture] = await db
+  const [lecture] = await database
     .select({ body: lecturesTable.body })
     .from(lecturesTable)
     .where(eq(lecturesTable.topicId, input.topicId));
   if (!lecture) throw new Error("practice lecture not found");
 
-  const [history, legacy] = await Promise.all([
-    db
+  const [allGeneratedHistory, semanticHistory, legacy, diagnosticLegacy] = await Promise.all([
+    database
+      .select({ prompt: freshQuestionHistoryTable.prompt })
+      .from(freshQuestionHistoryTable)
+      .orderBy(desc(freshQuestionHistoryTable.createdAt)),
+    database
       .select({
-        prompt: freshQuestionHistoryTable.prompt,
         semanticFingerprint: freshQuestionHistoryTable.semanticFingerprint,
       })
       .from(freshQuestionHistoryTable)
@@ -526,7 +581,14 @@ export async function generateFreshPracticeQuestion(input: {
       )
       .orderBy(desc(freshQuestionHistoryTable.createdAt))
       .limit(40),
-    db.select({ prompt: problemsTable.prompt }).from(problemsTable).orderBy(asc(problemsTable.id)),
+    database
+      .select({ prompt: problemsTable.prompt })
+      .from(problemsTable)
+      .orderBy(asc(problemsTable.id)),
+    database
+      .select({ prompt: diagnosticItemsTable.prompt })
+      .from(diagnosticItemsTable)
+      .where(isNull(diagnosticItemsTable.attemptId)),
   ]);
   const responseType =
     input.format === "multiple_choice"
@@ -553,7 +615,7 @@ export async function generateFreshPracticeQuestion(input: {
   };
   for (let pass = 0; pass < 8; pass++) {
     try {
-      const raw = await chatJson<{ question?: GeneratedItem }>(
+      const raw = await generateJson<{ question?: GeneratedItem }>(
         "You create rigorous, original psychoanalysis practice questions. Return JSON only.",
         JSON.stringify({
           task:
@@ -577,7 +639,7 @@ export async function generateFreshPracticeQuestion(input: {
              "MC options must be complete plain-language explanations, not bare labels or label-led clues.",
              "Use generic roles rather than unnecessary personal names, organizations, products, or invented named entities.",
           ],
-          forbiddenRecentStructures: history
+          forbiddenRecentStructures: semanticHistory
             .slice(0, 20)
             .map(({ semanticFingerprint }) => semanticFingerprint),
           priorRejectionReason: pass ? lastReason : null,
@@ -599,15 +661,16 @@ export async function generateFreshPracticeQuestion(input: {
       }
       const normalized = normalizedPrompt(question.prompt);
       if (
-        history.some((row) => normalizedPrompt(row.prompt) === normalized) ||
-        legacy.some((row) => normalizedPrompt(row.prompt) === normalized)
+        allGeneratedHistory.some((row) => normalizedPrompt(row.prompt) === normalized) ||
+        legacy.some((row) => normalizedPrompt(row.prompt) === normalized) ||
+        diagnosticLegacy.some((row) => normalizedPrompt(row.prompt) === normalized)
       ) {
         failures.exactCollision += 1;
         lastReason =
           "The normalized prompt is an exact repetition; replace its complete case structure.";
         continue;
       }
-      const review = await chatJson<{
+      const review = await generateJson<{
         accepted?: unknown;
         groundingAccepted?: unknown;
         noveltyAccepted?: unknown;
@@ -626,7 +689,7 @@ export async function generateFreshPracticeQuestion(input: {
              explanation: question.explanation,
              semanticFingerprint: question.semanticFingerprint,
            },
-          recentGeneratedSemanticFingerprints: history.map(
+          recentGeneratedSemanticFingerprints: semanticHistory.map(
             ({ semanticFingerprint }) => semanticFingerprint,
           ),
           response: {
@@ -651,7 +714,7 @@ export async function generateFreshPracticeQuestion(input: {
       const comparatorIndexIsValid =
         Number.isInteger(review.noveltyComparatorIndex) &&
         (review.noveltyComparatorIndex as number) >= 0 &&
-        (review.noveltyComparatorIndex as number) < history.length;
+        (review.noveltyComparatorIndex as number) < semanticHistory.length;
       const noveltyEvidenceIsValid =
         review.noveltyAccepted === true
           ? review.noveltyComparatorIndex === null &&
@@ -687,7 +750,7 @@ export async function generateFreshPracticeQuestion(input: {
         } else {
           const comparatorIndex = review.noveltyComparatorIndex as number;
           lastReason =
-            `The candidate is too close to this forbidden prior structure: ${history[comparatorIndex]?.semanticFingerprint ?? "unknown comparator"}. ` +
+            `The candidate is too close to this forbidden prior structure: ${semanticHistory[comparatorIndex]?.semanticFingerprint ?? "unknown comparator"}. ` +
             `The judge found overlap in ${matchedDimensions!.join(", ")}. Replace at least three of relationships, event sequence, decisive evidence, and reasoning task—not names or wording.`;
         }
         continue;

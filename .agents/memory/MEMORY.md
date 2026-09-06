@@ -1,7 +1,7 @@
 - [Course answer-key QC diagnostic](course-qc-diagnostic.md) — LLM key-legitimacy checks must judge against the course's own lecture text (not generic knowledge), or correct course-specific keys false-flag.
 - [App access model](api-auth-model.md) — Public landing/downloads; 5 anonymous actions, then Google login; 10 signed-in actions, then live Stripe subscription.
 - [Tutor starter-question style](tutor-starter-questions.md) — lecture starter questions must ALWAYS be concrete-case application; never definition/abstract/comparison questions (user mandate).
-- [Course content reseed](course-content-reseed.md) — seeded data migrations must self-heal via a content marker + replace-in-transaction; "seed if empty" strands old content in existing/prod DBs (prod writes are read-only).
+- [Course content updates](course-content-reseed.md) — never wipe learner progress on seed-version drift; existing databases need targeted, non-destructive content migrations.
 - [DATABASE_URL override](database-url-override.md) — app DB resolves to platform `helium/heliumdb`, which overrides a user-set DATABASE_URL secret; checkDatabase() can report "not provisioned" while the app still has a working DB.
 - [video-js scaffold gotchas](video-js-scaffold-gotchas.md) — fresh video builds break on sceneTransitions named-import, font @import order, and tsconfig missing dom lib; fix before post-build steps.
 - [Orval request-body naming](orval-request-body-naming.md) — name OpenAPI requestBody component schemas `*Input`, never `<OperationId>Body`, or the zod barrel collides with orval's generated operation-body symbol.

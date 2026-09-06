@@ -177,6 +177,9 @@ export const storage = {
         response_type text not null,
         semantic_fingerprint text not null,
         prompt text not null,
+        prompt_key text generated always as (
+          md5(lower(regexp_replace(btrim(normalize(prompt, NFKC)), '[[:space:]]+', ' ', 'g')))
+        ) stored,
         created_at timestamptz not null default now()
       )
     `);
@@ -191,6 +194,29 @@ export const storage = {
         alter column topic_id drop not null,
         add column if not exists purpose text not null default 'assignment'
     `);
+    // Add the reservation atomically while blocking concurrent history writes.
+    // Once installed, later startups take the lock briefly but never remove the
+    // column or unique index, so rolling replicas always retain protection.
+    await db.transaction(async (tx) => {
+      await tx.execute(sql`lock table fresh_question_history in access exclusive mode`);
+      await tx.execute(sql`
+        delete from fresh_question_history newer
+        using fresh_question_history older
+        where newer.id > older.id
+          and md5(lower(regexp_replace(btrim(normalize(newer.prompt, NFKC)), '[[:space:]]+', ' ', 'g'))) =
+              md5(lower(regexp_replace(btrim(normalize(older.prompt, NFKC)), '[[:space:]]+', ' ', 'g')))
+      `);
+      await tx.execute(sql`
+        alter table fresh_question_history
+          add column if not exists prompt_key text generated always as (
+            md5(lower(regexp_replace(btrim(normalize(prompt, NFKC)), '[[:space:]]+', ' ', 'g')))
+          ) stored
+      `);
+      await tx.execute(sql`
+        create unique index if not exists fresh_question_history_prompt_key_unique
+          on fresh_question_history (prompt_key)
+      `);
+    });
     await db.execute(sql`
       create index if not exists attempt_problem_snapshots_attempt_position_idx
         on attempt_problem_snapshots (attempt_id, position)

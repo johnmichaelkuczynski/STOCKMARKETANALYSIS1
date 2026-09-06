@@ -9,9 +9,9 @@ import {
 import { eq, sql, and, like, notInArray } from "drizzle-orm";
 import { logger } from "./logger";
 
-// Bump whenever curriculum content changes. A mismatch transactionally replaces
-// stale course and diagnostic rows, allowing existing databases to self-heal.
-const SEED_CONTENT_VERSION = "2026-09-06-untimed-nano-preparation-v14";
+// Existing databases are never replaced automatically. A version mismatch is
+// logged so a targeted, non-destructive content migration can be applied.
+const SEED_CONTENT_VERSION = "2026-09-05-four-to-six-hours-distribution-v13";
 
 type SeedTopic = {
   slug: string;
@@ -350,23 +350,25 @@ export async function seedIfEmpty(): Promise<void> {
   } catch (err) {
     logger.warn({ err: (err as Error).message }, "Seed: seed_meta unavailable, treating version as unset");
   }
-  if (markerTopic.length > 0 && currentVersion === SEED_CONTENT_VERSION) {
-    logger.info("Seed: course content present and current, skipping");
-    return;
-  }
   if (markerTopic.length > 0) {
-    logger.warn({ storedVersion: currentVersion, expected: SEED_CONTENT_VERSION }, "Seed: course content present but out of date — re-seeding with the current curriculum");
+    if (currentVersion === SEED_CONTENT_VERSION) {
+      logger.info("Seed: course content present and current, skipping");
+    } else {
+      logger.warn(
+        { storedVersion: currentVersion, expected: SEED_CONTENT_VERSION },
+        "Seed: existing course content has a different version; preserving learner data and skipping destructive reseed",
+      );
+    }
+    return;
   }
 
   await db.transaction(async (tx) => {
     const existing = await tx.execute(sql`select count(*)::int as n from topics`);
     const row = (existing.rows[0] ?? {}) as { n?: number };
     if ((row.n ?? 0) > 0) {
-      logger.warn("Seed: stale course content detected — replacing with Basic Tenets of Psychoanalysis");
-      await tx.execute(sql`TRUNCATE TABLE answers, attempts, practice_attempts, practice_problems, practice_sessions, problems, assignments, lectures, topics, diagnostic_responses, diagnostic_attempts, diagnostic_items, diagnostic_assessments RESTART IDENTITY CASCADE`);
-    } else {
-      logger.info("Seed: populating course content");
+      throw new Error("Refusing to seed a non-empty database without a non-destructive migration");
     }
+    logger.info("Seed: populating course content");
 
     const slugToTopicId = new Map<string, number>();
     for (let i = 0; i < TOPICS.length; i++) {

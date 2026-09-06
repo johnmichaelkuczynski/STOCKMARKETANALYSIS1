@@ -8,7 +8,9 @@ import {
   jsonb,
   doublePrecision,
   unique,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 // Key/value bookkeeping for the seeder. Stores the content version of the
 // currently-seeded curriculum so that a republished build whose seed content
@@ -124,20 +126,32 @@ export const attemptProblemSnapshotsTable = pgTable(
 
 // Durable, cross-attempt novelty corpus.  It intentionally stores generated
 // content/fingerprints rather than treating the mutable seed bank as history.
-export const freshQuestionHistoryTable = pgTable("fresh_question_history", {
-  id: serial("id").primaryKey(),
-  assignmentId: integer("assignment_id")
-    .references(() => assignmentsTable.id, { onDelete: "cascade" }),
-  topicId: integer("topic_id")
-    .references(() => topicsTable.id),
-  // assignment, topic practice, lecture starters, and diagnostics all share
-  // the same durable novelty corpus.
-  purpose: text("purpose").notNull().default("assignment"),
-  responseType: text("response_type").notNull(),
-  semanticFingerprint: text("semantic_fingerprint").notNull(),
-  prompt: text("prompt").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+export const freshQuestionHistoryTable = pgTable(
+  "fresh_question_history",
+  {
+    id: serial("id").primaryKey(),
+    assignmentId: integer("assignment_id")
+      .references(() => assignmentsTable.id, { onDelete: "cascade" }),
+    topicId: integer("topic_id")
+      .references(() => topicsTable.id),
+    // assignment, topic practice, lecture starters, and diagnostics all share
+    // the same durable novelty corpus.
+    purpose: text("purpose").notNull().default("assignment"),
+    responseType: text("response_type").notNull(),
+    semanticFingerprint: text("semantic_fingerprint").notNull(),
+    prompt: text("prompt").notNull(),
+    // PostgreSQL computes this from the stored prompt, so every writer shares
+    // one concurrency-safe reservation rule without trusting application code.
+    promptKey: text("prompt_key")
+      .generatedAlwaysAs(
+        sql`md5(lower(regexp_replace(btrim(normalize(prompt, NFKC)), '[[:space:]]+', ' ', 'g')))`,
+      ),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("fresh_question_history_prompt_key_unique").on(table.promptKey),
+  ],
+);
 
 export const answersTable = pgTable("answers", {
   id: serial("id").primaryKey(),

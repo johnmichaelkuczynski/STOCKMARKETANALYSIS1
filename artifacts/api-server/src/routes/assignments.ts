@@ -25,6 +25,7 @@ import { gradeMultipleChoice } from "../lib/multipleChoiceGrading";
 import { requireAiAllowance } from "../lib/usage";
 import { validateAnswerFormat } from "../lib/answerFormat";
 import { generateFreshQuestions } from "../lib/freshQuestions";
+import { generateBeforePersisting } from "../lib/questionSafety";
 
 const router: IRouter = Router();
 
@@ -190,9 +191,47 @@ router.post("/assignments/:assignmentId/start", async (req, res): Promise<void> 
     a.isTimed && a.timeLimitMinutes
       ? new Date(Date.now() + a.timeLimitMinutes * 60_000)
       : null;
-  let fresh;
+  let created;
   try {
-    fresh = await generateFreshQuestions(id);
+    created = await generateBeforePersisting(
+      () => generateFreshQuestions(id),
+      async (fresh) => {
+        const [newAttempt] = await db.transaction(async (tx) => {
+          const [attempt] = await tx
+            .insert(attemptsTable)
+            .values({ assignmentId: id, status: "in_progress", deadlineAt })
+            .returning();
+          if (!attempt) return [];
+          await tx.insert(attemptProblemSnapshotsTable).values(
+            fresh.map((question) => ({
+              attemptId: attempt.id,
+              assignmentId: id,
+              topicId: question.topicId,
+              problemId: question.problemId,
+              position: question.position,
+              prompt: question.prompt,
+              responseType: question.responseType,
+              options: question.options,
+              correctAnswer: question.correctAnswer,
+              explanation: question.explanation,
+              hint: null,
+              semanticFingerprint: question.semanticFingerprint,
+            })),
+          );
+          await tx.insert(freshQuestionHistoryTable).values(
+            fresh.map((question) => ({
+              assignmentId: id,
+              topicId: question.topicId,
+              responseType: question.responseType,
+              prompt: question.prompt,
+              semanticFingerprint: question.semanticFingerprint,
+            })),
+          );
+          return [attempt];
+        });
+        return newAttempt;
+      },
+    );
   } catch (error) {
     req.log.warn({ err: error }, "Fresh assignment question generation failed closed");
     res.status(503).json({
@@ -200,39 +239,6 @@ router.post("/assignments/:assignmentId/start", async (req, res): Promise<void> 
     });
     return;
   }
-  const [created] = await db.transaction(async (tx) => {
-    const [newAttempt] = await tx
-      .insert(attemptsTable)
-      .values({ assignmentId: id, status: "in_progress", deadlineAt })
-      .returning();
-    if (!newAttempt) return [];
-    await tx.insert(attemptProblemSnapshotsTable).values(
-      fresh.map((question) => ({
-        attemptId: newAttempt.id,
-        assignmentId: id,
-        topicId: question.topicId,
-        problemId: question.problemId,
-        position: question.position,
-        prompt: question.prompt,
-        responseType: question.responseType,
-        options: question.options,
-        correctAnswer: question.correctAnswer,
-        explanation: question.explanation,
-        hint: null,
-        semanticFingerprint: question.semanticFingerprint,
-      })),
-    );
-    await tx.insert(freshQuestionHistoryTable).values(
-      fresh.map((question) => ({
-        assignmentId: id,
-        topicId: question.topicId,
-        responseType: question.responseType,
-        prompt: question.prompt,
-        semanticFingerprint: question.semanticFingerprint,
-      })),
-    );
-    return [newAttempt];
-  });
   if (!created) {
     res.status(500).json({ error: "failed to create" });
     return;

@@ -8,6 +8,7 @@ import {
   diagnosticItemsTable,
   freshQuestionHistoryTable,
   lecturesTable,
+  problemsTable,
   topicsTable,
 } from "@workspace/db";
 
@@ -400,6 +401,7 @@ async function generateGeneralVariant(
   phase: Phase,
   comparisonFingerprints: string[],
   repairReasons: { candidatePosition: number; reason: string }[],
+  generateJson: typeof chatJson = chatJson,
 ): Promise<GeneratedItemContent[]> {
   const spec = genSpecFor("general", phase);
   const system =
@@ -419,7 +421,7 @@ async function generateGeneralVariant(
     `Skill areas mean: analysis (identify assumptions/claims/conclusions), inference (what the evidence supports), evaluation (judge argument quality/sources), deduction (what necessarily follows), induction (strength of generalization/causal/analogy).\n` +
     `Avoid substantial overlap with these recent same-instrument-and-phase and retained same-batch abstract fingerprints. Sharing only a concept or question format is allowed; use different roles/dynamics, event sequence, decisive evidence, and inference:\n${JSON.stringify(comparisonFingerprints)}\n` +
     `Repair these original candidate positions using the abstract rejection guidance, if any:\n${JSON.stringify(repairReasons)}`;
-  const out = await chatJson<{
+  const out = await generateJson<{
     items?: { prompt?: unknown; options?: unknown; skillArea?: unknown; semanticFingerprint?: unknown }[];
   }>(system, user, undefined, 16_000);
   const raw = out.items;
@@ -466,6 +468,7 @@ async function generateSubjectVariant(
   comparisonFingerprints: string[],
   repairReasons: { candidatePosition: number; reason: string }[],
   antecedentMaterial: string,
+  generateJson: typeof chatJson = chatJson,
 ): Promise<GeneratedItemContent[]> {
   const spec = genSpecFor("subject", phase);
   const system =
@@ -489,7 +492,7 @@ async function generateSubjectVariant(
     `ANTECEDENT MATERIAL ALREADY AVAILABLE TO THE LEARNER:\n${antecedentMaterial}\n` +
     `Avoid substantial overlap with these recent same-instrument-and-phase and retained same-batch abstract fingerprints. Sharing only a concept or question format is allowed; use different roles/dynamics, event sequence, decisive evidence, and inference:\n${JSON.stringify(comparisonFingerprints)}\n` +
     `Repair these original candidate positions using the abstract rejection guidance, if any:\n${JSON.stringify(repairReasons)}`;
-  const out = await chatJson<{
+  const out = await generateJson<{
     items?: { prompt?: unknown; options?: unknown; modelAnswer?: unknown; semanticFingerprint?: unknown }[];
   }>(system, user, undefined, 16_000);
   const raw = out.items;
@@ -536,8 +539,14 @@ export async function generateVariantItems(
   templateItems: DiagnosticItemRow[],
   count: number,
   assessmentScope?: string,
+  dependencies: {
+    database?: typeof db;
+    generateJson?: typeof chatJson;
+  } = {},
 ): Promise<GeneratedItemContent[]> {
   if (count <= 0) return [];
+  const database = dependencies.database ?? db;
+  const generateJson = dependencies.generateJson ?? chatJson;
   const historyPurpose = assessmentScope
     ? `reasoning_assessment:${assessmentScope}`
     : `reasoning_assessment:${instrument}:${phase}`;
@@ -553,25 +562,29 @@ export async function generateVariantItems(
   let allGeneratedPrompts: { prompt: string }[];
   let semanticHistory: { semanticFingerprint: string }[];
   let templates: { prompt: string }[];
+  let canonicalProblems: { prompt: string }[];
   let subjectAntecedentMaterial = "";
   try {
-    [allGeneratedPrompts, semanticHistory, templates] = await Promise.all([
-      db
+    [allGeneratedPrompts, semanticHistory, templates, canonicalProblems] = await Promise.all([
+      database
         .select({ prompt: freshQuestionHistoryTable.prompt })
         .from(freshQuestionHistoryTable),
-      db
+      database
         .select({ semanticFingerprint: freshQuestionHistoryTable.semanticFingerprint })
         .from(freshQuestionHistoryTable)
         .where(eq(freshQuestionHistoryTable.purpose, historyPurpose))
         .orderBy(desc(freshQuestionHistoryTable.createdAt))
         .limit(120),
-      db
+      database
         .select({ prompt: diagnosticItemsTable.prompt })
         .from(diagnosticItemsTable)
         .where(isNull(diagnosticItemsTable.attemptId)),
+      database
+        .select({ prompt: problemsTable.prompt })
+        .from(problemsTable),
     ]);
     if (instrument === "subject") {
-      const readings = await db
+      const readings = await database
         .select({
           position: topicsTable.position,
           title: topicsTable.title,
@@ -609,6 +622,7 @@ export async function generateVariantItems(
   const exactComparisonPrompts = [
     ...allGeneratedPrompts.map(({ prompt }) => prompt),
     ...templates.map(({ prompt }) => prompt),
+    ...canonicalProblems.map(({ prompt }) => prompt),
   ];
   const skillPool: SkillArea[] = templateItems.map(
     (item) => itemScoring(item).skillArea ?? "analysis",
@@ -658,6 +672,7 @@ export async function generateVariantItems(
                 phase,
                 comparisonFingerprints,
                 repairGuidance,
+                 generateJson,
               )
             : await generateSubjectVariant(
                 missingIndices.length,
@@ -665,6 +680,7 @@ export async function generateVariantItems(
                 comparisonFingerprints,
                 repairGuidance,
                  subjectAntecedentMaterial,
+                 generateJson,
               );
         if (replacements.length !== missingIndices.length) {
           throw new Error("replacement count mismatch");
@@ -702,7 +718,7 @@ export async function generateVariantItems(
       );
       if (reviewIndices.length === 0) continue;
 
-      const novelty = await chatJson<unknown>(
+      const novelty = await generateJson<unknown>(
         'You are a strict grounding and semantic-novelty judge. Return JSON exactly shaped {"accepted":boolean,"rejections":[{"candidateIndex":number,"kind":"grounding"|"novelty","matchedDimensions":string[],"reason":string}]}.',
         JSON.stringify({
           task:

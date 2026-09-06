@@ -1,6 +1,12 @@
 import { Router, type IRouter } from "express";
-import { and, desc, eq } from "drizzle-orm";
-import { db, freshQuestionHistoryTable, lecturesTable, problemsTable } from "@workspace/db";
+import { and, desc, eq, isNull } from "drizzle-orm";
+import {
+  db,
+  diagnosticItemsTable,
+  freshQuestionHistoryTable,
+  lecturesTable,
+  problemsTable,
+} from "@workspace/db";
 import { AskTutorBody, AskTutorResponse } from "@workspace/api-zod";
 import { chatText, chatJson, TEXT_MODEL } from "../lib/ai";
 import { requireAiAllowance } from "../lib/usage";
@@ -149,8 +155,9 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   };
 
   let failureKind = "generation_exhausted";
+
   try {
-    const [allGeneratedPrompts, semanticHistory, legacy] = await Promise.all([
+    const [allGeneratedPrompts, semanticHistory, legacy, diagnosticLegacy] = await Promise.all([
       db
         .select({ prompt: freshQuestionHistoryTable.prompt })
         .from(freshQuestionHistoryTable)
@@ -167,12 +174,18 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
         .orderBy(desc(freshQuestionHistoryTable.createdAt))
         .limit(120),
       db.select({ prompt: problemsTable.prompt }).from(problemsTable),
+      db
+        .select({ prompt: diagnosticItemsTable.prompt })
+        .from(diagnosticItemsTable)
+        .where(isNull(diagnosticItemsTable.attemptId)),
     ]);
     const recentFingerprints = semanticHistory.map(
       ({ semanticFingerprint }) => semanticFingerprint,
     );
     const existingPrompts = new Set(
-      [...allGeneratedPrompts, ...legacy].map(({ prompt }) => normalizePrompt(prompt)),
+      [...allGeneratedPrompts, ...legacy, ...diagnosticLegacy].map(({ prompt }) =>
+        normalizePrompt(prompt),
+      ),
     );
     const slots: Array<StarterQuestion | undefined> = Array.from({ length: 6 });
     const acceptedIndices = new Set<number>();
