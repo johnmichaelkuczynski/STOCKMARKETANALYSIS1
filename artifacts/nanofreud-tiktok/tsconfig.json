@@ -3,6 +3,7 @@
   "include": ["src/**/*"],
   "exclude": ["node_modules", "build", "dist", "**/*.test.ts"],
   "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
     "noEmit": true,
     "jsx": "preserve",
     "resolveJsonModule": true,

@@ -6,8 +6,8 @@ export function Scene0() {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase(1), 1500);
-    const t2 = setTimeout(() => setPhase(2), 3000);
+    const t1 = setTimeout(() => setPhase(1), 2500);
+    const t2 = setTimeout(() => setPhase(2), 5500);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -22,8 +22,10 @@ export function Scene0() {
       exit={{ scale: 1.1, opacity: 0 }}
       transition={{ duration: 0.8 }}
     >
+      <audio src={`${import.meta.env.BASE_URL}audio/part0.mp3`} autoPlay />
+
       <motion.div
-        className="absolute inset-0 z-0 opacity-10"
+        className="absolute inset-0 z-0 opacity-20"
         style={{
           backgroundImage: `url(${import.meta.env.BASE_URL}images/psychoanalysis-access-landing.jpg)`,
           backgroundSize: "cover",
@@ -34,15 +36,16 @@ export function Scene0() {
         transition={{ duration: 4, ease: "easeOut" }}
       />
       
-      <div className="z-10 flex flex-col items-center text-center px-[8vw]">
+      <div className="z-10 flex flex-col items-center text-center px-[8vw] mt-[-10vh]">
         <motion.div
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: phase >= 1 ? -20 : 0, opacity: 1 }}
           transition={{ duration: 1, type: "spring", bounce: 0.4 }}
         >
           <VideoText
-            size="7xl"
-            className="font-display text-[var(--color-text-inverse)] font-medium leading-tight"
+            scale="display"
+            className="font-display text-[var(--color-text-inverse)] font-medium leading-tight shadow-xl"
+            style={{ textShadow: "0 4px 20px rgba(0,0,0,0.5)" }}
           >
             nanofreud.xyz
           </VideoText>
@@ -55,14 +58,16 @@ export function Scene0() {
           className="mt-[4vh]"
         >
           <VideoText
-            size="2xl"
+            scale="body"
             className="font-body text-[var(--color-text-muted)] font-light uppercase tracking-widest"
+            style={{ textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}
           >
             Basic Tenets of
           </VideoText>
           <VideoText
-            size="4xl"
-            className="font-display text-[var(--color-text-inverse)] italic mt-2"
+            scale="heading"
+            className="font-display text-[var(--color-accent)] italic mt-3 drop-shadow-md"
+            style={{ textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}
           >
             Psychoanalysis
           </VideoText>
@@ -70,12 +75,12 @@ export function Scene0() {
       </div>
 
       <motion.div
-        className="absolute bottom-[10vh] w-full flex justify-center"
+        className="absolute bottom-[15vh] w-full flex justify-center"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 50 }}
         transition={{ duration: 0.8, type: "spring" }}
       >
-        <div className="w-[1px] h-[8vh] bg-[var(--color-accent)] origin-bottom" />
+        <div className="w-[2px] h-[12vh] bg-[var(--color-accent)] origin-bottom" />
       </motion.div>
     </motion.div>
   );
