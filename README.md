@@ -1,80 +1,127 @@
+<div align="center">
+
+<img src="artifacts/qr-course/public/logo.svg" width="72" alt="Basic Tenets of Psychoanalysis">
+
 # Basic Tenets of Psychoanalysis
 
-## Understand the ideas that changed how we think about the mind
+### A serious introduction to psychoanalytic thought—in one focused course.
 
-**Basic Tenets of Psychoanalysis** is a focused, self-paced course for adults who want a serious introduction to psychoanalytic thought without committing to a semester-long program.
+**30 essential topics · 4–6 hours · Three reading depths · Guided practice**
 
-In approximately **4–6 hours**, learners move from foundational ideas about unconscious mental life to the practical questions that shaped psychoanalytic interpretation, technique, and debate.
+[**START THE COURSE →**](https://nanofreud.xyz)
 
-## What learners gain
+</div>
 
-- A clear foundation in the major ideas of psychoanalysis
-- Practice applying concepts to concrete human situations
-- A stronger vocabulary for discussing motivation, conflict, symptoms, dreams, relationships, and culture
-- Historical context for understanding Freud and later psychoanalytic thinkers
-- A balanced view of psychoanalysis, including its influence, revisions, criticisms, and continuing relevance
-- A structured bridge to more advanced study
+<br>
 
-## A complete learning experience
+[![Basic Tenets of Psychoanalysis course](screenshots/psychoanalysis-4-6-hour-course.jpg)](https://nanofreud.xyz)
 
-The course combines concise instruction with deeper reading options, guided practice, assignments, feedback, and personalized learning support.
+<br>
 
-Learners can:
+## Go beyond the popular summaries
 
-- Choose the amount of detail that fits their time and background
-- Work through 30 carefully organized topics
-- Apply ideas through scenario-based questions
-- Receive immediate feedback on submitted work
-- Review performance and strengthen areas that need more attention
-- Download course readings for offline study
-- Learn at their own pace from any modern web browser
+Psychoanalysis changed how generations of thinkers understood motivation, conflict, dreams, symptoms, relationships, art, and culture. Yet most introductions reduce it to a handful of slogans.
 
-## Topics include
+**Basic Tenets of Psychoanalysis** offers a clearer path: a structured, self-paced course that presents the foundational ideas, shows how they work in human situations, and places them within their historical and intellectual context.
 
-- The unconscious and psychic conflict
-- Repression and defense
+No previous training is required.
+
+<br>
+
+## One course. A complete foundation.
+
+| **Learn at your depth** | **Think through cases** | **Strengthen your understanding** |
+|:---|:---|:---|
+| Choose concise, standard, or extended treatments as your interests and available time change. | Move beyond memorized definitions by applying ideas to concrete human situations. | Use guided practice, assignments, feedback, and personalized support to identify what deserves another look. |
+
+| **Follow a clear path** | **Study anywhere** | **Continue further** |
+|:---|:---|:---|
+| Progress through 30 carefully ordered topics in approximately 4–6 hours. | Read online or download course materials for focused study away from the screen. | Build a strong base for deeper work in psychology, philosophy, culture, literature, and mind sciences. |
+
+<br>
+
+## From unconscious conflict to contemporary debate
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Foundations
+
+- Unconscious mental life
+- Psychic conflict and repression
 - Drives, wishes, and motivation
 - The pleasure and reality principles
 - Id, ego, and superego
-- Symptoms and compromise formation
-- Dreams and dream interpretation
-- Slips, errors, and everyday mental life
+- Defense and symptom formation
+
+</td>
+<td width="50%" valign="top">
+
+### Interpretation
+
+- Dreams and dream work
+- Slips, errors, and everyday life
 - Free association
-- Transference and countertransference
 - Resistance and working through
-- Anxiety, narcissism, mourning, and identification
-- Repetition and ambivalence
-- Psychoanalysis, culture, art, and religion
+- Transference and countertransference
+- Interpretation and insight
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Human Experience
+
+- Anxiety and ambivalence
+- Narcissism and object relations
+- Mourning and identification
+- Repetition and conflict
+- Culture, art, and religion
+- The costs of civilization
+
+</td>
+<td width="50%" valign="top">
+
+### Revisions and Criticism
+
 - Post-Freudian developments
-- Evidence, criticism, and the relationship between psychoanalysis and modern mind sciences
+- Competing schools of thought
+- Evidence and testability
+- Major criticisms
+- Contemporary psychoanalytic listening
+- Psychoanalysis and modern mind sciences
 
-## Designed for thoughtful adults
+</td>
+</tr>
+</table>
 
-This course is suitable for:
+<br>
 
-- Independent learners
-- Students preparing for further study
-- Writers, artists, and humanities scholars
-- Coaches and helping professionals seeking historical context
-- Readers interested in psychology, philosophy, culture, and human motivation
-- Anyone who wants to understand psychoanalytic ideas beyond slogans and popular summaries
+## Made for intellectually curious adults
 
-No previous training in psychoanalysis is required.
+Independent learners · Students · Writers · Artists · Humanities scholars · Helping professionals · Readers of psychology and philosophy
 
-## Serious study without unnecessary barriers
+This is not a collection of trivia and not a list of terms to memorize. It is an invitation to examine how psychoanalytic ideas organize difficult questions about human thought, feeling, action, and relationship.
 
-Course lectures can be explored freely. Additional personalized learning features are available for learners who want guided support and continued access.
-
-## Begin the course
-
-Visit **[nanofreud.xyz](https://nanofreud.xyz)** to start learning.
-
-For questions, partnerships, or institutional interest, contact:
-
-**[CONTACT@ZHISYSTEMS.AI](mailto:CONTACT@ZHISYSTEMS.AI)**
+<br>
 
 ---
 
-© ZHI Systems. All rights reserved.
+<div align="center">
 
-The course content, instructional design, assessment materials, and underlying methods are proprietary. This public overview describes the learner experience only and does not grant permission to reproduce, reverse engineer, redistribute, or create derivative commercial materials.
+## Begin with the unconscious. Leave with a new way to read human experience.
+
+[**ENTER BASIC TENETS OF PSYCHOANALYSIS →**](https://nanofreud.xyz)
+
+Questions, partnerships, and institutional interest  
+**[CONTACT@ZHISYSTEMS.AI](mailto:CONTACT@ZHISYSTEMS.AI)**
+
+<br>
+
+<sub>© ZHI Systems. All rights reserved.</sub>
+
+<sub>Course content, instructional design, assessment materials, and underlying methods are proprietary. No permission is granted to reproduce, reverse engineer, redistribute, or create derivative commercial materials.</sub>
+
+</div>
