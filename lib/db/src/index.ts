@@ -5,18 +5,18 @@ import * as schema from "./schema";
 const { Pool } = pg;
 
 const connectionString =
-  process.env.NEON_DATABASE_URL?.trim() ||
-  process.env.DATABASE_URL?.trim();
+  process.env.DATABASE_URL?.trim() ||
+  process.env.NEON_DATABASE_URL?.trim();
 
 if (!connectionString) {
   throw new Error(
-    "NEON_DATABASE_URL or DATABASE_URL must be set.",
+    "DATABASE_URL or NEON_DATABASE_URL must be set.",
   );
 }
 
-export const databaseConnectionSource = process.env.NEON_DATABASE_URL?.trim()
-  ? "NEON_DATABASE_URL"
-  : "DATABASE_URL";
+export const databaseConnectionSource = process.env.DATABASE_URL?.trim()
+  ? "DATABASE_URL"
+  : "NEON_DATABASE_URL";
 
 // Enable SSL for managed providers (Neon, Render, Supabase, etc.).
 // Local URLs (localhost / 127.0.0.1) keep SSL off.

@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "9:16"
+previewPath = "/nanofreud-tiktok/"
+title = "Nanofreud TikTok Promo"
+description = "A short vertical promotional video for Basic Tenets of Psychoanalysis at nanofreud.xyz, using real product screenshots and friendly male narration without music."
+version = "1.0.0"
+id = "artifacts/nanofreud-tiktok"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/nanofreud-tiktok/" ]
+localPort = 23984
+
+[services.development]
+run = "pnpm --filter @workspace/nanofreud-tiktok run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nanofreud-tiktok", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/nanofreud-tiktok/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23984"
+BASE_PATH = "/nanofreud-tiktok/"
