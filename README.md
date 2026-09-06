@@ -1,126 +1,91 @@
 <div align="center">
 
-<img src="artifacts/qr-course/public/logo.svg" width="72" alt="Basic Tenets of Psychoanalysis">
+<img src="assets/readme-hero.svg" width="100%" alt="Basic Tenets of Psychoanalysis">
 
-# Basic Tenets of Psychoanalysis
+<br>
 
-### A serious introduction to psychoanalytic thought—in one focused course.
-
-**30 essential topics · 4–6 hours · Three reading depths · Guided practice**
-
-[**START THE COURSE →**](https://nanofreud.xyz)
+[![Start the course](https://img.shields.io/badge/START_THE_COURSE-nanofreud.xyz-7c3aed?style=for-the-badge&labelColor=172554)](https://nanofreud.xyz)
+[![Course length](https://img.shields.io/badge/COURSE_LENGTH-4–6_HOURS-f97316?style=for-the-badge&labelColor=9a3412)](https://nanofreud.xyz)
+[![Curriculum](https://img.shields.io/badge/CURRICULUM-30_TOPICS-06b6d4?style=for-the-badge&labelColor=155e75)](https://nanofreud.xyz)
 
 </div>
 
-<br>
+## 🎭 What It Is
 
-[![Basic Tenets of Psychoanalysis course](screenshots/psychoanalysis-4-6-hour-course.jpg)](https://nanofreud.xyz)
+**Basic Tenets of Psychoanalysis** is a rigorous but accessible introduction to the ideas that transformed our understanding of motivation, conflict, dreams, symptoms, relationships, art, and culture.
 
-<br>
+It moves beyond slogans and simplified summaries. Learners build a coherent foundation, apply ideas to recognizable human situations, and consider both psychoanalysis’s lasting influence and the serious debates surrounding it.
 
-## Go beyond the popular summaries
+**No previous training is required.**
 
-Psychoanalysis changed how generations of thinkers understood motivation, conflict, dreams, symptoms, relationships, art, and culture. Yet most introductions reduce it to a handful of slogans.
+---
 
-**Basic Tenets of Psychoanalysis** offers a clearer path: a structured, self-paced course that presents the foundational ideas, shows how they work in human situations, and places them within their historical and intellectual context.
+## 🎉 The 4–6 Hour Learning Journey
 
-No previous training is required.
+### 🌒 Part 1 — The Hidden Mind
+Discover unconscious mental life, psychic conflict, repression, wishes, drives, and the competing demands that shape thought and action.
 
-<br>
+### 🎭 Part 2 — Symptoms, Dreams, and Everyday Life
+Explore defense, compromise formation, dreams, slips, errors, anxiety, and the indirect ways conflict can appear.
 
-## One course. A complete foundation.
+### 🛋️ Part 3 — The Analytic Encounter
+Understand free association, resistance, transference, countertransference, interpretation, insight, and working through.
 
-| **Learn at your depth** | **Think through cases** | **Strengthen your understanding** |
-|:---|:---|:---|
-| Choose concise, standard, or extended treatments as your interests and available time change. | Move beyond memorized definitions by applying ideas to concrete human situations. | Use guided practice, assignments, feedback, and personalized support to identify what deserves another look. |
+### 🌍 Part 4 — Culture, Criticism, and the Modern Mind
+Follow psychoanalysis beyond the consulting room through culture, later schools of thought, major criticisms, evidence, and contemporary mind sciences.
 
-| **Follow a clear path** | **Study anywhere** | **Continue further** |
-|:---|:---|:---|
-| Progress through 30 carefully ordered topics in approximately 4–6 hours. | Read online or download course materials for focused study away from the screen. | Build a strong base for deeper work in psychology, philosophy, culture, literature, and mind sciences. |
+---
 
-<br>
+## ✨ Learning and Assessment
 
-## From unconscious conflict to contemporary debate
+| | Experience | What it gives you |
+|:--:|:--|:--|
+| 📖 | **Three Lecture Depths** | Choose a concise, standard, or extended treatment as your time and curiosity change. |
+| 💬 | **Guided Learning Support** | Ask questions and receive help connected to the material you are studying. |
+| 🧩 | **Scenario-Based Practice** | Apply ideas to concrete situations instead of merely memorizing definitions. |
+| 📝 | **Assignments and Feedback** | Test your understanding and receive immediate guidance on your work. |
+| 📈 | **Progress Review** | See where your understanding is strong and where another look may help. |
+| 📥 | **Downloadable Readings** | Continue studying away from the screen in convenient document formats. |
 
-<table>
-<tr>
-<td width="50%" valign="top">
+---
 
-### Foundations
+## 🌈 Thirty Topics. One Coherent Foundation.
 
-- Unconscious mental life
-- Psychic conflict and repression
-- Drives, wishes, and motivation
-- The pleasure and reality principles
-- Id, ego, and superego
-- Defense and symptom formation
+| 🧠 **Mind and Conflict** | 🔍 **Meaning and Interpretation** |
+|:--|:--|
+| The unconscious · Psychic conflict · Repression · Drives · Wishes · Id, ego, and superego · Defense · Anxiety | Symptoms · Dreams · Dream work · Slips and errors · Free association · Resistance · Interpretation · Insight |
 
-</td>
-<td width="50%" valign="top">
+| 🤝 **Relationship and Experience** | 🌍 **History and Debate** |
+|:--|:--|
+| Transference · Countertransference · Narcissism · Object relations · Mourning · Identification · Ambivalence · Repetition | Culture · Art · Religion · Civilization · Post-Freudian developments · Evidence · Criticism · Modern mind sciences |
 
-### Interpretation
+---
 
-- Dreams and dream work
-- Slips, errors, and everyday life
-- Free association
-- Resistance and working through
-- Transference and countertransference
-- Interpretation and insight
+## 👋 Who It Is For
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### Human Experience
-
-- Anxiety and ambivalence
-- Narcissism and object relations
-- Mourning and identification
-- Repetition and conflict
-- Culture, art, and religion
-- The costs of civilization
-
-</td>
-<td width="50%" valign="top">
-
-### Revisions and Criticism
-
-- Post-Freudian developments
-- Competing schools of thought
-- Evidence and testability
-- Major criticisms
-- Contemporary psychoanalytic listening
-- Psychoanalysis and modern mind sciences
-
-</td>
-</tr>
-</table>
-
-<br>
-
-## Made for intellectually curious adults
-
-Independent learners · Students · Writers · Artists · Humanities scholars · Helping professionals · Readers of psychology and philosophy
-
-This is not a collection of trivia and not a list of terms to memorize. It is an invitation to examine how psychoanalytic ideas organize difficult questions about human thought, feeling, action, and relationship.
-
-<br>
+🎓 **Independent learners** seeking a structured introduction<br>
+✍️ **Writers and artists** interested in motive, conflict, and interpretation<br>
+📚 **Students and humanities scholars** preparing for deeper study<br>
+🤝 **Helping professionals** seeking historical and conceptual context<br>
+💭 **Curious adults** who want more than pop-psychology summaries
 
 ---
 
 <div align="center">
 
-## Begin with the unconscious. Leave with a new way to read human experience.
+## 🚀 Begin with the unconscious
 
-[**ENTER BASIC TENETS OF PSYCHOANALYSIS →**](https://nanofreud.xyz)
+### Leave with a new way to read human experience.
 
-Questions, partnerships, and institutional interest  
+[![Enter Basic Tenets of Psychoanalysis](https://img.shields.io/badge/ENTER_BASIC_TENETS_OF_PSYCHOANALYSIS-START_NOW-db2777?style=for-the-badge&labelColor=831843)](https://nanofreud.xyz)
+
+### 📬 Questions, partnerships, or institutional interest
+
 **[CONTACT@ZHISYSTEMS.AI](mailto:CONTACT@ZHISYSTEMS.AI)**
 
 <br>
 
-<sub>© ZHI Systems. All rights reserved.</sub>
+© ZHI Systems. All rights reserved.
 
 <sub>Course content, instructional design, assessment materials, and underlying methods are proprietary. No permission is granted to reproduce, reverse engineer, redistribute, or create derivative commercial materials.</sub>
 
