@@ -1,13 +1,4 @@
-import { ReplitConnectors } from "@replit/connectors-sdk";
-
-const connectors = new ReplitConnectors();
-
-type StripeErrorPayload = {
-  error?: {
-    message?: string;
-    type?: string;
-  };
-};
+import Stripe from "stripe";
 
 export type StripePrice = {
   id: string;
@@ -46,93 +37,135 @@ export class StripeConnectorError extends Error {
   }
 }
 
-async function parseStripeResponse<T>(response: Response): Promise<T> {
-  const raw = await response.text();
-  let data: T & StripeErrorPayload;
-  try {
-    data = JSON.parse(raw) as T & StripeErrorPayload;
-  } catch {
-    throw new StripeConnectorError(response.status, "Stripe returned an unreadable response");
+let stripeClient: Stripe | undefined;
+
+export function getStripeClient(): Stripe {
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (!secretKey) {
+    throw new StripeConnectorError(503, "Stripe secret key is not configured");
   }
-  if (!response.ok) {
+  stripeClient ??= new Stripe(secretKey, {
+    maxNetworkRetries: 2,
+    timeout: 30_000,
+  });
+  return stripeClient;
+}
+
+function customerId(
+  customer: string | Stripe.Customer | Stripe.DeletedCustomer | null,
+): string | null {
+  if (!customer) return null;
+  return typeof customer === "string" ? customer : customer.id;
+}
+
+function normalizedSubscription(
+  subscription: Stripe.Subscription,
+): StripeSubscription {
+  const customer = customerId(subscription.customer);
+  if (!customer) {
     throw new StripeConnectorError(
-      response.status,
-      data.error?.message ?? `Stripe request failed with status ${response.status}`,
+      503,
+      "Stripe subscription does not identify a customer",
     );
   }
-  return data;
+  return {
+    id: subscription.id,
+    customer,
+    status: subscription.status,
+    metadata: subscription.metadata,
+  };
 }
 
-async function stripeGet<T>(
-  path: string,
-  query?: Array<[string, string]>,
-): Promise<T> {
-  const search = new URLSearchParams(query);
-  const suffix = search.size ? `?${search.toString()}` : "";
-  const response = await connectors.proxy("stripe", `${path}${suffix}`);
-  return parseStripeResponse<T>(response);
+function normalizedCheckoutSession(
+  session: Stripe.Checkout.Session,
+): StripeCheckoutSession {
+  return {
+    id: session.id,
+    url: session.url,
+    customer: customerId(session.customer),
+    client_reference_id: session.client_reference_id,
+    payment_status: session.payment_status,
+    subscription:
+      typeof session.subscription === "object" && session.subscription
+        ? normalizedSubscription(session.subscription)
+        : session.subscription,
+  };
 }
 
-async function stripePost<T>(
-  path: string,
-  fields: Array<[string, string]>,
-): Promise<T> {
-  const response = await connectors.proxy("stripe", path, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(fields),
-  });
-  return parseStripeResponse<T>(response);
+export async function retrievePrice(priceId: string): Promise<StripePrice> {
+  const price = await getStripeClient().prices.retrieve(priceId);
+  return {
+    id: price.id,
+    active: price.active,
+    livemode: price.livemode,
+    recurring: price.recurring,
+  };
 }
 
-export function retrievePrice(priceId: string): Promise<StripePrice> {
-  return stripeGet<StripePrice>(`/v1/prices/${encodeURIComponent(priceId)}`);
-}
-
-export function createCheckoutSession(input: {
+export async function createCheckoutSession(input: {
   priceId: string;
   clerkUserId: string;
   successUrl: string;
   cancelUrl: string;
   customerId?: string;
 }): Promise<StripeCheckoutSession> {
-  const fields: Array<[string, string]> = [
-    ["mode", "subscription"],
-    ["line_items[0][price]", input.priceId],
-    ["line_items[0][quantity]", "1"],
-    ["success_url", input.successUrl],
-    ["cancel_url", input.cancelUrl],
-    ["client_reference_id", input.clerkUserId],
-    ["metadata[clerkUserId]", input.clerkUserId],
-    ["subscription_data[metadata][clerkUserId]", input.clerkUserId],
-  ];
-  if (input.customerId) fields.push(["customer", input.customerId]);
-  return stripePost<StripeCheckoutSession>("/v1/checkout/sessions", fields);
+  const session = await getStripeClient().checkout.sessions.create({
+    mode: "subscription",
+    line_items: [{ price: input.priceId, quantity: 1 }],
+    success_url: input.successUrl,
+    cancel_url: input.cancelUrl,
+    client_reference_id: input.clerkUserId,
+    metadata: { clerkUserId: input.clerkUserId },
+    subscription_data: {
+      metadata: { clerkUserId: input.clerkUserId },
+    },
+    ...(input.customerId ? { customer: input.customerId } : {}),
+  });
+  return normalizedCheckoutSession(session);
 }
 
-export function createPortalSession(
-  customerId: string,
+export async function createPortalSession(
+  customerIdValue: string,
   returnUrl: string,
 ): Promise<StripePortalSession> {
-  return stripePost<StripePortalSession>("/v1/billing_portal/sessions", [
-    ["customer", customerId],
-    ["return_url", returnUrl],
-  ]);
+  const session = await getStripeClient().billingPortal.sessions.create({
+    customer: customerIdValue,
+    return_url: returnUrl,
+  });
+  return { url: session.url };
 }
 
-export function retrieveCheckoutSession(
+export async function retrieveCheckoutSession(
   sessionId: string,
 ): Promise<StripeCheckoutSession> {
-  return stripeGet<StripeCheckoutSession>(
-    `/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
-    [["expand[]", "subscription"]],
-  );
+  const session = await getStripeClient().checkout.sessions.retrieve(sessionId, {
+    expand: ["subscription"],
+  });
+  return normalizedCheckoutSession(session);
 }
 
-export function retrieveSubscription(
+export async function retrieveSubscription(
   subscriptionId: string,
 ): Promise<StripeSubscription> {
-  return stripeGet<StripeSubscription>(
-    `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`,
+  const subscription =
+    await getStripeClient().subscriptions.retrieve(subscriptionId);
+  return normalizedSubscription(subscription);
+}
+
+export function constructWebhookEvent(
+  payload: Buffer,
+  signature: string,
+): Stripe.Event {
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!webhookSecret) {
+    throw new StripeConnectorError(
+      503,
+      "Stripe webhook secret is not configured",
+    );
+  }
+  return getStripeClient().webhooks.constructEvent(
+    payload,
+    signature,
+    webhookSecret,
   );
 }

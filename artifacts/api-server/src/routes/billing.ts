@@ -14,8 +14,15 @@ import {
 } from "../lib/stripeClient";
 
 const router: IRouter = Router();
-const PRICE_ID = "price_1UCMqlRu18Yf1TJElVFaOeLc";
 const PAID_STATUSES = new Set(["active", "trialing"]);
+
+function configuredPriceId(): string {
+  const priceId = process.env.STRIPE_PRICE_ID;
+  if (!priceId) {
+    throw new StripeConnectorError(503, "Stripe price is not configured");
+  }
+  return priceId;
+}
 
 type EntitlementRow = {
   status?: string;
@@ -167,7 +174,8 @@ router.post("/billing/checkout", async (req, res): Promise<void> => {
   const clerkUserId = requireUser(req, res);
   if (!clerkUserId) return;
   try {
-    const price = await retrievePrice(PRICE_ID);
+    const priceId = configuredPriceId();
+    const price = await retrievePrice(priceId);
     if (!price.active || !price.recurring || !price.livemode) {
       throw new StripeConnectorError(
         503,
@@ -181,7 +189,7 @@ router.post("/billing/checkout", async (req, res): Promise<void> => {
     }
     const baseUrl = applicationBaseUrl(req);
     const session = await createCheckoutSession({
-      priceId: PRICE_ID,
+      priceId,
       clerkUserId,
       customerId: current?.stripe_customer_id ?? undefined,
       successUrl: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
