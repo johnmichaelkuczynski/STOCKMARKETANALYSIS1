@@ -3,7 +3,7 @@ name: Diagnostic answer-format versions
 description: How the three selectable answer formats per diagnostic test relate to grading and progress.
 ---
 
-Diagnostics were rebuilt: instruments are now `subject` (Criminal Psychology) and `general` (General Reasoning — genuine reasoning across analysis/inference/evaluation/deduction/induction, NOT "critical thinking"/docility); phases are `before | third | twothirds | after`. There is NO "ethical"/"Professional Judgment"/"Critical Reasoning" anymore — purge on sight (incl. video scenes + README).
+Diagnostics use `subject` (the current psychoanalysis course) and `general` (General Reasoning — genuine reasoning across analysis/inference/evaluation/deduction/induction, NOT "critical thinking"/docility); phases are `before | third | twothirds | after`. There is NO "ethical"/"Professional Judgment"/"Critical Reasoning" instrument.
 
 Each diagnostic reasoning test is one logical `(instrument, phase)` group offered in THREE selectable answer formats (mcq | hybrid | written), seeded as separate assessment rows: 2 instruments × 4 phases × 3 formats = 24 rows (= DIAGNOSTIC_SEED). At runtime ×3 lengths = 72 selectable tests.
 
@@ -14,7 +14,7 @@ Each diagnostic reasoning test is one logical `(instrument, phase)` group offere
 **How to apply:**
 - Any gradebook / progress / callout aggregation over diagnostics MUST group by `(instrument, phase)` and treat any-format-pass as a group pass, never count per assessment row.
 - `LENGTH_COUNTS` is now {short:4, medium:8, long:12} for BOTH instruments (mirrored in api-server/src/lib/reasoning.ts, qr-course Reasoning.tsx, and ReasoningRunner.tsx — keep all three in lockstep).
-- Reseed self-heals on api-server restart via signature mismatch (truncate+reseed runs async; a curl right after restart can catch a partial count — re-query after it settles).
+- Do not truncate or reseed on version drift; preserve existing learner data and use targeted content migrations (see course-content-reseed.md).
 - The dashboard callout and gradebook reasoning rows are collapsed to one row per group and link to the chooser (`/reasoning`) so the student picks a format.
 - No cheating/AI-authorship detection runs on diagnostics (intentional) — the keystroke trace from the shared AnswerInput is captured but ignored on this path.
 - Per-format question content is NOT forced identical; the app generates fresh same-kind variant items per attempt, and the student only sees the one format they chose, so divergence across formats is never observed.

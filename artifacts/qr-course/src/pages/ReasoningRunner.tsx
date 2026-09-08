@@ -5,6 +5,9 @@ import {
   useGetReasoningAssessment,
   useStartReasoningAttempt,
   useSubmitReasoningAttempt,
+  getReasoningAssessment,
+  getGetReasoningAssessmentQueryKey,
+  startReasoningAttempt,
 } from "@workspace/api-client-react";
 import type {
   ReasoningItem,
@@ -17,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AnswerInput } from "@/components/AnswerInput";
 import { CheckCircle2, AlertCircle, XCircle } from "lucide-react";
+import { assessmentRequest, assessmentErrorMessage } from "@/lib/assessment-request";
 
 type Format = "mcq" | "hybrid" | "written";
 type TestLength = "short" | "medium" | "long";
@@ -52,6 +56,11 @@ function lengthFromCount(
 
 export default function ReasoningRunner() {
   const params = useParams();
+  return <AssessmentRunner key={params.id} />;
+}
+
+function AssessmentRunner() {
+  const params = useParams();
   const assessmentId = Number(params.id);
   const search = useSearch();
   const [, setLocation] = useLocation();
@@ -65,8 +74,23 @@ export default function ReasoningRunner() {
     : null;
   const autoStartedRef = useRef(false);
 
-  const { data: assessment, isLoading } = useGetReasoningAssessment(assessmentId);
-  const startAttempt = useStartReasoningAttempt();
+  const { data: assessment, isLoading, isError: assessmentFailed, error: assessmentError, refetch, isFetching } = useGetReasoningAssessment(assessmentId, {
+    query: {
+      queryKey: getGetReasoningAssessmentQueryKey(assessmentId),
+      queryFn: ({ signal }) => assessmentRequest(
+        (requestSignal) => getReasoningAssessment(assessmentId, { signal: requestSignal }), 20_000, signal,
+      ),
+      retry: false,
+    },
+  });
+  const startAttempt = useStartReasoningAttempt({
+    mutation: {
+      mutationFn: ({ assessmentId: id, data }) => assessmentRequest(
+        (signal) => startReasoningAttempt(id, data, { signal }), 150_000,
+      ),
+      retry: false,
+    },
+  });
   const submitAttempt = useSubmitReasoningAttempt();
 
   const [result, setResult] = useState<ReasoningResult | null>(null);
@@ -94,13 +118,18 @@ export default function ReasoningRunner() {
     {},
   );
   const [error, setError] = useState<string | null>(null);
+  const [preparationError, setPreparationError] = useState<string | null>(null);
+  const lastLengthRef = useRef<TestLength | undefined>(undefined);
 
   const format = (assessment?.format ?? "mcq") as Format;
   const instrument = (assessment?.instrument ?? "general") as Instrument;
 
   function beginAttempt(length?: TestLength, retake?: boolean) {
+    if (startAttempt.isPending) return;
+    lastLengthRef.current = length;
     setBegan(true);
     setError(null);
+    setPreparationError(null);
     startAttempt.mutate(
       {
         assessmentId,
@@ -111,6 +140,11 @@ export default function ReasoningRunner() {
       },
       {
         onSuccess: (data) => {
+          if (!data.items?.length && data.status !== "submitted") {
+            setBegan(false);
+            setPreparationError("No questions were returned. Please try again.");
+            return;
+          }
           setItems(data.items);
           setForcePicker(false);
           if (data.status === "submitted") {
@@ -122,7 +156,10 @@ export default function ReasoningRunner() {
             });
           }
         },
-        onError: () => setBegan(false),
+        onError: (failure) => {
+          setBegan(false);
+          setPreparationError(assessmentErrorMessage(failure));
+        },
       },
     );
   }
@@ -147,7 +184,7 @@ export default function ReasoningRunner() {
   // - Otherwise a passed attempt auto-loads its review; not_started and
   //   in_progress fall through to the length picker.
   useEffect(() => {
-    if (!assessment || began || result || forcePicker || alreadyPassed) return;
+    if (!assessment || began || result || forcePicker || alreadyPassed || preparationError) return;
     if (lengthParam && !autoStartedRef.current) {
       autoStartedRef.current = true;
       const retake = assessment.status !== "not_started";
@@ -155,17 +192,12 @@ export default function ReasoningRunner() {
       setLocation(`/reasoning/${assessmentId}`, { replace: true });
       return;
     }
-    if (!lengthParam && assessment.status === "passed") {
+    if (!lengthParam && assessment.status === "passed" && !autoStartedRef.current) {
+      autoStartedRef.current = true;
       beginAttempt();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assessment?.id, assessment?.status, lengthParam]);
-
-  // wouter keeps this component mounted when only the :id param changes, so the
-  // one-shot guard must reset per assessment or a second deep-link wouldn't start.
-  useEffect(() => {
-    autoStartedRef.current = false;
-  }, [assessmentId]);
 
   function buildResponses(list: ReasoningItem[]): ReasoningResponseInput[] {
     return list.map((item) => {
@@ -222,12 +254,43 @@ export default function ReasoningRunner() {
     );
   }
 
+  if (assessmentFailed || (!isLoading && !assessment)) {
+    return (
+      <Layout>
+        <div className="p-8 max-w-3xl mx-auto w-full flex flex-col gap-4">
+          <h1 className="text-2xl font-serif font-bold text-primary">Assessment unavailable</h1>
+          <p role="alert">{assessmentErrorMessage(assessmentError)}</p>
+          <div className="flex gap-3">
+            <Button onClick={() => void refetch()} disabled={isFetching}>{isFetching ? "Loading…" : "Try again"}</Button>
+            <Link href="/reasoning"><Button variant="outline">Back to Assessments</Button></Link>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
   if (isLoading || !assessment) {
     return (
       <Layout>
         <div className="p-8 max-w-3xl mx-auto w-full flex flex-col gap-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-64 w-full" />
+        </div>
+      </Layout>
+    );
+  }
+
+  if (preparationError) {
+    return (
+      <Layout>
+        <div className="p-8 max-w-3xl mx-auto w-full flex flex-col gap-4">
+          <h1 className="text-2xl font-serif font-bold text-primary">{assessment.title}</h1>
+          <p role="alert">{preparationError}</p>
+          <div className="flex gap-3">
+            {/* Resume if the previous request completed after the browser timed out. */}
+            <Button onClick={() => beginAttempt(lastLengthRef.current)}>Try again</Button>
+            <Link href="/reasoning"><Button variant="outline">Back to Assessments</Button></Link>
+          </div>
         </div>
       </Layout>
     );
@@ -338,8 +401,14 @@ export default function ReasoningRunner() {
     return (
       <Layout>
         <div className="p-8 max-w-3xl mx-auto w-full flex flex-col gap-8">
-          <Skeleton className="h-10 w-64" />
-          <Skeleton className="h-64 w-full" />
+          <h1 className="text-2xl font-serif font-bold text-primary">{assessment.title}</h1>
+          <div role="status" aria-live="polite" className="rounded-lg border p-6 flex flex-col gap-3">
+            <p className="font-medium">Preparing your questions…</p>
+            <p className="text-sm text-muted-foreground">
+              We’re creating and checking fresh questions for this attempt. This can take up to two minutes.
+            </p>
+          </div>
+          <Link href="/reasoning"><Button variant="outline">Back to Assessments</Button></Link>
         </div>
       </Layout>
     );

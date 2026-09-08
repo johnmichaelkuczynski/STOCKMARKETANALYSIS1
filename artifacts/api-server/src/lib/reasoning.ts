@@ -533,6 +533,8 @@ async function generateSubjectVariant(
   });
 }
 
+const DIAGNOSTIC_GENERATION_BUDGET_MS = 120_000;
+
 export async function generateVariantItems(
   instrument: Instrument,
   phase: Phase,
@@ -542,11 +544,71 @@ export async function generateVariantItems(
   dependencies: {
     database?: typeof db;
     generateJson?: typeof chatJson;
+    generationBudgetMs?: number;
   } = {},
 ): Promise<GeneratedItemContent[]> {
   if (count <= 0) return [];
   const database = dependencies.database ?? db;
   const generateJson = dependencies.generateJson ?? chatJson;
+  const generationBudgetMs =
+    dependencies.generationBudgetMs ?? DIAGNOSTIC_GENERATION_BUDGET_MS;
+  const deadline = Date.now() + generationBudgetMs;
+  const controller = new AbortController();
+  const deadlineTimer = setTimeout(
+    () =>
+      controller.abort(
+        new Error("Diagnostic question generation exceeded its time budget"),
+      ),
+    generationBudgetMs,
+  );
+  deadlineTimer.unref?.();
+  const boundedGenerateJson: typeof chatJson = async <T = unknown>(
+    system: string,
+    user: string,
+    model?: string,
+    maxCompletionTokens?: number,
+  ): Promise<T> => {
+    const remainingMs = deadline - Date.now();
+    if (controller.signal.aborted || remainingMs <= 0) {
+      if (!controller.signal.aborted) {
+        controller.abort(
+          new Error("Diagnostic question generation exceeded its time budget"),
+        );
+      }
+      throw controller.signal.reason;
+    }
+    return generateJson<T>(system, user, model, maxCompletionTokens, {
+      signal: controller.signal,
+      timeout: remainingMs,
+      maxRetries: 0,
+    });
+  };
+  try {
+    return await generateVariantItemsWithinBudget(
+      instrument,
+      phase,
+      templateItems,
+      count,
+      assessmentScope,
+      database,
+      boundedGenerateJson,
+      controller.signal,
+    );
+  } finally {
+    clearTimeout(deadlineTimer);
+  }
+}
+
+async function generateVariantItemsWithinBudget(
+  instrument: Instrument,
+  phase: Phase,
+  templateItems: DiagnosticItemRow[],
+  count: number,
+  assessmentScope: string | undefined,
+  database: typeof db,
+  generateJson: typeof chatJson,
+  generationSignal: AbortSignal,
+): Promise<GeneratedItemContent[]> {
   const historyPurpose = assessmentScope
     ? `reasoning_assessment:${assessmentScope}`
     : `reasoning_assessment:${instrument}:${phase}`;
@@ -646,6 +708,7 @@ export async function generateVariantItems(
   const rejectionReasons = new Map<number, string>();
 
   for (let round = 0; round < 8; round++) {
+    if (generationSignal.aborted) break;
     counters.rounds = round + 1;
     const missingIndices = slots
       .map((item, index) => (item === undefined ? index : -1))
@@ -866,6 +929,7 @@ export async function generateVariantItems(
       slots.forEach((_item, index) => {
         if (!acceptedIndices.has(index)) slots[index] = undefined;
       });
+      if (generationSignal.aborted) break;
     }
   }
   logger.warn(

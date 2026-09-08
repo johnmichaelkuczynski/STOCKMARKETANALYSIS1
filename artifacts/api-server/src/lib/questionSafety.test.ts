@@ -15,6 +15,7 @@ import {
 } from "./questionSafety";
 import { generateFreshPracticeQuestion, generateFreshQuestions } from "./freshQuestions";
 import { generateVariantItems } from "./reasoning";
+import type { ChatJsonOptions } from "./ai";
 
 type QueryResult = unknown[];
 const sourceFile = (path: string) => readFile(resolve(process.cwd(), path), "utf8");
@@ -339,6 +340,87 @@ test("reasoning generation rejects an exact canonical assignment-bank collision"
   );
   assert.equal(result[0]!.prompt, freshPrompt);
   assert.equal(generationRound, 2);
+});
+
+test("reasoning generation bounds generation and judge requests without SDK retries", async () => {
+  const requestOptions: ChatJsonOptions[] = [];
+  const generateJson = (async (
+    system: string,
+    _user: string,
+    _model?: string,
+    _maxCompletionTokens?: number,
+    options?: ChatJsonOptions,
+  ) => {
+    requestOptions.push(options ?? {});
+    if (system.includes("semantic-novelty judge")) {
+      return { accepted: true, rejections: [] };
+    }
+    return {
+      items: [{
+        prompt: "A reviewer compares two reports that disagree. Which conclusion is supported by both reports?",
+        options: ["Only their shared observations are supported", "Every possible cause is proven"],
+        skillArea: "analysis",
+        semanticFingerprint:
+          "structure: conflicting report review; relationships: reviewer and records; sequence: reports arrive then comparison; decisive evidence: the reports disagree on causes; reasoning task: identify only the conclusion supported by both",
+      }],
+    };
+  }) as typeof import("./ai").chatJson;
+  const database = fakeDatabase([[], [], [], []]) as unknown as NonNullable<
+    Parameters<typeof generateVariantItems>[5]
+  >["database"];
+
+  const result = await generateVariantItems(
+    "general",
+    "before",
+    [],
+    1,
+    "bounded-options",
+    { database, generateJson, generationBudgetMs: 1_000 },
+  );
+
+  assert.equal(result.length, 1);
+  assert.equal(requestOptions.length, 2);
+  for (const options of requestOptions) {
+    assert.equal(options.maxRetries, 0);
+    assert.equal(options.signal instanceof AbortSignal, true);
+    assert.equal(typeof options.timeout, "number");
+    assert.equal((options.timeout ?? 0) > 0 && (options.timeout ?? 0) <= 1_000, true);
+  }
+});
+
+test("reasoning generation deadline aborts an in-flight request and stops retries", async () => {
+  let calls = 0;
+  const generateJson = (async (
+    _system: string,
+    _user: string,
+    _model?: string,
+    _maxCompletionTokens?: number,
+    options?: ChatJsonOptions,
+  ) => {
+    calls += 1;
+    const signal = options?.signal;
+    assert.ok(signal);
+    await new Promise<never>((_resolve, reject) => {
+      if (signal.aborted) {
+        reject(signal.reason);
+        return;
+      }
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  }) as typeof import("./ai").chatJson;
+  const database = fakeDatabase([[], [], [], []]) as unknown as NonNullable<
+    Parameters<typeof generateVariantItems>[5]
+  >["database"];
+
+  await assert.rejects(
+    generateVariantItems("general", "before", [], 1, "deadline", {
+      database,
+      generateJson,
+      generationBudgetMs: 10,
+    }),
+    /Unable to produce a fresh diagnostic assessment/,
+  );
+  assert.equal(calls, 1);
 });
 
 test("assignment persistence is never reached when fresh generation fails closed", async () => {

@@ -368,7 +368,21 @@ router.post("/reasoning/assessments/:assessmentId/start", async (req, res): Prom
         prompt: item.prompt,
       })),
     );
-  } catch {
+  } catch (error) {
+    req.log.warn(
+      {
+        assessmentId: id,
+        attemptId: created.id,
+        instrument,
+        phase,
+        count,
+        error:
+          error instanceof Error
+            ? { name: error.name, message: error.message }
+            : { name: "UnknownError" },
+      },
+      "Fresh reasoning assessment generation failed",
+    );
     await db.delete(diagnosticItemsTable).where(eq(diagnosticItemsTable.attemptId, created.id));
     await db.delete(diagnosticAttemptsTable).where(eq(diagnosticAttemptsTable.id, created.id));
     res.status(503).json({ error: "Fresh assessment questions are temporarily unavailable. Please try again." });

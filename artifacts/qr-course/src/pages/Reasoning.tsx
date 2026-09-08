@@ -1,11 +1,13 @@
 import React from "react";
-import { useListReasoningAssessments } from "@workspace/api-client-react";
+import { useListReasoningAssessments, listReasoningAssessments, getListReasoningAssessmentsQueryKey } from "@workspace/api-client-react";
 import type { ReasoningAssessmentSummary } from "@workspace/api-client-react";
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Scale, Brain } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { assessmentRequest, assessmentErrorMessage } from "@/lib/assessment-request";
 
 type Instrument = "subject" | "general";
 
@@ -187,7 +189,15 @@ function InstrumentCard({
 }
 
 export default function Reasoning() {
-  const { data: assessments, isLoading } = useListReasoningAssessments();
+  const { data: assessments, isLoading, isError, error, refetch, isFetching } = useListReasoningAssessments({
+    query: {
+      queryKey: getListReasoningAssessmentsQueryKey(),
+      queryFn: ({ signal }) => assessmentRequest(
+        (requestSignal) => listReasoningAssessments({ signal: requestSignal }), 20_000, signal,
+      ),
+      retry: false,
+    },
+  });
 
   // phase -> instrument -> versions (one per format)
   const byPhase = (assessments ?? []).reduce((acc, a) => {
@@ -215,12 +225,21 @@ export default function Reasoning() {
           </p>
         </div>
 
-        {isLoading ? (
+        {isError ? (
+          <div role="alert" className="rounded-lg border p-4 flex flex-col gap-3">
+            <p>{assessmentErrorMessage(error)}</p>
+            <Button onClick={() => void refetch()} disabled={isFetching} className="self-start">
+              {isFetching ? "Loading…" : "Try again"}
+            </Button>
+          </div>
+        ) : isLoading ? (
           <div className="flex flex-col gap-6">
             <Skeleton className="h-8 w-48" />
             <Skeleton className="h-40 w-full" />
             <Skeleton className="h-40 w-full" />
           </div>
+        ) : !assessments?.length ? (
+          <p role="status">No assessments are available yet.</p>
         ) : (
           <div className="flex flex-col gap-10">
             {PHASE_ORDER.filter((p) => byPhase[p]).map((phase) => (
