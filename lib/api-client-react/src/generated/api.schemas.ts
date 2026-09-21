@@ -5,6 +5,22 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface Certificate {
+  serial: string;
+  learnerName: string;
+  courseName: string;
+  gradePercent: number;
+  issuedAt: string;
+}
+
+export interface CertificateEligibility {
+  eligible: boolean;
+  completedAssignments: number;
+  totalAssignments: number;
+  gradePercent: number;
+  certificate: Certificate | null;
+}
+
 export interface BillingUrl {
   /** @nullable */
   url: string | null;

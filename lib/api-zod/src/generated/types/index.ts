@@ -26,6 +26,8 @@ export * from './billingReconcile';
 export * from './billingStatus';
 export * from './billingStatusEntitlement';
 export * from './billingUrl';
+export * from './certificate';
+export * from './certificateEligibility';
 export * from './courseOverview';
 export * from './courseOverviewTotals';
 export * from './detectionResult';

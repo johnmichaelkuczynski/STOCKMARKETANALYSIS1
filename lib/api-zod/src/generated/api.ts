@@ -899,6 +899,48 @@ export const GetGradebookResponse = zod.object({
 
 
 /**
+ * @summary Issue or return the signed-in learner's certificate when eligible
+ */
+export const GetMyCertificateResponse = zod.object({
+  "eligible": zod.boolean(),
+  "completedAssignments": zod.number(),
+  "totalAssignments": zod.number(),
+  "gradePercent": zod.number(),
+  "certificate": zod.union([zod.object({
+  "serial": zod.string(),
+  "learnerName": zod.string(),
+  "courseName": zod.string(),
+  "gradePercent": zod.number(),
+  "issuedAt": zod.coerce.date()
+}),zod.null()])
+})
+
+
+/**
+ * @summary Publicly verify a ZHI Systems course certificate
+ */
+export const VerifyCertificateParams = zod.object({
+  "serial": zod.coerce.string()
+})
+
+export const VerifyCertificateResponse = zod.object({
+  "serial": zod.string(),
+  "learnerName": zod.string(),
+  "courseName": zod.string(),
+  "gradePercent": zod.number(),
+  "issuedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Download the signed-in learner's certificate PDF
+ */
+export const DownloadCertificateParams = zod.object({
+  "serial": zod.coerce.string()
+})
+
+
+/**
  * @summary Get the signed-in learner's subscription entitlement
  */
 export const GetBillingStatusResponse = zod.object({

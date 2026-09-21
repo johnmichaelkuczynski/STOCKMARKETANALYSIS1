@@ -57,6 +57,16 @@ export const storage = {
         processed_at timestamptz not null default now()
       )
     `);
+    await db.execute(sql`
+      create table if not exists course_certificates (
+        serial text primary key,
+        clerk_user_id text not null unique,
+        learner_name text not null,
+        course_name text not null,
+        grade_percent double precision not null,
+        issued_at timestamptz not null default now()
+      )
+    `);
   },
 
   async getUserById(id: number): Promise<User | undefined> {

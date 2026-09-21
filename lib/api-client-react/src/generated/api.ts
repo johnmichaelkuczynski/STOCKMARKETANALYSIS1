@@ -32,6 +32,8 @@ import type {
   BillingReconcile,
   BillingStatus,
   BillingUrl,
+  Certificate,
+  CertificateEligibility,
   CourseOverview,
   DetectionResult,
   DetectionScanInput,
@@ -2643,6 +2645,237 @@ export function useGetGradebook<TData = Awaited<ReturnType<typeof getGradebook>>
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetGradebookQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMyCertificateUrl = () => {
+
+
+
+
+  return `/api/certificates/mine`
+}
+
+/**
+ * @summary Issue or return the signed-in learner's certificate when eligible
+ */
+export const getMyCertificate = async ( options?: RequestInit): Promise<CertificateEligibility> => {
+
+  return customFetch<CertificateEligibility>(getGetMyCertificateUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyCertificateQueryKey = () => {
+    return [
+    `/api/certificates/mine`
+    ] as const;
+    }
+
+
+export const getGetMyCertificateQueryOptions = <TData = Awaited<ReturnType<typeof getMyCertificate>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyCertificate>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyCertificateQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyCertificate>>> = ({ signal }) => getMyCertificate({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyCertificate>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMyCertificateQueryResult = NonNullable<Awaited<ReturnType<typeof getMyCertificate>>>
+export type GetMyCertificateQueryError = ErrorType<void>
+
+
+/**
+ * @summary Issue or return the signed-in learner's certificate when eligible
+ */
+
+export function useGetMyCertificate<TData = Awaited<ReturnType<typeof getMyCertificate>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyCertificate>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMyCertificateQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getVerifyCertificateUrl = (serial: string,) => {
+
+
+
+
+  return `/api/certificates/${serial}`
+}
+
+/**
+ * @summary Publicly verify a ZHI Systems course certificate
+ */
+export const verifyCertificate = async (serial: string, options?: RequestInit): Promise<Certificate> => {
+
+  return customFetch<Certificate>(getVerifyCertificateUrl(serial),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getVerifyCertificateQueryKey = (serial: string,) => {
+    return [
+    `/api/certificates/${serial}`
+    ] as const;
+    }
+
+
+export const getVerifyCertificateQueryOptions = <TData = Awaited<ReturnType<typeof verifyCertificate>>, TError = ErrorType<void>>(serial: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof verifyCertificate>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getVerifyCertificateQueryKey(serial);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof verifyCertificate>>> = ({ signal }) => verifyCertificate(serial, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(serial), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof verifyCertificate>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type VerifyCertificateQueryResult = NonNullable<Awaited<ReturnType<typeof verifyCertificate>>>
+export type VerifyCertificateQueryError = ErrorType<void>
+
+
+/**
+ * @summary Publicly verify a ZHI Systems course certificate
+ */
+
+export function useVerifyCertificate<TData = Awaited<ReturnType<typeof verifyCertificate>>, TError = ErrorType<void>>(
+ serial: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof verifyCertificate>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getVerifyCertificateQueryOptions(serial,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getDownloadCertificateUrl = (serial: string,) => {
+
+
+
+
+  return `/api/certificates/${serial}/pdf`
+}
+
+/**
+ * @summary Download the signed-in learner's certificate PDF
+ */
+export const downloadCertificate = async (serial: string, options?: RequestInit): Promise<Blob> => {
+
+  return customFetch<Blob>(getDownloadCertificateUrl(serial),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDownloadCertificateQueryKey = (serial: string,) => {
+    return [
+    `/api/certificates/${serial}/pdf`
+    ] as const;
+    }
+
+
+export const getDownloadCertificateQueryOptions = <TData = Awaited<ReturnType<typeof downloadCertificate>>, TError = ErrorType<void>>(serial: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof downloadCertificate>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDownloadCertificateQueryKey(serial);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof downloadCertificate>>> = ({ signal }) => downloadCertificate(serial, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(serial), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof downloadCertificate>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type DownloadCertificateQueryResult = NonNullable<Awaited<ReturnType<typeof downloadCertificate>>>
+export type DownloadCertificateQueryError = ErrorType<void>
+
+
+/**
+ * @summary Download the signed-in learner's certificate PDF
+ */
+
+export function useDownloadCertificate<TData = Awaited<ReturnType<typeof downloadCertificate>>, TError = ErrorType<void>>(
+ serial: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof downloadCertificate>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getDownloadCertificateQueryOptions(serial,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

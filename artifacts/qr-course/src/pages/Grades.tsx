@@ -1,9 +1,18 @@
 import React from "react";
-import { useGetGradebook } from "@workspace/api-client-react";
+import {
+  downloadCertificate,
+  getGetMyCertificateQueryKey,
+  useGetGradebook,
+  useGetMyCertificate,
+} from "@workspace/api-client-react";
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
+import { useAuth } from "@clerk/react";
+import { Award, Download, LogIn } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 const PHASE_SHORT: Record<string, string> = {
   before: "Before the course",
@@ -30,6 +39,37 @@ function statusPill(status: string) {
 
 export default function Grades() {
   const { data: gb, isLoading } = useGetGradebook();
+  const { isLoaded, isSignedIn } = useAuth();
+  const {
+    data: certificateStatus,
+    isLoading: certificateLoading,
+    isError: certificateError,
+  } = useGetMyCertificate({
+    query: {
+      queryKey: getGetMyCertificateQueryKey(),
+      enabled: Boolean(isLoaded && isSignedIn && gb),
+    },
+  });
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+
+  async function handleDownload(serial: string) {
+    setDownloading(true);
+    setDownloadError(null);
+    try {
+      const blob = await downloadCertificate(serial);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `ZHI-${serial}.pdf`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setDownloadError("The certificate PDF could not be downloaded. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   return (
     <Layout>
@@ -62,6 +102,73 @@ export default function Grades() {
                 <div className="text-6xl font-serif font-bold text-primary/80">
                   {gb.letterGrade}
                 </div>
+              </CardContent>
+            </Card>
+
+            <Card className={gb.overallPercent >= 70 ? "border-primary/30" : ""}>
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Award className="h-5 w-5 text-primary" />
+                  ZHI Systems Certificate of Completion
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                {!isLoaded || certificateLoading ? (
+                  <Skeleton className="h-16 w-full" />
+                ) : !isSignedIn ? (
+                  <>
+                    <p className="text-sm text-muted-foreground">
+                      Complete every coursework assignment with an overall grade of
+                      70% or better, then sign in so the certificate can identify you
+                      by name.
+                    </p>
+                    <Link href="/sign-in">
+                      <Button className="self-start">
+                        <LogIn className="h-4 w-4 mr-2" />
+                        Sign in for certificate
+                      </Button>
+                    </Link>
+                  </>
+                ) : certificateError ? (
+                  <p role="alert" className="text-sm text-destructive">
+                    Your certificate status could not be loaded. Please refresh this page.
+                  </p>
+                ) : certificateStatus?.certificate ? (
+                  <>
+                    <p className="text-sm">
+                      Issued to <strong>{certificateStatus.certificate.learnerName}</strong>{" "}
+                      for completing <strong>{certificateStatus.certificate.courseName}</strong>.
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Serial number: {certificateStatus.certificate.serial}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        onClick={() => void handleDownload(certificateStatus.certificate!.serial)}
+                        disabled={downloading}
+                      >
+                        <Download className="h-4 w-4 mr-2" />
+                        {downloading ? "Preparing PDF…" : "Download certificate"}
+                      </Button>
+                      <Link href={`/certificate/${certificateStatus.certificate.serial}`}>
+                        <Button variant="outline">Verify certificate</Button>
+                      </Link>
+                    </div>
+                    {downloadError && (
+                      <p role="alert" className="text-sm text-destructive">
+                        {downloadError}
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Complete all {certificateStatus?.totalAssignments ?? gb.coursework.length}{" "}
+                    coursework assignments and earn an overall grade of at least 70%.
+                    Current completion: {certificateStatus?.completedAssignments ?? 0} of{" "}
+                    {certificateStatus?.totalAssignments ?? gb.coursework.length}; current
+                    grade: {certificateStatus?.gradePercent ?? gb.overallPercent}%.
+                  </p>
+                )}
               </CardContent>
             </Card>
 

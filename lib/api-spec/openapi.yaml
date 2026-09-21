@@ -26,6 +26,8 @@ tags:
     description: Embedded diagnostic reasoning assessments and the course gradebook
   - name: billing
     description: Subscription checkout and entitlement management
+  - name: certificates
+    description: Course-completion certificates and public verification
 paths:
   /healthz:
     get:
@@ -678,6 +680,64 @@ paths:
               schema:
                 $ref: "#/components/schemas/Gradebook"
 
+  /certificates/mine:
+    get:
+      operationId: getMyCertificate
+      tags: [certificates]
+      summary: Issue or return the signed-in learner's certificate when eligible
+      responses:
+        "200":
+          description: Eligibility and certificate status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CertificateEligibility"
+        "401":
+          description: Sign-in required
+
+  /certificates/{serial}:
+    get:
+      operationId: verifyCertificate
+      tags: [certificates]
+      summary: Publicly verify a ZHI Systems course certificate
+      parameters:
+        - name: serial
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Verified certificate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+        "404":
+          description: Certificate not found
+
+  /certificates/{serial}/pdf:
+    get:
+      operationId: downloadCertificate
+      tags: [certificates]
+      summary: Download the signed-in learner's certificate PDF
+      parameters:
+        - name: serial
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Certificate PDF
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Sign-in required
+        "404":
+          description: Certificate not found
+
   /billing/status:
     get:
       operationId: getBillingStatus
@@ -725,6 +785,27 @@ paths:
 
 components:
   schemas:
+    Certificate:
+      type: object
+      required: [serial, learnerName, courseName, gradePercent, issuedAt]
+      properties:
+        serial: { type: string }
+        learnerName: { type: string }
+        courseName: { type: string }
+        gradePercent: { type: number }
+        issuedAt: { type: string, format: date-time }
+    CertificateEligibility:
+      type: object
+      required: [eligible, completedAssignments, totalAssignments, gradePercent, certificate]
+      properties:
+        eligible: { type: boolean }
+        completedAssignments: { type: integer }
+        totalAssignments: { type: integer }
+        gradePercent: { type: number }
+        certificate:
+          anyOf:
+            - $ref: "#/components/schemas/Certificate"
+            - type: "null"
     BillingUrl:
       type: object
       required: [url]

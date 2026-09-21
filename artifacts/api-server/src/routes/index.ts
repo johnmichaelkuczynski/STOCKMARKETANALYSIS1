@@ -11,6 +11,7 @@ import diagnosticsRouter from "./diagnostics";
 import reasoningRouter from "./reasoning";
 import adminRouter from "./admin";
 import billingRouter from "./billing";
+import certificatesRouter from "./certificates";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(diagnosticsRouter);
 router.use(reasoningRouter);
 router.use(adminRouter);
 router.use(billingRouter);
+router.use(certificatesRouter);
 
 export default router;

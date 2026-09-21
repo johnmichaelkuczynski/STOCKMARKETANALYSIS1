@@ -25,6 +25,7 @@ import Grades from "@/pages/Grades";
 import AdminMode from "@/pages/AdminMode";
 import Checkout from "@/pages/Checkout";
 import { CheckoutSuccess, CheckoutCancel } from "@/pages/CheckoutStatus";
+import CertificateVerification from "@/pages/CertificateVerification";
 import { LoginGate, PaymentGate } from "@/components/Gates";
 import { PaymentButton } from "@/components/PaymentButton";
 import { AuthButton } from "@/components/AuthButton";
@@ -223,6 +224,7 @@ function Router() {
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
       <Route path="/checkout/cancel" component={CheckoutCancelPage} />
+      <Route path="/certificate/:serial" component={CertificateVerification} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/assignments" component={Assignments} />
       <Route path="/assignments/:id/practice" component={PracticeAssignment} />
