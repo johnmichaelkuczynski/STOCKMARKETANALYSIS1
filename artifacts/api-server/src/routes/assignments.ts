@@ -37,7 +37,7 @@ function parseIdParam(raw: unknown): number {
 router.get("/assignments", async (_req, res) => {
   const rows = await db
     .select()
-    .from(assignmentsTable)
+    .from(assignmentsTable).where(eq(assignmentsTable.weekNumber, 1))
     .orderBy(asc(assignmentsTable.weekNumber), asc(assignmentsTable.position));
   const result = await Promise.all(
     rows.map(async (a) => {

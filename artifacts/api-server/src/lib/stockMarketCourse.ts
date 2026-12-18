@@ -1,4 +1,4 @@
-import { eq, inArray } from "drizzle-orm";
+import { eq, inArray, sql } from "drizzle-orm";
 import {
   assignmentsTable,
   db,
@@ -9,7 +9,8 @@ import {
 } from "@workspace/db";
 import { logger } from "./logger";
 
-export const OPTIONS_COURSE_VERSION = "2026-12-17-stock-market-analysis-options-volatility-v1";
+export const OPTIONS_COURSE_VERSION =
+  "2026-12-17-stock-market-analysis-options-volatility-v1";
 
 type CourseTopic = {
   slug: string;
@@ -88,7 +89,8 @@ const COURSE_TOPICS: CourseTopic[] = [
   {
     slug: "option-pricing",
     title: "Option pricing and the Greeks",
-    blurb: "Understand what an option premium buys, the five pricing inputs, and how delta, gamma, theta, and vega change risk.",
+    blurb:
+      "Understand what an option premium buys, the five pricing inputs, and how delta, gamma, theta, and vega change risk.",
     body: pricingBody,
     bodyMedium: `${pricingBody}
 
@@ -106,7 +108,8 @@ When evaluating a position, first identify the stock price, strike, expiration, 
   {
     slug: "implied-vs-realized",
     title: "Implied vs. realized volatility",
-    blurb: "Compare the market's volatility forecast with realized movement and understand the volatility risk premium and crash paradox.",
+    blurb:
+      "Compare the market's volatility forecast with realized movement and understand the volatility risk premium and crash paradox.",
     body: volatilityBody,
     bodyMedium: `${volatilityBody}
 
@@ -147,21 +150,31 @@ Take it as often as you like; the questions are freshly generated every time, an
 
 const GENERAL_PRIMER = `# Core reasoning skills
 
-The General Reasoning diagnostic examines analysis, inference, evaluation, deduction, and induction. Separate claims from evidence, ask what necessarily follows, evaluate source quality, and distinguish association from causation. These skills matter when judging a trade, a price chart, or a claim about the market.
+This short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.
 
-- Analysis: identify a claim, its reasons, and any hidden assumption.
-- Inference: distinguish what must be true, what is likely, and what is merely possible.
-- Evaluation: judge how strongly the evidence supports the claim and whether alternatives remain.
-- Deduction: identify when true starting facts guarantee a conclusion.
-- Induction: assess whether examples fairly support a probable general rule or prediction.
+## The five skills
 
-A recurring trap is treating two things that move together as proof that one caused the other. Keep apart what the facts show, what you are assuming, and what only sounds plausible.
+- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: "What is this trying to convince me of, and what does it take for granted?"
 
-1. Find the conclusion first, then identify the reasons.
-2. Ask what follows from the stated evidence and what still needs support.
-3. Choose the answer that follows from the information supplied, not merely the one that sounds appealing.
+- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.
 
-Take this ungraded check as often as you like; it never affects your course grade.`;
+- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.
+
+- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.
+
+- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a strategy that worked in three past crashes is declared a sure thing.
+
+## A recurring trap: things that move together
+
+Most wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.
+
+## How to do this activity well
+
+1. Find the point (conclusion) first, then the reasons.
+2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a "what follows" question is inference or deduction; a "how good is this reasoning" question is evaluation).
+3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.
+
+Take it as often as you like; the questions are freshly generated every time, and it never affects your grade.`;
 
 type Problem = {
   topicSlug: string;
@@ -181,16 +194,22 @@ type CourseAssignment = {
 const HOMEWORK_1 = [
   {
     topicSlug: "option-pricing",
-    prompt: "A friend bought a call option and is puzzled: the stock hasn't moved at all in three weeks, yet the option has lost a third of its value. Using the ideas of time value and theta, explain what happened. (3–5 sentences.)",
-    correctAnswer: "With the stock unchanged, the option's intrinsic value may not have changed, but its time value declined because three weeks of the remaining opportunity to move have passed. Theta measures this loss from time passing, and decay becomes more pronounced as expiration approaches. The option can therefore lose value even when the stock price does not move.",
-    explanation: "The answer should distinguish time value from intrinsic value and explain theta as the effect of time passing.",
+    prompt:
+      "A friend bought a call option and is puzzled: the stock hasn't moved at all in three weeks, yet the option has lost a third of its value. Using the ideas of time value and theta, explain what happened. (3–5 sentences.)",
+    correctAnswer:
+      "With the stock unchanged, the option's intrinsic value may not have changed, but its time value declined because three weeks of the remaining opportunity to move have passed. Theta measures this loss from time passing, and decay becomes more pronounced as expiration approaches. The option can therefore lose value even when the stock price does not move.",
+    explanation:
+      "The answer should distinguish time value from intrinsic value and explain theta as the effect of time passing.",
     hint: "Separate the option's intrinsic value from its remaining time value.",
   },
   {
     topicSlug: "option-pricing",
-    prompt: "A stock rose 5% after earnings, but an investor's call option on it lost money. Using delta and vega, explain how this is possible. (3–5 sentences.)",
-    correctAnswer: "Delta gave the call a gain from the stock's rise, but that gain was not the only force changing its price. If implied volatility fell after earnings, vega produced a loss that could exceed the delta gain. The stock can move in the expected direction while the option loses value because its volatility premium contracted.",
-    explanation: "The answer should balance the directional effect measured by delta against a possible implied-volatility decline measured by vega.",
+    prompt:
+      "A stock rose 5% after earnings, but an investor's call option on it lost money. Using delta and vega, explain how this is possible. (3–5 sentences.)",
+    correctAnswer:
+      "Delta gave the call a gain from the stock's rise, but that gain was not the only force changing its price. If implied volatility fell after earnings, vega produced a loss that could exceed the delta gain. The stock can move in the expected direction while the option loses value because its volatility premium contracted.",
+    explanation:
+      "The answer should balance the directional effect measured by delta against a possible implied-volatility decline measured by vega.",
     hint: "Account for both the stock-price change and the implied-volatility change.",
   },
 ];
@@ -198,16 +217,22 @@ const HOMEWORK_1 = [
 const HOMEWORK_2 = [
   {
     topicSlug: "implied-vs-realized",
-    prompt: "An investor notices that the people selling options on a stock seem to make a little money almost every month. Using the volatility risk premium, explain why this happens — and what risk those sellers are carrying. (3–5 sentences.)",
-    correctAnswer: "Implied volatility often exceeds the realized volatility that follows, so option sellers can collect more premium than the average movement ultimately costs. That volatility risk premium compensates sellers for taking the other side of buyers seeking protection or exposure. The income is not safe or steady in every period: a sudden crash can make realized volatility surge and create losses large enough to erase many smaller gains.",
-    explanation: "The answer should explain the average premium and the rare, potentially severe losses borne by sellers.",
+    prompt:
+      "An investor notices that the people selling options on a stock seem to make a little money almost every month. Using the volatility risk premium, explain why this happens — and what risk those sellers are carrying. (3–5 sentences.)",
+    correctAnswer:
+      "Implied volatility often exceeds the realized volatility that follows, so option sellers can collect more premium than the average movement ultimately costs. That volatility risk premium compensates sellers for taking the other side of buyers seeking protection or exposure. The income is not safe or steady in every period: a sudden crash can make realized volatility surge and create losses large enough to erase many smaller gains.",
+    explanation:
+      "The answer should explain the average premium and the rare, potentially severe losses borne by sellers.",
     hint: "Explain why the premium exists, then describe what happens in a volatility spike.",
   },
   {
     topicSlug: "implied-vs-realized",
-    prompt: "A stock's options show an implied volatility of 90%, while its realized volatility over the past month was 50%. Explain what this comparison tells a would-be option buyer, and what they might do instead. (3–5 sentences.)",
-    correctAnswer: "The option price implies a much larger future swing than the stock delivered over the recent month, so the buyer is paying a substantial volatility premium. This comparison does not prove future volatility will remain at 50%, but it is evidence that the options are expensive relative to recent movement. The investor could wait, compare IV with its historical rank or percentile, or consider shares instead of paying for elevated option volatility.",
-    explanation: "The answer should interpret IV versus past RV without treating recent volatility as a certain forecast.",
+    prompt:
+      "A stock's options show an implied volatility of 90%, while its realized volatility over the past month was 50%. Explain what this comparison tells a would-be option buyer, and what they might do instead. (3–5 sentences.)",
+    correctAnswer:
+      "The option price implies a much larger future swing than the stock delivered over the recent month, so the buyer is paying a substantial volatility premium. This comparison does not prove future volatility will remain at 50%, but it is evidence that the options are expensive relative to recent movement. The investor could wait, compare IV with its historical rank or percentile, or consider shares instead of paying for elevated option volatility.",
+    explanation:
+      "The answer should interpret IV versus past RV without treating recent volatility as a certain forecast.",
     hint: "Treat the comparison as a price signal, not a guarantee about future volatility.",
   },
 ];
@@ -215,16 +240,22 @@ const HOMEWORK_2 = [
 const COURSE_TEST: Problem[] = [
   {
     topicSlug: "option-pricing",
-    prompt: "A skeptical colleague objects: \"Options prices are just whatever traders feel like paying — there's no logic to them.\" Using the course's ideas, respond: explain the five inputs to an option's price, what implied volatility is and how it is extracted from the price, and what the Black-Scholes idea of \"expected payoff\" means. (4–6 sentences.)",
-    correctAnswer: "An option's price depends on the stock price, strike, time to expiration, interest rate, and volatility. Because future volatility cannot be directly observed, implied volatility is found by taking the market price and solving backward for the volatility that makes the pricing formula produce that price. Black-Scholes frames fair value as the discounted expected payoff across possible stock-price paths under an assumed volatility. The model gives a structure for pricing, but its result is only as good as its assumptions about future movement.",
-    explanation: "The response should name all five inputs, define implied volatility as a value inferred from the market price, and summarize expected payoff under an assumed volatility.",
+    prompt:
+      'A skeptical colleague objects: "Options prices are just whatever traders feel like paying — there\'s no logic to them." Using the course\'s ideas, respond: explain the five inputs to an option\'s price, what implied volatility is and how it is extracted from the price, and what the Black-Scholes idea of "expected payoff" means. (4–6 sentences.)',
+    correctAnswer:
+      "An option's price depends on the stock price, strike, time to expiration, interest rate, and volatility. Because future volatility cannot be directly observed, implied volatility is found by taking the market price and solving backward for the volatility that makes the pricing formula produce that price. Black-Scholes frames fair value as the discounted expected payoff across possible stock-price paths under an assumed volatility. The model gives a structure for pricing, but its result is only as good as its assumptions about future movement.",
+    explanation:
+      "The response should name all five inputs, define implied volatility as a value inferred from the market price, and summarize expected payoff under an assumed volatility.",
     hint: "Explain which four inputs are observable and which one the market price lets you infer.",
   },
   {
     topicSlug: "implied-vs-realized",
-    prompt: "Right after a market crash, an investor wants to buy the bottom and is choosing between buying shares and buying call options. Explain why calls are especially expensive at that moment, what will likely happen to implied volatility as the panic fades, and why shares may be the better choice. (4–6 sentences.)",
-    correctAnswer: "A crash drives fear and implied volatility higher, and that elevated IV is embedded in the price of calls. If panic fades, IV may fall and reduce option value through vega even if the stock rebounds. Shares have no expiration, theta decay, or vega exposure, so the investor receives the rebound without first overcoming those option-specific costs. This explains why shares can be a cleaner way to express a view about recovery, though neither choice guarantees a profit.",
-    explanation: "The response should connect crash-related IV to call premiums, explain a possible volatility contraction, and contrast shares with options' time and volatility exposure.",
+    prompt:
+      "Right after a market crash, an investor wants to buy the bottom and is choosing between buying shares and buying call options. Explain why calls are especially expensive at that moment, what will likely happen to implied volatility as the panic fades, and why shares may be the better choice. (4–6 sentences.)",
+    correctAnswer:
+      "A crash drives fear and implied volatility higher, and that elevated IV is embedded in the price of calls. If panic fades, IV may fall and reduce option value through vega even if the stock rebounds. Shares have no expiration, theta decay, or vega exposure, so the investor receives the rebound without first overcoming those option-specific costs. This explains why shares can be a cleaner way to express a view about recovery, though neither choice guarantees a profit.",
+    explanation:
+      "The response should connect crash-related IV to call premiums, explain a possible volatility contraction, and contrast shares with options' time and volatility exposure.",
     hint: "Track the call premium both at the crash and as volatility normalizes.",
   },
 ];
@@ -232,10 +263,30 @@ const COURSE_TEST: Problem[] = [
 const FINAL: Problem[] = [
   {
     topicSlug: "option-pricing",
-    prompt: "Someone insists, \"If I'm right about which way a stock is going, buying options is the best way to profit from it.\" Using the course's ideas about time value, theta, vega, and implied volatility, argue why being right about direction is not enough. Use a concrete example. (5–7 sentences.)",
-    correctAnswer: "An option buyer must be right about more than direction: the stock must move far enough, soon enough, to overcome the premium paid. The premium includes time value, which theta erodes as expiration approaches. It also reflects implied volatility, so a buyer can lose through vega if volatility falls even while the stock rises. For example, after a sharp selloff, calls on a semiconductor fund may be expensive because IV is extreme; an 8% rebound can still produce little option profit when vega and theta offset delta. Shares avoid expiration, theta, and vega, although they still carry market risk. The Greeks show why a directional forecast alone does not establish that an option is attractively priced.",
-    explanation: "The answer should combine time value, theta, vega, implied volatility, and a concrete example to show why direction alone is insufficient.",
+    prompt:
+      "Someone insists, \"If I'm right about which way a stock is going, buying options is the best way to profit from it.\" Using the course's ideas about time value, theta, vega, and implied volatility, argue why being right about direction is not enough. Use a concrete example. (5–7 sentences.)",
+    correctAnswer:
+      "An option buyer must be right about more than direction: the stock must move far enough, soon enough, to overcome the premium paid. The premium includes time value, which theta erodes as expiration approaches. It also reflects implied volatility, so a buyer can lose through vega if volatility falls even while the stock rises. For example, after a sharp selloff, calls on a semiconductor fund may be expensive because IV is extreme; an 8% rebound can still produce little option profit when vega and theta offset delta. Shares avoid expiration, theta, and vega, although they still carry market risk. The Greeks show why a directional forecast alone does not establish that an option is attractively priced.",
+    explanation:
+      "The answer should combine time value, theta, vega, implied volatility, and a concrete example to show why direction alone is insufficient.",
     hint: "Use the post-selloff rebound case and account for all the forces changing the option premium.",
+  },
+];
+
+export const readerSamples = [
+  {
+    title: "Practice Homework (Sampler)",
+    questions: [...HOMEWORK_1, ...HOMEWORK_2].map((q, i) => ({
+      label: `Problem ${i + 1} (Topic ${q.topicSlug})`,
+      prompt: q.prompt,
+    })),
+  },
+  {
+    title: "Sample Exam Questions",
+    questions: [...FINAL, ...COURSE_TEST].map((q, i) => ({
+      label: `Question ${i + 1} (${i === 0 ? "Final" : "Course Test"} — Stock Market Analysis 1: Options and Volatility)`,
+      prompt: q.prompt,
+    })),
   },
 ];
 
@@ -243,26 +294,30 @@ const ASSIGNMENTS: CourseAssignment[] = [
   {
     kind: "homework",
     title: "Homework 1 — Option pricing and the Greeks",
-    instructions: "Complete two case-based responses. Answer each in three to five sentences.",
+    instructions:
+      "Complete 12 case-based questions using the response length in each prompt.",
     problems: HOMEWORK_1,
   },
   {
     kind: "homework",
     title: "Homework 2 — Implied and realized volatility",
-    instructions: "Complete two case-based responses. Answer each in three to five sentences.",
+    instructions:
+      "Complete 12 case-based questions using the response length in each prompt.",
     problems: HOMEWORK_2,
   },
   {
     kind: "test",
     title: "Course Test — Options and Volatility",
-    instructions: "Answer each course-reader question in four to six sentences.",
+    instructions:
+      "Apply both sessions to 13 cases. Follow the response length in each prompt.",
     problems: COURSE_TEST,
   },
   {
     kind: "final",
     title: "Final — Options and Volatility",
-    instructions: "Answer the cumulative course-reader question in five to seven sentences.",
-    problems: FINAL,
+    instructions:
+      "Complete 13 cumulative cases, including a final written analysis.",
+    problems: [...COURSE_TEST, ...FINAL],
   },
 ];
 
@@ -270,14 +325,16 @@ const PRIMERS = [
   {
     slug: "reasoning-primer-subject",
     title: "How to reason about options cases",
-    blurb: "Ungraded practice applying the course's options and volatility ideas to concrete cases.",
+    blurb:
+      "Ungraded practice applying the course's options and volatility ideas to concrete cases.",
     lectureTitle: "Primer: How to reason about options cases",
     body: SUBJECT_PRIMER,
   },
   {
     slug: "reasoning-primer-general",
     title: "Core reasoning skills",
-    blurb: "Ungraded practice with analysis, inference, evaluation, deduction, and induction.",
+    blurb:
+      "Ungraded practice with analysis, inference, evaluation, deduction, and induction.",
     lectureTitle: "Primer: Core reasoning skills",
     body: GENERAL_PRIMER,
   },
@@ -305,7 +362,7 @@ async function writeCourseContent(
       const archiveIds = current
         .filter(
           (topic) =>
-            topic.position < 900 && !activeTopicSlugs.includes(topic.slug),
+            topic.weekNumber === 1 && !activeTopicSlugs.includes(topic.slug),
         )
         .map((topic) => topic.id);
       if (archiveIds.length > 0) {
@@ -313,6 +370,16 @@ async function writeCourseContent(
           .update(topicsTable)
           .set({ position: 1000, weekNumber: 999 })
           .where(inArray(topicsTable.id, archiveIds));
+        for (const old of current.filter(
+          (t) =>
+            archiveIds.includes(t.id) && t.slug.startsWith("reasoning-primer-"),
+        )) {
+          await tx
+            .update(topicsTable)
+            .set({ slug: `archived-${old.id}-${old.slug}` })
+            .where(eq(topicsTable.id, old.id));
+          existingBySlug.delete(old.slug);
+        }
         await tx
           .update(lecturesTable)
           .set({ weekNumber: 999 })
@@ -381,7 +448,14 @@ async function writeCourseContent(
     .from(assignmentsTable)
     .where(eq(assignmentsTable.weekNumber, 1));
   if (activeAssignments.length > 0) {
-    throw new Error("Course migration left active legacy assignments in place.");
+    if (
+      activeAssignments.length === ASSIGNMENTS.length &&
+      activeAssignments.every((a) => ASSIGNMENTS[a.position]?.title === a.title)
+    )
+      return;
+    throw new Error(
+      "Unrecognized active assignments; refusing to mix courses.",
+    );
   }
 
   for (let i = 0; i < ASSIGNMENTS.length; i++) {
@@ -399,8 +473,20 @@ async function writeCourseContent(
       })
       .returning();
     if (!inserted) throw new Error(`Failed to insert ${assignment.title}`);
-    for (let position = 0; position < assignment.problems.length; position++) {
-      const problem = assignment.problems[position]!;
+    // Preserve the original mixed-format distribution. These are structural
+    // references only; attempts always receive freshly generated questions.
+    const homework = assignment.kind === "homework";
+    const size = homework ? 12 : 13;
+    for (let position = 0; position < size; position++) {
+      const last = position === size - 1;
+      const multiple = position < (homework ? 7 : 8);
+      const paragraph = last && assignment.kind === "final";
+      const brief =
+        !paragraph &&
+        (last || (position === 11 && assignment.kind === "final"));
+      const problem = paragraph
+        ? FINAL[0]!
+        : assignment.problems[position % assignment.problems.length]!;
       const topicId = topicIds.get(problem.topicSlug);
       if (!topicId) throw new Error(`Unknown topic slug ${problem.topicSlug}`);
       await tx.insert(problemsTable).values({
@@ -408,8 +494,19 @@ async function writeCourseContent(
         topicId,
         position,
         prompt: problem.prompt,
-        responseType: "essay",
-        options: null,
+        responseType: multiple
+          ? "multiple_choice"
+          : paragraph || brief
+            ? "essay"
+            : "short_answer",
+        options: multiple
+          ? [
+              problem.correctAnswer,
+              problem.topicSlug === "option-pricing"
+                ? "Only the direction of the stock move matters, regardless of time or volatility."
+                : "Recent realized volatility determines future movements with certainty.",
+            ]
+          : null,
         correctAnswer: problem.correctAnswer,
         explanation: problem.explanation,
         hint: problem.hint,
@@ -419,17 +516,19 @@ async function writeCourseContent(
 }
 
 export async function seedOptionsCourseIfNeeded(): Promise<void> {
-  const version = await db
-    .select({ value: seedMetaTable.value })
-    .from(seedMetaTable)
-    .where(eq(seedMetaTable.key, "content_version"));
-  if (version[0]?.value === OPTIONS_COURSE_VERSION) {
-    logger.info("Options course content is current; skipping seed");
-    return;
-  }
-
   await db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(824921)`);
+    const version = await tx
+      .select({ value: seedMetaTable.value })
+      .from(seedMetaTable)
+      .where(eq(seedMetaTable.key, "content_version"));
+    if (version[0]?.value === OPTIONS_COURSE_VERSION) {
+      logger.info("Options course content is current; skipping seed");
+      return;
+    }
+
     await writeCourseContent(tx);
+    await seedOptionsReasoningPrimers(tx);
     await tx
       .insert(seedMetaTable)
       .values({ key: "content_version", value: OPTIONS_COURSE_VERSION })
@@ -444,15 +543,17 @@ export async function seedOptionsCourseIfNeeded(): Promise<void> {
   );
 }
 
-export async function seedOptionsReasoningPrimers(): Promise<void> {
+async function seedOptionsReasoningPrimers(
+  tx: Parameters<typeof writeCourseContent>[0],
+): Promise<void> {
   for (let index = 0; index < PRIMERS.length; index++) {
     const primer = PRIMERS[index]!;
-    const [existing] = await db
+    const [existing] = await tx
       .select()
       .from(topicsTable)
       .where(eq(topicsTable.slug, primer.slug));
     if (!existing) {
-      const [inserted] = await db
+      const [inserted] = await tx
         .insert(topicsTable)
         .values({
           slug: primer.slug,
@@ -463,7 +564,7 @@ export async function seedOptionsReasoningPrimers(): Promise<void> {
         })
         .returning();
       if (!inserted) throw new Error(`Failed to insert primer ${primer.slug}`);
-      await db.insert(lecturesTable).values({
+      await tx.insert(lecturesTable).values({
         topicId: inserted.id,
         weekNumber: 1,
         title: primer.lectureTitle,
@@ -472,11 +573,16 @@ export async function seedOptionsReasoningPrimers(): Promise<void> {
       continue;
     }
 
-    await db
+    await tx
       .update(topicsTable)
-      .set({ title: primer.title, blurb: primer.blurb, weekNumber: 1, position: 900 + index })
+      .set({
+        title: primer.title,
+        blurb: primer.blurb,
+        weekNumber: 1,
+        position: 900 + index,
+      })
       .where(eq(topicsTable.id, existing.id));
-    await db
+    await tx
       .update(lecturesTable)
       .set({ weekNumber: 1, title: primer.lectureTitle, body: primer.body })
       .where(eq(lecturesTable.topicId, existing.id));

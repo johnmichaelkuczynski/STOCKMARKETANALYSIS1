@@ -11,16 +11,16 @@ type Instrument = "subject" | "general";
 
 const HEADINGS: Record<Phase, string> = {
   before: "Optional warm-up: diagnostic checks",
-  third: "One-third through: diagnostic checks",
-  twothirds: "Two-thirds through: diagnostic checks",
+  third: "After session one: diagnostic checks",
+  twothirds: "After session two: diagnostic checks",
   after: "After the course: diagnostic checks",
 };
 
 const BLURBS: Record<Phase, string> = {
   before:
     "Try a quick check before you begin — entirely optional, ungraded, and retakeable as often as you like.",
-  third: "Check in on your reasoning a third of the way through. Ungraded practice.",
-  twothirds: "Check in again two-thirds of the way through. Ungraded practice.",
+  third: "Check in on your reasoning after option pricing. Ungraded practice.",
+  twothirds: "Check in again after volatility. Ungraded practice.",
   after: "Take a check after the course to see your growth. Ungraded practice.",
 };
 

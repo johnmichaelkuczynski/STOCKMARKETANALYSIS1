@@ -1,7 +1,7 @@
 import app from "./app";
 import { databaseConnectionSource } from "@workspace/db";
 import { logger } from "./lib/logger";
-import { seedIfEmpty, seedReasoningPrimersIfMissing } from "./lib/seed";
+import { seedIfEmpty } from "./lib/seed";
 import { seedDiagnosticsIfEmpty } from "./lib/seedDiagnostics";
 import { storage } from "./storage";
 
@@ -31,7 +31,6 @@ async function start(): Promise<void> {
     await storage.ensureUniqueVisitorsTable();
     await storage.ensureAssignmentQuestionTables();
     await seedIfEmpty();
-    await seedReasoningPrimersIfMissing();
     await seedDiagnosticsIfEmpty();
   } catch (err) {
     logger.error({ err }, "Database provisioning or seed failed");

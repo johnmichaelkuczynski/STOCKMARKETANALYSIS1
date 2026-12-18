@@ -21,9 +21,9 @@ export default function Dashboard() {
       <div className="p-8 max-w-6xl mx-auto w-full flex flex-col gap-8 min-w-0">
         <div>
           <h1 className="text-3xl font-serif font-bold text-primary mb-2">
-            {overview ? "Basic Tenets of Psychoanalysis" : <Skeleton className="h-9 w-64" />}
+            {overview ? "Stock Market Analysis 1" : <Skeleton className="h-9 w-64" />}
           </h1>
-          <p className="text-muted-foreground">Welcome to your Basic Tenets of Psychoanalysis course workspace.</p>
+          <p className="text-muted-foreground">Welcome to your Stock Market Analysis 1 course workspace.</p>
         </div>
 
         <ReasoningCallout phase="before" />
@@ -72,7 +72,7 @@ export default function Dashboard() {
                     <CardContent>
                       <p className="text-muted-foreground mb-4">{week.summary}</p>
                       <div className="flex gap-4 text-sm font-medium">
-                        <span className="text-primary">{week.lectures.length} Lectures</span>
+                        <span className="text-primary">2 Sessions · 2 Primers</span>
                         <span className="text-primary">{week.assignments.length} Assignments</span>
                       </div>
                     </CardContent>

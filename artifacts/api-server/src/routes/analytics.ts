@@ -62,7 +62,7 @@ router.post("/analytics/visitors", async (req, res): Promise<void> => {
 async function topicStats() {
   const topics = await db
     .select()
-    .from(topicsTable)
+    .from(topicsTable).where(eq(topicsTable.weekNumber, 1))
     .orderBy(asc(topicsTable.position));
   const stats = await db.execute(sql`
     select topic_id, count(*)::int as n, avg(case when correct then 1.0 else 0.0 end) as acc
@@ -91,13 +91,13 @@ router.get("/analytics/summary", async (_req, res) => {
   const submitted = await db
     .select()
     .from(attemptsTable)
-    .where(eq(attemptsTable.status, "submitted"));
+    .where(sql`${attemptsTable.status} = 'submitted' and ${attemptsTable.assignmentId} in (select id from assignments where week_number=1)`);
   const officialAverage =
     submitted.length === 0
       ? 0
       : submitted.reduce((s, a) => s + (a.scorePercent ?? 0), 0) / submitted.length;
 
-  const practice = await db.select().from(practiceAttemptsTable);
+  const practice = await db.select().from(practiceAttemptsTable).where(sql`${practiceAttemptsTable.topicId} in (select id from topics where week_number=1)`);
   const practiceCorrect = practice.filter((p) => p.correct).length;
   const practiceAccuracy =
     practice.length === 0 ? 0 : (practiceCorrect / practice.length) * 100;
@@ -150,10 +150,10 @@ router.get("/analytics/activity", async (_req, res) => {
       correct: practiceAttemptsTable.correct,
       topicId: practiceAttemptsTable.topicId,
     })
-    .from(practiceAttemptsTable)
+    .from(practiceAttemptsTable).where(sql`${practiceAttemptsTable.topicId} in (select id from topics where week_number=1)`)
     .orderBy(desc(practiceAttemptsTable.id))
     .limit(20);
-  const topics = await db.select().from(topicsTable);
+  const topics = await db.select().from(topicsTable).where(eq(topicsTable.weekNumber, 1));
   const topicById = new Map(topics.map((t) => [t.id, t.title]));
 
   const recentAttempts = await db
@@ -164,10 +164,10 @@ router.get("/analytics/activity", async (_req, res) => {
       assignmentId: attemptsTable.assignmentId,
     })
     .from(attemptsTable)
-    .where(eq(attemptsTable.status, "submitted"))
+    .where(sql`${attemptsTable.status} = 'submitted' and ${attemptsTable.assignmentId} in (select id from assignments where week_number=1)`)
     .orderBy(desc(attemptsTable.id))
     .limit(20);
-  const assignments = await db.select().from(assignmentsTable);
+  const assignments = await db.select().from(assignmentsTable).where(eq(assignmentsTable.weekNumber, 1));
   const aById = new Map(assignments.map((a) => [a.id, a.title]));
 
   const items = [
@@ -197,7 +197,7 @@ router.post("/analytics/report", async (_req, res) => {
   const submitted = await db
     .select()
     .from(attemptsTable)
-    .where(eq(attemptsTable.status, "submitted"));
+    .where(sql`${attemptsTable.status} = 'submitted' and ${attemptsTable.assignmentId} in (select id from assignments where week_number=1)`);
   const officialAverage =
     submitted.length === 0
       ? 0
@@ -212,7 +212,7 @@ router.post("/analytics/report", async (_req, res) => {
   let recommendations: string[] = [];
   try {
     const out = await chatJson<{ narrative: string; recommendations: string[] }>(
-      "You are an academic advisor for Basic Tenets of Psychoanalysis, covering the dynamic unconscious, conflict and defense, development, dreams, analytic technique and relationship, social theory, post-Freudian revisions, the analytic frame, and psychoanalytic listening. Write a 2-paragraph, encouraging but honest narrative summary, then list 3 concrete next-step recommendations. Strict JSON: {\"narrative\": string, \"recommendations\": string[]}.",
+      "You are an academic advisor for Stock Market Analysis 1, covering option pricing, the Greeks, and implied versus realized volatility. Write a 2-paragraph, encouraging but honest narrative summary, then list 3 concrete next-step recommendations. Strict JSON: {\"narrative\": string, \"recommendations\": string[]}.",
       JSON.stringify({
         officialAverage,
         attempts: submitted.length,

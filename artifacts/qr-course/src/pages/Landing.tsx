@@ -47,13 +47,13 @@ const features = [
   },
   {
     icon: BarChart3,
-    title: "A Focused 4–6 Hour Course",
-    body: "Thirty topics from unconscious conflict and dreams to transference and contemporary listening—designed as preparation for Nano Evolutionary Psychology.",
+    title: "One-Day Intensive",
+    body: "Learn what an option premium buys, then compare the movement it prices in with what actually happens.",
   },
 ];
 
 const topics = COURSE_TOPIC_TITLES.map((title) => ({
-  session: "Topic",
+  session: "Session",
   title,
 }));
 
@@ -96,7 +96,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground flex flex-col">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border">
+      <header className="flex items-center justify-between flex-wrap gap-3 px-6 py-4 border-b border-border">
         <div className="flex items-center gap-3">
           <a
             href="https://zhisystems.ai/"
@@ -110,10 +110,10 @@ export default function Landing() {
             />
           </a>
           <span className="font-serif font-semibold text-lg tracking-tight">
-            Basic Tenets of Psychoanalysis
+            Stock Market Analysis 1
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span
             className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 text-sm text-muted-foreground"
             aria-live="polite"
@@ -152,11 +152,10 @@ export default function Landing() {
         <div className="flex-1 min-w-0">
         <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
-            A focused 4–6 hour course in psychoanalytic theory, technique, and clinical interpretation.
+            Options and Volatility
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
-            Build the core principles with select clinical illustrations, then carry
-            that foundation into the later Nano Evolutionary Psychology course.
+            Why can a call lose money even when the stock rises? In this one-day intensive, use the Greeks and compare implied with realized volatility to explain what happened.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/dashboard">
@@ -169,21 +168,21 @@ export default function Landing() {
             </Link>
             <a
               href={pdfUrl}
-              download="basic-tenets-of-psychoanalysis.pdf"
+              download="stock-market-analysis-1.pdf"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-base font-medium border border-border hover:bg-secondary transition-colors"
               data-testid="button-download-pdf"
             >
               <Download className="w-5 h-5" />
-              Download Psychoanalysis (PDF)
+              Download Course Reader (PDF)
             </a>
             <a
               href={txtUrl}
-              download="basic-tenets-of-psychoanalysis.txt"
+              download="stock-market-analysis-1.txt"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-base font-medium border border-border hover:bg-secondary transition-colors"
               data-testid="button-download-txt"
             >
               <Download className="w-5 h-5" />
-              Psychoanalysis (TXT)
+              Course Reader (TXT)
             </a>
           </div>
         </section>
@@ -210,11 +209,11 @@ export default function Landing() {
             Topics Covered in This Course
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-             A complete 4–6 hour course across 30 topics — every lecture readable free online, or{" "}
-            <a href={pdfUrl} download="basic-tenets-of-psychoanalysis.pdf" className="underline hover:text-foreground" data-testid="link-download-pdf">
+             Read both sessions online for free, or{" "}
+            <a href={pdfUrl} download="stock-market-analysis-1.pdf" className="underline hover:text-foreground" data-testid="link-download-pdf">
               download the course as a PDF
             </a>{" "}
-             (the complete curriculum plus scenario-based analysis guidance).
+             (includes two reasoning primers and seven sample questions).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {topics.map((t) => (
@@ -234,7 +233,7 @@ export default function Landing() {
       </main>
 
       <footer className="border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">
-        Basic Tenets of Psychoanalysis
+        Stock Market Analysis 1
       </footer>
     </div>
   );

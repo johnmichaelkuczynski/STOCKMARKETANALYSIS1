@@ -37,11 +37,11 @@ async function pickTopicId(
 ): Promise<{ id: number; title: string; weekNumber: number }> {
   if (preferred != null) {
     const [t] = await db.select().from(topicsTable).where(eq(topicsTable.id, preferred));
-    if (t) return { id: t.id, title: t.title, weekNumber: t.weekNumber };
+    if (t && t.weekNumber === 1 && t.position < 900) return { id: t.id, title: t.title, weekNumber: t.weekNumber };
   }
-  const candidates = weekNumber
+  const candidates = (weekNumber
     ? await db.select().from(topicsTable).where(eq(topicsTable.weekNumber, weekNumber))
-    : await db.select().from(topicsTable);
+    : await db.select().from(topicsTable)).filter(t=>t.weekNumber===1 && t.position<900);
 
   if (focusOnWeaknesses) {
     const stats = await db.execute(sql`
@@ -309,7 +309,7 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
     try {
       tutorTip = (
         await chatJson<{ tip: string }>(
-          "You are a kind, concise psychoanalytic theory tutor. Given a case problem, the model answer, and the student's wrong attempt, give ONE focused next-step tip about accurately applying the named psychoanalytic concept to the scenario (2 sentences max). Respond as strict JSON: {\"tip\": string}.",
+          "You are a kind, concise options pricing tutor. Given a case problem, the model answer, and the student's wrong attempt, give ONE focused next-step tip about accurately applying the named options concept to the scenario (2 sentences max). Respond as strict JSON: {\"tip\": string}.",
           JSON.stringify({
             prompt: problem.prompt,
             correctAnswer: problem.correctAnswer,

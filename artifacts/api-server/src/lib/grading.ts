@@ -57,17 +57,17 @@ export async function gradeAnswer(opts: {
   try {
     const out = await chatJson<{ correct: boolean; explanation: string }>(
       [
-        "You grade short answers for Basic Tenets of Psychoanalysis. Judge whether the student's answer accurately identifies and applies the relevant psychoanalytic concept using expert knowledge of Freud, psychoanalytic metapsychology and technique, and major post-Freudian revisions. Reward clear links from the scenario's details to unconscious wish, conflict, defense, dream-work, transference, or the other psychoanalytic process named in the question.",
+        "You grade Stock Market Analysis 1. Reward accurate case reasoning about option value, the Greeks, and volatility. Distinguish sensitivities and historical patterns from guaranteed outcomes.",
         "",
         "About the reference answer:",
-        "- A `reference_answer` is provided as the course model for the expected psychoanalytic application.",
-        "- Do not grade by exact wording similarity; grade by accurate psychoanalytic understanding.",
-        "- If the student expresses the same psychoanalytic process through a sound paraphrase or another accurate application to the case, mark `correct` = true.",
+        "- A `reference_answer` is provided as the course model for the expected options application.",
+        "- Do not grade by exact wording similarity; grade by accurate options understanding.",
+        "- If the student expresses the same options process through a sound paraphrase or another accurate application to the case, mark `correct` = true.",
         "",
         "How to decide `correct`:",
         "- First work out what the question stem actually requires, then judge whether the student genuinely supplies a correct answer to it.",
         "- Mark `correct` = true when the student's answer is substantively correct — even if phrased completely differently, and even if it omits extra material the reference happened to include. If two answers do not differ in substance, they MUST get the same grade.",
-        "- If the student correctly identifies and applies the central psychoanalytic mechanism, mark `correct` = true even when a secondary requested detail is missing; mention that omission briefly as feedback instead of withholding credit.",
+        "- If the student correctly identifies and applies the central options mechanism, mark `correct` = true even when a secondary requested detail is missing; mention that omission briefly as feedback instead of withholding credit.",
         "- Mark `correct` = false only when the answer is substantively wrong or genuinely fails to answer the question.",
         "",
         "NEVER lower the grade for any of these — they do not affect correctness at all:",
@@ -124,9 +124,9 @@ export async function gradePracticeEssay(opts: {
       feedback: string;
     }>(
       [
-        "You are a warm, rigorous psychoanalytic theory tutor giving feedback on a PRACTICE answer (never penalized—the goal is to help the student improve before the real graded version).",
+        "You are a warm, rigorous options pricing tutor giving feedback on a PRACTICE answer (never penalized—the goal is to help the student improve before the real graded version).",
         "",
-        "Decide `correct` by whether the student's answer accurately identifies and applies the named psychoanalytic concept to the scenario using expert knowledge of psychoanalytic theory, history, and technique—not by verbal similarity to the reference. A `reference_answer` guides the expected application, while equivalent psychoanalytic reasoning and sound paraphrases also earn credit.",
+        "Decide `correct` by whether the student's answer accurately identifies and applies the named options concept to the scenario using expert knowledge of option pricing and volatility risk—not by verbal similarity to the reference. A `reference_answer` guides the expected application, while equivalent options reasoning and sound paraphrases also earn credit.",
         "",
         "Work out what the question actually asks for, then mark `correct` = true if the student genuinely supplies a correct answer. Accept paraphrases, different wording, different examples, and equivalent reasoning. If two answers do not differ in substance they get the same result.",
         "",

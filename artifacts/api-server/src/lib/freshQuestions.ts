@@ -88,13 +88,6 @@ function parseGenerated(value: unknown): { questions: GeneratedItem[] } {
   return { questions };
 }
 
-function responseFormat(prompt: string, responseType: string): Blueprint["responseFormat"] {
-  if (responseType === "multiple_choice") return "multiple_choice";
-  if (/five to seven sentences/i.test(prompt)) return "one_paragraph";
-  if (/one to three sentences/i.test(prompt)) return "one_to_three_sentences";
-  return "one_sentence";
-}
-
 function sentenceCount(value: string): number {
   return value
     .trim()
@@ -114,7 +107,7 @@ function validateQuestion(question: FreshQuestion): string | null {
   if (!/^scenario:/i.test(question.prompt.trim()))
     return "question must begin with a concrete Scenario:";
   if (
-    /\b(?:which|what)\s+(?:psychoanalytic\s+)?(?:concept|idea|principle|law|theory|mechanism|term|label|formulation|stage)\b/i.test(
+    /\b(?:which|what)\s+(?:options\s+)?(?:concept|idea|principle|law|theory|mechanism|term|label|formulation|stage)\b/i.test(
       question.prompt,
     ) ||
     /\bwhat does (?:this|the) (?:pattern|case|scenario|sequence) (?:illustrate|demonstrate|show)\b/i.test(
@@ -186,7 +179,7 @@ export async function generateFreshQuestions(
       topicId: problemsTable.topicId,
       position: problemsTable.position,
       responseType: problemsTable.responseType,
-      seededPrompt: problemsTable.prompt,
+
       lecture: lecturesTable.body,
       topicTitle: topicsTable.title,
     })
@@ -214,12 +207,14 @@ export async function generateFreshQuestions(
     topicId: row.topicId,
     position: row.position,
     responseType: row.responseType as Blueprint["responseType"],
-    responseFormat: responseFormat(row.seededPrompt, row.responseType),
+    responseFormat: row.responseType === "multiple_choice" ? "multiple_choice" : row.responseType === "short_answer" ? "one_sentence" : assignment.kind === "final" && row.position === 12 ? "one_paragraph" : "one_to_three_sentences",
   }));
+  const courseReadings = [...new Set(seedRows.map(r=>r.lecture))].join("\n\n");
   const lectureContext = seedRows.map((row) => ({
     position: row.position,
     topic: row.topicTitle,
-    lecture: row.lecture ?? "",
+    lecture: assignment.kind === "final" && row.position === 12 ? courseReadings : row.lecture ?? "",
+    focus: assignment.kind === "final" && row.position === 12 ? "Explain why a correct directional forecast can lose money using time value, theta, vega and implied volatility in a new case" : row.topicTitle?.startsWith("Option pricing") ? ["intrinsic vs time value", "pricing inputs and implied volatility", "expected payoff and assumptions", "delta and gamma", "theta and expiration", "vega and volatility crush", "short vs long maturities", "direction vs profit"][row.position % 8] : ["comparing IV and RV", "volatility risk premium", "crash risk for sellers", "IV history", "post-crash shares versus calls", "forecast versus outcome", "risk of rare losses"][row.position % 7],
   }));
   const [legacy, diagnosticLegacy, history] = await Promise.all([
     database
@@ -280,7 +275,7 @@ export async function generateFreshQuestions(
         requestedPositions.has(blueprint.position),
       );
       const rawGenerated = await generateJson(
-          'You create rigorous, original psychoanalysis assessment questions. Return only exactly one JSON object with this shape: {"questions":[{"position":number,"prompt":string,"options":string[]|null,"correctAnswer":string,"explanation":string,"semanticFingerprint":string}]}. Do not use alternate field names, root arrays, "items", or additional wrappers.',
+          'You create rigorous, original options and volatility assessment questions. Return only exactly one JSON object with this shape: {"questions":[{"position":number,"prompt":string,"options":string[]|null,"correctAnswer":string,"explanation":string,"semanticFingerprint":string}]}. Do not use alternate field names, root arrays, "items", or additional wrappers.',
           JSON.stringify({
             task:
               'Create exactly one NEW scenario-based question for every supplied blueprint and return exactly {"questions":[...]} with position, prompt, options, correctAnswer, explanation, and semanticFingerprint on every item. Use options:null for written questions. Use only the lecture text as teaching source. Do not reuse or paraphrase any pre-existing question. Include a semanticFingerprint that describes abstract scenario structure, relationships, event sequence, decisive evidence, and reasoning task without names or cosmetic wording. For repair directives, replace the rejected structure with a meaningfully different combination of relationship roles/dynamics, event sequence, decisive evidence, and required inference; changing names or cosmetic wording is never sufficient. Do not use alternate field names or wrappers.',
@@ -290,7 +285,7 @@ export async function generateFreshQuestions(
               "one_to_three_sentences: prompt explicitly says 'Answer in one to three sentences.'",
               "one_paragraph: prompt explicitly says 'Write one paragraph of five to seven sentences.'",
               "The correctAnswer must itself obey the requested written-answer sentence count.",
-              "Every item needs a concrete scenario and requires psychoanalytic reasoning, not definition recall.",
+              "Every item needs a concrete scenario and requires options reasoning, not definition recall.",
               "Begin every prompt with 'Scenario:' so the concrete case is explicit.",
               "Explanation must explain why the key follows from the scenario.",
                "Every question and answer must be fully supportable from the supplied antecedent lecture plus the facts stated in the scenario; never require outside knowledge.",
@@ -298,7 +293,7 @@ export async function generateFreshQuestions(
                "Minimize named labels. If an unfamiliar label is absolutely necessary and does not appear in the supplied lecture, define it plainly inside the question before asking the learner to use it.",
                "Never use stems such as 'Which concept/idea/principle/formulation is this?' or 'What does this illustrate?'. Ask which complete explanation is best supported by the case.",
                "Multiple-choice options must be complete plain-language explanations. Even a term introduced in the lecture must not be the clue that selects the answer; if included at all, place it after the explanation as secondary vocabulary.",
-               "Use generic roles such as 'a patient', 'a student', or 'a caregiver' instead of unnecessary personal names, organizations, products, or invented named entities.",
+               "Use generic roles such as 'an investor', 'a trader', or 'a seller' instead of unnecessary personal names, organizations, products, or invented named entities.",
             ],
             blueprints: requestedBlueprints.map(({ problemId: _ignored, ...blueprint }) => blueprint),
             lectures: lectureContext.filter((lecture) => requestedPositions.has(lecture.position)),
@@ -616,7 +611,7 @@ export async function generateFreshPracticeQuestion(input: {
   for (let pass = 0; pass < 8; pass++) {
     try {
       const raw = await generateJson<{ question?: GeneratedItem }>(
-        "You create rigorous, original psychoanalysis practice questions. Return JSON only.",
+        "You create rigorous, original options and volatility practice questions. Return JSON only.",
         JSON.stringify({
           task:
             'Create one fresh scenario-based application question using only the supplied lecture. Return exactly one JSON object shaped {"question":{"position":number,"prompt":string,"options":string[]|null,"correctAnswer":string,"explanation":string,"semanticFingerprint":string}} with no alternate field names or wrappers. It must be semantically new, not merely a renamed or cosmetically reworded prior case. Before drafting, compare against every forbidden fingerprint and choose a case that differs from each one in at least three of four dimensions: relationships, sequence, decisive evidence, and reasoning task. Supply a semanticFingerprint describing scenario structure, relationships, event sequence, decisive evidence, and reasoning task.',

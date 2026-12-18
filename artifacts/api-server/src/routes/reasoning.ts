@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { and, asc, desc, eq, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, gte } from "drizzle-orm";
 import {
   db,
   assignmentsTable,
@@ -127,6 +127,7 @@ router.get("/reasoning/assessments", async (_req, res) => {
   const assessments = await db
     .select()
     .from(diagnosticAssessmentsTable)
+    .where(gte(diagnosticAssessmentsTable.position, 0))
     .orderBy(asc(diagnosticAssessmentsTable.position));
   const result = await Promise.all(
     assessments.map(async (a) => {
@@ -543,7 +544,7 @@ router.get("/reasoning/grades", async (_req, res) => {
   // ---- Coursework (100%) ----
   const assignments = await db
     .select()
-    .from(assignmentsTable)
+    .from(assignmentsTable).where(eq(assignmentsTable.weekNumber, 1))
     .orderBy(asc(assignmentsTable.weekNumber), asc(assignmentsTable.position));
   const coursework = await Promise.all(
     assignments.map(async (a) => {
@@ -582,6 +583,7 @@ router.get("/reasoning/grades", async (_req, res) => {
   const assessments = await db
     .select()
     .from(diagnosticAssessmentsTable)
+    .where(gte(diagnosticAssessmentsTable.position, 0))
     .orderBy(asc(diagnosticAssessmentsTable.position));
 
   type GroupAcc = {

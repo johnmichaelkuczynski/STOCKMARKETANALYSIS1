@@ -40,7 +40,7 @@ export function Sidebar() {
             />
           </a>
           <Link href="/dashboard">
-            <span className="font-serif font-semibold text-lg tracking-tight">Basic Tenets of Psychoanalysis</span>
+            <span className="font-serif font-semibold text-lg tracking-tight">Stock Market Analysis 1</span>
           </Link>
         </div>
       </div>
@@ -72,7 +72,7 @@ export function Sidebar() {
         >
           CONTACT@ZHISYSTEMS.AI
         </a>
-        <span>Basic Tenets of Psychoanalysis</span>
+        <span>Stock Market Analysis 1</span>
       </div>
     </div>
   );

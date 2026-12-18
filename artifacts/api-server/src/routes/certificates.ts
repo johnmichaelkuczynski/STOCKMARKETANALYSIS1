@@ -11,7 +11,7 @@ import {
 } from "@workspace/api-zod";
 
 const router: IRouter = Router();
-const COURSE_NAME = "Basic Tenets of Psychoanalysis";
+const COURSE_NAME = "Stock Market Analysis 1: Options and Volatility";
 const PASSING_GRADE = 70;
 
 type CertificateRow = {
@@ -43,7 +43,7 @@ function publicCertificate(row: CertificateRow) {
 async function courseCompletion() {
   const assignments = await db
     .select({ id: assignmentsTable.id })
-    .from(assignmentsTable)
+    .from(assignmentsTable).where(eq(assignmentsTable.weekNumber, 1))
     .orderBy(asc(assignmentsTable.position));
   const scores = await Promise.all(
     assignments.map(async ({ id }) => {
@@ -88,7 +88,7 @@ async function certificateForUser(clerkUserId: string): Promise<CertificateRow |
   const result = await db.execute(sql`
     select serial, clerk_user_id, learner_name, course_name, grade_percent, issued_at
     from course_certificates
-    where clerk_user_id = ${clerkUserId}
+    where clerk_user_id = ${`sma1:${clerkUserId}`}
   `);
   return result.rows[0] as CertificateRow | undefined;
 }
@@ -108,7 +108,7 @@ async function issueCertificate(
   gradePercent: number,
 ): Promise<CertificateRow> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const serial = `ZHI-BTP-${new Date().getUTCFullYear()}-${randomBytes(5)
+    const serial = `ZHI-SMA1-${new Date().getUTCFullYear()}-${randomBytes(5)
       .toString("hex")
       .toUpperCase()}`;
     try {
@@ -116,7 +116,7 @@ async function issueCertificate(
         insert into course_certificates (
           serial, clerk_user_id, learner_name, course_name, grade_percent
         ) values (
-          ${serial}, ${clerkUserId}, ${name}, ${COURSE_NAME}, ${gradePercent}
+          ${serial}, ${`sma1:${clerkUserId}`}, ${name}, ${COURSE_NAME}, ${gradePercent}
         )
         on conflict (clerk_user_id) do nothing
         returning serial, clerk_user_id, learner_name, course_name, grade_percent, issued_at
@@ -161,7 +161,7 @@ router.get("/certificates/:serial/pdf", async (req, res): Promise<void> => {
   if (!clerkUserId) return;
   const serial = String(req.params.serial ?? "").trim().toUpperCase();
   const certificate = await certificateBySerial(serial);
-  if (!certificate || certificate.clerk_user_id !== clerkUserId) {
+  if (!certificate || ![clerkUserId, `sma1:${clerkUserId}`].includes(certificate.clerk_user_id)) {
     res.status(404).json({ error: "Certificate not found" });
     return;
   }
@@ -231,7 +231,7 @@ router.get("/certificates/:serial/pdf", async (req, res): Promise<void> => {
       width,
       align: "center",
     })
-    .text(`Verify at nanofreud.xyz/certificate/${certificate.serial}`, {
+    .text(`Verification path: /certificate/${certificate.serial}`, {
       width,
       align: "center",
     })
@@ -241,7 +241,7 @@ router.get("/certificates/:serial/pdf", async (req, res): Promise<void> => {
 
 router.get("/certificates/:serial", async (req, res): Promise<void> => {
   const serial = String(req.params.serial ?? "").trim().toUpperCase();
-  if (!/^ZHI-BTP-\d{4}-[A-F0-9]{10}$/.test(serial)) {
+  if (!/^ZHI-(?:SMA1|BTP)-\d{4}-[A-F0-9]{10}$/.test(serial)) {
     res.status(404).json({ error: "Certificate not found" });
     return;
   }

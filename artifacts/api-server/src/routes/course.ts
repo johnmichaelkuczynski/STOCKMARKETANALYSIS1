@@ -1,3 +1,4 @@
+import { readerSamples } from "../lib/stockMarketCourse";
 import { Router, type IRouter } from "express";
 import { eq, asc, sql } from "drizzle-orm";
 import {
@@ -24,9 +25,9 @@ const router: IRouter = Router();
 
 const WEEK_TITLES: Record<number, { title: string; summary: string }> = {
   1: {
-    title: "Basic Tenets of Psychoanalysis",
+    title: "Stock Market Analysis 1",
     summary:
-      "A focused 4–6 hour course in thirty foundational topics—from unconscious conflict and dreams to transference, the analytic frame, and contemporary listening. It establishes the concepts and case-based reasoning needed for the later Nano Evolutionary Psychology course.",
+      "A one-day intensive on option pricing, the Greeks, and implied versus realized volatility.",
   },
 };
 
@@ -39,7 +40,8 @@ async function buildWeek(weekNumber: number) {
     })
     .from(lecturesTable)
     .where(eq(lecturesTable.weekNumber, weekNumber))
-    .orderBy(asc(lecturesTable.id));
+    .innerJoin(topicsTable, eq(lecturesTable.topicId, topicsTable.id))
+    .orderBy(asc(topicsTable.position));
 
   const assignments = await db
     .select()
@@ -108,14 +110,14 @@ router.get("/course/overview", async (_req, res) => {
     0,
   );
   const practiceCountRow = await db.execute(
-    sql`select count(*)::int as n from practice_attempts`,
+    sql`select count(*)::int as n from practice_attempts where topic_id in (select id from topics where week_number=1)`,
   );
   const practiceCount =
     (practiceCountRow.rows[0] as { n?: number } | undefined)?.n ?? 0;
 
   res.json(
     GetCourseOverviewResponse.parse({
-      title: "Basic Tenets of Psychoanalysis",
+      title: "Stock Market Analysis 1",
       weeks,
       totals: { assignmentsCompleted, assignmentsTotal, practiceCount },
     }),
@@ -231,14 +233,14 @@ router.post(
     const sourceBody = (base && base.trim().length > 0 ? base : lecture.body).trim();
 
     const sys =
-      "You are a psychoanalytic theory lecturer revising your own lecture at a student's request. " +
+      "You are a options pricing lecturer revising your own lecture at a student's request. " +
       "You are given the CURRENT lecture and ONE instruction from the student about how to revise it. " +
       "Apply the instruction faithfully. ABSOLUTE RULES, no exceptions:\n" +
       "1. KEEP every concept, claim, and learning objective from the current lecture. Never drop material or change what the lecture teaches — only adjust how it is presented per the instruction.\n" +
       "2. Preserve the existing examples; you may add to or clarify them, but do not silently replace them with different ones unless the instruction explicitly asks you to.\n" +
       "3. Keep headings and section order intact. You may add sub-sections (e.g. extra examples) when the instruction calls for it.\n" +
-      "4. Preserve distinctions among observation, clinical inference, metapsychological hypothesis, historical claim, and empirical evidence. Do not invent facts, citations, case outcomes, or quotations.\n" +
-      "5. Use clear, formal Markdown and maintain ethical uncertainty in clinical examples.\n" +
+      "4. Preserve distinctions among market observations, model assumptions, and uncertain forecasts. Do not invent facts, citations, case outcomes, or quotations.\n" +
+      "5. Use clear, formal Markdown and use hypothetical market examples.\n" +
       "6. Return ONLY the rewritten Markdown lecture body — no preface, no commentary, no surrounding code fences.";
     const user =
       `LECTURE TITLE: ${lecture.title}\n\n` +
@@ -344,13 +346,13 @@ router.post(
     const sourceBody = (base && base.trim().length > 0 ? base : lecture.body).trim();
 
     const sys =
-      "You are a psychoanalytic theory lecturer adding illustrations to your own lecture. " +
+      "You are a options pricing lecturer adding illustrations to your own lecture. " +
       "You are given the CURRENT lecture. Return the SAME lecture, unchanged in what it teaches, but with vivid illustrations added. ABSOLUTE RULES, no exceptions:\n" +
       "1. KEEP every concept, claim, heading, section, and learning objective exactly as they are, in the same order. Do not remove, reorder, or rewrite the existing explanation — only ADD to it.\n" +
       "2. For EVERY distinct point the lecture makes, add AT LEAST ONE concrete, vivid illustration that makes the point easy to picture: a short scenario, a real-to-life case sketch, an everyday analogy, or a worked example. Keep illustrations tasteful and age-appropriate — never graphic or sensational.\n" +
       "3. Set off each illustration so it reads as an example (e.g. a short *Example:* sentence or a brief italicized vignette) rather than blending into the original text.\n" +
-      "4. Preserve distinctions among observation, clinical inference, metapsychological hypothesis, historical claim, and empirical evidence. Do not invent facts, statistics, citations, case outcomes, or quotations; identify examples as illustrative.\n" +
-      "5. Use clear, formal Markdown and keep clinical examples tasteful, non-diagnostic, and ethically cautious.\n" +
+      "4. Preserve distinctions among market observations, model assumptions, and uncertain forecasts. Do not invent facts, statistics, citations, case outcomes, or quotations; identify examples as illustrative.\n" +
+      "5. Use clear, formal Markdown and avoid personalized investment advice and guaranteed returns.\n" +
       "6. Return ONLY the augmented Markdown lecture body — no preface, no commentary, no surrounding code fences.";
     const user =
       `LECTURE TITLE: ${lecture.title}\n\n` +
@@ -423,7 +425,7 @@ router.post(
     if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     const sys =
-      "You create concise study notes for a psychoanalytic theory lecture. " +
+      "You create concise study notes for a options pricing lecture. " +
       "Return only 6 to 12 standalone Markdown unordered list items. " +
       "Every non-empty line must begin with '- '. Never use headings, numbered lists, prose outside a bullet, or code fences. " +
       "Use select illustrative details when useful, retain the lecture's core principles and important distinctions, and do not invent facts.";
@@ -453,7 +455,7 @@ router.post(
 router.get("/course/topics", async (_req, res) => {
   const rows = await db
     .select()
-    .from(topicsTable)
+    .from(topicsTable).where(eq(topicsTable.weekNumber, 1))
     .orderBy(asc(topicsTable.position));
   res.json(ListTopicsResponse.parse(rows));
 });
@@ -479,7 +481,7 @@ function mdToPlain(md: string): string {
 async function loadCourseReaderData() {
   const topics = await db
     .select()
-    .from(topicsTable)
+    .from(topicsTable).where(eq(topicsTable.weekNumber, 1))
     .orderBy(asc(topicsTable.position));
 
   const lectures = await db
@@ -502,10 +504,10 @@ router.get("/course/download-txt", async (_req, res) => {
 
     const lines: string[] = [];
     const rule = "=".repeat(72);
-    lines.push("BASIC TENETS OF PSYCHOANALYSIS");
-    lines.push("Formal Course Reader");
+    lines.push("Stock Market Analysis 1");
+    lines.push("Options and Volatility — Course Reader");
     lines.push(
-      "Thirty topic lectures. Online questions are freshly generated for each attempt.",
+      "Both session lectures of the one-day intensive, with sample homework problems and exam questions.",
     );
     lines.push(rule, "", "TOPICS COVERED", "");
     for (const t of topics) lines.push(`  ${t.slug}  ${t.title}`);
@@ -514,19 +516,20 @@ router.get("/course/download-txt", async (_req, res) => {
     for (const t of topics) {
       const lec = lectureByTopic.get(t.id);
       if (!lec) continue;
-      lines.push("", lec.title.toUpperCase(), "-".repeat(lec.title.length), "");
+      lines.push("", `Topic ${t.slug}: ${t.title}`, "");
       lines.push(mdToPlain(lec.body));
       lines.push("", rule);
     }
 
-    lines.push("", "ONLINE PRACTICE AND ASSESSMENTS", "");
-    lines.push("Questions are generated freshly online for each attempt and are not included in this reader.", rule);
-    lines.push("", "End of course reader.");
-
+    for (const section of readerSamples) {
+      lines.push("", section.title);
+      for(const question of section.questions) lines.push("", question.label, "", question.prompt);
+    }
+    lines.push("", "Online assignments use freshly generated questions.");
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="basic-tenets-of-psychoanalysis-course.txt"',
+      'attachment; filename="stock-market-analysis-1-course.txt"',
     );
     res.send(lines.join("\n"));
   } catch (err) {
@@ -544,25 +547,25 @@ router.get("/course/download-pdf", async (_req, res) => {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="basic-tenets-of-psychoanalysis-course.pdf"',
+      'attachment; filename="stock-market-analysis-1-course.pdf"',
     );
 
     const doc = new PDFDocument({ margin: 54, bufferPages: true });
     doc.pipe(res);
 
     // Title page
-    doc.font("Times-Bold").fontSize(30).text("Basic Tenets of Psychoanalysis", { align: "center" });
+    doc.font("Times-Bold").fontSize(30).text("Stock Market Analysis 1", { align: "center" });
     doc.moveDown(0.5);
     doc
       .font("Times-Roman")
       .fontSize(14)
-      .text("Formal Course Reader", { align: "center" });
+      .text("Options and Volatility — Course Reader", { align: "center" });
     doc.moveDown(0.3);
     doc
       .fontSize(11)
       .fillColor("#555555")
       .text(
-        "Thirty topic lectures. Online questions are freshly generated for each attempt.",
+        "Both session lectures of the one-day intensive, with sample homework problems and exam questions.",
         { align: "center" },
       );
     doc.fillColor("black");
@@ -589,23 +592,21 @@ router.get("/course/download-pdf", async (_req, res) => {
       }
     }
 
-    // Online questions are intentionally omitted: seeded prompts must never be
-    // distributed as learner-visible material.
     doc.addPage();
-    doc.font("Times-Bold").fontSize(18).text("Online Practice and Assessments");
-    doc.moveDown(0.6);
-    doc.font("Times-Roman").fontSize(11.5);
-    doc.text(
-      "Practice, graded assignments, and diagnostic assessments are available online. Each question is generated freshly for its attempt, so question samplers are intentionally omitted from this download.",
-      { align: "justify" },
-    );
-
+    for(const section of readerSamples){
+      doc.font("Times-Bold").fontSize(16).text(section.title).moveDown(0.5);
+      for(const question of section.questions){
+        if(doc.y > 600) doc.addPage();
+        doc.font("Times-Bold").fontSize(11).text(question.label).moveDown(0.25);
+        doc.font("Times-Roman").text(question.prompt).moveDown();
+      }
+    }
     doc
       .moveDown(1.5)
       .fontSize(10)
       .fillColor("#555555")
       .text(
-        "Answers, AI tutoring, adaptive practice, and graded assignments are available in the online Basic Tenets of Psychoanalysis course.",
+        "Answers, AI tutoring, adaptive practice, and graded assignments are available in the online Stock Market Analysis 1 course.",
       );
 
     doc.end();

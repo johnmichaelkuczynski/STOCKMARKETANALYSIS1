@@ -60,14 +60,14 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   }
 
   const SYSTEM_PROMPT =
-    'You are a rigorous psychoanalytic theory tutor writing study questions. Reply as strict JSON of the form {"questions":[{"prompt":string,"answerOutline":string,"supportQuote":string,"semanticFingerprint":string}]} with NO other keys. supportQuote must be a short exact verbatim excerpt copied from the supplied lecture that directly supports the answerOutline.';
+    'You are a rigorous options pricing tutor writing study questions. Reply as strict JSON of the form {"questions":[{"prompt":string,"answerOutline":string,"supportQuote":string,"semanticFingerprint":string}]} with NO other keys. supportQuote must be a short exact verbatim excerpt copied from the supplied lecture that directly supports the answerOutline.';
   const buildUserPrompt = (
     extra: string,
     recentFingerprints: string[],
     requestedCount: number,
   ) =>
     extra +
-    `From the lecture below, write ${requestedCount} starter questions that make the student APPLY the lecture's ideas to a CONCRETE SCENARIO. Use simple roles such as "a patient," "a student," or "a parent" instead of unnecessary personal, organization, product, law, rule, theory, principle, mechanism, or technical names.\n\n` +
+    `From the lecture below, write ${requestedCount} starter questions that make the student APPLY the lecture's ideas to a CONCRETE SCENARIO. Use simple roles such as "a trader," "an investor," or "a seller" instead of unnecessary personal, organization, product, law, rule, theory, principle, mechanism, or technical names.\n\n` +
     `THE SINGLE MOST IMPORTANT RULE: every question must be completely answerable from the supplied lecture plus the facts stated in its realistic scenario. Never require outside knowledge. Test the underlying idea through the case rather than asking learners to recall what a principle is called. If an unfamiliar label is absolutely necessary and does not appear in the lecture, define it plainly inside the question before asking the learner to use it. Reuse concrete lecture cases when available; otherwise invent a tasteful, non-graphic case whose required inference is directly taught by the lecture.\n\n` +
     `ABSOLUTELY FORBIDDEN — never produce any of these:\n` +
     `- Questions that ask for a definition ("What is X?", "What does X mean?", "Define X").\n` +
@@ -75,14 +75,14 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
     `- Questions about terminology, labels, or what something is "called".\n` +
     `- Any question whose answer depends on material not present in the lecture or scenario.\n` +
     `- Gratuitous proper names or named principles when ordinary descriptive language tests the same understanding.\n` +
-    `- Psychoanalytic vocabulary labels in the learner-facing question; describe the process in plain behavioral language and ask the learner to reason through it instead.\n` +
+    `- Options vocabulary labels in the learner-facing question; describe the process in plain language and ask the learner to reason through it instead.\n` +
     `- One-word, terminology-recall, or bare yes/no questions; every answer must require exactly one reasoned sentence.\n\n` +
     `If a question does not give a concrete example and ask the student to reason about it from the reading, REWRITE it until it does.\n\n` +
     `GOOD vs BAD:\n` +
-    `- BAD: "What's the difference between vertical and horizontal scaling?"\n` +
-    `- GOOD: "After one rescheduled session, a patient expects abandonment; explain how the earlier relationship pattern is being replayed with the analyst."\n` +
-    `- BAD: "What is repression?"\n` +
-    `- GOOD: "A person cannot recall a conflict-laden exchange but becomes tense around related cues; explain how the mind's exclusion of the memory organizes this sequence."\n\n` +
+    `- BAD: "What's the difference between delta and gamma?"\n` +
+    `- GOOD: "A trader sees the stock rebound after a crash but the call barely gains; explain how fading fear can offset the rebound."\n` +
+    `- BAD: "What is theta?"\n` +
+    `- GOOD: "A buyer holds a call while the stock stays flat for three weeks; explain why the premium may still shrink."\n\n` +
     `Cover different major ideas from the reading across the requested questions. One clear sentence each (roughly 18–35 words), no compound double-questions. Each must require exactly one reasoned sentence as the answer.\n\n` +
     `For every question, provide an internal answerOutline showing the one-sentence reasoning the reading supports and a short supportQuote copied EXACTLY and VERBATIM from the lecture. These fields are validation evidence and are not shown to the learner.\n\n` +
     `For every question also return semanticFingerprint using exactly these abstract labeled fields: "structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ...". Do not copy prompt wording, names, organizations, products, or cosmetic details into it.\n\n` +
@@ -95,7 +95,7 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   const isAbstract = (q: string): boolean => {
     const t = q.toLowerCase().trim();
     const hasConcreteRole =
-      /\b(patient|student|person|parent|child|adult|employee|worker|manager|analyst|therapist|caregiver|partner|colleague|client|teacher|researcher|family|team)\b/.test(
+      /\b(trader|buyer|seller|investor|holder|student|person|parent|child|adult|employee|worker|manager|analyst|therapist|caregiver|partner|colleague|client|teacher|researcher|family|team)\b/.test(
         t,
       );
     const requiresReasoning =
@@ -266,7 +266,7 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
           'You are a strict grounding and semantic-novelty judge. Return JSON exactly shaped {"accepted":boolean,"rejections":[{"candidateIndex":number,"reason":string}]}.',
           JSON.stringify({
             task:
-              "Accept only candidates fully answerable from the supplied antecedent lecture plus scenario facts, without outside knowledge or terminology recall. Reject learner-facing psychoanalytic vocabulary labels, gratuitous named laws, rules, theories, principles, mechanisms, stages, technical labels, people, organizations, or products; these starter questions must test the idea in plain descriptive language. For novelty, reject only a near-duplicate that substantially matches a comparator across at least three of these four dimensions: roles/dynamics, event sequence, decisive evidence, and required inference. The same lecture concept, general role, response format, or broad inference by itself is explicitly NOT duplication. Cosmetic renaming does not create novelty. Return one concise repair reason for each rejected index and no rejection for accepted candidates.",
+              "Accept only candidates fully answerable from the supplied antecedent lecture plus scenario facts, without outside knowledge or terminology recall. Reject learner-facing options vocabulary labels, gratuitous named laws, rules, theories, principles, mechanisms, stages, technical labels, people, organizations, or products; these starter questions must test the idea in plain descriptive language. For novelty, reject only a near-duplicate that substantially matches a comparator across at least three of these four dimensions: roles/dynamics, event sequence, decisive evidence, and required inference. The same lecture concept, general role, response format, or broad inference by itself is explicitly NOT duplication. Cosmetic renaming does not create novelty. Return one concise repair reason for each rejected index and no rejection for accepted candidates.",
             antecedentReading: { title: lecture.title, body: lecture.body },
             comparisonGroups: missingIndices.map((index) => ({
               candidatePosition: index + 1,
@@ -409,7 +409,7 @@ router.post("/tutor/ask", async (req, res): Promise<void> => {
   const { message, selectedLectureText } = parsed.data;
 
   const sys =
-    "You are an encouraging, rigorous tutor for Basic Tenets of Psychoanalysis. Teach psychoanalytic concepts as accurate and operative, explaining them step by step through tasteful concrete cases. Show how observations disclose unconscious wishes, conflicts, defenses, dream-work, transference, and other named psychoanalytic processes. Keep discussion within psychoanalytic theory, respect the person's dignity, and never diagnose a real person from limited material. Keep replies short (3-6 sentences) unless the student asks for more detail. Never just give the answer—guide the student toward accurate psychoanalytic application.";
+    "You tutor Stock Market Analysis 1: Options and Volatility. Ground explanations in the reading and the case facts. Guide learners through price, time decay, and volatility effects, distinguishing model estimates from certain outcomes. Avoid personalized investment advice. Reply in 3–6 sentences unless more detail is requested.";
   const user = selectedLectureText
     ? `Context from the lecture the student is reading:\n"""\n${selectedLectureText}\n"""\n\nStudent question: ${message}`
     : message;

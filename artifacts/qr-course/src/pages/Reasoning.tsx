@@ -13,8 +13,8 @@ type Instrument = "subject" | "general";
 
 const PHASE_LABELS: Record<string, string> = {
   before: "Before the course",
-  third: "One-third of the way through",
-  twothirds: "Two-thirds of the way through",
+  third: "After the option-pricing session",
+  twothirds: "After the volatility session",
   after: "After the course",
 };
 
@@ -23,15 +23,15 @@ const PHASE_ORDER = ["before", "third", "twothirds", "after"];
 const INSTRUMENT_ORDER: Instrument[] = ["subject", "general"];
 
 const INSTRUMENT_LABELS: Record<Instrument, string> = {
-  subject: "Psychoanalytic Cases",
+  subject: "Options and Volatility",
   general: "General Reasoning",
 };
 
 const INSTRUMENT_BLURBS: Record<Instrument, string> = {
   subject:
-    "Interpret realistic clinical and everyday scenarios by identifying and applying the decisive psychoanalytic concepts.",
+    "Explain changes in option premiums using stock moves, time to expiration, and volatility.",
   general:
-    "Apply analysis, inference, evaluation, deduction, and induction to questions about mind and behavior.",
+    "Apply analysis, inference, evaluation, deduction, and induction to everyday claims and evidence.",
 };
 
 type Format = "mcq" | "hybrid" | "written";
@@ -214,10 +214,9 @@ export default function Reasoning() {
             Diagnostic Checks
           </h1>
           <p className="text-muted-foreground">
-            Two kinds of check — <strong>Psychoanalytic Cases</strong> (about the
+            Two kinds of check — <strong>Options and Volatility</strong> (about the
             course material) and <strong>General Reasoning</strong> — offered at
-            four points in your journey: before the course, one-third through,
-            two-thirds through, and after. Pick any one anytime, in the format
+            four points in your journey: before the course, after each session, and after the intensive. Pick any one anytime, in the format
             (Multiple Choice, Hybrid, or Written) and length (Short, Medium, or
             Long) you like. These are <strong>ungraded practice</strong>: take
             them as many times as you want — the questions are different every

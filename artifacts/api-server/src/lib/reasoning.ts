@@ -294,7 +294,7 @@ function deterministicFeedback(
         : " Your reasoning was solid across the items.";
     return `Thanks for working through this reasoning check.${overall?.value ? ` You scored ${overall.value}.` : ""}${weakLine} Remember that a strong answer follows only from the reasons given — distinguish what is stated, what is assumed, and what is merely plausible.`;
   }
-  return `Thanks for working through these psychoanalytic cases.${overall?.value ? ` You scored ${overall.value}.` : ""} Strong answers identify the decisive observation, distinguish it from interpretation, and state an alternative or evidential limit.`;
+  return `Thanks for working through these options cases.${overall?.value ? ` You scored ${overall.value}.` : ""} Strong answers identify the decisive observation, distinguish it from interpretation, and state an alternative or evidential limit.`;
 }
 
 export async function generateFeedback(
@@ -307,7 +307,7 @@ export async function generateFeedback(
     .join("\n");
   const system =
     instrument === "subject"
-      ? "You are an instructor giving warm, specific feedback on a student's psychoanalytic reasoning check (brief realistic cases). 2-4 sentences. Note overall performance and offer one concrete way to link an observation to a revisable interpretation while considering alternatives. Use only the metrics provided; do not invent numbers. Plain prose, no markdown headings."
+      ? "You are an instructor giving warm, specific feedback on a student's options reasoning check (brief realistic cases). 2-4 sentences. Note overall performance and offer one concrete way to link an observation to a revisable interpretation while considering alternatives. Use only the metrics provided; do not invent numbers. Plain prose, no markdown headings."
       : "You are a reasoning instructor giving warm, specific feedback on a student's general-reasoning check. 2-4 sentences. Note overall performance and the skill areas to strengthen, using only the metrics provided. Plain prose, no markdown headings.";
   const user = `Assessment: ${assessmentTitle}\nResult summary: ${summary.headline}\nMetrics:\n${metricsText}`;
   try {
@@ -472,7 +472,7 @@ async function generateSubjectVariant(
 ): Promise<GeneratedItemContent[]> {
   const spec = genSpecFor("subject", phase);
   const system =
-    "You are an assessment author writing ORIGINAL questions for Basic Tenets of Psychoanalysis. " +
+    "You are an assessment author writing ORIGINAL questions for Stock Market Analysis 1. " +
     "Every question must be a brief, realistic, tasteful CASE stated in at least two sentences and reward REASONING from a decisive observation, never definition recall or a one-word fact. The model answer must explain the inference and its limit in 2-4 sentences. " +
     "Each has either two or three distinct nonempty answer options with one clearly best, well-supported answer. " +
     "List the CORRECT option FIRST, followed by one or two plausible but worse distractors (such as an over-simple single-cause claim or an irrelevant one). " +
@@ -488,7 +488,7 @@ async function generateSubjectVariant(
     "It must describe the underlying case pattern, not quote the case, and must exclude all names and cosmetic wording. " +
     'Respond ONLY as JSON of the form {"items":[{"prompt":"multi-sentence case ending in a question","options":["best","worse","worse"],"modelAnswer":"2-4 sentence evidential explanation","semanticFingerprint":"structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ..."}]}.';
   const user =
-    `Write ${count} new, distinct psychoanalytic case questions within the scope above.\n` +
+    `Write ${count} new, distinct options case questions within the scope above.\n` +
     `ANTECEDENT MATERIAL ALREADY AVAILABLE TO THE LEARNER:\n${antecedentMaterial}\n` +
     `Avoid substantial overlap with these recent same-instrument-and-phase and retained same-batch abstract fingerprints. Sharing only a concept or question format is allowed; use different roles/dynamics, event sequence, decisive evidence, and inference:\n${JSON.stringify(comparisonFingerprints)}\n` +
     `Repair these original candidate positions using the abstract rejection guidance, if any:\n${JSON.stringify(repairReasons)}`;
@@ -661,11 +661,12 @@ async function generateVariantItemsWithinBudget(
         twothirds: 2 / 3,
         after: 1,
       };
-      const availableCount = Math.ceil(readings.length * phaseFraction[phase]);
+      const sessions = readings.filter(r=>r.position<900);
+      const availableCount = Math.ceil(sessions.length * phaseFraction[phase]);
       subjectAntecedentMaterial =
         availableCount === 0
-          ? "No course reading precedes this assessment. Therefore every question must define all psychoanalytic ideas needed to answer it and must be solvable entirely from the case facts and definitions inside the question."
-          : readings
+          ? "No course reading precedes this assessment. Therefore every question must define all options ideas needed to answer it and must be solvable entirely from the case facts and definitions inside the question."
+          : sessions
               .slice(0, availableCount)
               .map(
                 (reading) =>

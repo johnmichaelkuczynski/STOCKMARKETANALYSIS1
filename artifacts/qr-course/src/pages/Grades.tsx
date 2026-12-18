@@ -16,8 +16,8 @@ import { useState } from "react";
 
 const PHASE_SHORT: Record<string, string> = {
   before: "Before the course",
-  third: "One-third through",
-  twothirds: "Two-thirds through",
+  third: "After session one",
+  twothirds: "After session two",
   after: "After the course",
 };
 

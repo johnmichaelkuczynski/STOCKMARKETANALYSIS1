@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
-  <title id="title">Basic Tenets of Psychoanalysis</title>
-  <desc id="desc">A formal, rigorous, AI-powered course in psychoanalytic theory and method.</desc>
+  <title id="title">Stock Market Analysis 1</title>
+  <desc id="desc">A one-day intensive on option pricing, the Greeks, and implied versus realized volatility.</desc>
   <rect width="1280" height="720" fill="#f8f7f3"/>
   <rect x="72" y="72" width="96" height="96" rx="20" fill="#1b2a4a"/>
-  <text x="120" y="139" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#f8fafc">Ψ</text>
-  <text x="72" y="300" font-family="Georgia, serif" font-size="70" font-weight="700" fill="#1b2a4a">Basic Tenets of</text>
-  <text x="72" y="388" font-family="Georgia, serif" font-size="70" font-weight="700" fill="#1b2a4a">Psychoanalysis</text>
-  <text x="76" y="470" font-family="Inter, Arial, sans-serif" font-size="30" fill="#475569">A formal, rigorous course from the unconscious</text>
-  <text x="76" y="514" font-family="Inter, Arial, sans-serif" font-size="30" fill="#475569">through analytic technique and contemporary practice.</text>
-  <text x="76" y="620" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#1b2a4a">30 topics · Scenario-based reasoning · AI tutor and grading</text>
+  <text x="120" y="139" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#f8fafc">Δ</text>
+  <text x="72" y="300" font-family="Georgia, serif" font-size="70" font-weight="700" fill="#1b2a4a">Stock Market Analysis 1</text>
+  <text x="72" y="388" font-family="Georgia, serif" font-size="70" font-weight="700" fill="#1b2a4a">Options and Volatility</text>
+  <text x="76" y="470" font-family="Inter, Arial, sans-serif" font-size="30" fill="#475569">Option pricing and the Greeks</text>
+  <text x="76" y="514" font-family="Inter, Arial, sans-serif" font-size="30" fill="#475569">Implied vs. realized volatility</text>
+  <text x="76" y="620" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#1b2a4a">Two sessions · Scenario-based reasoning · AI tutor and grading</text>
 </svg>
