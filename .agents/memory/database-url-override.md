@@ -1,12 +1,12 @@
 ---
 name: Course database selection
-description: Protect the psychoanalysis database from cross-product NEON_DATABASE_URL collisions.
+description: Keep the stock market clone separate from the source app's database.
 ---
 
 # Use the course-owned database
 
-Prefer `DATABASE_URL` for this app. Treat `NEON_DATABASE_URL` only as a fallback when `DATABASE_URL` is absent.
+The user reported on 2026-12-18 that they replaced the inherited Neon setting because it belonged to the app this stock market course was cloned from. The old database identity assumptions do not apply to the clone.
 
-**Why:** On 2026-09-06, `DATABASE_URL` contained the intact psychoanalysis course (32 topics), while `NEON_DATABASE_URL` had been reassigned to a different product containing six IQ-reasoning topics. Preferring the latter caused startup to refuse an unsafe seed. Neither database should be overwritten to resolve a connection mix-up.
+**Why:** The source app's learner data must stay separate. A changed setting alone does not establish the active database's identity.
 
-**How to apply:** Before changing database precedence, compare only non-sensitive content identity (course marker, topic count, and content version). Never seed a non-empty database lacking the psychoanalysis marker, and never use forced Drizzle push against legacy data. Startup compatibility work must remain additive and non-destructive.
+**How to apply:** Verify the intended target read-only before switching connections or running startup initialization. Never overwrite another course's data or force a schema push.

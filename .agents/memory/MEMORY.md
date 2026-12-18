@@ -2,7 +2,7 @@
 - [App access model](api-auth-model.md) — Public landing/downloads; 5 anonymous actions, then Google login; 10 signed-in actions, then live Stripe subscription.
 - [Tutor starter-question style](tutor-starter-questions.md) — lecture starter questions must ALWAYS be concrete-case application; never definition/abstract/comparison questions (user mandate).
 - [Course content updates](course-content-reseed.md) — never wipe learner progress on seed-version drift; existing databases need targeted, non-destructive content migrations.
-- [Course database selection](database-url-override.md) — prefer the course-owned DATABASE_URL; the current NEON_DATABASE_URL can point at another product and must never be seeded by this app.
+- [Course database selection](database-url-override.md) — the stock market clone inherited a different app's Neon setting; verify database identity before switching or initializing.
 - [video-js scaffold gotchas](video-js-scaffold-gotchas.md) — fresh video builds break on sceneTransitions named-import, font @import order, and tsconfig missing dom lib; fix before post-build steps.
 - [Orval request-body naming](orval-request-body-naming.md) — name OpenAPI requestBody component schemas `*Input`, never `<OperationId>Body`, or the zod barrel collides with orval's generated operation-body symbol.
 - [Course design mandates](course-design-mandates.md) — math keyboard required on ALL inputs incl. tutor (even no-math course); every question (incl. adaptive drill) must be scenario-reasoning, never one-word/recitation.
