@@ -8,6 +8,10 @@ import {
 } from "@workspace/db";
 import { eq, sql, and, like, notInArray } from "drizzle-orm";
 import { logger } from "./logger";
+import {
+  seedOptionsCourseIfNeeded,
+  seedOptionsReasoningPrimers,
+} from "./stockMarketCourse";
 
 // Existing databases are never replaced automatically. A version mismatch is
 // logged so a targeted, non-destructive content migration can be applied.
@@ -317,7 +321,7 @@ In a psychoanalytic case, organize the observed sequence through the relevant co
   },
 ];
 
-export async function seedReasoningPrimersIfMissing(): Promise<void> {
+async function legacySeedReasoningPrimersIfMissing(): Promise<void> {
   const currentSlugs = REASONING_PRIMERS.map((p) => p.slug);
   const stale = await db
     .delete(topicsTable)
@@ -341,7 +345,7 @@ export async function seedReasoningPrimersIfMissing(): Promise<void> {
   logger.info(added > 0 ? { added } : {}, added > 0 ? "Reasoning primers seeded" : "Reasoning primers: already present, skipping");
 }
 
-export async function seedIfEmpty(): Promise<void> {
+async function legacySeedIfEmpty(): Promise<void> {
   const markerTopic = await db.select({ id: topicsTable.id }).from(topicsTable).where(eq(topicsTable.slug, "the-unconscious"));
   let currentVersion: string | null = null;
   try {
@@ -410,4 +414,12 @@ export async function seedIfEmpty(): Promise<void> {
   });
 
   logger.info({ topics: TOPICS.length, assignments: ASSIGNMENTS.length, version: SEED_CONTENT_VERSION }, "Seed complete");
+}
+
+export async function seedReasoningPrimersIfMissing(): Promise<void> {
+  await seedOptionsReasoningPrimers();
+}
+
+export async function seedIfEmpty(): Promise<void> {
+  await seedOptionsCourseIfNeeded();
 }
