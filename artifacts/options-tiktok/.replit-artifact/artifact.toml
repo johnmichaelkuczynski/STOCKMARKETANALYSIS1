@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "9:16"
+previewPath = "/options-tiktok/"
+title = "Stock Market Analysis 1 — TikTok"
+description = "Vertical promo for the one-day Options and Volatility course for individual investors."
+version = "1.0.0"
+id = "artifacts/options-tiktok"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/options-tiktok/" ]
+localPort = 22903
+
+[services.development]
+run = "pnpm --filter @workspace/options-tiktok run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/options-tiktok", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/options-tiktok/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22903"
+BASE_PATH = "/options-tiktok/"

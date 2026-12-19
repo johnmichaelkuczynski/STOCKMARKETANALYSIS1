@@ -47,3 +47,52 @@ mtime_ms = 1788638529426
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:c6d499c1-a3aa-45d3-b918-dc6c956f762f/19ad3be9-1cb7-4f3f-af9a-bac936e7c979/57098049-8aa2-4612-8dc6-fd8fec6e572d"
 storage_version_token = "1788638571788152"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "EyZICy1LIitFYBKPbFYHe"
+uri = "file://artifacts/options-tiktok/public/audio/vo1.mp3"
+type = "audio"
+title = "vo1"
+description = "Text-to-speech audio: The stock rose five percent."
+
+[[outputs]]
+id = "iJtk6JdwwSged9-3boKo8"
+uri = "file://artifacts/options-tiktok/public/audio/vo2.mp3"
+type = "audio"
+title = "vo2"
+description = "Text-to-speech audio: So why did the call... lose money?"
+
+[[outputs]]
+id = "mDxz05dYZ1t-60YFpZYM-"
+uri = "file://artifacts/options-tiktok/public/audio/vo3.mp3"
+type = "audio"
+title = "vo3"
+description = "Text-to-speech audio: Before earnings, you paid for uncertainty. When the news landed, the uncertainty vanished, and it took your premium with it."
+
+[[outputs]]
+id = "_vROwCND1Z42vOvDLj_Ua"
+uri = "file://artifacts/options-tiktok/public/audio/vo4.mp3"
+type = "audio"
+title = "vo4"
+description = "Text-to-speech audio: How far does the stock have to move to justify the premium?"
+
+[[outputs]]
+id = "dG-fTvumeayaCQpDN1Ly1"
+uri = "file://artifacts/options-tiktok/public/audio/vo5.mp3"
+type = "audio"
+title = "vo5"
+description = "Text-to-speech audio: Stock Market Analysis One. A one-day, interactive course on options and volatility."
+
+[[outputs]]
+id = "EV9fQVaPIVtUgpVqEdXaC"
+uri = "file://artifacts/options-tiktok/public/audio/vo6.mp3"
+type = "audio"
+title = "vo6"
+description = "Text-to-speech audio: An AI tutor reads your reasoning, finds where it slipped, and hands you a fresh case."
+
+[[outputs]]
+id = "gbw8C79riyF6Zyiq7uP2l"
+uri = "file://artifacts/options-tiktok/public/audio/vo7.mp3"
+type = "audio"
+title = "vo7"
+description = "Text-to-speech audio: Learn what the market already priced in."
