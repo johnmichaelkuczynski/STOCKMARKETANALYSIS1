@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+<title id="title">Stock Market Analysis 1 — Options and Volatility</title>
+<desc id="desc">A case from the course: after earnings the stock rises five percent while a call option loses value.</desc>
+<defs>
+ <linearGradient id="night" x2="1" y2="1"><stop stop-color="#0a1230"/><stop offset="1" stop-color="#24255d"/></linearGradient>
+ <linearGradient id="mint"><stop stop-color="#2edbbc"/><stop offset="1" stop-color="#adff8a"/></linearGradient>
+ <linearGradient id="heat"><stop stop-color="#ffbf58"/><stop offset="1" stop-color="#ff677d"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a8bdff" opacity=".15"/></pattern>
+</defs>
+<rect width="1200" height="400" rx="24" fill="url(#night)"/>
+<rect x="680" y="40" width="480" height="320" fill="url(#grid)"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="#fff">
+<text x="60" y="73" fill="#71f5ce" font-size="20" letter-spacing="4">STOCK MARKET ANALYSIS 1</text>
+<text x="55" y="175" font-size="92" letter-spacing="-4">Options &amp;</text>
+<text x="55" y="267" font-size="92" letter-spacing="-4" fill="url(#mint)">Volatility</text>
+<text x="60" y="341" font-size="26" font-weight="400" fill="#e0e4ff">What did the market already price in?</text>
+<path d="M700 200H820" stroke="#a09fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M820 200Q910 200 950 112H1116" stroke="url(#mint)" fill="none" stroke-width="12"/>
+<path d="M820 200Q910 200 950 288H1116" stroke="url(#heat)" fill="none" stroke-width="12"/>
+<path d="M1110 91L1144 112L1110 133Z" fill="#adff8a"/><path d="M1110 267L1144 288L1110 309Z" fill="#ff677d"/>
+<circle cx="820" cy="200" r="15" fill="#fff"/>
+<text x="692" y="165" font-size="18" letter-spacing="2">EARNINGS</text>
+<text x="951" y="87" font-size="26" fill="#adff8a">Stock +5%</text>
+<text x="950" y="335" font-size="26" fill="#ff9c87">Call loses value</text>
+</g></svg>
