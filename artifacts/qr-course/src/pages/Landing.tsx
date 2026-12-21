@@ -1,5 +1,5 @@
 import { course } from "@/lib/course";
-import { CourseSelector } from "@/components/CourseSelector";
+import { CourseLinks } from "@/components/CourseLinks";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trackVisitor } from "@workspace/api-client-react";
@@ -112,7 +112,7 @@ export default function Landing() {
             />
           </a>
           <span className="font-serif font-semibold text-lg tracking-tight">
-            <CourseSelector />
+            {course.title}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -147,12 +147,15 @@ export default function Landing() {
         </div>
       </header>
 
-      <main className="flex-1 flex items-start">
-        <div className="hidden lg:block pl-6 pt-6">
-          <TopicsRail />
+      <main className="flex-1 flex flex-col md:flex-row md:items-start">
+        <div className="w-full md:w-[248px] shrink-0 px-6 md:pr-0 pt-6">
+          <CourseLinks />
+          <div className="hidden lg:block mt-4">
+            <TopicsRail />
+          </div>
         </div>
-        <div className="flex-1 min-w-0">
-        <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
+        <div className="w-full flex-1 min-w-0">
+        <section className="max-w-4xl mx-auto px-6 pt-8 md:pt-20 pb-16 text-center">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
             {course.subject}
           </h1>

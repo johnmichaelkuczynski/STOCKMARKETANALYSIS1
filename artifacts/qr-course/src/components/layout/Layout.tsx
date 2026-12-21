@@ -1,3 +1,4 @@
+import { CourseLinks } from "@/components/CourseLinks";
 import { course, courseApi } from "@/lib/course";
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
@@ -26,7 +27,7 @@ export function Sidebar() {
   ];
 
   return (
-    <div className="w-64 border-r bg-sidebar flex flex-col h-full h-screen sticky top-0">
+    <div className="w-64 shrink-0 overflow-y-auto border-r bg-sidebar flex flex-col h-screen sticky top-0">
       <div className="p-6 border-b border-border">
         <div className="flex items-center gap-3">
           <a
@@ -46,6 +47,7 @@ export function Sidebar() {
         </div>
       </div>
 
+      <div className="px-4 pt-4"><CourseLinks dashboard /></div>
       <div className="flex-1 py-6 flex flex-col gap-2 px-4">
         {navItems.map((item) => {
           const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
