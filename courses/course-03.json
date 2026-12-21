@@ -1,0 +1,365 @@
+{
+  "title": "Stock Market Analysis 3",
+  "subject": "Mean Reversion and Momentum",
+  "version": "sma3-1",
+  "summary": "Compare reversals and persistent trends across time horizons, then test whether a return toward trend is distinguishable from chance.",
+  "description": "A sector fund falls 35% below trend. Does that make a rebound more likely, or is the slide just beginning? Examine the time horizon, the asset and the evidence behind the trend line.",
+  "takeaway": "Estimate how long a gap may take to close and check whether a promising backtest used information unavailable at the time.",
+  "topics": [
+    {
+      "slug": "reversion-vs-momentum",
+      "title": "Mean reversion vs. momentum",
+      "blurb": "Trace how forced selling, persistent news and index renewal shape the prospects for a rebound.",
+      "body": "# Mean reversion vs. momentum\n\n## Two opposite forces\n\nEvery price chart invites one of two stories. One story says that what went down too far will come back up: prices snap back toward a normal level. This is mean reversion. The other says that what is going down will keep going down: moves tend to continue. This is momentum. Both forces are real, and they operate in the same markets at the same time. Which one wins depends mainly on the time horizon you are looking at, and on whether you are looking at a single stock or a whole index. This session covers which force dominates where, and why.\n\n## Very short horizons: reversion\n\nOver days to about a month, prices tend to reverse. Last week's biggest losers tend to bounce in the following weeks, and last week's biggest winners tend to fade. The effect is called short-term reversal. It comes from two sources. Traders overreact to news, pushing prices further than the news justifies, and the excess unwinds. And some selling has nothing to do with the stock's value: a fund meeting redemptions, a margin call, a forced liquidation. Once the forced seller is done, the price drifts back toward where it was.\n\n## Medium horizons: momentum\n\nOver roughly three to twelve months, the pattern flips. Stocks that have risen most over the past several months tend to keep outperforming, and those that have fallen most tend to keep underperforming. This is momentum, and it is the strongest and most consistently documented pattern in market returns: it shows up across decades, across countries and across asset classes. It has three main sources. Investors absorb news slowly, so prices adjust over months rather than instantly. Investors herd, piling into what has been working. And trend-following funds buy what is rising and sell what is falling, which reinforces the trend.\n\n## Long horizons: reversion again\n\nOver three to five years, reversion returns. Stocks that have been the biggest losers over several years tend to outperform those that have been the biggest winners. The mechanism is the slow correction of excess: sentiment overshoots in both directions, valuations become extreme, and eventually the fundamentals pull prices back. A company that everyone has given up on, trading at a fraction of its assets, does not need good news to rise; it only needs news that is less bad than the price assumed.\n\n## Indexes vs. single stocks\n\nMean reversion is far more reliable for broad indexes and sector funds than for individual stocks, for a simple reason: an index replaces its losers. When a company in the Nasdaq-100 collapses, it gets dropped and a growing company takes its place, so the index as a whole keeps renewing itself and tends to return to a rising long-term trend. A single stock has no such mechanism. It can fall and keep falling, through a decade of decline or into bankruptcy, and nothing pulls it back. That is why a mean-reversion analysis finds strong pull in a semiconductor or Nasdaq fund and finds \"trending, not mean-reverting\" in many individual names.\n\n## Fighting momentum\n\nThe horizons explain a common experience. Buying a deep dip in a sector fund, far below its long-run trend, is a long-horizon reversion bet. But in the three-to-twelve-month window, that same purchase is a bet against momentum, because the fund has been falling and momentum says it will tend to keep falling for a while. So the typical outcome is that the position gets worse before it gets better. A backtest of such dip-buying will often show a negative median return at one month and a strongly positive one at a year or more. Both results are correct; they measure different forces.\n\n## Better entries\n\nThe most favorable entries come when a deep deviation below the trend meets fading downside momentum. The signs are visible on the chart: each drop is smaller than the last, the lows stop getting lower, and big down days stop producing new lows. That is the point where the momentum working against the position is weakening while the reversion pull is at its strongest. Holding for about a year or more then lets the long-horizon reversion do its work.\n\n## In the real world\n\nPicture an investor who buys a leveraged semiconductor fund after it has fallen to 40% below its long-run trend line, expecting a snap back. A month later the position is down another 15%, and the investor concludes the strategy is broken. Nothing is broken. The purchase was a reversion bet that needed a year, and the first month fell inside the momentum window, where falling assets tend to keep falling. A second investor bought the same fund in three tranches, the last one only after two successive lows came in higher than the one before. Both end the year well up, but the second investor never faced the gut test of watching a fresh position collapse, and committed most of the capital after the momentum had turned.",
+      "bodyMedium": "# Mean reversion vs. momentum\n\n## Two opposite forces\n\nEvery price chart invites one of two stories. One story says that what went down too far will come back up: prices snap back toward a normal level. This is mean reversion. The other says that what is going down will keep going down: moves tend to continue. This is momentum. Both forces are real, and they operate in the same markets at the same time. Which one wins depends mainly on the time horizon you are looking at, and on whether you are looking at a single stock or a whole index. This session covers which force dominates where, and why.\n\n## Very short horizons: reversion\n\nOver days to about a month, prices tend to reverse. Last week's biggest losers tend to bounce in the following weeks, and last week's biggest winners tend to fade. The effect is called short-term reversal. It comes from two sources. Traders overreact to news, pushing prices further than the news justifies, and the excess unwinds. And some selling has nothing to do with the stock's value: a fund meeting redemptions, a margin call, a forced liquidation. Once the forced seller is done, the price drifts back toward where it was.\n\n## Medium horizons: momentum\n\nOver roughly three to twelve months, the pattern flips. Stocks that have risen most over the past several months tend to keep outperforming, and those that have fallen most tend to keep underperforming. This is momentum, and it is the strongest and most consistently documented pattern in market returns: it shows up across decades, across countries and across asset classes. It has three main sources. Investors absorb news slowly, so prices adjust over months rather than instantly. Investors herd, piling into what has been working. And trend-following funds buy what is rising and sell what is falling, which reinforces the trend.\n\n## Long horizons: reversion again\n\nOver three to five years, reversion returns. Stocks that have been the biggest losers over several years tend to outperform those that have been the biggest winners. The mechanism is the slow correction of excess: sentiment overshoots in both directions, valuations become extreme, and eventually the fundamentals pull prices back. A company that everyone has given up on, trading at a fraction of its assets, does not need good news to rise; it only needs news that is less bad than the price assumed.\n\n## Indexes vs. single stocks\n\nMean reversion is far more reliable for broad indexes and sector funds than for individual stocks, for a simple reason: an index replaces its losers. When a company in the Nasdaq-100 collapses, it gets dropped and a growing company takes its place, so the index as a whole keeps renewing itself and tends to return to a rising long-term trend. A single stock has no such mechanism. It can fall and keep falling, through a decade of decline or into bankruptcy, and nothing pulls it back. That is why a mean-reversion analysis finds strong pull in a semiconductor or Nasdaq fund and finds \"trending, not mean-reverting\" in many individual names.\n\n## Fighting momentum\n\nThe horizons explain a common experience. Buying a deep dip in a sector fund, far below its long-run trend, is a long-horizon reversion bet. But in the three-to-twelve-month window, that same purchase is a bet against momentum, because the fund has been falling and momentum says it will tend to keep falling for a while. So the typical outcome is that the position gets worse before it gets better. A backtest of such dip-buying will often show a negative median return at one month and a strongly positive one at a year or more. Both results are correct; they measure different forces.\n\n## Better entries\n\nThe most favorable entries come when a deep deviation below the trend meets fading downside momentum. The signs are visible on the chart: each drop is smaller than the last, the lows stop getting lower, and big down days stop producing new lows. That is the point where the momentum working against the position is weakening while the reversion pull is at its strongest. Holding for about a year or more then lets the long-horizon reversion do its work.\n\n## In the real world\n\nPicture an investor who buys a leveraged semiconductor fund after it has fallen to 40% below its long-run trend line, expecting a snap back. A month later the position is down another 15%, and the investor concludes the strategy is broken. Nothing is broken. The purchase was a reversion bet that needed a year, and the first month fell inside the momentum window, where falling assets tend to keep falling. A second investor bought the same fund in three tranches, the last one only after two successive lows came in higher than the one before. Both end the year well up, but the second investor never faced the gut test of watching a fresh position collapse, and committed most of the capital after the momentum had turned.\n\n## Worked example: one purchase, two answers\n\nA sector fund trades at 65 against a trend estimate of 100. A month later it trades at 58.50. A year after the purchase it trades at 104. The first return is −10% because the loss of 6.50 is measured against 65. The full-year return is +60% because the gain of 39 is measured against that same purchase price.\n\nThe investor who had only a month to wait could not use the later gain. The investor holding for the year still had to bear the early loss. Neither outcome alone establishes what usually happens after similar declines.",
+      "bodyLong": "# Mean reversion vs. momentum\n\n## Two opposite forces\n\nEvery price chart invites one of two stories. One story says that what went down too far will come back up: prices snap back toward a normal level. This is mean reversion. The other says that what is going down will keep going down: moves tend to continue. This is momentum. Both forces are real, and they operate in the same markets at the same time. Which one wins depends mainly on the time horizon you are looking at, and on whether you are looking at a single stock or a whole index. This session covers which force dominates where, and why.\n\n## Very short horizons: reversion\n\nOver days to about a month, prices tend to reverse. Last week's biggest losers tend to bounce in the following weeks, and last week's biggest winners tend to fade. The effect is called short-term reversal. It comes from two sources. Traders overreact to news, pushing prices further than the news justifies, and the excess unwinds. And some selling has nothing to do with the stock's value: a fund meeting redemptions, a margin call, a forced liquidation. Once the forced seller is done, the price drifts back toward where it was.\n\n## Medium horizons: momentum\n\nOver roughly three to twelve months, the pattern flips. Stocks that have risen most over the past several months tend to keep outperforming, and those that have fallen most tend to keep underperforming. This is momentum, and it is the strongest and most consistently documented pattern in market returns: it shows up across decades, across countries and across asset classes. It has three main sources. Investors absorb news slowly, so prices adjust over months rather than instantly. Investors herd, piling into what has been working. And trend-following funds buy what is rising and sell what is falling, which reinforces the trend.\n\n## Long horizons: reversion again\n\nOver three to five years, reversion returns. Stocks that have been the biggest losers over several years tend to outperform those that have been the biggest winners. The mechanism is the slow correction of excess: sentiment overshoots in both directions, valuations become extreme, and eventually the fundamentals pull prices back. A company that everyone has given up on, trading at a fraction of its assets, does not need good news to rise; it only needs news that is less bad than the price assumed.\n\n## Indexes vs. single stocks\n\nMean reversion is far more reliable for broad indexes and sector funds than for individual stocks, for a simple reason: an index replaces its losers. When a company in the Nasdaq-100 collapses, it gets dropped and a growing company takes its place, so the index as a whole keeps renewing itself and tends to return to a rising long-term trend. A single stock has no such mechanism. It can fall and keep falling, through a decade of decline or into bankruptcy, and nothing pulls it back. That is why a mean-reversion analysis finds strong pull in a semiconductor or Nasdaq fund and finds \"trending, not mean-reverting\" in many individual names.\n\n## Fighting momentum\n\nThe horizons explain a common experience. Buying a deep dip in a sector fund, far below its long-run trend, is a long-horizon reversion bet. But in the three-to-twelve-month window, that same purchase is a bet against momentum, because the fund has been falling and momentum says it will tend to keep falling for a while. So the typical outcome is that the position gets worse before it gets better. A backtest of such dip-buying will often show a negative median return at one month and a strongly positive one at a year or more. Both results are correct; they measure different forces.\n\n## Better entries\n\nThe most favorable entries come when a deep deviation below the trend meets fading downside momentum. The signs are visible on the chart: each drop is smaller than the last, the lows stop getting lower, and big down days stop producing new lows. That is the point where the momentum working against the position is weakening while the reversion pull is at its strongest. Holding for about a year or more then lets the long-horizon reversion do its work.\n\n## In the real world\n\nPicture an investor who buys a leveraged semiconductor fund after it has fallen to 40% below its long-run trend line, expecting a snap back. A month later the position is down another 15%, and the investor concludes the strategy is broken. Nothing is broken. The purchase was a reversion bet that needed a year, and the first month fell inside the momentum window, where falling assets tend to keep falling. A second investor bought the same fund in three tranches, the last one only after two successive lows came in higher than the one before. Both end the year well up, but the second investor never faced the gut test of watching a fresh position collapse, and committed most of the capital after the momentum had turned.\n\n## Worked example: one purchase, two answers\n\nA sector fund trades at 65 against a trend estimate of 100. A month later it trades at 58.50. A year after the purchase it trades at 104. The first return is −10% because the loss of 6.50 is measured against 65. The full-year return is +60% because the gain of 39 is measured against that same purchase price.\n\nThe investor who had only a month to wait could not use the later gain. The investor holding for the year still had to bear the early loss. Neither outcome alone establishes what usually happens after similar declines.\n\n## Worked example: what caused the selling?\n\nTwo securities each lose 18% in a week. A fund facing withdrawals sold the first in a hurry, with no change to the issuer’s business. The second issuer lost its main customer and has no replacement. The first sale can end when the withdrawals are met. In the second case, the old price may reflect earnings the business can no longer achieve. Ranking these securities by the size of the fall alone misses that difference.\n\n## Reading a sequence of lows\n\nConsider two paths after months of weakness. The first fund touches 72, then 65, then 58. The second touches 58, then 61, then 63. Both can remain far below trend. Only the second sequence shows that sellers have repeatedly failed to push the price to a new low. That weakens the case for uninterrupted downside momentum without ruling out another decline.\n\nA short rebound can occur inside a longer slide. To study that distinction, record the preceding months of returns separately from the next week’s move. A week of forced selling and six months of deteriorating expectations describe different pressures.",
+      "distractor": "A larger gap below trend guarantees a faster recovery for any asset.",
+      "focus": [
+        "forced selling and short reversals",
+        "slow adjustment to news",
+        "trend followers and herding",
+        "long-run correction of extreme valuations",
+        "index renewal versus permanent impairment",
+        "conflicting holding periods",
+        "smaller declines and higher lows"
+      ]
+    },
+    {
+      "slug": "testing-reversion",
+      "title": "Testing for mean reversion",
+      "blurb": "Test deviations against a random walk, estimate adjustment speed and check the evidence on unseen data.",
+      "body": "# Testing for mean reversion\n\n## Seeing a pattern vs. proving one\n\nAlmost any price chart, looked at after the fact, seems to show prices drifting back toward some line. The eye finds patterns everywhere, including in sequences that are purely random. So the question this session asks is not \"does the chart look mean-reverting?\" but \"is the pull back toward the mean strong enough, and consistent enough, that it is unlikely to be an accident?\" Answering that takes a few standard tools, and an honest sense of how those tools can fool you.\n\n## The baseline: a random walk\n\nThe benchmark for every test is the random walk: a price that moves each day by an unpredictable amount, with no memory of where it has been and no tendency to return anywhere. A random walk can wander far from its starting point and stay there. It also produces long runs, apparent trends and apparent reversals purely by chance. A mean-reversion test asks whether the data look meaningfully different from this baseline. If they don't, the pattern you see may be nothing more than the random walk's natural wandering.\n\n## The ADF test\n\nThe most widely used test is the Augmented Dickey-Fuller (ADF) test. It starts from the assumption that the series is a random walk and asks whether the data give strong enough evidence to reject that assumption. The core of the test is a regression: it checks whether today's change in the series depends on yesterday's distance from the mean. If being far above the mean reliably predicts a fall, and being far below reliably predicts a rise, the test rejects the random walk and the series counts as mean-reverting (in the technical term, stationary). The \"augmented\" part adds extra terms to absorb short-term patterns in the daily changes so that they don't distort the result. The output is a test statistic compared against critical values; a sufficiently negative statistic means you can reject the random walk at a chosen confidence level, typically 95%.\n\n## What to test\n\nRaw stock prices almost never pass an ADF test, and they shouldn't: a stock that rises over decades has no fixed level to return to. What can pass is a series built to have one: the gap between a price and its long-run trend line, the spread between two closely related assets, or a ratio such as price to earnings. So the practical question for a trend-following asset like a sector fund is not \"is the price mean-reverting?\" but \"is the deviation from the trend mean-reverting?\"\n\n## The half-life\n\nRejecting the random walk tells you that reversion exists. It doesn't tell you how fast it happens, and speed is what matters for a trade. The half-life answers that question: it is the time the series typically takes to close half of its gap from the mean. It comes from the same kind of regression the ADF test uses. Regress the daily change in the series on yesterday's level; the slope, call it lambda, is negative for a mean-reverting series, and the half-life is ln(2) divided by the absolute value of lambda, or about 0.693 ÷ |lambda|. If lambda is −0.05 per day, the half-life is about 14 trading days. If lambda is −0.002 per day, the half-life is about 350 trading days, more than a year. A half-life tells you what holding period a reversion trade needs, and whether the reversion is fast enough to be worth the wait.\n\n## The Hurst exponent\n\nA second gauge is the Hurst exponent, which measures how the range of a series grows as you look at longer stretches of time. A random walk has a Hurst exponent of 0.5. Values below 0.5 indicate mean reversion: the series wanders less than a random walk would, because it keeps getting pulled back. Values above 0.5 indicate trending: the series wanders more, because moves tend to continue. It is a quick, rough check on which force dominates, not a formal test.\n\n## Low power in short samples\n\nAll of these tools share a weakness: with limited data, they struggle to tell slow mean reversion from a random walk. A series with a half-life of a year looks almost exactly like a random walk over two or three years of data, so the ADF test will usually fail to reject the random walk even though reversion is real. Statisticians call this low power. The consequence runs both ways. Failing the test doesn't prove there's no reversion, and passing it on a short sample can easily be luck. Slow reversion needs long histories, often decades, to establish.\n\n## Finding patterns that aren't there\n\nThe bigger danger is false positives. At 95% confidence, a test run on a pure random walk will wrongly declare mean reversion about one time in twenty. Test twenty tickers, or twenty window lengths, or twenty definitions of the mean, and on average one will pass by chance alone. Report only that one, and you have a convincing-looking result built on nothing. This is the multiple-testing problem, and it is the most common way people fool themselves. The defenses are to decide what you will test before you look, to count every test you ran, and to require that a result hold on data you didn't use to find it.\n\n## The trend-line trap\n\nA subtler error comes from how the mean is defined. If you fit a trend line to a fund's entire price history and then measure how prices revert to it, the line already knows the future: it was drawn using prices that came later. Prices will always appear to revert to a line fitted through them, because that is what fitting does. To test honestly, the trend at each date must be computed only from data available up to that date, a method called walk-forward. Results that hold up under walk-forward are worth something; results that only appear with a full-sample line are often an artifact.\n\n## Regimes change\n\nFinally, a series can be mean-reverting in one period and trending in another. A sector fund may revert tightly to its trend during a long bull market and then break below it for years in a structural decline. Passing a test on one era tells you about that era. Checking each regime separately — a dot-com bust, a financial crisis, a rate-hiking year — shows whether the reversion is a durable property or a feature of one particular stretch of history.\n\n## In the real world\n\nSuppose an analyst tests forty semiconductor stocks and funds for mean reversion around their 200-day averages, using three different lookback windows for each, and finds that six of the 120 combinations pass the ADF test at 95% confidence. Six out of 120 is exactly what pure chance would deliver, so taken together the results show nothing. Now suppose instead that the analyst decides in advance to test one thing — the deviation of a broad semiconductor index from its walk-forward trend — on thirty years of data, finds that the test rejects the random walk decisively, estimates a half-life of about eight months, and confirms that the result holds separately in each major market era. That single, pre-specified, out-of-sample result is worth more than any number of lucky hits from a search.",
+      "bodyMedium": "# Testing for mean reversion\n\n## Seeing a pattern vs. proving one\n\nAlmost any price chart, looked at after the fact, seems to show prices drifting back toward some line. The eye finds patterns everywhere, including in sequences that are purely random. So the question this session asks is not \"does the chart look mean-reverting?\" but \"is the pull back toward the mean strong enough, and consistent enough, that it is unlikely to be an accident?\" Answering that takes a few standard tools, and an honest sense of how those tools can fool you.\n\n## The baseline: a random walk\n\nThe benchmark for every test is the random walk: a price that moves each day by an unpredictable amount, with no memory of where it has been and no tendency to return anywhere. A random walk can wander far from its starting point and stay there. It also produces long runs, apparent trends and apparent reversals purely by chance. A mean-reversion test asks whether the data look meaningfully different from this baseline. If they don't, the pattern you see may be nothing more than the random walk's natural wandering.\n\n## The ADF test\n\nThe most widely used test is the Augmented Dickey-Fuller (ADF) test. It starts from the assumption that the series is a random walk and asks whether the data give strong enough evidence to reject that assumption. The core of the test is a regression: it checks whether today's change in the series depends on yesterday's distance from the mean. If being far above the mean reliably predicts a fall, and being far below reliably predicts a rise, the test rejects the random walk and the series counts as mean-reverting (in the technical term, stationary). The \"augmented\" part adds extra terms to absorb short-term patterns in the daily changes so that they don't distort the result. The output is a test statistic compared against critical values; a sufficiently negative statistic means you can reject the random walk at a chosen confidence level, typically 95%.\n\n## What to test\n\nRaw stock prices almost never pass an ADF test, and they shouldn't: a stock that rises over decades has no fixed level to return to. What can pass is a series built to have one: the gap between a price and its long-run trend line, the spread between two closely related assets, or a ratio such as price to earnings. So the practical question for a trend-following asset like a sector fund is not \"is the price mean-reverting?\" but \"is the deviation from the trend mean-reverting?\"\n\n## The half-life\n\nRejecting the random walk tells you that reversion exists. It doesn't tell you how fast it happens, and speed is what matters for a trade. The half-life answers that question: it is the time the series typically takes to close half of its gap from the mean. It comes from the same kind of regression the ADF test uses. Regress the daily change in the series on yesterday's level; the slope, call it lambda, is negative for a mean-reverting series, and the half-life is ln(2) divided by the absolute value of lambda, or about 0.693 ÷ |lambda|. If lambda is −0.05 per day, the half-life is about 14 trading days. If lambda is −0.002 per day, the half-life is about 350 trading days, more than a year. A half-life tells you what holding period a reversion trade needs, and whether the reversion is fast enough to be worth the wait.\n\n## The Hurst exponent\n\nA second gauge is the Hurst exponent, which measures how the range of a series grows as you look at longer stretches of time. A random walk has a Hurst exponent of 0.5. Values below 0.5 indicate mean reversion: the series wanders less than a random walk would, because it keeps getting pulled back. Values above 0.5 indicate trending: the series wanders more, because moves tend to continue. It is a quick, rough check on which force dominates, not a formal test.\n\n## Low power in short samples\n\nAll of these tools share a weakness: with limited data, they struggle to tell slow mean reversion from a random walk. A series with a half-life of a year looks almost exactly like a random walk over two or three years of data, so the ADF test will usually fail to reject the random walk even though reversion is real. Statisticians call this low power. The consequence runs both ways. Failing the test doesn't prove there's no reversion, and passing it on a short sample can easily be luck. Slow reversion needs long histories, often decades, to establish.\n\n## Finding patterns that aren't there\n\nThe bigger danger is false positives. At 95% confidence, a test run on a pure random walk will wrongly declare mean reversion about one time in twenty. Test twenty tickers, or twenty window lengths, or twenty definitions of the mean, and on average one will pass by chance alone. Report only that one, and you have a convincing-looking result built on nothing. This is the multiple-testing problem, and it is the most common way people fool themselves. The defenses are to decide what you will test before you look, to count every test you ran, and to require that a result hold on data you didn't use to find it.\n\n## The trend-line trap\n\nA subtler error comes from how the mean is defined. If you fit a trend line to a fund's entire price history and then measure how prices revert to it, the line already knows the future: it was drawn using prices that came later. Prices will always appear to revert to a line fitted through them, because that is what fitting does. To test honestly, the trend at each date must be computed only from data available up to that date, a method called walk-forward. Results that hold up under walk-forward are worth something; results that only appear with a full-sample line are often an artifact.\n\n## Regimes change\n\nFinally, a series can be mean-reverting in one period and trending in another. A sector fund may revert tightly to its trend during a long bull market and then break below it for years in a structural decline. Passing a test on one era tells you about that era. Checking each regime separately — a dot-com bust, a financial crisis, a rate-hiking year — shows whether the reversion is a durable property or a feature of one particular stretch of history.\n\n## In the real world\n\nSuppose an analyst tests forty semiconductor stocks and funds for mean reversion around their 200-day averages, using three different lookback windows for each, and finds that six of the 120 combinations pass the ADF test at 95% confidence. Six out of 120 is exactly what pure chance would deliver, so taken together the results show nothing. Now suppose instead that the analyst decides in advance to test one thing — the deviation of a broad semiconductor index from its walk-forward trend — on thirty years of data, finds that the test rejects the random walk decisively, estimates a half-life of about eight months, and confirms that the result holds separately in each major market era. That single, pre-specified, out-of-sample result is worth more than any number of lucky hits from a search.\n\n## Worked example: a gap is not a price target\n\nAt a fund price of 80 and a trend estimate of 100, the signed gap is −20. A daily regression slope of −0.01 gives an approximate half-life of 0.693 ÷ 0.01 = 69.3 trading days. Under this model the typical remaining gap after that interval is about −10, not zero. A second half-life leaves about −5.\n\nIf the trend rises to 105 by the first checkpoint, a gap of −10 corresponds to a price of 95. If the trend falls to 97, the same gap corresponds to 87. An estimate for the gap is neither a deadline nor a promised price.",
+      "bodyLong": "# Testing for mean reversion\n\n## Seeing a pattern vs. proving one\n\nAlmost any price chart, looked at after the fact, seems to show prices drifting back toward some line. The eye finds patterns everywhere, including in sequences that are purely random. So the question this session asks is not \"does the chart look mean-reverting?\" but \"is the pull back toward the mean strong enough, and consistent enough, that it is unlikely to be an accident?\" Answering that takes a few standard tools, and an honest sense of how those tools can fool you.\n\n## The baseline: a random walk\n\nThe benchmark for every test is the random walk: a price that moves each day by an unpredictable amount, with no memory of where it has been and no tendency to return anywhere. A random walk can wander far from its starting point and stay there. It also produces long runs, apparent trends and apparent reversals purely by chance. A mean-reversion test asks whether the data look meaningfully different from this baseline. If they don't, the pattern you see may be nothing more than the random walk's natural wandering.\n\n## The ADF test\n\nThe most widely used test is the Augmented Dickey-Fuller (ADF) test. It starts from the assumption that the series is a random walk and asks whether the data give strong enough evidence to reject that assumption. The core of the test is a regression: it checks whether today's change in the series depends on yesterday's distance from the mean. If being far above the mean reliably predicts a fall, and being far below reliably predicts a rise, the test rejects the random walk and the series counts as mean-reverting (in the technical term, stationary). The \"augmented\" part adds extra terms to absorb short-term patterns in the daily changes so that they don't distort the result. The output is a test statistic compared against critical values; a sufficiently negative statistic means you can reject the random walk at a chosen confidence level, typically 95%.\n\n## What to test\n\nRaw stock prices almost never pass an ADF test, and they shouldn't: a stock that rises over decades has no fixed level to return to. What can pass is a series built to have one: the gap between a price and its long-run trend line, the spread between two closely related assets, or a ratio such as price to earnings. So the practical question for a trend-following asset like a sector fund is not \"is the price mean-reverting?\" but \"is the deviation from the trend mean-reverting?\"\n\n## The half-life\n\nRejecting the random walk tells you that reversion exists. It doesn't tell you how fast it happens, and speed is what matters for a trade. The half-life answers that question: it is the time the series typically takes to close half of its gap from the mean. It comes from the same kind of regression the ADF test uses. Regress the daily change in the series on yesterday's level; the slope, call it lambda, is negative for a mean-reverting series, and the half-life is ln(2) divided by the absolute value of lambda, or about 0.693 ÷ |lambda|. If lambda is −0.05 per day, the half-life is about 14 trading days. If lambda is −0.002 per day, the half-life is about 350 trading days, more than a year. A half-life tells you what holding period a reversion trade needs, and whether the reversion is fast enough to be worth the wait.\n\n## The Hurst exponent\n\nA second gauge is the Hurst exponent, which measures how the range of a series grows as you look at longer stretches of time. A random walk has a Hurst exponent of 0.5. Values below 0.5 indicate mean reversion: the series wanders less than a random walk would, because it keeps getting pulled back. Values above 0.5 indicate trending: the series wanders more, because moves tend to continue. It is a quick, rough check on which force dominates, not a formal test.\n\n## Low power in short samples\n\nAll of these tools share a weakness: with limited data, they struggle to tell slow mean reversion from a random walk. A series with a half-life of a year looks almost exactly like a random walk over two or three years of data, so the ADF test will usually fail to reject the random walk even though reversion is real. Statisticians call this low power. The consequence runs both ways. Failing the test doesn't prove there's no reversion, and passing it on a short sample can easily be luck. Slow reversion needs long histories, often decades, to establish.\n\n## Finding patterns that aren't there\n\nThe bigger danger is false positives. At 95% confidence, a test run on a pure random walk will wrongly declare mean reversion about one time in twenty. Test twenty tickers, or twenty window lengths, or twenty definitions of the mean, and on average one will pass by chance alone. Report only that one, and you have a convincing-looking result built on nothing. This is the multiple-testing problem, and it is the most common way people fool themselves. The defenses are to decide what you will test before you look, to count every test you ran, and to require that a result hold on data you didn't use to find it.\n\n## The trend-line trap\n\nA subtler error comes from how the mean is defined. If you fit a trend line to a fund's entire price history and then measure how prices revert to it, the line already knows the future: it was drawn using prices that came later. Prices will always appear to revert to a line fitted through them, because that is what fitting does. To test honestly, the trend at each date must be computed only from data available up to that date, a method called walk-forward. Results that hold up under walk-forward are worth something; results that only appear with a full-sample line are often an artifact.\n\n## Regimes change\n\nFinally, a series can be mean-reverting in one period and trending in another. A sector fund may revert tightly to its trend during a long bull market and then break below it for years in a structural decline. Passing a test on one era tells you about that era. Checking each regime separately — a dot-com bust, a financial crisis, a rate-hiking year — shows whether the reversion is a durable property or a feature of one particular stretch of history.\n\n## In the real world\n\nSuppose an analyst tests forty semiconductor stocks and funds for mean reversion around their 200-day averages, using three different lookback windows for each, and finds that six of the 120 combinations pass the ADF test at 95% confidence. Six out of 120 is exactly what pure chance would deliver, so taken together the results show nothing. Now suppose instead that the analyst decides in advance to test one thing — the deviation of a broad semiconductor index from its walk-forward trend — on thirty years of data, finds that the test rejects the random walk decisively, estimates a half-life of about eight months, and confirms that the result holds separately in each major market era. That single, pre-specified, out-of-sample result is worth more than any number of lucky hits from a search.\n\n## Worked example: a gap is not a price target\n\nAt a fund price of 80 and a trend estimate of 100, the signed gap is −20. A daily regression slope of −0.01 gives an approximate half-life of 0.693 ÷ 0.01 = 69.3 trading days. Under this model the typical remaining gap after that interval is about −10, not zero. A second half-life leaves about −5.\n\nIf the trend rises to 105 by the first checkpoint, a gap of −10 corresponds to a price of 95. If the trend falls to 97, the same gap corresponds to 87. An estimate for the gap is neither a deadline nor a promised price.\n\n## Worked example: count the search\n\nA researcher tries ten funds, four windows and two definitions of trend. That is 80 tests. If every series satisfies the null and each test has a 5% false-positive rate, the expected number of false positives is 80 × 0.05 = 4. Finding four does not tell us which, if any, are genuine. Eighty is the relevant count even when the report includes only one chart.\n\n## Reconstruct the decision date\n\nImagine preparing a signal for the last trading day of June. Cover every observation after that day. Fit the trend using the data still visible, record the gap and save it. Move forward one trading day and repeat. If adding December observations changes the June signal in the original study, that signal could not have been reproduced in June.\n\n## Two separate checks\n\nBuilding the trend this way removes future observations from each estimate. It does not undo choosing the best rule after seeing all its results. Fix the rule before opening a separate period, evaluate it there, and compare calm and stressed periods. A Hurst reading below 0.5 offers a useful cross-check, but it cannot repair a biased search.",
+      "distractor": "A visually convincing trend line fitted to the full record proves the pattern will persist.",
+      "focus": [
+        "random walks and apparent reversals",
+        "testing gaps rather than raw prices",
+        "evidence for a restoring force",
+        "half-life and holding period",
+        "Hurst as a rough check",
+        "short samples and power",
+        "counting all searches",
+        "walk-forward construction",
+        "market regimes"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about mean-reversion and momentum cases",
+      "blurb": "Weigh the horizon, asset type and evidence for a rebound.",
+      "lectureTitle": "Primer: How to reason about mean-reversion and momentum cases",
+      "body": "# How to reason about mean-reversion and momentum cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an investor whose dip purchase kept falling for a month, an analyst who found one mean-reverting stock out of fifty tested, a chart that seems to snap back to a trend line — and asks what the course's ideas tell you about it. Knowing the words \"momentum\" or \"half-life\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: short-term reversal, medium-term momentum, long-term reversal, index renewal vs. single-stock decline, fading momentum, the random-walk baseline, the ADF test, the half-life, the Hurst exponent, low power, multiple testing, the trend-line trap, or regime change.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (the holding period, whether the asset is an index or a single stock, how many tests were run, how the trend line was drawn) rather than answering from a general impression.\n- Avoiding the \"it always comes back\" story — the course replaces \"prices revert to the mean, so this will bounce\" with careful accounting of horizon, asset type and statistical evidence. The best answers say which force dominates over which period, and how strong the evidence for it really is.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Distinguish a justified inference from a pattern selected after the fact.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when one stock that passed a mean-reversion test out of dozens tried is declared a reliable reverter.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Mean reversion vs. momentum",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "reversion-vs-momentum",
+          "prompt": "An investor buys a sector fund after it falls 35% below its long-run trend. One month later it is down another 10%, but a year later it is up 60% from the purchase price. Using the horizons of momentum and mean reversion, explain why both results are what the course would predict. (3–5 sentences.)",
+          "correctAnswer": "A large discount to trend does not end an established decline. Downside momentum built over several months can carry the fund lower in the first month despite the possibility of a short bounce. Over a year, that pressure can fade and a return toward trend can produce a large gain. Neither return was guaranteed by the initial gap.",
+          "explanation": "The starting gap measures distance, not the date of a turn.",
+          "hint": "Compare the time needed for selling pressure to subside with the two holding periods."
+        },
+        {
+          "topicSlug": "reversion-vs-momentum",
+          "prompt": "A mean-reversion screen shows strong pull back to trend for a Nasdaq-100 fund but labels a once-dominant single chip stock \"trending, not mean-reverting.\" Explain why indexes and single stocks behave differently here. (3–5 sentences.)",
+          "correctAnswer": "A Nasdaq-100 fund follows an index that can replace declining constituents with stronger companies. A single chip company cannot replace itself if its business deteriorates. The index can therefore regain its trajectory even as a former leader continues to decline.",
+          "explanation": "An index can renew its membership; the stock represents a single business.",
+          "hint": "What happens to a failing company in the index versus a portfolio holding only that company?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Testing for mean reversion",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "testing-reversion",
+          "prompt": "A regression of a series' daily change on its previous day's level gives a slope of −0.01 per day. Compute the half-life, and explain what it implies for the holding period of a reversion trade on this series. (3–5 sentences.)",
+          "correctAnswer": "The approximate half-life is 0.693 divided by 0.01, or 69.3 trading days. That is the estimated time to close half the gap, not all of it. A trade lasting only a few days would allow little time for that adjustment.",
+          "explanation": "Use the absolute slope and keep the units in trading days.",
+          "hint": "How much of a gap remains after one half-life?"
+        },
+        {
+          "topicSlug": "testing-reversion",
+          "prompt": "An analyst tests 60 stocks for mean reversion at 95% confidence and finds that three pass. The analyst plans to trade those three. Using the multiple-testing problem, explain what is wrong with this plan and what the analyst should do instead. (3–5 sentences.)",
+          "correctAnswer": "At a 5% false-positive rate, 60 tests on non-reverting series would produce three positive findings on average. These three results alone therefore give little reason to expect a repeatable effect. Count all the trials, specify the rule in advance and evaluate it on untouched data before relying on it.",
+          "explanation": "An expected count does not establish that any particular result is false.",
+          "hint": "Multiply the number of searches by the false-positive rate."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Mean Reversion and Momentum",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "testing-reversion",
+          "prompt": "A colleague shows you a chart of a sector fund hugging a trend line fitted to its full twenty-year history and says, \"This proves it mean-reverts.\" Using the course's ideas, respond: explain the random-walk baseline, what an ADF test would add, the trend-line trap, and how walk-forward testing fixes it. (4–6 sentences.)",
+          "correctAnswer": "A random walk can produce apparent reversals by chance. A line fitted to all twenty years uses later prices to estimate the trend at earlier dates. Recompute each date’s trend using only observations then available and measure the gap from it. An ADF test on those gaps checks for evidence against a unit root, the random-walk benchmark in the reader. Confirm the result on a separate period before treating it as durable.",
+          "explanation": "A chart constructed with hindsight does not reproduce the information set available on each date.",
+          "hint": "Could the analyst have drawn the same historical trend in real time?"
+        },
+        {
+          "topicSlug": "testing-reversion",
+          "prompt": "A strategy that buys a fund whenever it falls far below trend passed a mean-reversion test on data from 2010 to 2021. Explain why low statistical power, regime change, and the choice of test period should make you cautious about this result, and what additional checks would make it more convincing. (4–6 sentences.)",
+          "correctAnswer": "If adjustment is slow, the window may contain too few independent recoveries to distinguish reversion reliably from random wandering. Low power makes missed effects more likely, while a positive test can still occur by chance. The chosen period may favor the strategy, especially if selected after comparing other dates. Extend the history and compare distinct regimes, including sustained declines. Fix the rule in advance, construct the trend using only past data and test it on an untouched period.",
+          "explanation": "Sample length, period selection and changing market conditions are separate concerns.",
+          "hint": "How many recovery cycles and different market environments are represented?"
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Mean Reversion and Momentum",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "reversion-vs-momentum",
+          "prompt": "Someone insists, \"Prices always revert to the mean, so the deeper the dip, the sooner the bounce.\" Using the course's ideas about short-term reversal, medium-term momentum, long-term reversal, and the difference between indexes and single stocks, explain what is wrong with this claim and when deep-dip buying does work. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "A sudden fall caused by forced sales may reverse in days once those sales stop. A decline built over several months can instead persist as investors absorb bad news. Over several years extreme valuations may correct, but a damaged company may never recover. A broad index can replace failing constituents. For example, a sector fund 35% below trend could still lose another 10% before rebounding. Higher lows and smaller declines would suggest fading pressure, making a longer holding period more consistent with a recovery than an immediate bounce.",
+          "explanation": "Depth alone establishes neither the speed of adjustment nor the survival of a single company.",
+          "hint": "Contrast forced selling with persistent business deterioration and look for evidence of fading pressure."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the mean reversion vs. momentum session",
+      "twothirds": "After the testing session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "Self-contained cases about the timing of price changes, comparing a group with one member and spotting information unavailable at a decision date. State every premise."
+      },
+      "third": {
+        "level": "Apply session one",
+        "topicFocus": "Use only session one: short reversals, medium momentum, long corrections, index renewal and fading downside pressure."
+      },
+      "twothirds": {
+        "level": "Apply daily compounding",
+        "topicFocus": "Assess a walk-forward gap, a random-walk benchmark, estimated half-life, Hurst readings, short samples and the number of tests run."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Combine horizon and asset choice with power, regime changes, testing bias and estimated recovery speed. Require conclusions proportional to the evidence."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A fund starts at 100, falls to 90 in a month and ends the year at 115. How can two observers report opposite returns from the same start?",
+          "options": [
+            "They measured different end dates, one below and one above 100.",
+            "An annual gain rules out an earlier loss."
+          ],
+          "modelAnswer": "They measured different end dates, one below and one above 100."
+        },
+        {
+          "prompt": "A group replaces its weakest member and its average improves. What can be inferred about the removed member’s recovery?",
+          "options": [
+            "The average can improve without the removed member recovering.",
+            "The higher average proves that member recovered."
+          ],
+          "modelAnswer": "The average can improve without the removed member recovering."
+        },
+        {
+          "prompt": "A forecast dated May requires a figure first published in July. Why could it not have guided a May decision?",
+          "options": [
+            "The figure was unavailable when the decision had to be made.",
+            "A later release makes the May forecast more timely."
+          ],
+          "modelAnswer": "The figure was unavailable when the decision had to be made."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A fund sells shares to meet withdrawals and stops when it has raised enough cash. Why might the shares bounce without business news?",
+          "options": [
+            "Temporary selling pressure ended without a change in business value.",
+            "All sales establish permanent losses of business value."
+          ],
+          "modelAnswer": "Temporary selling pressure ended without a change in business value."
+        },
+        {
+          "prompt": "A sector fund has fallen for six months and keeps setting lower lows. What weakens the case for an immediate rebound?",
+          "options": [
+            "Persistent selling still appears strong despite the distance below trend.",
+            "Six months of declines establish that selling has ended."
+          ],
+          "modelAnswer": "Persistent selling still appears strong despite the distance below trend."
+        },
+        {
+          "prompt": "An index replaces a failing issuer and recovers. Why might an investor holding only the issuer still suffer losses?",
+          "options": [
+            "The investor still owns the troubled business that the index dropped.",
+            "Index recovery restores every former constituent."
+          ],
+          "modelAnswer": "The investor still owns the troubled business that the index dropped."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "A gap has a daily slope of −0.05. What does a roughly 14-day half-life imply for a 20-point gap?",
+          "options": [
+            "About 10 points would typically remain after 14 trading days.",
+            "The gap must close completely in 14 trading days."
+          ],
+          "modelAnswer": "About 10 points would typically remain after 14 trading days."
+        },
+        {
+          "prompt": "A researcher reports two positive tests from 40 random walks at a 5% false-positive rate. Why is that count unsurprising?",
+          "options": [
+            "Two is the average count expected by chance.",
+            "Two positives establish genuine predictability."
+          ],
+          "modelAnswer": "Two is the average count expected by chance."
+        },
+        {
+          "prompt": "A trend fitted through 2024 is used to simulate a 2017 decision. What would make that signal reproducible in 2017?",
+          "options": [
+            "Recompute the trend with observations available by the decision date.",
+            "Retain later prices because they make the line smoother."
+          ],
+          "modelAnswer": "Recompute the trend with observations available by the decision date."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "An index gap has an estimated eight-month half-life. A buyer calls the model disproved after a losing week. What is missing?",
+          "options": [
+            "A week is too short to judge a typical eight-month adjustment.",
+            "The model promises an immediate gain after every purchase."
+          ],
+          "modelAnswer": "A week is too short to judge a typical eight-month adjustment."
+        },
+        {
+          "prompt": "A dip rule works during a long expansion but fails in a sustained decline. Why report both periods?",
+          "options": [
+            "The contrast reveals that the pattern may depend on the market regime.",
+            "Only the favorable period can reveal whether the rule generalizes."
+          ],
+          "modelAnswer": "The contrast reveals that the pattern may depend on the market regime."
+        },
+        {
+          "prompt": "An analyst tries 80 windows and cites only the best one to predict a quick bounce. What would strengthen the claim?",
+          "options": [
+            "Fix that rule and check its timing on untouched data.",
+            "Replot the winning window on the same data at a larger scale."
+          ],
+          "modelAnswer": "Fix that rule and check its timing on untouched data."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the horizon, asset type or test design in the case to support your conclusion",
+    "blurb": "Judge whether a decline is losing strength and whether the evidence for a recovery survives an honest test.",
+    "thirdCallout": "Compare a short bounce with a sustained trend. Ungraded practice.",
+    "twothirdsCallout": "Check the evidence behind a backtest. Ungraded practice.",
+    "scanText": "An apparent recovery toward a line on a historical chart can be misleading. A trend estimated using later observations was not available to someone making the decision at the time.",
+    "equivalence": {
+      "prompt": "Why is a June signal based on a trend fitted through December misleading?",
+      "correctAnswer": "It uses later prices that were unavailable in June.",
+      "userAnswer": "The line looks ahead. Someone acting in June could not have seen the rest of that year yet."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "mean reversion and momentum",
+    "concept": "market dynamics",
+    "advisory": "reversal horizons, momentum and tests of reversion",
+    "grading": "time horizons, asset differences, reversion speed and statistical evidence",
+    "expertise": "mean reversion and momentum",
+    "tutor": "price paths, holding periods and the evidence behind a trend",
+    "finalFocus": "Explain with a concrete example why the depth of a dip does not establish the timing of a rebound. Weigh horizon, asset type, downside momentum and evidence of reversion.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define momentum.\"\n- GOOD: \"A fund far below its trend keeps making lower lows; explain why its discount alone does not establish that selling pressure has faded.\"\n- BAD: \"Define multiple testing.\"\n- GOOD: \"A researcher tries forty rules and reports two successes at a 5% false-positive rate; explain why the count alone is unconvincing.\"\n\n"
+  }
+}
