@@ -1,0 +1,363 @@
+{
+  "title": "Stock Market Analysis 2",
+  "subject": "Volatility Structure and Leveraged ETFs",
+  "version": "sma2-1",
+  "summary": "Read implied volatility across strikes and expirations, then trace how daily leverage compounds through trends and reversals.",
+  "description": "How can a 3x fund lose money when its index ends flat? Read the price of crash protection across strikes and expirations, then follow a leveraged fund through a selloff and recovery.",
+  "takeaway": "Compare the cost of protection across dates and calculate how the path of daily returns changes a leveraged fund’s result.",
+  "topics": [
+    {
+      "slug": "vol-skew-term",
+      "title": "Volatility skew and term structure",
+      "blurb": "Compare downside protection with upside exposure, separate event risk from sustained fear, and interpret a curve that inverts.",
+      "body": "# Volatility skew and term structure\n\n## Volatility has a shape\n\nStock Market Analysis 1 treated implied volatility as a single number: the market's guess about how much a stock will swing, extracted from an option's price. In reality a stock has many implied volatilities at once. Options at different strikes carry different IVs, and options at different expiration dates carry different IVs. Laid out together, these numbers form a surface with a recognizable shape, and that shape tells you what the market fears and when it fears it. This session covers the two directions of that surface: skew, across strikes, and term structure, across time.\n\n## Skew: IV differs by strike\n\nIf Black-Scholes were literally true, every option on the same stock and expiration would show the same implied volatility, because the stock has only one future. It doesn't work that way. For stocks and stock indexes, options with low strikes (downside puts) carry noticeably higher IV than options with high strikes (upside calls). Plotted against strike, IV slopes down from left to right and flattens or ticks up slightly at the far right, a shape traders call a smirk. The reason is demand: investors who own stocks want crash insurance, so they buy downside puts in bulk, and sellers charge extra for carrying that risk. Behind the demand sits a real fact about markets: stocks fall faster and more violently than they rise, so a big drop really is more likely than a big jump of the same size.\n\n## Reading the skew\n\nThe smirk means out-of-the-money puts are expensive and out-of-the-money calls are relatively cheap. Changes in the skew carry information too. When the skew steepens, meaning downside IV is rising faster than upside IV, fear of a drop is growing, often before the stock itself has moved. When the skew flattens, that fear is easing. For a bullish investor, the practical consequence runs in two directions. Buying upside calls means buying the cheaper side of the surface. Selling downside puts means collecting the market's fear premium, which pays well most of the time, but the seller must buy the stock at the strike if it falls through it. The put seller is, in effect, being paid to place a limit order to buy at a lower price.\n\n## Term structure: IV differs by expiration\n\nNow hold the strike fixed and vary the expiration. In calm markets, longer-dated options usually carry higher IV than shorter-dated ones, because more can go wrong over a longer stretch and buyers pay for that uncertainty. This upward-sloping state is called contango, and it is the normal condition. In a panic the curve flips: short-dated IV jumps above long-dated IV, because the market expects violent moves right now and calmer conditions later. This downward-sloping state is called backwardation, or an inverted term structure.\n\n## Inversion as a fear gauge\n\nInversion tends to appear near market bottoms, when fear is at its peak. As the panic fades, short-dated IV collapses faster than long-dated IV and the curve flips back to normal. That makes the term structure a rough signal: an inverted curve says fear is acute, and a curve that is returning to normal says the acute phase may be passing. It is a signal, not a timing device. An inversion can last for weeks, and the market can keep falling while it does.\n\n## What inversion means for a buyer\n\nIn an inverted curve, long-dated options are cheap relative to short-dated ones, because the long end hasn't absorbed the full panic premium. For someone buying the bottom with options, this favors LEAPS, options with six to twelve months or more to expiration. They cost less per unit of volatility than near-term options, their time decay is slow, and their IV will fall less when the panic ends, so the vol crush hits them less hard. Short-dated calls bought during an inversion pay the highest IV on the board and then face the steepest IV collapse as calm returns.\n\n## Event bumps\n\nScheduled events create their own small distortions in the term structure. Before earnings or a Fed meeting, the expiration just after the event carries extra IV, because the market expects a jump on that date. The day after the event, that IV collapses, whichever way the stock moved. Buying options just before an event means paying for the bump; the stock has to move more than the bump implied for the trade to profit.\n\n## In the real world\n\nPicture a semiconductor selloff. Over two weeks the one-month IV on a leveraged chip fund climbs from 70% to 120%, while the one-year IV rises only from 75% to 90%. The curve has inverted. At the same time, the skew has steepened sharply: puts ten percent below the market show far higher IV than calls ten percent above it. A bullish investor reading this surface learns three things. Fear is acute right now. Upside calls are the cheaper side. And the one-year options are priced at a smaller panic premium than the one-month options. If the investor uses options at all, long-dated upside calls are the efficient expression of the view, and a month later, when the one-month IV has fallen back to 80% and the curve has returned to normal, the investor who bought short-dated calls finds most of the premium gone even though the stock has stabilized.",
+      "bodyMedium": "# Volatility skew and term structure\n\n## Volatility has a shape\n\nStock Market Analysis 1 treated implied volatility as a single number: the market's guess about how much a stock will swing, extracted from an option's price. In reality a stock has many implied volatilities at once. Options at different strikes carry different IVs, and options at different expiration dates carry different IVs. Laid out together, these numbers form a surface with a recognizable shape, and that shape tells you what the market fears and when it fears it. This session covers the two directions of that surface: skew, across strikes, and term structure, across time.\n\n## Skew: IV differs by strike\n\nIf Black-Scholes were literally true, every option on the same stock and expiration would show the same implied volatility, because the stock has only one future. It doesn't work that way. For stocks and stock indexes, options with low strikes (downside puts) carry noticeably higher IV than options with high strikes (upside calls). Plotted against strike, IV slopes down from left to right and flattens or ticks up slightly at the far right, a shape traders call a smirk. The reason is demand: investors who own stocks want crash insurance, so they buy downside puts in bulk, and sellers charge extra for carrying that risk. Behind the demand sits a real fact about markets: stocks fall faster and more violently than they rise, so a big drop really is more likely than a big jump of the same size.\n\n## Reading the skew\n\nThe smirk means out-of-the-money puts are expensive and out-of-the-money calls are relatively cheap. Changes in the skew carry information too. When the skew steepens, meaning downside IV is rising faster than upside IV, fear of a drop is growing, often before the stock itself has moved. When the skew flattens, that fear is easing. For a bullish investor, the practical consequence runs in two directions. Buying upside calls means buying the cheaper side of the surface. Selling downside puts means collecting the market's fear premium, which pays well most of the time, but the seller must buy the stock at the strike if it falls through it. The put seller is, in effect, being paid to place a limit order to buy at a lower price.\n\n## Term structure: IV differs by expiration\n\nNow hold the strike fixed and vary the expiration. In calm markets, longer-dated options usually carry higher IV than shorter-dated ones, because more can go wrong over a longer stretch and buyers pay for that uncertainty. This upward-sloping state is called contango, and it is the normal condition. In a panic the curve flips: short-dated IV jumps above long-dated IV, because the market expects violent moves right now and calmer conditions later. This downward-sloping state is called backwardation, or an inverted term structure.\n\n## Inversion as a fear gauge\n\nInversion tends to appear near market bottoms, when fear is at its peak. As the panic fades, short-dated IV collapses faster than long-dated IV and the curve flips back to normal. That makes the term structure a rough signal: an inverted curve says fear is acute, and a curve that is returning to normal says the acute phase may be passing. It is a signal, not a timing device. An inversion can last for weeks, and the market can keep falling while it does.\n\n## What inversion means for a buyer\n\nIn an inverted curve, long-dated options are cheap relative to short-dated ones, because the long end hasn't absorbed the full panic premium. For someone buying the bottom with options, this favors LEAPS, options with six to twelve months or more to expiration. They cost less per unit of volatility than near-term options, their time decay is slow, and their IV will fall less when the panic ends, so the vol crush hits them less hard. Short-dated calls bought during an inversion pay the highest IV on the board and then face the steepest IV collapse as calm returns.\n\n## Event bumps\n\nScheduled events create their own small distortions in the term structure. Before earnings or a Fed meeting, the expiration just after the event carries extra IV, because the market expects a jump on that date. The day after the event, that IV collapses, whichever way the stock moved. Buying options just before an event means paying for the bump; the stock has to move more than the bump implied for the trade to profit.\n\n## In the real world\n\nPicture a semiconductor selloff. Over two weeks the one-month IV on a leveraged chip fund climbs from 70% to 120%, while the one-year IV rises only from 75% to 90%. The curve has inverted. At the same time, the skew has steepened sharply: puts ten percent below the market show far higher IV than calls ten percent above it. A bullish investor reading this surface learns three things. Fear is acute right now. Upside calls are the cheaper side. And the one-year options are priced at a smaller panic premium than the one-month options. If the investor uses options at all, long-dated upside calls are the efficient expression of the view, and a month later, when the one-month IV has fallen back to 80% and the curve has returned to normal, the investor who bought short-dated calls finds most of the premium gone even though the stock has stabilized.\n\n## Worked example: which price changed?\n\nA stock stays at $100. At a common expiration, the $90 put moves from 40% to 52% implied volatility while the $110 call moves from 34% to 37%. The gap was six percentage points. Now it is fifteen. The call became dearer in volatility terms, but protection became dearer much faster. An unchanged share price can mask a shift in what investors will pay to insure a fall.\n\nIf both readings had risen twelve points, the gap would still be six. That would show a higher overall level at these strikes, not a steeper gap.",
+      "bodyLong": "# Volatility skew and term structure\n\n## Volatility has a shape\n\nStock Market Analysis 1 treated implied volatility as a single number: the market's guess about how much a stock will swing, extracted from an option's price. In reality a stock has many implied volatilities at once. Options at different strikes carry different IVs, and options at different expiration dates carry different IVs. Laid out together, these numbers form a surface with a recognizable shape, and that shape tells you what the market fears and when it fears it. This session covers the two directions of that surface: skew, across strikes, and term structure, across time.\n\n## Skew: IV differs by strike\n\nIf Black-Scholes were literally true, every option on the same stock and expiration would show the same implied volatility, because the stock has only one future. It doesn't work that way. For stocks and stock indexes, options with low strikes (downside puts) carry noticeably higher IV than options with high strikes (upside calls). Plotted against strike, IV slopes down from left to right and flattens or ticks up slightly at the far right, a shape traders call a smirk. The reason is demand: investors who own stocks want crash insurance, so they buy downside puts in bulk, and sellers charge extra for carrying that risk. Behind the demand sits a real fact about markets: stocks fall faster and more violently than they rise, so a big drop really is more likely than a big jump of the same size.\n\n## Reading the skew\n\nThe smirk means out-of-the-money puts are expensive and out-of-the-money calls are relatively cheap. Changes in the skew carry information too. When the skew steepens, meaning downside IV is rising faster than upside IV, fear of a drop is growing, often before the stock itself has moved. When the skew flattens, that fear is easing. For a bullish investor, the practical consequence runs in two directions. Buying upside calls means buying the cheaper side of the surface. Selling downside puts means collecting the market's fear premium, which pays well most of the time, but the seller must buy the stock at the strike if it falls through it. The put seller is, in effect, being paid to place a limit order to buy at a lower price.\n\n## Term structure: IV differs by expiration\n\nNow hold the strike fixed and vary the expiration. In calm markets, longer-dated options usually carry higher IV than shorter-dated ones, because more can go wrong over a longer stretch and buyers pay for that uncertainty. This upward-sloping state is called contango, and it is the normal condition. In a panic the curve flips: short-dated IV jumps above long-dated IV, because the market expects violent moves right now and calmer conditions later. This downward-sloping state is called backwardation, or an inverted term structure.\n\n## Inversion as a fear gauge\n\nInversion tends to appear near market bottoms, when fear is at its peak. As the panic fades, short-dated IV collapses faster than long-dated IV and the curve flips back to normal. That makes the term structure a rough signal: an inverted curve says fear is acute, and a curve that is returning to normal says the acute phase may be passing. It is a signal, not a timing device. An inversion can last for weeks, and the market can keep falling while it does.\n\n## What inversion means for a buyer\n\nIn an inverted curve, long-dated options are cheap relative to short-dated ones, because the long end hasn't absorbed the full panic premium. For someone buying the bottom with options, this favors LEAPS, options with six to twelve months or more to expiration. They cost less per unit of volatility than near-term options, their time decay is slow, and their IV will fall less when the panic ends, so the vol crush hits them less hard. Short-dated calls bought during an inversion pay the highest IV on the board and then face the steepest IV collapse as calm returns.\n\n## Event bumps\n\nScheduled events create their own small distortions in the term structure. Before earnings or a Fed meeting, the expiration just after the event carries extra IV, because the market expects a jump on that date. The day after the event, that IV collapses, whichever way the stock moved. Buying options just before an event means paying for the bump; the stock has to move more than the bump implied for the trade to profit.\n\n## In the real world\n\nPicture a semiconductor selloff. Over two weeks the one-month IV on a leveraged chip fund climbs from 70% to 120%, while the one-year IV rises only from 75% to 90%. The curve has inverted. At the same time, the skew has steepened sharply: puts ten percent below the market show far higher IV than calls ten percent above it. A bullish investor reading this surface learns three things. Fear is acute right now. Upside calls are the cheaper side. And the one-year options are priced at a smaller panic premium than the one-month options. If the investor uses options at all, long-dated upside calls are the efficient expression of the view, and a month later, when the one-month IV has fallen back to 80% and the curve has returned to normal, the investor who bought short-dated calls finds most of the premium gone even though the stock has stabilized.\n\n## Worked example: which price changed?\n\nA stock stays at $100. At a common expiration, the $90 put moves from 40% to 52% implied volatility while the $110 call moves from 34% to 37%. The gap was six percentage points. Now it is fifteen. The call became dearer in volatility terms, but protection became dearer much faster. An unchanged share price can mask a shift in what investors will pay to insure a fall.\n\nIf both readings had risen twelve points, the gap would still be six. That would show a higher overall level at these strikes, not a steeper gap.\n\n## Worked example: the order of the dates\n\nAt one fixed strike the one-month reading drops from 95% to 54%, while the one-year reading drops from 72% to 63%. The near contract went from 23 points above the far contract to nine below. The panic premium receded most at the short end. These numbers say nothing certain about tomorrow’s stock return.\n\n## A local bump or a broad panic?\n\nAn announcement falls on Thursday. Options expiring Wednesday, Friday and a month later show 26%, 49% and 32% at the same strike. Only the middle reading spikes above both neighbors. Wednesday expires too early to include the news. Friday concentrates the event in a very short interval. Check whether that excess disappears after Thursday before interpreting the spike as lasting fear.\n\nA lower implied volatility on the one-year call does not mean a lower dollar premium. The buyer also pays for many more months. Compare volatility readings and cash outlays separately.",
+      "distractor": "Implied volatility must be the same for every strike and expiration on the same stock.",
+      "focus": [
+        "downside insurance demand",
+        "steepening versus a parallel shift",
+        "relative cost versus exercise obligation",
+        "inversion without a timing guarantee",
+        "normalization after panic",
+        "event risk across dates",
+        "near versus distant calls"
+      ]
+    },
+    {
+      "slug": "leveraged-etf-decay",
+      "title": "Leveraged-ETF decay",
+      "blurb": "Follow a daily reset through reversals, trends, drawdowns and financing costs.",
+      "body": "# Leveraged-ETF decay\n\n## What a leveraged ETF promises\n\nA 3x leveraged fund such as SOXL or TQQQ promises three times the daily move of its index. If the semiconductor index rises 2% today, SOXL aims to rise 6% today. The promise covers one day only. It says nothing about the next week, month or year, and over those longer stretches the fund's return can differ from three times the index's return by a wide margin, in either direction. This session explains why, and when that gap works for you or against you.\n\n## The daily reset\n\nTo deliver 3x every day, the fund must rebalance every day. After an up day the fund's assets have grown, so it adds exposure to stay at 3x. After a down day its assets have shrunk, so it cuts exposure. The fund therefore buys after rises and sells after falls, automatically and every day. In a market that keeps going one way, this rebalancing compounds in your favor. In a market that goes back and forth, it locks in losses each time.\n\n## Choppy markets: the decay\n\nTake an index that rises 10% one day and falls 9.09% the next. It ends exactly where it started. The 3x fund rises 30% and then falls 27.27%. Multiply it out: 1.30 × 0.7273 = 0.9455. The fund is down about 5.5% while the index is flat. Nothing went wrong with the fund; this is the arithmetic of applying leverage to daily moves that reverse. Repeat that pattern for months, and the fund bleeds steadily even though the index goes nowhere.\n\n## The square of volatility\n\nThe drag grows with the square of volatility, not in proportion to it. For a 3x fund it is roughly three times the index's variance per year, measured in growth terms. Double the index's volatility and the decay roughly quadruples. An index swinging at 20% a year costs a 3x fund about 12 points a year of growth; an index swinging at 40% costs it about 48. That is why leveraged funds that look harmless in calm years become destructive in turbulent ones, and why the semiconductor index, which is more volatile than the broad market, makes SOXL especially prone to decay.\n\n## Trending markets: the bonus\n\nThe same mechanism works in your favor when the index trends. Five straight days of +2% take the index up 10.4%. The 3x fund gains 6% a day, and five of those compound to 33.8%, more than three times the index's return. In a steady decline the fund also loses less than three times the index's drop, because its exposure shrinks as it falls. Leveraged funds are therefore trend instruments. They reward persistent moves in either direction relative to simple 3x arithmetic, and they punish reversals.\n\n## The worst case: sideways and volatile\n\nThe environment that hurts a leveraged fund most is a market that chops sideways with large daily swings. The index ends a few months roughly flat, while the fund ends well down. Traders describe it as slow bleeding: nothing dramatic happens, but the position keeps losing ground. For someone holding a leveraged fund through a long, grinding bottom, time works against them every day the market fails to pick a direction.\n\n## The deep hole\n\nLosses compound against leveraged funds in a second way. A fund that has fallen 90% needs to gain 900% just to get back to even. And if the index's recovery is choppy rather than smooth, the fund will gain less than three times the index's rebound, because decay keeps eating at it along the way. After the 2022 semiconductor bust, SOXL fell roughly 90% while the index fell roughly 45%, and the index recovered its peak long before SOXL did.\n\n## Costs on top\n\nLeveraged funds also carry explicit costs: an expense ratio near 1% a year, plus the cost of the borrowing that creates the leverage, which runs roughly at short-term interest rates on the borrowed portion. In years of high interest rates this financing cost becomes a meaningful, steady drag in addition to volatility decay.\n\n## Using a leveraged fund well\n\nThe mechanics point to clear practices. Leveraged funds suit sharp V-shaped recoveries and steady trends; they suit long, choppy bottoms poorly. Someone buying a leveraged fund after a crash should expect the bottom to take time, ladder in gradually rather than committing everything at once, keep cash in reserve, and size the position so that a further large drop doesn't force a sale.\n\n## In the real world\n\nSuppose the semiconductor index falls 30% over three months, then spends the next four months swinging 3% to 4% a day in both directions and ends those four months exactly where it began. An investor who bought SOXL at the start of the sideways stretch expects to be flat, as the index is. Instead the position is down by a fifth or more. A second investor waited until the index had broken out of the range and started trending up, bought then, and caught the trend with the compounding working in their favor. Both were right that semiconductors would eventually recover. The second investor matched the instrument to the market's behavior.",
+      "bodyMedium": "# Leveraged-ETF decay\n\n## What a leveraged ETF promises\n\nA 3x leveraged fund such as SOXL or TQQQ promises three times the daily move of its index. If the semiconductor index rises 2% today, SOXL aims to rise 6% today. The promise covers one day only. It says nothing about the next week, month or year, and over those longer stretches the fund's return can differ from three times the index's return by a wide margin, in either direction. This session explains why, and when that gap works for you or against you.\n\n## The daily reset\n\nTo deliver 3x every day, the fund must rebalance every day. After an up day the fund's assets have grown, so it adds exposure to stay at 3x. After a down day its assets have shrunk, so it cuts exposure. The fund therefore buys after rises and sells after falls, automatically and every day. In a market that keeps going one way, this rebalancing compounds in your favor. In a market that goes back and forth, it locks in losses each time.\n\n## Choppy markets: the decay\n\nTake an index that rises 10% one day and falls 9.09% the next. It ends exactly where it started. The 3x fund rises 30% and then falls 27.27%. Multiply it out: 1.30 × 0.7273 = 0.9455. The fund is down about 5.5% while the index is flat. Nothing went wrong with the fund; this is the arithmetic of applying leverage to daily moves that reverse. Repeat that pattern for months, and the fund bleeds steadily even though the index goes nowhere.\n\n## The square of volatility\n\nThe drag grows with the square of volatility, not in proportion to it. For a 3x fund it is roughly three times the index's variance per year, measured in growth terms. Double the index's volatility and the decay roughly quadruples. An index swinging at 20% a year costs a 3x fund about 12 points a year of growth; an index swinging at 40% costs it about 48. That is why leveraged funds that look harmless in calm years become destructive in turbulent ones, and why the semiconductor index, which is more volatile than the broad market, makes SOXL especially prone to decay.\n\n## Trending markets: the bonus\n\nThe same mechanism works in your favor when the index trends. Five straight days of +2% take the index up 10.4%. The 3x fund gains 6% a day, and five of those compound to 33.8%, more than three times the index's return. In a steady decline the fund also loses less than three times the index's drop, because its exposure shrinks as it falls. Leveraged funds are therefore trend instruments. They reward persistent moves in either direction relative to simple 3x arithmetic, and they punish reversals.\n\n## The worst case: sideways and volatile\n\nThe environment that hurts a leveraged fund most is a market that chops sideways with large daily swings. The index ends a few months roughly flat, while the fund ends well down. Traders describe it as slow bleeding: nothing dramatic happens, but the position keeps losing ground. For someone holding a leveraged fund through a long, grinding bottom, time works against them every day the market fails to pick a direction.\n\n## The deep hole\n\nLosses compound against leveraged funds in a second way. A fund that has fallen 90% needs to gain 900% just to get back to even. And if the index's recovery is choppy rather than smooth, the fund will gain less than three times the index's rebound, because decay keeps eating at it along the way. After the 2022 semiconductor bust, SOXL fell roughly 90% while the index fell roughly 45%, and the index recovered its peak long before SOXL did.\n\n## Costs on top\n\nLeveraged funds also carry explicit costs: an expense ratio near 1% a year, plus the cost of the borrowing that creates the leverage, which runs roughly at short-term interest rates on the borrowed portion. In years of high interest rates this financing cost becomes a meaningful, steady drag in addition to volatility decay.\n\n## Using a leveraged fund well\n\nThe mechanics point to clear practices. Leveraged funds suit sharp V-shaped recoveries and steady trends; they suit long, choppy bottoms poorly. Someone buying a leveraged fund after a crash should expect the bottom to take time, ladder in gradually rather than committing everything at once, keep cash in reserve, and size the position so that a further large drop doesn't force a sale.\n\n## In the real world\n\nSuppose the semiconductor index falls 30% over three months, then spends the next four months swinging 3% to 4% a day in both directions and ends those four months exactly where it began. An investor who bought SOXL at the start of the sideways stretch expects to be flat, as the index is. Instead the position is down by a fifth or more. A second investor waited until the index had broken out of the range and started trending up, bought then, and caught the trend with the compounding working in their favor. Both were right that semiconductors would eventually recover. The second investor matched the instrument to the market's behavior.\n\n## Worked example: two winning days or a round trip?\n\nStart the index and fund at 100 and ignore costs. Two successive 5% index gains produce 105 and then 110.25. A daily 3x fund reaches 115 and then 132.25. The second 15% gain earns 17.25 because the base is now 115. The fund gained 32.25%, compared with three times 10.25%, or 30.75%.\n\nInstead suppose the index falls from 105 to 100 on day two. Its loss is 5/105, about 4.76%. The fund loses about 14.29% of 115, finishing near 98.57. It met its daily objective on both days.",
+      "bodyLong": "# Leveraged-ETF decay\n\n## What a leveraged ETF promises\n\nA 3x leveraged fund such as SOXL or TQQQ promises three times the daily move of its index. If the semiconductor index rises 2% today, SOXL aims to rise 6% today. The promise covers one day only. It says nothing about the next week, month or year, and over those longer stretches the fund's return can differ from three times the index's return by a wide margin, in either direction. This session explains why, and when that gap works for you or against you.\n\n## The daily reset\n\nTo deliver 3x every day, the fund must rebalance every day. After an up day the fund's assets have grown, so it adds exposure to stay at 3x. After a down day its assets have shrunk, so it cuts exposure. The fund therefore buys after rises and sells after falls, automatically and every day. In a market that keeps going one way, this rebalancing compounds in your favor. In a market that goes back and forth, it locks in losses each time.\n\n## Choppy markets: the decay\n\nTake an index that rises 10% one day and falls 9.09% the next. It ends exactly where it started. The 3x fund rises 30% and then falls 27.27%. Multiply it out: 1.30 × 0.7273 = 0.9455. The fund is down about 5.5% while the index is flat. Nothing went wrong with the fund; this is the arithmetic of applying leverage to daily moves that reverse. Repeat that pattern for months, and the fund bleeds steadily even though the index goes nowhere.\n\n## The square of volatility\n\nThe drag grows with the square of volatility, not in proportion to it. For a 3x fund it is roughly three times the index's variance per year, measured in growth terms. Double the index's volatility and the decay roughly quadruples. An index swinging at 20% a year costs a 3x fund about 12 points a year of growth; an index swinging at 40% costs it about 48. That is why leveraged funds that look harmless in calm years become destructive in turbulent ones, and why the semiconductor index, which is more volatile than the broad market, makes SOXL especially prone to decay.\n\n## Trending markets: the bonus\n\nThe same mechanism works in your favor when the index trends. Five straight days of +2% take the index up 10.4%. The 3x fund gains 6% a day, and five of those compound to 33.8%, more than three times the index's return. In a steady decline the fund also loses less than three times the index's drop, because its exposure shrinks as it falls. Leveraged funds are therefore trend instruments. They reward persistent moves in either direction relative to simple 3x arithmetic, and they punish reversals.\n\n## The worst case: sideways and volatile\n\nThe environment that hurts a leveraged fund most is a market that chops sideways with large daily swings. The index ends a few months roughly flat, while the fund ends well down. Traders describe it as slow bleeding: nothing dramatic happens, but the position keeps losing ground. For someone holding a leveraged fund through a long, grinding bottom, time works against them every day the market fails to pick a direction.\n\n## The deep hole\n\nLosses compound against leveraged funds in a second way. A fund that has fallen 90% needs to gain 900% just to get back to even. And if the index's recovery is choppy rather than smooth, the fund will gain less than three times the index's rebound, because decay keeps eating at it along the way. After the 2022 semiconductor bust, SOXL fell roughly 90% while the index fell roughly 45%, and the index recovered its peak long before SOXL did.\n\n## Costs on top\n\nLeveraged funds also carry explicit costs: an expense ratio near 1% a year, plus the cost of the borrowing that creates the leverage, which runs roughly at short-term interest rates on the borrowed portion. In years of high interest rates this financing cost becomes a meaningful, steady drag in addition to volatility decay.\n\n## Using a leveraged fund well\n\nThe mechanics point to clear practices. Leveraged funds suit sharp V-shaped recoveries and steady trends; they suit long, choppy bottoms poorly. Someone buying a leveraged fund after a crash should expect the bottom to take time, ladder in gradually rather than committing everything at once, keep cash in reserve, and size the position so that a further large drop doesn't force a sale.\n\n## In the real world\n\nSuppose the semiconductor index falls 30% over three months, then spends the next four months swinging 3% to 4% a day in both directions and ends those four months exactly where it began. An investor who bought SOXL at the start of the sideways stretch expects to be flat, as the index is. Instead the position is down by a fifth or more. A second investor waited until the index had broken out of the range and started trending up, bought then, and caught the trend with the compounding working in their favor. Both were right that semiconductors would eventually recover. The second investor matched the instrument to the market's behavior.\n\n## Worked example: two winning days or a round trip?\n\nStart the index and fund at 100 and ignore costs. Two successive 5% index gains produce 105 and then 110.25. A daily 3x fund reaches 115 and then 132.25. The second 15% gain earns 17.25 because the base is now 115. The fund gained 32.25%, compared with three times 10.25%, or 30.75%.\n\nInstead suppose the index falls from 105 to 100 on day two. Its loss is 5/105, about 4.76%. The fund loses about 14.29% of 115, finishing near 98.57. It met its daily objective on both days.\n\n## Worked example: the same finish, different paths\n\nOne index goes from 100 to 100 to 104. Another goes from 100 to 120 to 104. Both earn 4%. The first daily 3x fund ends at 112. The second reaches 160, then loses 40% because its index lost 16 out of 120, or 13⅓%. That fund ends at 96. Knowing only the index’s final gain would not even tell you the sign of the second fund’s return.\n\n## Reading a growth estimate\n\nFor annual index volatility of 30%, the reader’s rough drag estimate is 3 × 0.30² = 0.27, or 27 percentage points of annual growth relative to the leveraged growth benchmark. At 15% it is 6.75 points. Neither figure predicts the fund’s return. The trend, actual daily changes and costs still matter.\n\n## Recovery arithmetic\n\nA position falls from 100 to 40. Restoring 60 on a base of 40 takes a gain of 150%. Even a subsequent doubling leaves the position at 80. A recovery in the underlying index is not proof that a leveraged position has recovered.",
+      "distractor": "The fund must earn exactly three times the cumulative index return over any holding period.",
+      "focus": [
+        "daily exposure reset",
+        "round-trip losses",
+        "compounding in a steady climb",
+        "variance and growth drag",
+        "recovery from a drawdown",
+        "borrowing costs",
+        "position size through a choppy bottom"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about volatility-structure and leveraged-ETF cases",
+      "blurb": "Use the quoted dates, strikes and daily returns to support a conclusion.",
+      "lectureTitle": "Primer: How to reason about volatility-structure and leveraged-ETF cases",
+      "body": "# How to reason about volatility-structure and leveraged-ETF cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an investor whose leveraged fund lost money while the index was flat, a trader choosing between one-month and one-year calls during a panic, a bull deciding whether to buy calls or sell puts — and asks what the course's ideas tell you about it. Knowing the words \"skew\" or \"volatility decay\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: skew, the smirk, steepening or flattening skew, contango, backwardation, event bumps, the daily reset, volatility decay, the square-of-volatility rule, the trending bonus, or the deep-hole arithmetic.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (whether the market trended or chopped, which expiration carries higher IV, how deep the drawdown is) rather than answering from a general impression.\n- Avoiding the \"3x the index\" story — the course replaces \"the fund should return three times what the index did\" with careful accounting of the path the index took. The best answers stay grounded in the arithmetic of daily compounding.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Separate what the facts establish from assumptions about markets.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a leveraged fund's strong run in one trending year is taken as proof it will beat the index in any year.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Volatility skew and term structure",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "vol-skew-term",
+          "prompt": "A stock trades at $100. Its $90 puts show an implied volatility of 55%, while its $110 calls show 38%, both expiring the same month. Explain what this pattern is called, why it exists, and what it means for a bullish investor choosing between buying calls and selling puts. (3–5 sentences.)",
+          "correctAnswer": "Downside skew makes the $90 put richer in implied volatility than the $110 call. Investors bid up crash protection and sellers demand compensation for taking the risk. A bullish buyer pays the lower relative volatility on the call, while a put seller collects the richer premium but may have to buy at $90 even after a much deeper fall.",
+          "explanation": "Both expire together, so the 17-point spread compares strikes, not dates.",
+          "hint": "What obligation comes with collecting the put premium?"
+        },
+        {
+          "topicSlug": "vol-skew-term",
+          "prompt": "During a market panic, a fund's one-month options show an implied volatility of 110%, while its one-year options show 80%. Explain what this term structure is called, what it signals, and why it favors long-dated calls for someone buying the bottom. (3–5 sentences.)",
+          "correctAnswer": "The curve is inverted: near-term volatility exceeds one-year volatility by 30 points. Fear is concentrated in the near term, but the decline may continue. A longer call buys more time with slower time decay and less exposure to a collapse in the near-term panic premium.",
+          "explanation": "The comparison concerns relative implied volatility, not the total dollars paid.",
+          "hint": "Which expiration has absorbed more of the panic?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Leveraged-ETF decay",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "leveraged-etf-decay",
+          "prompt": "Over two months, the semiconductor index ends exactly where it started after swinging sharply up and down, yet an investor's 3x semiconductor fund is down 12%. Using the daily reset and volatility decay, explain how this happened. (3–5 sentences.)",
+          "correctAnswer": "The fund triples each day’s return, not the two-month change. It increases exposure after gains and cuts it after losses. Reversals compound on changing balances, so a flat index can coexist with a 12% fund loss.",
+          "explanation": "A 10% gain and roughly 9.09% reversal leave a daily 3x fund down about 5.5%.",
+          "hint": "Apply the second percentage to the new balance."
+        },
+        {
+          "topicSlug": "leveraged-etf-decay",
+          "prompt": "In a year when the Nasdaq-100 rose 40% in a steady climb, a 3x Nasdaq fund rose more than 120%. Explain why the fund beat three times the index's return, and why this should not be expected in every year the index rises 40%. (3–5 sentences.)",
+          "correctAnswer": "A steady climb lets each daily leveraged gain build on earlier gains. The expanding base can lift the annual return above 120%. Another path to the same 40% index gain could involve costly reversals that erase this advantage.",
+          "explanation": "The annual endpoint omits the sequence of daily returns.",
+          "hint": "Compare repeated gains with repeated reversals."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Volatility Structure and Leveraged ETFs",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "vol-skew-term",
+          "prompt": "A colleague says, \"Implied volatility is one number per stock — the strike and expiration don't matter.\" Using the course's ideas, respond: explain skew, why downside options carry higher IV, what contango and backwardation are, and what an inversion signals. (4–6 sentences.)",
+          "correctAnswer": "Options on the same stock can have different implied volatilities. At one expiration, demand for crash protection usually raises downside put volatility relative to upside call volatility, creating skew. At one strike, longer expirations usually show higher readings in calm conditions, called contango. During panic near-term volatility can exceed longer-term volatility, called backwardation. This inversion indicates immediate fear, not a guaranteed market bottom.",
+          "explanation": "Hold one dimension fixed while comparing the other.",
+          "hint": "Compare strikes first and expiration dates second."
+        },
+        {
+          "topicSlug": "leveraged-etf-decay",
+          "prompt": "After a 60% crash in a leveraged semiconductor fund, an investor wants to buy and is choosing among buying shares of the fund, buying one-month calls, and buying one-year calls, while the volatility term structure is inverted. Explain what the inversion implies about the relative cost of the two call options, what decay risk the shares carry if the bottom drags on, and how the investor might size and time the purchase. (4–6 sentences.)",
+          "correctAnswer": "The one-month call carries a larger panic premium in volatility terms than the one-year call. The longer call generally faces slower time decay and a smaller volatility shock as panic fades, though it can cost more dollars. The shares avoid option expiration but daily resetting can erode them during a choppy bottom. Staging smaller purchases and reserving cash can reduce the risk of a forced sale if the decline continues.",
+          "explanation": "The inversion describes relative option pricing; the daily path determines fund compounding.",
+          "hint": "Separate the option premium from the risks of owning the underlying leveraged fund."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Volatility Structure and Leveraged ETFs",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "leveraged-etf-decay",
+          "prompt": "Someone insists, \"SOXL is just three times the semiconductor index, so if I think chips will be up 30% next year, SOXL will be up 90%.\" Using the course's ideas about the daily reset, volatility decay, the square-of-volatility rule, and trending versus choppy markets, explain why this reasoning fails. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "SOXL targets three times each daily move, not the full year’s return. Its exposure grows after gains and shrinks after losses. A 10% index advance followed by a roughly 9.09% decline leaves the index flat but costs the fund about 5.5%. Repeated reversals can erode gains even during a recovery. Doubling volatility roughly quadruples the estimated growth drag. A steady climb can instead compound favorably, so a 30% annual forecast alone cannot establish a 90% fund return.",
+          "explanation": "A daily target plus an annual endpoint does not specify the path.",
+          "hint": "Calculate a two-day round trip before extending the argument to a year."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the volatility-structure session",
+      "twothirds": "After the leveraged-ETF session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "Make each case self-contained. Supply all rules for comparing insurance prices or computing changes on a new balance."
+      },
+      "third": {
+        "level": "Apply session one",
+        "topicFocus": "Compare strikes at a common date and expirations at a common strike. Apply downside demand, event bumps and inversion without promising a bottom."
+      },
+      "twothirds": {
+        "level": "Apply daily compounding",
+        "topicFocus": "Work through daily reset, trends, reversals, growth drag, costs and recovery arithmetic."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Integrate strike and maturity comparisons with daily fund path, drawdown risk and financing costs. Separate a signal from a guaranteed return."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A policy costs more when buyers compete for protection. Only the price of protection against falls rises as buyers compete. What does that suggest?",
+          "options": [
+            "Demand for downside protection has increased.",
+            "A fall is now certain."
+          ],
+          "modelAnswer": "Demand for downside protection has increased."
+        },
+        {
+          "prompt": "A fund triples daily percentage moves. Its index gains 2% today. What change would meet the target?",
+          "options": [
+            "A gain of 6% today meets the target.",
+            "A gain of 6% over the month is required."
+          ],
+          "modelAnswer": "A gain of 6% today meets the target."
+        },
+        {
+          "prompt": "An account rises from 100 to 120 and then loses 20% of 120. Where does it finish?",
+          "options": [
+            "It ends at 96 because the loss is 24.",
+            "It ends at 100 because the percentages cancel."
+          ],
+          "modelAnswer": "It ends at 96 because the loss is 24."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "At one expiration, downside IV rises from 35% to 48% while upside IV rises from 30% to 32%. What changed?",
+          "options": [
+            "The wider gap shows relatively stronger pricing of downside risk.",
+            "The gap narrowed because both readings rose."
+          ],
+          "modelAnswer": "The wider gap shows relatively stronger pricing of downside risk."
+        },
+        {
+          "prompt": "At a fixed strike, one-month IV is 89% and annual IV is 65%. A trader calls the exact bottom. What does the evidence support?",
+          "options": [
+            "Immediate fear is elevated, but prices may fall further.",
+            "The market must turn before the month ends."
+          ],
+          "modelAnswer": "Immediate fear is elevated, but prices may fall further."
+        },
+        {
+          "prompt": "Only the expiration just after a scheduled announcement shows unusually high IV. Why might it drop after the release?",
+          "options": [
+            "The uncertainty about that event has passed.",
+            "A decline in IV requires the stock to fall."
+          ],
+          "modelAnswer": "The uncertainty about that event has passed."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "An index rises 10% and then returns to its start. Why can its daily 3x fund finish down?",
+          "options": [
+            "The second loss applies to the larger balance after the rally.",
+            "A flat index forces the fund to break even."
+          ],
+          "modelAnswer": "The second loss applies to the larger balance after the rally."
+        },
+        {
+          "prompt": "Index volatility doubles from 15% to 30%. What happens to the estimated growth drag on a daily 3x fund?",
+          "options": [
+            "It roughly quadruples because it depends on squared volatility.",
+            "It only doubles because leverage is unchanged."
+          ],
+          "modelAnswer": "It roughly quadruples because it depends on squared volatility."
+        },
+        {
+          "prompt": "A fund falls from 100 to 25. Why is a 75% gain insufficient to recover?",
+          "options": [
+            "It needs to gain 75 on 25, a 300% increase.",
+            "Matching the percentage decline restores the starting balance."
+          ],
+          "modelAnswer": "It needs to gain 75 on 25, a 300% increase."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "Near-term IV is far above annual IV while a 3x fund swings sideways. Which two risks matter?",
+          "options": [
+            "Near calls can lose their panic premium and the fund can lose ground through reversals.",
+            "An inverted curve prevents the fund from decaying."
+          ],
+          "modelAnswer": "Near calls can lose their panic premium and the fund can lose ground through reversals."
+        },
+        {
+          "prompt": "A leveraged fund beats three times its index gain in a smooth rally. Can one project the same result through a choppy recovery?",
+          "options": [
+            "No, daily gains compound differently when reversals interrupt the climb.",
+            "Yes, an identical endpoint guarantees the same return."
+          ],
+          "modelAnswer": "No, daily gains compound differently when reversals interrupt the climb."
+        },
+        {
+          "prompt": "A stock stabilizes, near IV plunges and annual IV barely changes. Why might a buyer’s near-term calls lose value?",
+          "options": [
+            "The near-term calls lost much of the premium for immediate fear.",
+            "Stable shares guarantee unchanged call prices."
+          ],
+          "modelAnswer": "The near-term calls lost much of the premium for immediate fear."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the quoted prices, dates or daily moves to justify your conclusion",
+    "blurb": "Read the shape of option prices and explain why a leveraged fund can diverge from its index.",
+    "thirdCallout": "Check your reasoning about strikes and expirations. Ungraded practice.",
+    "twothirdsCallout": "Check your reasoning about daily leverage and compounding. Ungraded practice.",
+    "scanText": "A fund can meet its daily leverage target yet lose money over a stretch when its index ends flat. Each percentage change acts on a balance already changed by the previous day.",
+    "equivalence": {
+      "prompt": "A daily 3x fund trails a flat index after sharp reversals. Explain why.",
+      "correctAnswer": "Tripled daily returns compound on changing balances, so reversals can leave the fund below its starting value.",
+      "userAnswer": "The fund resets each day. A loss after a rally hits a bigger base and can more than undo the gain even when the index gets back to even."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "volatility structure and leveraged ETF",
+    "concept": "volatility and leverage",
+    "advisory": "volatility skew, term structure and daily leverage",
+    "grading": "strike and expiration comparisons, daily compounding and path dependence",
+    "expertise": "volatility structure and leveraged ETFs",
+    "tutor": "relative option pricing, daily resets and the path of returns",
+    "finalFocus": "Use a concrete path of daily returns to explain why an annual index forecast cannot determine a leveraged fund return; relate trends, reversals and squared volatility.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"What is backwardation?\"\n- GOOD: \"A trader sees one-month volatility soar above one-year volatility; explain why that does not establish a market bottom.\"\n- BAD: \"Define volatility decay.\"\n- GOOD: \"An index recovers its starting value after a sharp rally and reversal; explain why the daily leveraged fund can finish below its start.\"\n\n"
+  }
+}
