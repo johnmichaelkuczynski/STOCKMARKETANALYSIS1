@@ -1,0 +1,365 @@
+{
+  "title": "Stock Market Analysis 4",
+  "subject": "Backtesting and Position Sizing",
+  "version": "sma4-1",
+  "summary": "Test whether a trading rule adds value over a fair baseline and measure how a position could affect the whole portfolio.",
+  "description": "A backtest shows an 80% annual return. How much came from the rule, and how much came from a rising market? Check the evidence before deciding how much capital to risk.",
+  "takeaway": "Measure a strategy’s edge after costs, then calculate what a losing trade would cost the whole portfolio.",
+  "topics": [
+    {
+      "slug": "backtesting-pitfalls",
+      "title": "Backtesting pitfalls",
+      "blurb": "Separate a repeatable trading advantage from a favorable sample, hindsight and hidden costs.",
+      "body": "# Backtesting pitfalls\n\n## What a backtest can and can't tell you\n\nA backtest runs a trading rule over past prices to see how it would have done. It is the only practical way to check an idea before risking money, and it is also the easiest way to talk yourself into a strategy that doesn't work. The past is fixed and fully visible, so it can always be made to look good by someone searching for a rule that fits it. This session covers the ways backtests mislead, and the checks that separate a real edge from a well-dressed accident.\n\n## Overfitting\n\nOverfitting means tuning a rule's settings until the past looks great. Every strategy has knobs: how far below the trend to buy, how long a moving average to use, how long to hold. Try enough combinations and some will produce spectacular historical results by fitting the particular sequence of ups and downs that happened, noise included. That noise will not repeat, so the spectacular results won't either. The telltale sign is fragility: the results collapse when a setting is nudged slightly. If buying at 40% below trend made a fortune but buying at 38% or 42% made nothing, the rule fits a few specific historical dates, not a pattern. Real edges are smooth: nearby settings give similar results.\n\n## The out-of-sample fix\n\nThe standard defense is to split the data. Choose the rule's settings on one period, the in-sample data, and then test those exact settings, unchanged, on a separate period the rule has never seen, the out-of-sample data. A rule that does well out of sample has passed a real test. A rule that does well only in the data used to tune it has passed nothing. The discipline is to touch the out-of-sample data once. Every time you look at it, adjust and look again, it becomes in-sample data, and the protection is gone.\n\n## Small samples\n\nA backtest's statistics are only as reliable as the number of independent events behind them. Seven episodes is an anecdote, not a statistic: if six of seven crash-buying episodes were profitable, \"86% profitable\" sounds impressive, but one more bad episode would make it 71%, and the true long-run rate could easily be far lower. Overlapping events make this worse. Buying on ten different days during the same crash is not ten trials; it is one trial counted ten times, because all ten trades rode the same recovery. Count each crash once. As a rough rule, fewer than about twenty independent episodes should be treated as a hint, not proof.\n\n## Look-ahead bias\n\nLook-ahead bias means using information on a trade date that wasn't available on that date. It creeps in quietly. A trend line fitted to the full price history already knows where prices went later. A rule that decides at noon using that day's closing price is using a price from the future. Economic data that was later revised wasn't the number traders actually saw. Each of these makes a backtest look better than any real trader could have done. The fix is walk-forward testing: at every simulated date, recompute every input using only the data available up to that date.\n\n## Survivorship bias\n\nTesting only tickers that exist today quietly skips every one that died along the way. Companies that went bankrupt, funds that closed, leveraged products that were liquidated after a collapse: none of them appear in today's ticker list, so none of their losses appear in the backtest. The result is inflated, often heavily, especially for strategies that buy beaten-down single stocks or leveraged funds, which are exactly the instruments most likely to vanish. A fair test includes the dead.\n\n## Regime dependence\n\nA strategy can work in one era for reasons that have nothing to do with its logic. From 2010 to 2021, interest rates were historically low and technology stocks rose almost relentlessly. Nearly any strategy that held tech during that stretch looked brilliant. Such a strategy may be nothing more than \"own tech while rates fall,\" dressed up with entry rules. The check is to run the strategy separately in each distinct period — the dot-com bust of 2000–02, the 2008 crisis, the 2022 rate-hike crash, and the present — and see whether the edge survives in eras that didn't favor it.\n\n## Ignored costs\n\nA backtest that ignores trading costs is a fantasy with a spreadsheet. Bid-ask spreads, slippage between the expected and actual fill, option premiums and taxes all eat into returns. For a strategy that trades rarely in liquid funds, they are small. For a strategy that trades frequently, or trades options with wide spreads, they can turn a paper profit into a real loss. Costs belong in the backtest from the start, at realistic levels.\n\n## Comparing to nothing\n\nA strategy that made money did not necessarily do anything. In a rising market almost everything makes money. The real question is whether the strategy beat a baseline: buying on any random day and holding for the same period, or simply buying and holding throughout. If buying 40% below trend returned a median of 50% over a year, but buying on any day returned a median of 45% over a year, the signal added five points, not fifty. An edge exists only as the gap above the baseline.\n\n## In the real world\n\nPicture an investor whose backtest shows a dip-buying rule on a leveraged chip fund returning 85% a year since 2012. Then the checks begin. Nudging the entry threshold from 40% to 37% cuts the return in half: fragile. The rule fired in only eight separate crashes: a small sample. The trend line was fitted to the whole history: look-ahead. All eight crashes fell inside the low-rate tech bull: one regime. And buying on any day over the same period returned 60% a year: most of the 85% came from the market, not the rule. After all of that, what remains is a modest, uncertain edge, which may still be worth trading, but at a size suited to that uncertainty, not one justified by the headline 85%.",
+      "bodyMedium": "# Backtesting pitfalls\n\n## What a backtest can and can't tell you\n\nA backtest runs a trading rule over past prices to see how it would have done. It is the only practical way to check an idea before risking money, and it is also the easiest way to talk yourself into a strategy that doesn't work. The past is fixed and fully visible, so it can always be made to look good by someone searching for a rule that fits it. This session covers the ways backtests mislead, and the checks that separate a real edge from a well-dressed accident.\n\n## Overfitting\n\nOverfitting means tuning a rule's settings until the past looks great. Every strategy has knobs: how far below the trend to buy, how long a moving average to use, how long to hold. Try enough combinations and some will produce spectacular historical results by fitting the particular sequence of ups and downs that happened, noise included. That noise will not repeat, so the spectacular results won't either. The telltale sign is fragility: the results collapse when a setting is nudged slightly. If buying at 40% below trend made a fortune but buying at 38% or 42% made nothing, the rule fits a few specific historical dates, not a pattern. Real edges are smooth: nearby settings give similar results.\n\n## The out-of-sample fix\n\nThe standard defense is to split the data. Choose the rule's settings on one period, the in-sample data, and then test those exact settings, unchanged, on a separate period the rule has never seen, the out-of-sample data. A rule that does well out of sample has passed a real test. A rule that does well only in the data used to tune it has passed nothing. The discipline is to touch the out-of-sample data once. Every time you look at it, adjust and look again, it becomes in-sample data, and the protection is gone.\n\n## Small samples\n\nA backtest's statistics are only as reliable as the number of independent events behind them. Seven episodes is an anecdote, not a statistic: if six of seven crash-buying episodes were profitable, \"86% profitable\" sounds impressive, but one more bad episode would make it 71%, and the true long-run rate could easily be far lower. Overlapping events make this worse. Buying on ten different days during the same crash is not ten trials; it is one trial counted ten times, because all ten trades rode the same recovery. Count each crash once. As a rough rule, fewer than about twenty independent episodes should be treated as a hint, not proof.\n\n## Look-ahead bias\n\nLook-ahead bias means using information on a trade date that wasn't available on that date. It creeps in quietly. A trend line fitted to the full price history already knows where prices went later. A rule that decides at noon using that day's closing price is using a price from the future. Economic data that was later revised wasn't the number traders actually saw. Each of these makes a backtest look better than any real trader could have done. The fix is walk-forward testing: at every simulated date, recompute every input using only the data available up to that date.\n\n## Survivorship bias\n\nTesting only tickers that exist today quietly skips every one that died along the way. Companies that went bankrupt, funds that closed, leveraged products that were liquidated after a collapse: none of them appear in today's ticker list, so none of their losses appear in the backtest. The result is inflated, often heavily, especially for strategies that buy beaten-down single stocks or leveraged funds, which are exactly the instruments most likely to vanish. A fair test includes the dead.\n\n## Regime dependence\n\nA strategy can work in one era for reasons that have nothing to do with its logic. From 2010 to 2021, interest rates were historically low and technology stocks rose almost relentlessly. Nearly any strategy that held tech during that stretch looked brilliant. Such a strategy may be nothing more than \"own tech while rates fall,\" dressed up with entry rules. The check is to run the strategy separately in each distinct period — the dot-com bust of 2000–02, the 2008 crisis, the 2022 rate-hike crash, and the present — and see whether the edge survives in eras that didn't favor it.\n\n## Ignored costs\n\nA backtest that ignores trading costs is a fantasy with a spreadsheet. Bid-ask spreads, slippage between the expected and actual fill, option premiums and taxes all eat into returns. For a strategy that trades rarely in liquid funds, they are small. For a strategy that trades frequently, or trades options with wide spreads, they can turn a paper profit into a real loss. Costs belong in the backtest from the start, at realistic levels.\n\n## Comparing to nothing\n\nA strategy that made money did not necessarily do anything. In a rising market almost everything makes money. The real question is whether the strategy beat a baseline: buying on any random day and holding for the same period, or simply buying and holding throughout. If buying 40% below trend returned a median of 50% over a year, but buying on any day returned a median of 45% over a year, the signal added five points, not fifty. An edge exists only as the gap above the baseline.\n\n## In the real world\n\nPicture an investor whose backtest shows a dip-buying rule on a leveraged chip fund returning 85% a year since 2012. Then the checks begin. Nudging the entry threshold from 40% to 37% cuts the return in half: fragile. The rule fired in only eight separate crashes: a small sample. The trend line was fitted to the whole history: look-ahead. All eight crashes fell inside the low-rate tech bull: one regime. And buying on any day over the same period returned 60% a year: most of the 85% came from the market, not the rule. After all of that, what remains is a modest, uncertain edge, which may still be worth trading, but at a size suited to that uncertainty, not one justified by the headline 85%.\n\n## Worked example: count the recoveries\n\nA report lists 24 winning entries in one crash, six losing entries in a second crash and two winning entries in a third. The trade win rate is 26 out of 32, or 81.25%. But the first recovery alone produced 24 of those wins. Giving each crash one vote yields two profitable episodes out of three. Neither percentage provides much information about the next independent crash.\n\nA clarification on the seven-episode example: six wins in seven episodes is 85.7%. Adding an eighth episode that loses gives six wins in eight, or 75%. Changing one of the original wins to a loss gives five wins in seven, or 71.4%. The two calculations answer different questions.",
+      "bodyLong": "# Backtesting pitfalls\n\n## What a backtest can and can't tell you\n\nA backtest runs a trading rule over past prices to see how it would have done. It is the only practical way to check an idea before risking money, and it is also the easiest way to talk yourself into a strategy that doesn't work. The past is fixed and fully visible, so it can always be made to look good by someone searching for a rule that fits it. This session covers the ways backtests mislead, and the checks that separate a real edge from a well-dressed accident.\n\n## Overfitting\n\nOverfitting means tuning a rule's settings until the past looks great. Every strategy has knobs: how far below the trend to buy, how long a moving average to use, how long to hold. Try enough combinations and some will produce spectacular historical results by fitting the particular sequence of ups and downs that happened, noise included. That noise will not repeat, so the spectacular results won't either. The telltale sign is fragility: the results collapse when a setting is nudged slightly. If buying at 40% below trend made a fortune but buying at 38% or 42% made nothing, the rule fits a few specific historical dates, not a pattern. Real edges are smooth: nearby settings give similar results.\n\n## The out-of-sample fix\n\nThe standard defense is to split the data. Choose the rule's settings on one period, the in-sample data, and then test those exact settings, unchanged, on a separate period the rule has never seen, the out-of-sample data. A rule that does well out of sample has passed a real test. A rule that does well only in the data used to tune it has passed nothing. The discipline is to touch the out-of-sample data once. Every time you look at it, adjust and look again, it becomes in-sample data, and the protection is gone.\n\n## Small samples\n\nA backtest's statistics are only as reliable as the number of independent events behind them. Seven episodes is an anecdote, not a statistic: if six of seven crash-buying episodes were profitable, \"86% profitable\" sounds impressive, but one more bad episode would make it 71%, and the true long-run rate could easily be far lower. Overlapping events make this worse. Buying on ten different days during the same crash is not ten trials; it is one trial counted ten times, because all ten trades rode the same recovery. Count each crash once. As a rough rule, fewer than about twenty independent episodes should be treated as a hint, not proof.\n\n## Look-ahead bias\n\nLook-ahead bias means using information on a trade date that wasn't available on that date. It creeps in quietly. A trend line fitted to the full price history already knows where prices went later. A rule that decides at noon using that day's closing price is using a price from the future. Economic data that was later revised wasn't the number traders actually saw. Each of these makes a backtest look better than any real trader could have done. The fix is walk-forward testing: at every simulated date, recompute every input using only the data available up to that date.\n\n## Survivorship bias\n\nTesting only tickers that exist today quietly skips every one that died along the way. Companies that went bankrupt, funds that closed, leveraged products that were liquidated after a collapse: none of them appear in today's ticker list, so none of their losses appear in the backtest. The result is inflated, often heavily, especially for strategies that buy beaten-down single stocks or leveraged funds, which are exactly the instruments most likely to vanish. A fair test includes the dead.\n\n## Regime dependence\n\nA strategy can work in one era for reasons that have nothing to do with its logic. From 2010 to 2021, interest rates were historically low and technology stocks rose almost relentlessly. Nearly any strategy that held tech during that stretch looked brilliant. Such a strategy may be nothing more than \"own tech while rates fall,\" dressed up with entry rules. The check is to run the strategy separately in each distinct period — the dot-com bust of 2000–02, the 2008 crisis, the 2022 rate-hike crash, and the present — and see whether the edge survives in eras that didn't favor it.\n\n## Ignored costs\n\nA backtest that ignores trading costs is a fantasy with a spreadsheet. Bid-ask spreads, slippage between the expected and actual fill, option premiums and taxes all eat into returns. For a strategy that trades rarely in liquid funds, they are small. For a strategy that trades frequently, or trades options with wide spreads, they can turn a paper profit into a real loss. Costs belong in the backtest from the start, at realistic levels.\n\n## Comparing to nothing\n\nA strategy that made money did not necessarily do anything. In a rising market almost everything makes money. The real question is whether the strategy beat a baseline: buying on any random day and holding for the same period, or simply buying and holding throughout. If buying 40% below trend returned a median of 50% over a year, but buying on any day returned a median of 45% over a year, the signal added five points, not fifty. An edge exists only as the gap above the baseline.\n\n## In the real world\n\nPicture an investor whose backtest shows a dip-buying rule on a leveraged chip fund returning 85% a year since 2012. Then the checks begin. Nudging the entry threshold from 40% to 37% cuts the return in half: fragile. The rule fired in only eight separate crashes: a small sample. The trend line was fitted to the whole history: look-ahead. All eight crashes fell inside the low-rate tech bull: one regime. And buying on any day over the same period returned 60% a year: most of the 85% came from the market, not the rule. After all of that, what remains is a modest, uncertain edge, which may still be worth trading, but at a size suited to that uncertainty, not one justified by the headline 85%.\n\n## Worked example: count the recoveries\n\nA report lists 24 winning entries in one crash, six losing entries in a second crash and two winning entries in a third. The trade win rate is 26 out of 32, or 81.25%. But the first recovery alone produced 24 of those wins. Giving each crash one vote yields two profitable episodes out of three. Neither percentage provides much information about the next independent crash.\n\nA clarification on the seven-episode example: six wins in seven episodes is 85.7%. Adding an eighth episode that loses gives six wins in eight, or 75%. Changing one of the original wins to a loss gives five wins in seven, or 71.4%. The two calculations answer different questions.\n\n## Worked example: how much did the signal add?\n\nSuppose a rule earns 18% before costs and buying on random dates for the same holding period earns 15%. The apparent advantage is three percentage points. If the rule costs 3.5 points to execute and the comparison costs half a point, both net 14.5%. The rule earned money, but its extra trading consumed the entire advantage.\n\n## Reconstruct the trade before judging the result\n\nA simulated order placed at noon uses a closing price reported four hours later. An analyst also chooses the best of 30 thresholds using the entire record. These are separate errors. Moving the order to the next available trading opportunity fixes the timing problem, provided the fill is realistic. It does not restore an independent test period.\n\nFreeze the rule and set aside data that played no part in choosing it. Recreate the list of funds available on each date, including those that later closed. Recompute the signal at each step using only then-available observations. Compare net returns with a matched baseline across distinct market conditions. If the result prompts another round of tuning, the next evaluation needs fresh data.",
+      "distractor": "A profitable historical result proves the rule adds value, regardless of the data or comparison used.",
+      "focus": [
+        "nearby thresholds and overfitting",
+        "untouched test periods",
+        "independent crashes versus overlapping trades",
+        "information available on the trade date",
+        "closed funds and survivorship",
+        "market regimes",
+        "costs and slippage",
+        "matched holding periods and baselines"
+      ]
+    },
+    {
+      "slug": "position-sizing",
+      "title": "Position sizing: the Kelly criterion and avoiding ruin",
+      "blurb": "Estimate a growth-maximizing fraction, examine how estimation errors change it and stress-test the entire portfolio.",
+      "body": "# Position sizing: the Kelly criterion and avoiding ruin\n\n## Size determines survival\n\nMost discussion of trading is about what to buy and when. Yet two investors with exactly the same strategy and the same trades can end up in completely different places, one wealthy and one broke, purely because they bet different amounts. A good strategy with oversized bets eventually takes a loss deep enough to end the game, and you can't compound from zero. This session covers how to choose bet sizes that maximize growth without risking ruin.\n\n## The Kelly criterion\n\nThe Kelly criterion answers a precise question: what fraction of your capital should you bet to make your wealth grow as fast as possible over the long run? Its answer depends on your edge and the odds. In its simplest form, for a bet at even money, the Kelly fraction is your probability of winning minus your probability of losing. A coin that comes up heads 60% of the time, paying even money, gives 60% − 40% = 20%: bet a fifth of your bankroll on each flip. Bet less and you grow more slowly than you could. Bet more and, surprisingly, you also grow more slowly, and with far deeper drawdowns along the way.\n\n## Kelly for investments\n\nFor an investment rather than a coin flip, the Kelly fraction is approximately the expected excess return (the return above cash) divided by the variance (the square of volatility). Volatility enters squared, which is why it matters so much. Take a leveraged semiconductor fund with an expected excess return of perhaps 20% a year and a volatility of about 90%. The variance is 0.9 × 0.9 = 0.81, and the Kelly fraction is 0.20 ÷ 0.81, about 25%. Even with a generous assumed edge, the growth-maximizing allocation to that fund alone is about a quarter of your capital, not all of it. A broad index fund with a lower return but far lower volatility can carry a much larger Kelly allocation.\n\n## Overbetting is worse than underbetting\n\nThe penalty for getting the size wrong is lopsided. Betting half the Kelly amount gives up only a quarter of the maximum growth rate. Betting twice the Kelly amount gives up all of it: at double Kelly, long-run growth falls to zero, and beyond that it turns negative, so you shrink toward nothing even though every individual bet has a positive expectation. This asymmetry is why errors in your estimate of the edge matter so much. If you think your edge is twice as large as it really is, your \"full Kelly\" bet is really a double-Kelly bet, and your long-run growth vanishes.\n\n## Why practitioners bet less than Kelly\n\nThere are three reasons to bet less than the formula says. First, your estimate of your edge is almost always too optimistic, for all the reasons the backtesting session covered. Second, full Kelly is brutal to live with: a full-Kelly bettor has about a 50% chance of falling to half their wealth at some point. Third, half Kelly keeps about 75% of the maximum growth rate with only about half the volatility, and cuts the chance of ever being cut in half to about one in eight. Most professionals size between a quarter and a half of Kelly.\n\n## Ruin math\n\nLosses and the gains needed to recover from them are asymmetric. A 50% loss needs a 100% gain to get back to even. An 80% loss needs 400%. A 90% loss needs 900%. The deeper the hole, the faster the required recovery grows, and the longer it takes. So the right question when sizing a position is not \"what do I expect to make?\" but \"what happens to my total capital if the plausible worst case happens?\" For a leveraged fund, a further 90% fall is plausible. For a purchased option, a 100% loss is not just plausible but common. No position should be sized so that its plausible worst case takes out a large share of everything you have.\n\n## Ladders and tranches\n\nSizing also applies to timing. Instead of committing the full planned position at the first dip, split it into tranches and buy each one at a deeper level: a third at 30% below trend, a third at 45%, a third at 60%. If the dip stops at 30%, you own a smaller position than planned but still own something. If it keeps going, each tranche buys more cheaply, and you never face the deepest part of the fall fully invested. A ladder trades a little upside in shallow dips for much better survival in deep ones.\n\n## Core and risk buckets\n\nFor a large pool of capital, one practical structure is to divide it in two. A core bucket, made up of broad index funds and cash, is never used for speculation. A risk bucket holds the leveraged funds and options. The risk bucket is sized so that its total loss would hurt but not change your life. The two are rebalanced on a fixed schedule — trimming the risk bucket after big rallies, topping it up from the core after big losses — rather than whenever emotion strikes.\n\n## In the real world\n\nTwo investors each have $1 million and the same dip-buying strategy on a leveraged chip fund. The first puts $800,000 in at the first signal. The fund then falls another 70% before recovering, and the position drops to $240,000; with total capital down to $440,000, the investor panics and sells near the bottom. The second puts $50,000 into options, caps the fund position at $250,000 bought in three tranches, and keeps the rest in index funds and cash. At the low the second investor is down perhaps 15% overall, holds through the recovery, and still has cash to buy the last tranche at the deepest level. Same strategy, same market, opposite outcomes. The difference was entirely in the sizing.",
+      "bodyMedium": "# Position sizing: the Kelly criterion and avoiding ruin\n\n## Size determines survival\n\nMost discussion of trading is about what to buy and when. Yet two investors with exactly the same strategy and the same trades can end up in completely different places, one wealthy and one broke, purely because they bet different amounts. A good strategy with oversized bets eventually takes a loss deep enough to end the game, and you can't compound from zero. This session covers how to choose bet sizes that maximize growth without risking ruin.\n\n## The Kelly criterion\n\nThe Kelly criterion answers a precise question: what fraction of your capital should you bet to make your wealth grow as fast as possible over the long run? Its answer depends on your edge and the odds. In its simplest form, for a bet at even money, the Kelly fraction is your probability of winning minus your probability of losing. A coin that comes up heads 60% of the time, paying even money, gives 60% − 40% = 20%: bet a fifth of your bankroll on each flip. Bet less and you grow more slowly than you could. Bet more and, surprisingly, you also grow more slowly, and with far deeper drawdowns along the way.\n\n## Kelly for investments\n\nFor an investment rather than a coin flip, the Kelly fraction is approximately the expected excess return (the return above cash) divided by the variance (the square of volatility). Volatility enters squared, which is why it matters so much. Take a leveraged semiconductor fund with an expected excess return of perhaps 20% a year and a volatility of about 90%. The variance is 0.9 × 0.9 = 0.81, and the Kelly fraction is 0.20 ÷ 0.81, about 25%. Even with a generous assumed edge, the growth-maximizing allocation to that fund alone is about a quarter of your capital, not all of it. A broad index fund with a lower return but far lower volatility can carry a much larger Kelly allocation.\n\n## Overbetting is worse than underbetting\n\nThe penalty for getting the size wrong is lopsided. Betting half the Kelly amount gives up only a quarter of the maximum growth rate. Betting twice the Kelly amount gives up all of it: at double Kelly, long-run growth falls to zero, and beyond that it turns negative, so you shrink toward nothing even though every individual bet has a positive expectation. This asymmetry is why errors in your estimate of the edge matter so much. If you think your edge is twice as large as it really is, your \"full Kelly\" bet is really a double-Kelly bet, and your long-run growth vanishes.\n\n## Why practitioners bet less than Kelly\n\nThere are three reasons to bet less than the formula says. First, your estimate of your edge is almost always too optimistic, for all the reasons the backtesting session covered. Second, full Kelly is brutal to live with: a full-Kelly bettor has about a 50% chance of falling to half their wealth at some point. Third, half Kelly keeps about 75% of the maximum growth rate with only about half the volatility, and cuts the chance of ever being cut in half to about one in eight. Most professionals size between a quarter and a half of Kelly.\n\n## Ruin math\n\nLosses and the gains needed to recover from them are asymmetric. A 50% loss needs a 100% gain to get back to even. An 80% loss needs 400%. A 90% loss needs 900%. The deeper the hole, the faster the required recovery grows, and the longer it takes. So the right question when sizing a position is not \"what do I expect to make?\" but \"what happens to my total capital if the plausible worst case happens?\" For a leveraged fund, a further 90% fall is plausible. For a purchased option, a 100% loss is not just plausible but common. No position should be sized so that its plausible worst case takes out a large share of everything you have.\n\n## Ladders and tranches\n\nSizing also applies to timing. Instead of committing the full planned position at the first dip, split it into tranches and buy each one at a deeper level: a third at 30% below trend, a third at 45%, a third at 60%. If the dip stops at 30%, you own a smaller position than planned but still own something. If it keeps going, each tranche buys more cheaply, and you never face the deepest part of the fall fully invested. A ladder trades a little upside in shallow dips for much better survival in deep ones.\n\n## Core and risk buckets\n\nFor a large pool of capital, one practical structure is to divide it in two. A core bucket, made up of broad index funds and cash, is never used for speculation. A risk bucket holds the leveraged funds and options. The risk bucket is sized so that its total loss would hurt but not change your life. The two are rebalanced on a fixed schedule — trimming the risk bucket after big rallies, topping it up from the core after big losses — rather than whenever emotion strikes.\n\n## In the real world\n\nTwo investors each have $1 million and the same dip-buying strategy on a leveraged chip fund. The first puts $800,000 in at the first signal. The fund then falls another 70% before recovering, and the position drops to $240,000; with total capital down to $440,000, the investor panics and sells near the bottom. The second puts $50,000 into options, caps the fund position at $250,000 bought in three tranches, and keeps the rest in index funds and cash. At the low the second investor is down perhaps 15% overall, holds through the recovery, and still has cash to buy the last tranche at the deepest level. Same strategy, same market, opposite outcomes. The difference was entirely in the sizing.\n\n## Worked example: when an estimate changes\n\nSuppose a fund’s expected annual return is 14% and cash pays 5%. Its expected excess return is 9%. At 60% annual volatility, the variance is 0.60 × 0.60 = 0.36. The reader’s approximate Kelly fraction is 0.09 ÷ 0.36 = 25%. Half of that allocation is 12.5% of capital.\n\nNow revise the excess return to 4.5% with the same volatility. The model’s full fraction falls to 12.5%. What looked like a full allocation at 25% is now twice the revised estimate. No price had to move for the assessment of risk to change.",
+      "bodyLong": "# Position sizing: the Kelly criterion and avoiding ruin\n\n## Size determines survival\n\nMost discussion of trading is about what to buy and when. Yet two investors with exactly the same strategy and the same trades can end up in completely different places, one wealthy and one broke, purely because they bet different amounts. A good strategy with oversized bets eventually takes a loss deep enough to end the game, and you can't compound from zero. This session covers how to choose bet sizes that maximize growth without risking ruin.\n\n## The Kelly criterion\n\nThe Kelly criterion answers a precise question: what fraction of your capital should you bet to make your wealth grow as fast as possible over the long run? Its answer depends on your edge and the odds. In its simplest form, for a bet at even money, the Kelly fraction is your probability of winning minus your probability of losing. A coin that comes up heads 60% of the time, paying even money, gives 60% − 40% = 20%: bet a fifth of your bankroll on each flip. Bet less and you grow more slowly than you could. Bet more and, surprisingly, you also grow more slowly, and with far deeper drawdowns along the way.\n\n## Kelly for investments\n\nFor an investment rather than a coin flip, the Kelly fraction is approximately the expected excess return (the return above cash) divided by the variance (the square of volatility). Volatility enters squared, which is why it matters so much. Take a leveraged semiconductor fund with an expected excess return of perhaps 20% a year and a volatility of about 90%. The variance is 0.9 × 0.9 = 0.81, and the Kelly fraction is 0.20 ÷ 0.81, about 25%. Even with a generous assumed edge, the growth-maximizing allocation to that fund alone is about a quarter of your capital, not all of it. A broad index fund with a lower return but far lower volatility can carry a much larger Kelly allocation.\n\n## Overbetting is worse than underbetting\n\nThe penalty for getting the size wrong is lopsided. Betting half the Kelly amount gives up only a quarter of the maximum growth rate. Betting twice the Kelly amount gives up all of it: at double Kelly, long-run growth falls to zero, and beyond that it turns negative, so you shrink toward nothing even though every individual bet has a positive expectation. This asymmetry is why errors in your estimate of the edge matter so much. If you think your edge is twice as large as it really is, your \"full Kelly\" bet is really a double-Kelly bet, and your long-run growth vanishes.\n\n## Why practitioners bet less than Kelly\n\nThere are three reasons to bet less than the formula says. First, your estimate of your edge is almost always too optimistic, for all the reasons the backtesting session covered. Second, full Kelly is brutal to live with: a full-Kelly bettor has about a 50% chance of falling to half their wealth at some point. Third, half Kelly keeps about 75% of the maximum growth rate with only about half the volatility, and cuts the chance of ever being cut in half to about one in eight. Most professionals size between a quarter and a half of Kelly.\n\n## Ruin math\n\nLosses and the gains needed to recover from them are asymmetric. A 50% loss needs a 100% gain to get back to even. An 80% loss needs 400%. A 90% loss needs 900%. The deeper the hole, the faster the required recovery grows, and the longer it takes. So the right question when sizing a position is not \"what do I expect to make?\" but \"what happens to my total capital if the plausible worst case happens?\" For a leveraged fund, a further 90% fall is plausible. For a purchased option, a 100% loss is not just plausible but common. No position should be sized so that its plausible worst case takes out a large share of everything you have.\n\n## Ladders and tranches\n\nSizing also applies to timing. Instead of committing the full planned position at the first dip, split it into tranches and buy each one at a deeper level: a third at 30% below trend, a third at 45%, a third at 60%. If the dip stops at 30%, you own a smaller position than planned but still own something. If it keeps going, each tranche buys more cheaply, and you never face the deepest part of the fall fully invested. A ladder trades a little upside in shallow dips for much better survival in deep ones.\n\n## Core and risk buckets\n\nFor a large pool of capital, one practical structure is to divide it in two. A core bucket, made up of broad index funds and cash, is never used for speculation. A risk bucket holds the leveraged funds and options. The risk bucket is sized so that its total loss would hurt but not change your life. The two are rebalanced on a fixed schedule — trimming the risk bucket after big rallies, topping it up from the core after big losses — rather than whenever emotion strikes.\n\n## In the real world\n\nTwo investors each have $1 million and the same dip-buying strategy on a leveraged chip fund. The first puts $800,000 in at the first signal. The fund then falls another 70% before recovering, and the position drops to $240,000; with total capital down to $440,000, the investor panics and sells near the bottom. The second puts $50,000 into options, caps the fund position at $250,000 bought in three tranches, and keeps the rest in index funds and cash. At the low the second investor is down perhaps 15% overall, holds through the recovery, and still has cash to buy the last tranche at the deepest level. Same strategy, same market, opposite outcomes. The difference was entirely in the sizing.\n\n## Worked example: when an estimate changes\n\nSuppose a fund’s expected annual return is 14% and cash pays 5%. Its expected excess return is 9%. At 60% annual volatility, the variance is 0.60 × 0.60 = 0.36. The reader’s approximate Kelly fraction is 0.09 ÷ 0.36 = 25%. Half of that allocation is 12.5% of capital.\n\nNow revise the excess return to 4.5% with the same volatility. The model’s full fraction falls to 12.5%. What looked like a full allocation at 25% is now twice the revised estimate. No price had to move for the assessment of risk to change.\n\n## Worked example: two losses at once\n\nA portfolio of 100,000 holds 20,000 in a leveraged fund and 5,000 in purchased options. Assume the remaining 75,000 holds steady. If the fund falls 80% and the options expire worthless, the losses are 16,000 and 5,000. The account ends at 79,000. Recovering 21,000 requires a gain of 21,000 ÷ 79,000, about 26.6% on the remaining balance.\n\n## What staging changes\n\nConsider a planned allocation of 12,000 split into three purchases of 4,000. If the market turns after the first purchase, only 4,000 participates in the initial rebound. If the decline continues, the other 8,000 is still available at lower levels. Once all three purchases have filled, however, the full position is exposed to further losses. Staging changes when capital is committed. A separate limit on total exposure determines how much can ultimately be lost.\n\nThe model estimates growth under assumptions about returns and risk. The stress test asks whether the portfolio can withstand an adverse outcome if those assumptions are wrong. Neither calculation guarantees survival.",
+      "distractor": "A positive expected return makes committing all available capital the best way to maximize long-run growth.",
+      "focus": [
+        "even-money probabilities",
+        "return above cash versus variance",
+        "uncertain edge and overbetting",
+        "fractional Kelly tradeoffs",
+        "portfolio loss versus position loss",
+        "recovery arithmetic",
+        "staged entries",
+        "core and risk buckets"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about backtesting and sizing cases",
+      "blurb": "Compare the evidence for an edge with the consequences of an oversized position.",
+      "lectureTitle": "Primer: How to reason about backtesting and sizing cases",
+      "body": "# How to reason about backtesting and sizing cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — a backtest with dazzling returns over a single bull market, a strategy that wins six times out of seven, an investor who put most of their capital into a leveraged fund at the first dip — and asks what the course's ideas tell you about it. Knowing the words \"overfitting\" or \"Kelly\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: overfitting, out-of-sample testing, small samples, overlapping episodes, look-ahead bias, survivorship bias, regime dependence, ignored costs, the baseline comparison, the Kelly fraction, overbetting, fractional Kelly, ruin math, laddering, or core and risk buckets.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (how many independent episodes there were, how the parameters were chosen, what period was tested, how much of total capital is at risk) rather than answering from a general impression.\n- Avoiding the \"it made money, so it works\" story — the course replaces \"the backtest was profitable, so bet big\" with careful accounting of what the evidence really shows and what a wrong estimate would cost. The best answers judge a strategy by its edge over a baseline and judge a position by its worst plausible outcome.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Identify hidden assumptions and judge the strength of a claim.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a strategy that won in seven past crashes is declared a sure thing.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Backtesting pitfalls",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "backtesting-pitfalls",
+          "prompt": "A trader's backtest shows that buying a fund at exactly 40% below its trend returned 70% a year, but buying at 37% or 43% below trend returned almost nothing. Explain what this pattern suggests about the rule and how the trader should test it properly. (3–5 sentences.)",
+          "correctAnswer": "The sharp collapse at nearby settings suggests the 40% threshold fits a few historical dates rather than a durable effect. Choose settings on a training period and freeze them. Test the unchanged rule once on untouched data, comparing nearby thresholds for stability during development and checking realistic costs and a matched baseline.",
+          "explanation": "The narrow peak suggests fragility. Repeatedly tuning on the evaluation period removes its independence.",
+          "hint": "Would the result survive a small threshold change and a new period?"
+        },
+        {
+          "topicSlug": "backtesting-pitfalls",
+          "prompt": "A backtest reports that a crash-buying strategy was profitable in 86% of its trades, based on 50 trades spread across 7 market crashes. Explain why the true sample size is much smaller than 50 and what that means for the 86% figure. (3–5 sentences.)",
+          "correctAnswer": "Trades within one crash often depend on the same recovery. The 50 entries represent only seven distinct crashes, not 50 independent tests. The 86% trade win rate may be dominated by one heavily traded recovery and is not a reliable estimate of the next crash’s success probability.",
+          "explanation": "Separate trade frequency from the number of independent market events.",
+          "hint": "How many separate recoveries produced the wins?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Position sizing: the Kelly criterion and avoiding ruin",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "position-sizing",
+          "prompt": "An asset is expected to return 12% a year above cash with a volatility of 40%. Compute its approximate Kelly fraction, and explain why a sensible investor would probably allocate less than that. (3–5 sentences.)",
+          "correctAnswer": "The variance is 0.40 squared, or 0.16. Dividing 0.12 by 0.16 gives an approximate full Kelly allocation of 75%. The estimated return may be too high and a full allocation can produce severe drawdowns. Half Kelly would allocate 37.5% under these assumptions, reducing exposure at the cost of some modeled growth.",
+          "explanation": "Use the return above cash and the square of volatility, both expressed in decimal units.",
+          "hint": "What happens to the estimate if the true edge is only half as large?"
+        },
+        {
+          "topicSlug": "position-sizing",
+          "prompt": "An investor plans to put 70% of their capital into a 3x leveraged fund after a sharp drop. Using ruin math, explain what a further 80% fall in the fund would do to their total capital and what they would need to recover. Suggest a better way to structure the purchase. (3–5 sentences.)",
+          "correctAnswer": "With the other 30% unchanged, the portfolio loses 0.70 × 0.80 = 56% and retains 44%. Recovering requires a gain of 56 divided by 44, about 127.3%. A smaller capped risk allocation split into tranches would limit early exposure and preserve a core reserve.",
+          "explanation": "The 80% decline applies to the fund position, but recovery is measured against the entire remaining account.",
+          "hint": "Start with 100 units, put 70 into the fund and leave 30 untouched."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Backtesting and Position Sizing",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "position-sizing",
+          "prompt": "A colleague asks why professional traders bet less than the Kelly criterion recommends if Kelly maximizes growth. Using the course's ideas, respond: explain what Kelly maximizes, why overbetting is worse than underbetting, what estimation error does to a full-Kelly bet, and what half Kelly gives up and gains. (4–6 sentences.)",
+          "correctAnswer": "Kelly maximizes modeled long-run compound growth when the inputs are right. In the investment approximation, twice the optimal size can erase growth, whereas half retains about three quarters of maximum growth. If the estimated excess return is twice the true value at unchanged variance, apparent full Kelly is actually double Kelly. Half Kelly roughly halves exposure and volatility and reduces the likelihood of severe drawdowns. That sacrifice in modeled growth can make the strategy easier to sustain when estimates are uncertain.",
+          "explanation": "The cost of oversizing can be much greater than the growth surrendered by sizing conservatively.",
+          "hint": "Hold volatility constant and halve the assumed edge."
+        },
+        {
+          "topicSlug": "backtesting-pitfalls",
+          "prompt": "A strategy that buys beaten-down leveraged funds was backtested only on the funds currently listed, using trend lines fitted to their full histories. Explain how survivorship bias and look-ahead bias each inflate the results, and how a fair test would correct them. (4–6 sentences.)",
+          "correctAnswer": "Using today’s list omits funds that failed or closed, which can remove the worst results from a dip-buying study. Rebuild the eligible universe on each historical date and include the losses of funds that disappeared. A full-history line uses later prices to set earlier signals, so trades can benefit from hindsight. Recalculate each trend using only information available at the simulated decision time.",
+          "explanation": "The first error concerns which funds were included; the second concerns what was knowable when the signal fired.",
+          "hint": "Could a trader at that date know which funds would survive or where future prices would go?"
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Backtesting and Position Sizing",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "backtesting-pitfalls",
+          "prompt": "Someone insists, \"My backtest made 80% a year from 2012 to 2021, so I should put most of my money into this strategy.\" Using the course's ideas about overfitting, small samples, regime dependence, baseline comparison, and Kelly sizing, explain why this conclusion doesn't follow. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "A high return in a favorable technology market does not establish how much the rule added. If a matching baseline earned 75%, the apparent edge is only five percentage points before extra costs. If nearby entry settings fail, the winning setting may fit noise. Many purchases during a few crashes still supply few independent observations. Test the unchanged rule on unseen data across different regimes. Approximate Kelly sizing uses expected return above cash divided by variance, not the headline backtest return alone. An inflated edge can lead to dangerous overbetting, so a fractional allocation and a portfolio loss check are more defensible than committing most capital.",
+          "explanation": "The benchmark comparison evaluates the signal; the sizing calculation separately requires an excess-return estimate and variance.",
+          "hint": "Contrast the strategy return with a matched baseline, then consider the effect of overstating the expected edge."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the backtesting session",
+      "twothirds": "After the position-sizing session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "State every premise. Use paired returns, information dates and simple account losses."
+      },
+      "third": {
+        "level": "Apply the backtesting session",
+        "topicFocus": "Check independent episodes, threshold fragility, unseen periods, historical membership, execution costs and baseline returns."
+      },
+      "twothirds": {
+        "level": "Apply position sizing",
+        "topicFocus": "Use the even-money or investment Kelly model, estimation uncertainty, staged entries, drawdowns and recovery math."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Connect flawed tests to inflated estimates, oversizing and portfolio stress. Distinguish returns above a trading benchmark from returns above cash."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A rule gains 16% while holding the same fund without the rule gains 13% over the same period. What did the rule add?",
+          "options": [
+            "It added three percentage points over holding the fund.",
+            "It added the entire 16% gain."
+          ],
+          "modelAnswer": "It added three percentage points over holding the fund."
+        },
+        {
+          "prompt": "A noon trade requires a price first reported at 4 p.m. Why could it not have been placed as described?",
+          "options": [
+            "The price was unknown at noon.",
+            "The afternoon report was already available at noon."
+          ],
+          "modelAnswer": "The price was unknown at noon."
+        },
+        {
+          "prompt": "An account holds 20 in a fund and 80 in unchanged cash. The fund loses half its value. What remains?",
+          "options": [
+            "The account holds 90 because the fund lost 10.",
+            "The whole account falls to 50."
+          ],
+          "modelAnswer": "The account holds 90 because the fund lost 10."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A trader changes a rule five times after seeing its performance on the reserved period. Why is a new period needed?",
+          "options": [
+            "The reserved results now influenced the rule.",
+            "Repeated adjustments made that period more independent."
+          ],
+          "modelAnswer": "The reserved results now influenced the rule."
+        },
+        {
+          "prompt": "A study counts 18 purchases during two crashes. Why might its success rate be unstable?",
+          "options": [
+            "Many entries share just two market recoveries.",
+            "Each entry guarantees another independent recovery."
+          ],
+          "modelAnswer": "Many entries share just two market recoveries."
+        },
+        {
+          "prompt": "A rule beats a baseline by two percentage points before costs but incurs three points of extra costs. How does it compare net?",
+          "options": [
+            "It trails by one percentage point.",
+            "It still leads by two percentage points."
+          ],
+          "modelAnswer": "It trails by one percentage point."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "An even-money game wins 55% of plays and loses 45%. How large is half the model’s growth-maximizing fraction?",
+          "options": [
+            "Half the ten-point difference is 5% of capital.",
+            "Half the win probability gives 27.5% of capital."
+          ],
+          "modelAnswer": "Half the ten-point difference is 5% of capital."
+        },
+        {
+          "prompt": "A portfolio loses 40 of its original 100. Why will a 40% recovery not restore it?",
+          "options": [
+            "The remaining 60 needs a gain of about 66.7% to regain 40.",
+            "Equal percentage moves always cancel."
+          ],
+          "modelAnswer": "The remaining 60 needs a gain of about 66.7% to regain 40."
+        },
+        {
+          "prompt": "Only the first of three equal purchases fills before a rebound. What did the staged plan sacrifice?",
+          "options": [
+            "Only a third of the intended position participated at first.",
+            "The full planned amount was exposed from the start."
+          ],
+          "modelAnswer": "Only a third of the intended position participated at first."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A study ignores failed funds and estimates twice the actual excess return. At unchanged variance, what happens to the calculated full allocation?",
+          "options": [
+            "It is twice the size implied by the true excess return.",
+            "The missing funds cannot affect sizing when variance is fixed."
+          ],
+          "modelAnswer": "It is twice the size implied by the true excess return."
+        },
+        {
+          "prompt": "A rule wins in one bull market. A proposed 50% position could fall 80% while other holdings stay flat. What deserves attention?",
+          "options": [
+            "The account could lose 40%, and the favorable period may not generalize.",
+            "A winning backtest rules out a large portfolio loss."
+          ],
+          "modelAnswer": "The account could lose 40%, and the favorable period may not generalize."
+        },
+        {
+          "prompt": "A rule gains 30% before costs, matching passive holding, but requires frequent expensive trades. What does that imply for a claim of superior net performance?",
+          "options": [
+            "Extra costs put the rule behind its baseline, weakening the claim.",
+            "A positive gross return alone proves the rule is superior."
+          ],
+          "modelAnswer": "Extra costs put the rule behind its baseline, weakening the claim."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the case facts to judge the evidence or calculate the impact on capital",
+    "blurb": "Check whether a backtest supports the claimed advantage and whether the portfolio can survive a loss.",
+    "thirdCallout": "Check how the backtest was constructed. Ungraded practice.",
+    "twothirdsCallout": "Trace a position loss through the whole portfolio. Ungraded practice.",
+    "scanText": "Several purchases during a single crash may all benefit from the same recovery. Counting those trades as independent successes can make a small sample look persuasive.",
+    "equivalence": {
+      "prompt": "Why are ten entries in the same crash weak evidence about ten separate recoveries?",
+      "correctAnswer": "All ten trades depended on the same recovery and are not independent episodes.",
+      "userAnswer": "Those buys shared one market rebound, so the strategy only faced one crash."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "backtesting and position sizing",
+    "concept": "backtesting and sizing",
+    "advisory": "backtest reliability, fractional Kelly and portfolio loss limits",
+    "grading": "independent evidence, realistic benchmarks, estimation error and portfolio risk",
+    "expertise": "backtesting and position sizing",
+    "tutor": "sample selection, sizing assumptions and drawdown arithmetic",
+    "finalFocus": "Use a concrete example to connect a fragile or biased backtest to an overstated edge and an oversized position. Compare a baseline and calculate the impact of a plausible loss on total capital.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define overfitting.\"\n- GOOD: \"A rule earns a profit only at one exact entry threshold; explain why a nearby threshold helps judge the evidence.\"\n- BAD: \"What is Kelly sizing?\"\n- GOOD: \"A fund’s estimated excess return halves while volatility stays unchanged; explain how that changes the modeled allocation.\"\n\n"
+  }
+}
