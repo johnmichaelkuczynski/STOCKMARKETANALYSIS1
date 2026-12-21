@@ -1,3 +1,4 @@
+import { course, courseApi } from "@/lib/course";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -148,7 +149,7 @@ export default function LectureView() {
     "Use shorter, simpler sentences",
     "Add more examples to the hardest section",
     "Illustrate the key principle with a concrete case",
-    "Explain it like I'm new to options pricing",
+    `Explain it like I'm new to ${course.lectureSubject}`,
   ];
 
   async function submitRewrite() {
@@ -219,7 +220,7 @@ export default function LectureView() {
     setGenerating(target);
     try {
       const res = await fetch(
-        `${import.meta.env.BASE_URL}api/diagnostics/expand-lectures?level=${target}&id=${lecture.id}`,
+        `${courseApi}/diagnostics/expand-lectures?level=${target}&id=${lecture.id}`,
         { method: "POST" },
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -769,7 +770,7 @@ function TutorPane({
     setSuggestionsDismissed(false);
     setDismissed(new Set());
     setSuggestionsLoading(true);
-    fetch(`/api/tutor/suggestions/${lectureId}?t=${Date.now()}`, { cache: "no-store" })
+    fetch(`${courseApi}/tutor/suggestions/${lectureId}?t=${Date.now()}`, { cache: "no-store" })
       .then(async (r) => {
         if (!r.ok) return { questions: [] };
         return r.json() as Promise<{ questions?: string[] }>;

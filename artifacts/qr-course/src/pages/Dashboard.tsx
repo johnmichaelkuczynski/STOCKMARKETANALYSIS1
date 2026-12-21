@@ -1,3 +1,5 @@
+import { course } from "@/lib/course";
+import { CourseSelector } from "@/components/CourseSelector";
 import React from "react";
 import { useGetCourseOverview, useGetRecentActivity } from "@workspace/api-client-react";
 import { Layout } from "@/components/layout/Layout";
@@ -21,9 +23,9 @@ export default function Dashboard() {
       <div className="p-8 max-w-6xl mx-auto w-full flex flex-col gap-8 min-w-0">
         <div>
           <h1 className="text-3xl font-serif font-bold text-primary mb-2">
-            {overview ? "Stock Market Analysis 1" : <Skeleton className="h-9 w-64" />}
+            {overview ? <CourseSelector dashboard /> : <Skeleton className="h-9 w-64" />}
           </h1>
-          <p className="text-muted-foreground">Welcome to your Stock Market Analysis 1 course workspace.</p>
+          <p className="text-muted-foreground">Welcome to your {course.title} course workspace.</p>
         </div>
 
         <ReasoningCallout phase="before" />

@@ -1,3 +1,4 @@
+import { course } from "@/lib/course";
 import React, { useState, useEffect, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { useParams, Link } from "wouter";
@@ -25,7 +26,8 @@ type AnswerSaveState = {
 };
 
 function draftKey(attemptId: number, problemId: number): string {
-  return `assignment-draft:${attemptId}:${problemId}`;
+  const key = `assignment-draft:${attemptId}:${problemId}`;
+  return course.id === "course-01" ? key : `${course.id}:${key}`;
 }
 
 export default function AssignmentRunner() {

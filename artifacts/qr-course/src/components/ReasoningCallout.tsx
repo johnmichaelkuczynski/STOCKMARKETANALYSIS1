@@ -1,3 +1,4 @@
+import { course } from "@/lib/course";
 import React from "react";
 import { useListReasoningAssessments } from "@workspace/api-client-react";
 import type { ReasoningAssessmentSummary } from "@workspace/api-client-react";
@@ -19,8 +20,8 @@ const HEADINGS: Record<Phase, string> = {
 const BLURBS: Record<Phase, string> = {
   before:
     "Try a quick check before you begin — entirely optional, ungraded, and retakeable as often as you like.",
-  third: "Check in on your reasoning after option pricing. Ungraded practice.",
-  twothirds: "Check in again after volatility. Ungraded practice.",
+  third: course.thirdCallout,
+  twothirds: course.twothirdsCallout,
   after: "Take a check after the course to see your growth. Ungraded practice.",
 };
 

@@ -13,3 +13,4 @@
 - [Video content verification](video-content-verification.md) — screenshots reload a video-js artifact to scene 0; verify multi-scene walkthroughs by grepping Scene*.tsx for required real copy, not screenshots.
 - [Assignment answer finalization](assignment-answer-finalization.md) — autosaves may race; grading must use a locked, authoritative final snapshot submitted with the attempt.
 - [Stripe account source](stripe-account-source.md) — course billing must use the matching direct Stripe key set; the attached connector belongs to a different unfinished account.
+- [Adding courses](course-drop-in.md) — Courses 2 through 14 must be added one file at a time without code changes.

@@ -1,3 +1,4 @@
+import { courseApi } from "@/lib/course";
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { CheckCircle2, XCircle, Loader2, PlayCircle, Activity, ShieldCheck, FileCheck2 } from "lucide-react";
@@ -57,7 +58,7 @@ const API = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/api`.replace(
 
 function apiUrl(path: string): string {
   // The api-server is mounted at /api at the proxy level, not under the artifact path.
-  return `/api${path}`;
+  return `${courseApi}${path}`;
 }
 
 function StepRow({ s }: { s: Step }) {

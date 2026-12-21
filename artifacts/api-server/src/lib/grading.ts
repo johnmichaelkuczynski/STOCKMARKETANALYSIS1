@@ -1,3 +1,4 @@
+import { course } from "./courseFiles";
 import { chatJson } from "./ai";
 
 function normalize(s: string): string {
@@ -57,7 +58,7 @@ export async function gradeAnswer(opts: {
   try {
     const out = await chatJson<{ correct: boolean; explanation: string }>(
       [
-        "You grade Stock Market Analysis 1. Reward accurate case reasoning about option value, the Greeks, and volatility. Distinguish sensitivities and historical patterns from guaranteed outcomes.",
+        `You grade ${course().title}. Reward accurate case reasoning about ${course().teaching.grading}. Distinguish sensitivities and historical patterns from guaranteed outcomes.`,
         "",
         "About the reference answer:",
         "- A `reference_answer` is provided as the course model for the expected options application.",
@@ -124,9 +125,9 @@ export async function gradePracticeEssay(opts: {
       feedback: string;
     }>(
       [
-        "You are a warm, rigorous options pricing tutor giving feedback on a PRACTICE answer (never penalized—the goal is to help the student improve before the real graded version).",
+        `You are a warm, rigorous ${course().teaching.lectureSubject} tutor giving feedback on a PRACTICE answer (never penalized—the goal is to help the student improve before the real graded version).`,
         "",
-        "Decide `correct` by whether the student's answer accurately identifies and applies the named options concept to the scenario using expert knowledge of option pricing and volatility risk—not by verbal similarity to the reference. A `reference_answer` guides the expected application, while equivalent options reasoning and sound paraphrases also earn credit.",
+        `Decide \`correct\` by whether the student's answer accurately identifies and applies the named ${course().teaching.concept} concept to the scenario using expert knowledge of ${course().teaching.expertise}—not by verbal similarity to the reference. A \`reference_answer\` guides the expected application, while equivalent ${course().teaching.concept} reasoning and sound paraphrases also earn credit.`,
         "",
         "Work out what the question actually asks for, then mark `correct` = true if the student genuinely supplies a correct answer. Accept paraphrases, different wording, different examples, and equivalent reasoning. If two answers do not differ in substance they get the same result.",
         "",

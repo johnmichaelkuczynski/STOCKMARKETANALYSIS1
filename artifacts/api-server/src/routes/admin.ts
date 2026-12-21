@@ -1,3 +1,4 @@
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter } from "express";
 import { eq } from "drizzle-orm";
 import { db, problemsTable } from "@workspace/db";
@@ -14,8 +15,8 @@ interface GeneratedCase {
   answer: string;
 }
 
-const GENERATION_SYSTEM = [
-  "You generate a test bench of candidate STUDENT answers so an administrator can audit how a Stock Market Analysis 1 grader scores them.",
+const GENERATION_SYSTEM = () => [
+  `You generate a test bench of candidate STUDENT answers so an administrator can audit how a ${course().title} grader scores them.`,
   "You are given a QUESTION and its MODEL ANSWER. Produce a wide spread of candidate answers that probe the grader.",
   "",
   "`expectedCorrect` is what a FAIR grader — one that scores ONLY on substance / on whether the student supplied what the QUESTION asks for, and that completely ignores grammar, spelling, capitalization, sentence fragments, notes, shorthand, wording, and formatting — SHOULD return for that answer.",
@@ -68,7 +69,7 @@ router.post("/admin/grader-lab", async (req, res): Promise<void> => {
   let generated: GeneratedCase[] = [];
   try {
     const out = await chatJson<{ cases: GeneratedCase[] }>(
-      GENERATION_SYSTEM,
+      GENERATION_SYSTEM(),
       JSON.stringify({ question: prompt, model_answer: correctAnswer }),
     );
     generated = Array.isArray(out.cases) ? out.cases : [];

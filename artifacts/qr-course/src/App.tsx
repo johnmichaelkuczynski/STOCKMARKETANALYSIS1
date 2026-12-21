@@ -1,3 +1,4 @@
+import { course, coursePath } from "@/lib/course";
 import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -30,7 +31,7 @@ import { LoginGate, PaymentGate } from "@/components/Gates";
 import { PaymentButton } from "@/components/PaymentButton";
 import { AuthButton } from "@/components/AuthButton";
 
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const basePath = coursePath(course.id);
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -55,7 +56,7 @@ const clerkAppearance = {
   options: {
     logoPlacement: "inside" as const,
     logoLinkUrl: basePath || "/",
-    logoImageUrl: `${window.location.origin}${basePath}/zhi-logo.png`,
+    logoImageUrl: `${window.location.origin}${import.meta.env.BASE_URL}zhi-logo.png`,
   },
   variables: {
     colorPrimary: "hsl(221 83% 53%)",

@@ -5,7 +5,7 @@ import {
   diagnosticItemsTable,
 } from "@workspace/db";
 import { logger } from "./logger";
-import { DIAGNOSTIC_SEED } from "./diagnosticContent";
+import { diagnosticSeed } from "./diagnosticContent";
 
 // Rotate an options array by a random offset so the (originally-first) correct
 // option lands at a random index, returning the new array plus the new correct
@@ -28,6 +28,7 @@ function rotateOptions(options: string[]): {
 // Archive the previous course as a unit. Attempts and their responses retain
 // their original assessment IDs, item keys and labels.
 export async function seedDiagnosticsIfEmpty(): Promise<void> {
+  const DIAGNOSTIC_SEED = diagnosticSeed();
   await db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(824922)`);
     const current = await tx

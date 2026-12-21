@@ -1,12 +1,10 @@
+import { course, courseApi } from "@/lib/course";
 import { Download } from "lucide-react";
 
-export const COURSE_TOPIC_TITLES = [
-  "Option pricing and the Greeks",
-  "Implied vs. realized volatility",
-];
+export const COURSE_TOPIC_TITLES = course.topics;
 export function useCourseTopicTitles() { return COURSE_TOPIC_TITLES; }
-export const pdfUrl = `${import.meta.env.BASE_URL}api/course/download-pdf`;
-export const txtUrl = `${import.meta.env.BASE_URL}api/course/download-txt`;
+export const pdfUrl = `${courseApi}/course/download-pdf`;
+export const txtUrl = `${courseApi}/course/download-txt`;
 
 /**
  * Small, unobtrusive vertical list of every topic covered in the course,
@@ -42,7 +40,7 @@ export default function TopicsRail() {
       <div className="mt-4 flex flex-col gap-1.5">
         <a
           href={pdfUrl}
-          download="stock-market-analysis-1.pdf"
+          download={`${course.filename}.pdf`}
           className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
           data-testid="rail-download-pdf"
         >
@@ -51,7 +49,7 @@ export default function TopicsRail() {
         </a>
         <a
           href={txtUrl}
-          download="stock-market-analysis-1.txt"
+          download={`${course.filename}.txt`}
           className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border hover:bg-secondary transition-colors"
           data-testid="rail-download-txt"
         >
@@ -59,7 +57,7 @@ export default function TopicsRail() {
           Download Course Reader (TXT)
         </a>
         <p className="text-[10px] text-muted-foreground leading-snug mt-0.5">
-          Both sessions, two reasoning primers, and sample homework and exam questions.
+          {course.topics.length === 2 ? "Both sessions" : "All sessions"}, two reasoning primers, and sample homework and exam questions.
         </p>
       </div>
     </aside>

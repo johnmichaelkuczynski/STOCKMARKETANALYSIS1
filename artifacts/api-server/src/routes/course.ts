@@ -1,4 +1,4 @@
-import { readerSamples } from "../lib/stockMarketCourse";
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter } from "express";
 import { eq, asc, sql } from "drizzle-orm";
 import {
@@ -22,14 +22,6 @@ import { logger } from "../lib/logger";
 import { requireAiAllowance } from "../lib/usage";
 
 const router: IRouter = Router();
-
-const WEEK_TITLES: Record<number, { title: string; summary: string }> = {
-  1: {
-    title: "Stock Market Analysis 1",
-    summary:
-      "A one-day intensive on option pricing, the Greeks, and implied versus realized volatility.",
-  },
-};
 
 async function buildWeek(weekNumber: number) {
   const lectures = await db
@@ -88,10 +80,7 @@ async function buildWeek(weekNumber: number) {
     }),
   );
 
-  const meta = WEEK_TITLES[weekNumber] ?? {
-    title: `Week ${weekNumber}`,
-    summary: "",
-  };
+  const meta = course();
 
   return {
     weekNumber,
@@ -117,7 +106,7 @@ router.get("/course/overview", async (_req, res) => {
 
   res.json(
     GetCourseOverviewResponse.parse({
-      title: "Stock Market Analysis 1",
+      title: course().title,
       weeks,
       totals: { assignmentsCompleted, assignmentsTotal, practiceCount },
     }),
@@ -233,7 +222,7 @@ router.post(
     const sourceBody = (base && base.trim().length > 0 ? base : lecture.body).trim();
 
     const sys =
-      "You are a options pricing lecturer revising your own lecture at a student's request. " +
+      `You are a ${course().teaching.lectureSubject} lecturer revising your own lecture at a student's request. ` +
       "You are given the CURRENT lecture and ONE instruction from the student about how to revise it. " +
       "Apply the instruction faithfully. ABSOLUTE RULES, no exceptions:\n" +
       "1. KEEP every concept, claim, and learning objective from the current lecture. Never drop material or change what the lecture teaches — only adjust how it is presented per the instruction.\n" +
@@ -346,7 +335,7 @@ router.post(
     const sourceBody = (base && base.trim().length > 0 ? base : lecture.body).trim();
 
     const sys =
-      "You are a options pricing lecturer adding illustrations to your own lecture. " +
+      `You are a ${course().teaching.lectureSubject} lecturer adding illustrations to your own lecture. ` +
       "You are given the CURRENT lecture. Return the SAME lecture, unchanged in what it teaches, but with vivid illustrations added. ABSOLUTE RULES, no exceptions:\n" +
       "1. KEEP every concept, claim, heading, section, and learning objective exactly as they are, in the same order. Do not remove, reorder, or rewrite the existing explanation — only ADD to it.\n" +
       "2. For EVERY distinct point the lecture makes, add AT LEAST ONE concrete, vivid illustration that makes the point easy to picture: a short scenario, a real-to-life case sketch, an everyday analogy, or a worked example. Keep illustrations tasteful and age-appropriate — never graphic or sensational.\n" +
@@ -425,7 +414,7 @@ router.post(
     if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     const sys =
-      "You create concise study notes for a options pricing lecture. " +
+      `You create concise study notes for a ${course().teaching.lectureSubject} lecture. ` +
       "Return only 6 to 12 standalone Markdown unordered list items. " +
       "Every non-empty line must begin with '- '. Never use headings, numbered lists, prose outside a bullet, or code fences. " +
       "Use select illustrative details when useful, retain the lecture's core principles and important distinctions, and do not invent facts.";
@@ -504,10 +493,10 @@ router.get("/course/download-txt", async (_req, res) => {
 
     const lines: string[] = [];
     const rule = "=".repeat(72);
-    lines.push("Stock Market Analysis 1");
-    lines.push("Options and Volatility — Course Reader");
+    lines.push(course().title);
+    lines.push(`${course().subject} — Course Reader`);
     lines.push(
-      "Both session lectures of the one-day intensive, with sample homework problems and exam questions.",
+      course().topics.length === 2 ? "Both session lectures of the one-day intensive, with sample homework problems and exam questions." : "Session lectures, sample homework problems and exam questions.",
     );
     lines.push(rule, "", "TOPICS COVERED", "");
     for (const t of topics) lines.push(`  ${t.slug}  ${t.title}`);
@@ -521,7 +510,7 @@ router.get("/course/download-txt", async (_req, res) => {
       lines.push("", rule);
     }
 
-    for (const section of readerSamples) {
+    for (const section of course().readerSamples) {
       lines.push("", section.title);
       for(const question of section.questions) lines.push("", question.label, "", question.prompt);
     }
@@ -529,7 +518,7 @@ router.get("/course/download-txt", async (_req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="stock-market-analysis-1-course.txt"',
+      `attachment; filename="${course().filename}-course.txt"`,
     );
     res.send(lines.join("\n"));
   } catch (err) {
@@ -547,25 +536,25 @@ router.get("/course/download-pdf", async (_req, res) => {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      'attachment; filename="stock-market-analysis-1-course.pdf"',
+      `attachment; filename="${course().filename}-course.pdf"`,
     );
 
     const doc = new PDFDocument({ margin: 54, bufferPages: true });
     doc.pipe(res);
 
     // Title page
-    doc.font("Times-Bold").fontSize(30).text("Stock Market Analysis 1", { align: "center" });
+    doc.font("Times-Bold").fontSize(30).text(course().title, { align: "center" });
     doc.moveDown(0.5);
     doc
       .font("Times-Roman")
       .fontSize(14)
-      .text("Options and Volatility — Course Reader", { align: "center" });
+      .text(`${course().subject} — Course Reader`, { align: "center" });
     doc.moveDown(0.3);
     doc
       .fontSize(11)
       .fillColor("#555555")
       .text(
-        "Both session lectures of the one-day intensive, with sample homework problems and exam questions.",
+        course().topics.length === 2 ? "Both session lectures of the one-day intensive, with sample homework problems and exam questions." : "Session lectures, sample homework problems and exam questions.",
         { align: "center" },
       );
     doc.fillColor("black");
@@ -593,7 +582,7 @@ router.get("/course/download-pdf", async (_req, res) => {
     }
 
     doc.addPage();
-    for(const section of readerSamples){
+    for(const section of course().readerSamples){
       doc.font("Times-Bold").fontSize(16).text(section.title).moveDown(0.5);
       for(const question of section.questions){
         if(doc.y > 600) doc.addPage();
@@ -606,7 +595,7 @@ router.get("/course/download-pdf", async (_req, res) => {
       .fontSize(10)
       .fillColor("#555555")
       .text(
-        "Answers, AI tutoring, adaptive practice, and graded assignments are available in the online Stock Market Analysis 1 course.",
+        `Answers, AI tutoring, adaptive practice, and graded assignments are available in the online ${course().title} course.`,
       );
 
     doc.end();

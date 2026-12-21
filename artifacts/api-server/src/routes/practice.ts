@@ -1,3 +1,4 @@
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter } from "express";
 import { and, eq, sql } from "drizzle-orm";
 import {
@@ -309,7 +310,7 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
     try {
       tutorTip = (
         await chatJson<{ tip: string }>(
-          "You are a kind, concise options pricing tutor. Given a case problem, the model answer, and the student's wrong attempt, give ONE focused next-step tip about accurately applying the named options concept to the scenario (2 sentences max). Respond as strict JSON: {\"tip\": string}.",
+          `You are a kind, concise ${course().teaching.lectureSubject} tutor. Given a case problem, the model answer, and the student's wrong attempt, give ONE focused next-step tip about accurately applying the named ${course().teaching.concept} concept to the scenario (2 sentences max). Respond as strict JSON: {\"tip\": string}.`,
           JSON.stringify({
             prompt: problem.prompt,
             correctAnswer: problem.correctAnswer,

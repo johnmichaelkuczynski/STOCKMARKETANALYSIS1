@@ -34,6 +34,7 @@ import type {
   BillingUrl,
   Certificate,
   CertificateEligibility,
+  CourseListing,
   CourseOverview,
   DetectionResult,
   DetectionScanInput,
@@ -154,6 +155,32 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
 }
 
 
+
+
+
+
+
+export const getListCoursesUrl = () => {
+
+
+
+
+  return `/api/courses`
+}
+
+/**
+ * @summary List available course files without answer keys
+ */
+export const listCourses = async ( options?: Parameters<typeof customFetch>[1]): Promise<CourseListing[]> => {
+
+  return customFetch<CourseListing[]>(getListCoursesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
 
 
 

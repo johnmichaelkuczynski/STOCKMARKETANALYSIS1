@@ -1,3 +1,5 @@
+import { course } from "@/lib/course";
+import { CourseSelector } from "@/components/CourseSelector";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trackVisitor } from "@workspace/api-client-react";
@@ -48,7 +50,7 @@ const features = [
   {
     icon: BarChart3,
     title: "One-Day Intensive",
-    body: "Learn what an option premium buys, then compare the movement it prices in with what actually happens.",
+    body: course.takeaway,
   },
 ];
 
@@ -110,7 +112,7 @@ export default function Landing() {
             />
           </a>
           <span className="font-serif font-semibold text-lg tracking-tight">
-            Stock Market Analysis 1
+            <CourseSelector />
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -152,10 +154,10 @@ export default function Landing() {
         <div className="flex-1 min-w-0">
         <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight mb-8">
-            Options and Volatility
+            {course.subject}
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
-            Why can a call lose money even when the stock rises? In this one-day intensive, use the Greeks and compare implied with realized volatility to explain what happened.
+            {course.description}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/dashboard">
@@ -168,7 +170,7 @@ export default function Landing() {
             </Link>
             <a
               href={pdfUrl}
-              download="stock-market-analysis-1.pdf"
+              download={`${course.filename}.pdf`}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-base font-medium border border-border hover:bg-secondary transition-colors"
               data-testid="button-download-pdf"
             >
@@ -177,7 +179,7 @@ export default function Landing() {
             </a>
             <a
               href={txtUrl}
-              download="stock-market-analysis-1.txt"
+              download={`${course.filename}.txt`}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-base font-medium border border-border hover:bg-secondary transition-colors"
               data-testid="button-download-txt"
             >
@@ -209,11 +211,11 @@ export default function Landing() {
             Topics Covered in This Course
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-             Read both sessions online for free, or{" "}
-            <a href={pdfUrl} download="stock-market-analysis-1.pdf" className="underline hover:text-foreground" data-testid="link-download-pdf">
+             Read {course.topics.length === 2 ? "both sessions" : "all sessions"} online for free, or{" "}
+            <a href={pdfUrl} download={`${course.filename}.pdf`} className="underline hover:text-foreground" data-testid="link-download-pdf">
               download the course as a PDF
             </a>{" "}
-             (includes two reasoning primers and seven sample questions).
+             (includes two reasoning primers and {course.sampleCount === 7 ? "seven" : course.sampleCount} sample questions).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {topics.map((t) => (
@@ -233,7 +235,7 @@ export default function Landing() {
       </main>
 
       <footer className="border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">
-        Stock Market Analysis 1
+        {course.title}
       </footer>
     </div>
   );

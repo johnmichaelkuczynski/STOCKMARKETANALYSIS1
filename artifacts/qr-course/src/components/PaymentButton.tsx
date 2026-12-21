@@ -1,3 +1,4 @@
+import { course, coursePath } from "@/lib/course";
 import { Link } from "wouter";
 import { useAuth } from "@clerk/react";
 import { useEntitlement } from "@/hooks/use-payment";
@@ -27,7 +28,7 @@ export function PaymentButton({ className }: { className?: string }) {
     );
   }
 
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const basePath = coursePath(course.id);
   const destination = isSignedIn
     ? "/checkout"
     : `/sign-in?redirect_url=${encodeURIComponent(`${basePath}/checkout`)}`;

@@ -1,3 +1,4 @@
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter, type Request, type Response } from "express";
 import { clerkClient, getAuth } from "@clerk/express";
 import { randomBytes } from "node:crypto";
@@ -11,7 +12,7 @@ import {
 } from "@workspace/api-zod";
 
 const router: IRouter = Router();
-const COURSE_NAME = "Stock Market Analysis 1: Options and Volatility";
+const courseCode = () => `sma${Number(course().id.slice(7))}`;
 const PASSING_GRADE = 70;
 
 type CertificateRow = {
@@ -88,7 +89,7 @@ async function certificateForUser(clerkUserId: string): Promise<CertificateRow |
   const result = await db.execute(sql`
     select serial, clerk_user_id, learner_name, course_name, grade_percent, issued_at
     from course_certificates
-    where clerk_user_id = ${`sma1:${clerkUserId}`}
+    where clerk_user_id = ${`${courseCode()}:${clerkUserId}`}
   `);
   return result.rows[0] as CertificateRow | undefined;
 }
@@ -108,7 +109,7 @@ async function issueCertificate(
   gradePercent: number,
 ): Promise<CertificateRow> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const serial = `ZHI-SMA1-${new Date().getUTCFullYear()}-${randomBytes(5)
+    const serial = `ZHI-${courseCode().toUpperCase()}-${new Date().getUTCFullYear()}-${randomBytes(5)
       .toString("hex")
       .toUpperCase()}`;
     try {
@@ -116,7 +117,7 @@ async function issueCertificate(
         insert into course_certificates (
           serial, clerk_user_id, learner_name, course_name, grade_percent
         ) values (
-          ${serial}, ${`sma1:${clerkUserId}`}, ${name}, ${COURSE_NAME}, ${gradePercent}
+          ${serial}, ${`${courseCode()}:${clerkUserId}`}, ${name}, ${course().fullTitle}, ${gradePercent}
         )
         on conflict (clerk_user_id) do nothing
         returning serial, clerk_user_id, learner_name, course_name, grade_percent, issued_at
@@ -161,7 +162,7 @@ router.get("/certificates/:serial/pdf", async (req, res): Promise<void> => {
   if (!clerkUserId) return;
   const serial = String(req.params.serial ?? "").trim().toUpperCase();
   const certificate = await certificateBySerial(serial);
-  if (!certificate || ![clerkUserId, `sma1:${clerkUserId}`].includes(certificate.clerk_user_id)) {
+  if (!certificate || ![clerkUserId, `${courseCode()}:${clerkUserId}`].includes(certificate.clerk_user_id)) {
     res.status(404).json({ error: "Certificate not found" });
     return;
   }
@@ -241,7 +242,7 @@ router.get("/certificates/:serial/pdf", async (req, res): Promise<void> => {
 
 router.get("/certificates/:serial", async (req, res): Promise<void> => {
   const serial = String(req.params.serial ?? "").trim().toUpperCase();
-  if (!/^ZHI-(?:SMA1|BTP)-\d{4}-[A-F0-9]{10}$/.test(serial)) {
+  if (!/^ZHI-(?:SMA[1-9]\d*|BTP)-\d{4}-[A-F0-9]{10}$/.test(serial)) {
     res.status(404).json({ error: "Certificate not found" });
     return;
   }

@@ -42,6 +42,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
 
+  /courses:
+    get:
+      operationId: listCourses
+      tags: [course]
+      summary: List available course files without answer keys
+      responses:
+        "200":
+          description: Public course descriptions in course number order
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CourseListing"
   /course/overview:
     get:
       operationId: getCourseOverview
@@ -785,6 +799,24 @@ paths:
 
 components:
   schemas:
+    CourseListing:
+      type: object
+      required: [id, title, subject, description, takeaway, filename, third, twothirds, diagnosticBlurb, thirdCallout, twothirdsCallout, lectureSubject, topics, sampleCount]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        subject: { type: string }
+        description: { type: string }
+        takeaway: { type: string }
+        filename: { type: string }
+        third: { type: string }
+        twothirds: { type: string }
+        diagnosticBlurb: { type: string }
+        thirdCallout: { type: string }
+        twothirdsCallout: { type: string }
+        lectureSubject: { type: string }
+        topics: { type: array, items: { type: string } }
+        sampleCount: { type: integer }
     Certificate:
       type: object
       required: [serial, learnerName, courseName, gradePercent, issuedAt]

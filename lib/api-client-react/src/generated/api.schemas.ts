@@ -5,6 +5,23 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface CourseListing {
+  id: string;
+  title: string;
+  subject: string;
+  description: string;
+  takeaway: string;
+  filename: string;
+  third: string;
+  twothirds: string;
+  diagnosticBlurb: string;
+  thirdCallout: string;
+  twothirdsCallout: string;
+  lectureSubject: string;
+  topics: string[];
+  sampleCount: number;
+}
+
 export interface Certificate {
   serial: string;
   learnerName: string;

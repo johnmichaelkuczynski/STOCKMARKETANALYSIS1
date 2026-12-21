@@ -1,0 +1,402 @@
+{
+  "title": "Stock Market Analysis 1",
+  "subject": "Options and Volatility",
+  "version": "2026-12-17-stock-market-analysis-options-volatility-v1",
+  "summary": "A one-day intensive on option pricing, the Greeks, and implied versus realized volatility.",
+  "description": "Why can a call lose money even when the stock rises? In this one-day intensive, use the Greeks and compare implied with realized volatility to explain what happened.",
+  "takeaway": "Learn what an option premium buys, then compare the movement it prices in with what actually happens.",
+  "topics": [
+    {
+      "slug": "option-pricing",
+      "title": "Option pricing and the Greeks",
+      "blurb": "Understand what an option premium buys, the five pricing inputs, and how delta, gamma, theta, and vega change risk.",
+      "body": "# Option pricing and the Greeks\n\n## Option pricing: what you are really paying for\n\nAn option looks like a simple bet: you pay a small amount now for the right to buy or sell a stock at a fixed price later. But the price of that right is not a guess pulled from the air. It comes from a handful of measurable inputs combined by a precise formula, and once you see what goes into it, you can tell whether a given option is a reasonable bet or an overpriced lottery ticket. This first session covers what an option's price is made of and the four numbers, called the Greeks, that tell you how that price will move.\n\n## Intrinsic value and time value\n\nEvery option price splits into two parts. Intrinsic value is what the option would be worth if you used it right now: a call with a $50 strike on a stock trading at $60 has $10 of intrinsic value, because you could buy at $50 and immediately sell at $60. Time value is everything above that, and it is the price of possibility — the chance that the stock moves further your way before the option expires. An option with no intrinsic value at all is pure time value: you are paying entirely for what might happen. Time value shrinks as expiration approaches, because there is less time left for anything to happen, and at expiration it is zero. What is left then is only intrinsic value, or nothing.\n\n## The five inputs\n\nAn option's fair price depends on five things: the stock's current price, the strike price, the time left until expiration, the interest rate, and volatility — how violently the stock tends to swing. Four of these you can simply look up. Volatility is the odd one out: nobody knows how much the stock will swing in the future. So the market works backward. It takes the option's actual trading price, plugs in the four known inputs, and solves for the volatility that would make the formula produce that price. The result is called implied volatility (IV): the market's collective guess about future swings, hidden inside the option's price. More expected swinging means a more valuable option, because bigger swings mean a bigger chance of a big payoff, while the most you can lose as a buyer is what you paid.\n\n## Black-Scholes in one line\n\nThe standard pricing formula, Black-Scholes, sounds intimidating but rests on one idea: an option's fair price is its expected payoff, assuming the stock moves randomly with swings of a given size. Imagine running thousands of possible futures for the stock, each one jittering up and down by the assumed volatility, then averaging what the option would pay across all of them and adjusting for the interest rate. That average is the price. Everything else in options pricing is a refinement of that picture — which also tells you its weakness: the formula is only as good as its volatility assumption, and real markets sometimes swing far more wildly than any assumption allowed.\n\n## The Greeks: delta and gamma\n\nThe Greeks are sensitivity measures: each tells you how much the option's price changes when one input changes. Delta measures how much the option moves for each $1 move in the stock. A call with a delta of 0.50 gains about 50 cents when the stock rises $1. Delta also works as a rough estimate of the probability that the option finishes in the money: an at-the-money option, sitting right at its strike, has a delta near 0.50 — roughly a coin flip. Gamma measures how fast delta itself changes as the stock moves. It is highest for at-the-money options close to expiration, where a small stock move can swing the option from nearly worthless to valuable. Gamma helps the owner of an option, because the option gains faster and faster as the stock moves the right way, and hurts the seller, who faces losses that accelerate.\n\n## The Greeks: theta and vega\n\nTheta is time decay: the dollars an option loses each day simply because time passes, with nothing else changing. Buyers pay theta and sellers collect it, and the decay is not steady — it accelerates sharply in roughly the last 30 days before expiration. Vega measures how much the option gains or loses for each one-point change in implied volatility. It is largest on long-dated options. Vega produces one of the most surprising experiences in trading: the stock moves your way, yet your option loses money, because implied volatility fell at the same time. This is common after a crash. Fear drives IV up, so options bought then are expensive, and as calm returns IV drops and eats part of the gain. Traders call this a vol crush.\n\n## Long-dated vs. short-dated options\n\nThe Greeks explain why options of different lengths behave like different instruments. A long-dated option, a year or more out, decays slowly and is mainly a bet on direction and on volatility — its value is driven by delta and vega. A short-dated option, a few weeks out, is dominated by gamma and theta: it can explode in value on a sharp move, but if the move does not come quickly, time decay grinds it to zero. Short-dated options behave much like lottery tickets — small cost, high chance of total loss, occasional huge payoff. The practical rule that ties it all together: buying an option makes money only if the stock moves more than implied volatility predicted, in the right direction, before time decay eats the option.\n\n## In the real world\n\nPicture a trader who buys calls on a leveraged semiconductor fund the day after a sharp selloff, convinced it will bounce. It does bounce — up 8% over the next week. Yet the calls are barely up. Nothing is broken: the selloff had driven implied volatility to extreme levels, so the calls were expensive, and as the market calmed, IV fell and vega losses offset most of the delta gains, while theta took its daily cut. The trader was right about direction and still barely profited, because the price paid already assumed a big move. Reading the Greeks before buying would have shown that buying the shares themselves was the cleaner bet.",
+      "bodyMedium": "# Option pricing and the Greeks\n\n## Option pricing: what you are really paying for\n\nAn option looks like a simple bet: you pay a small amount now for the right to buy or sell a stock at a fixed price later. But the price of that right is not a guess pulled from the air. It comes from a handful of measurable inputs combined by a precise formula, and once you see what goes into it, you can tell whether a given option is a reasonable bet or an overpriced lottery ticket. This first session covers what an option's price is made of and the four numbers, called the Greeks, that tell you how that price will move.\n\n## Intrinsic value and time value\n\nEvery option price splits into two parts. Intrinsic value is what the option would be worth if you used it right now: a call with a $50 strike on a stock trading at $60 has $10 of intrinsic value, because you could buy at $50 and immediately sell at $60. Time value is everything above that, and it is the price of possibility — the chance that the stock moves further your way before the option expires. An option with no intrinsic value at all is pure time value: you are paying entirely for what might happen. Time value shrinks as expiration approaches, because there is less time left for anything to happen, and at expiration it is zero. What is left then is only intrinsic value, or nothing.\n\n## The five inputs\n\nAn option's fair price depends on five things: the stock's current price, the strike price, the time left until expiration, the interest rate, and volatility — how violently the stock tends to swing. Four of these you can simply look up. Volatility is the odd one out: nobody knows how much the stock will swing in the future. So the market works backward. It takes the option's actual trading price, plugs in the four known inputs, and solves for the volatility that would make the formula produce that price. The result is called implied volatility (IV): the market's collective guess about future swings, hidden inside the option's price. More expected swinging means a more valuable option, because bigger swings mean a bigger chance of a big payoff, while the most you can lose as a buyer is what you paid.\n\n## Black-Scholes in one line\n\nThe standard pricing formula, Black-Scholes, sounds intimidating but rests on one idea: an option's fair price is its expected payoff, assuming the stock moves randomly with swings of a given size. Imagine running thousands of possible futures for the stock, each one jittering up and down by the assumed volatility, then averaging what the option would pay across all of them and adjusting for the interest rate. That average is the price. Everything else in options pricing is a refinement of that picture — which also tells you its weakness: the formula is only as good as its volatility assumption, and real markets sometimes swing far more wildly than any assumption allowed.\n\n## The Greeks: delta and gamma\n\nThe Greeks are sensitivity measures: each tells you how much the option's price changes when one input changes. Delta measures how much the option moves for each $1 move in the stock. A call with a delta of 0.50 gains about 50 cents when the stock rises $1. Delta also works as a rough estimate of the probability that the option finishes in the money: an at-the-money option, sitting right at its strike, has a delta near 0.50 — roughly a coin flip. Gamma measures how fast delta itself changes as the stock moves. It is highest for at-the-money options close to expiration, where a small stock move can swing the option from nearly worthless to valuable. Gamma helps the owner of an option, because the option gains faster and faster as the stock moves the right way, and hurts the seller, who faces losses that accelerate.\n\n## The Greeks: theta and vega\n\nTheta is time decay: the dollars an option loses each day simply because time passes, with nothing else changing. Buyers pay theta and sellers collect it, and the decay is not steady — it accelerates sharply in roughly the last 30 days before expiration. Vega measures how much the option gains or loses for each one-point change in implied volatility. It is largest on long-dated options. Vega produces one of the most surprising experiences in trading: the stock moves your way, yet your option loses money, because implied volatility fell at the same time. This is common after a crash. Fear drives IV up, so options bought then are expensive, and as calm returns IV drops and eats part of the gain. Traders call this a vol crush.\n\n## Long-dated vs. short-dated options\n\nThe Greeks explain why options of different lengths behave like different instruments. A long-dated option, a year or more out, decays slowly and is mainly a bet on direction and on volatility — its value is driven by delta and vega. A short-dated option, a few weeks out, is dominated by gamma and theta: it can explode in value on a sharp move, but if the move does not come quickly, time decay grinds it to zero. Short-dated options behave much like lottery tickets — small cost, high chance of total loss, occasional huge payoff. The practical rule that ties it all together: buying an option makes money only if the stock moves more than implied volatility predicted, in the right direction, before time decay eats the option.\n\n## In the real world\n\nPicture a trader who buys calls on a leveraged semiconductor fund the day after a sharp selloff, convinced it will bounce. It does bounce — up 8% over the next week. Yet the calls are barely up. Nothing is broken: the selloff had driven implied volatility to extreme levels, so the calls were expensive, and as the market calmed, IV fell and vega losses offset most of the delta gains, while theta took its daily cut. The trader was right about direction and still barely profited, because the price paid already assumed a big move. Reading the Greeks before buying would have shown that buying the shares themselves was the cleaner bet.\n\n## A practical reading of the Greeks\n\nIn the semiconductor-fund example, separate the stock move from the option's other exposures. Delta describes the gain from the 8% rebound; vega describes the loss as implied volatility contracts; theta describes the daily loss from time passing. A correct directional call does not cancel the price paid for volatility or the time the position consumes.",
+      "bodyLong": "# Option pricing and the Greeks\n\n## Option pricing: what you are really paying for\n\nAn option looks like a simple bet: you pay a small amount now for the right to buy or sell a stock at a fixed price later. But the price of that right is not a guess pulled from the air. It comes from a handful of measurable inputs combined by a precise formula, and once you see what goes into it, you can tell whether a given option is a reasonable bet or an overpriced lottery ticket. This first session covers what an option's price is made of and the four numbers, called the Greeks, that tell you how that price will move.\n\n## Intrinsic value and time value\n\nEvery option price splits into two parts. Intrinsic value is what the option would be worth if you used it right now: a call with a $50 strike on a stock trading at $60 has $10 of intrinsic value, because you could buy at $50 and immediately sell at $60. Time value is everything above that, and it is the price of possibility — the chance that the stock moves further your way before the option expires. An option with no intrinsic value at all is pure time value: you are paying entirely for what might happen. Time value shrinks as expiration approaches, because there is less time left for anything to happen, and at expiration it is zero. What is left then is only intrinsic value, or nothing.\n\n## The five inputs\n\nAn option's fair price depends on five things: the stock's current price, the strike price, the time left until expiration, the interest rate, and volatility — how violently the stock tends to swing. Four of these you can simply look up. Volatility is the odd one out: nobody knows how much the stock will swing in the future. So the market works backward. It takes the option's actual trading price, plugs in the four known inputs, and solves for the volatility that would make the formula produce that price. The result is called implied volatility (IV): the market's collective guess about future swings, hidden inside the option's price. More expected swinging means a more valuable option, because bigger swings mean a bigger chance of a big payoff, while the most you can lose as a buyer is what you paid.\n\n## Black-Scholes in one line\n\nThe standard pricing formula, Black-Scholes, sounds intimidating but rests on one idea: an option's fair price is its expected payoff, assuming the stock moves randomly with swings of a given size. Imagine running thousands of possible futures for the stock, each one jittering up and down by the assumed volatility, then averaging what the option would pay across all of them and adjusting for the interest rate. That average is the price. Everything else in options pricing is a refinement of that picture — which also tells you its weakness: the formula is only as good as its volatility assumption, and real markets sometimes swing far more wildly than any assumption allowed.\n\n## The Greeks: delta and gamma\n\nThe Greeks are sensitivity measures: each tells you how much the option's price changes when one input changes. Delta measures how much the option moves for each $1 move in the stock. A call with a delta of 0.50 gains about 50 cents when the stock rises $1. Delta also works as a rough estimate of the probability that the option finishes in the money: an at-the-money option, sitting right at its strike, has a delta near 0.50 — roughly a coin flip. Gamma measures how fast delta itself changes as the stock moves. It is highest for at-the-money options close to expiration, where a small stock move can swing the option from nearly worthless to valuable. Gamma helps the owner of an option, because the option gains faster and faster as the stock moves the right way, and hurts the seller, who faces losses that accelerate.\n\n## The Greeks: theta and vega\n\nTheta is time decay: the dollars an option loses each day simply because time passes, with nothing else changing. Buyers pay theta and sellers collect it, and the decay is not steady — it accelerates sharply in roughly the last 30 days before expiration. Vega measures how much the option gains or loses for each one-point change in implied volatility. It is largest on long-dated options. Vega produces one of the most surprising experiences in trading: the stock moves your way, yet your option loses money, because implied volatility fell at the same time. This is common after a crash. Fear drives IV up, so options bought then are expensive, and as calm returns IV drops and eats part of the gain. Traders call this a vol crush.\n\n## Long-dated vs. short-dated options\n\nThe Greeks explain why options of different lengths behave like different instruments. A long-dated option, a year or more out, decays slowly and is mainly a bet on direction and on volatility — its value is driven by delta and vega. A short-dated option, a few weeks out, is dominated by gamma and theta: it can explode in value on a sharp move, but if the move does not come quickly, time decay grinds it to zero. Short-dated options behave much like lottery tickets — small cost, high chance of total loss, occasional huge payoff. The practical rule that ties it all together: buying an option makes money only if the stock moves more than implied volatility predicted, in the right direction, before time decay eats the option.\n\n## In the real world\n\nPicture a trader who buys calls on a leveraged semiconductor fund the day after a sharp selloff, convinced it will bounce. It does bounce — up 8% over the next week. Yet the calls are barely up. Nothing is broken: the selloff had driven implied volatility to extreme levels, so the calls were expensive, and as the market calmed, IV fell and vega losses offset most of the delta gains, while theta took its daily cut. The trader was right about direction and still barely profited, because the price paid already assumed a big move. Reading the Greeks before buying would have shown that buying the shares themselves was the cleaner bet.\n\n## A practical reading of the Greeks\n\nIn the semiconductor-fund example, separate the stock move from the option's other exposures. Delta describes the gain from the 8% rebound; vega describes the loss as implied volatility contracts; theta describes the daily loss from time passing. A correct directional call does not cancel the price paid for volatility or the time the position consumes.\n\nWhen evaluating a position, first identify the stock price, strike, expiration, interest rate, and implied volatility reflected in the premium. Then ask how much of the premium is intrinsic value versus time value. Estimate the effect of a plausible stock move with delta, note how that sensitivity may change through gamma, and account for theta and vega rather than treating direction as the only variable. These measures describe sensitivities, not guarantees: the pricing model depends on assumptions, and actual market moves can exceed them.",
+      "distractor": "Only the direction of the stock move matters, regardless of time or volatility.",
+      "focus": [
+        "intrinsic vs time value",
+        "pricing inputs and implied volatility",
+        "expected payoff and assumptions",
+        "delta and gamma",
+        "theta and expiration",
+        "vega and volatility crush",
+        "short vs long maturities",
+        "direction vs profit"
+      ]
+    },
+    {
+      "slug": "implied-vs-realized",
+      "title": "Implied vs. realized volatility",
+      "blurb": "Compare the market's volatility forecast with realized movement and understand the volatility risk premium and crash paradox.",
+      "body": "# Implied vs. realized volatility\n\n## Implied vs. realized volatility: why options are usually overpriced\n\nThe first session showed that implied volatility is the one input to an option's price that nobody can observe, and that it largely decides whether an option is cheap or expensive. This closing session asks the obvious next question: is the market's guess any good? Comparing the volatility options predict with the volatility that actually follows reveals one of the most reliable patterns in markets — and explains who usually wins and loses when options change hands.\n\n## Two kinds of volatility\n\nImplied volatility (IV) looks forward: it is the swing the market expects, worked backward from option prices. Realized volatility (RV) looks backward: it is the swing that actually happened, measured from the stock's past daily price moves. One is a forecast; the other is the outcome. Because both are expressed in the same units — typically an annualized percentage — they can be compared directly. If an option was priced with an IV of 60% and the stock then swung at a realized volatility of 45%, the buyer paid for more movement than they got.\n\n## The volatility risk premium\n\nMeasured over many years, implied volatility runs a few points above the realized volatility that follows. Options, in other words, are usually overpriced relative to the movement that actually occurs. That gap is called the volatility risk premium. It exists for the same reason insurance premiums exceed average claims: buyers want protection against crashes and will pay extra for it, and sellers demand extra pay for carrying the risk of a sudden, catastrophic loss. Nobody would sell crash insurance at a price that merely breaks even on average, because the rare disaster can wipe the seller out.\n\n## Who wins, and when\n\nThe premium shapes outcomes on both sides. Option buyers, on average, lose a little — they pay for volatility that usually does not show up. Option sellers win small amounts most of the time, collecting premium month after month, but occasionally suffer an enormous loss, as in 2008 and March 2020. The exception is the crash itself: in a crash, realized volatility spikes far above what options had implied, and that is when buyers win big. Selling options is a steady income with a hidden cliff; buying them is a steady drain with an occasional windfall. Neither side gets a free lunch.\n\n## Using the comparison\n\nBecause IV and RV can be compared, a buyer can check whether an option is expensive before paying for it. Look up the stock's current implied volatility and its recent realized volatility. If IV sits far above RV, the market is charging for much more movement than the stock has lately delivered — the option is expensive, and buying shares or waiting may be the better choice. Brokers also show IV rank or IV percentile, which places today's IV within its own past range. The rule of thumb: buy options when IV is low relative to its own history, and sell them when it is high.\n\n## The crash paradox\n\nOne consequence catches many investors off guard. Right after a crash, implied volatility is at its highest, which means call options are most expensive at exactly the moment the stock is cheapest. Someone who wants to buy the bottom with calls pays a fear-inflated price, and as the panic fades and IV falls back, that premium drains away even if the rebound comes. That is why, for buying a bottom, the shares themselves often beat the options: shares have no time decay and no vega, so all of the rebound goes to the owner.\n\n## In the real world\n\nSuppose a leveraged ETF has realized a volatility of about 70% over the past month, while its options are priced at an implied volatility of 110% after a frightening week. A buyer of those options needs the fund to swing far more violently than it recently has just to break even on the volatility paid for. An options seller, on the other hand, is being paid an unusually rich premium — but takes on the risk that the frightening week turns into a frightening month. Reading the gap between implied and realized volatility turns \"should I buy calls here?\" from a gut feeling into a measurable question.",
+      "bodyMedium": "# Implied vs. realized volatility\n\n## Implied vs. realized volatility: why options are usually overpriced\n\nThe first session showed that implied volatility is the one input to an option's price that nobody can observe, and that it largely decides whether an option is cheap or expensive. This closing session asks the obvious next question: is the market's guess any good? Comparing the volatility options predict with the volatility that actually follows reveals one of the most reliable patterns in markets — and explains who usually wins and loses when options change hands.\n\n## Two kinds of volatility\n\nImplied volatility (IV) looks forward: it is the swing the market expects, worked backward from option prices. Realized volatility (RV) looks backward: it is the swing that actually happened, measured from the stock's past daily price moves. One is a forecast; the other is the outcome. Because both are expressed in the same units — typically an annualized percentage — they can be compared directly. If an option was priced with an IV of 60% and the stock then swung at a realized volatility of 45%, the buyer paid for more movement than they got.\n\n## The volatility risk premium\n\nMeasured over many years, implied volatility runs a few points above the realized volatility that follows. Options, in other words, are usually overpriced relative to the movement that actually occurs. That gap is called the volatility risk premium. It exists for the same reason insurance premiums exceed average claims: buyers want protection against crashes and will pay extra for it, and sellers demand extra pay for carrying the risk of a sudden, catastrophic loss. Nobody would sell crash insurance at a price that merely breaks even on average, because the rare disaster can wipe the seller out.\n\n## Who wins, and when\n\nThe premium shapes outcomes on both sides. Option buyers, on average, lose a little — they pay for volatility that usually does not show up. Option sellers win small amounts most of the time, collecting premium month after month, but occasionally suffer an enormous loss, as in 2008 and March 2020. The exception is the crash itself: in a crash, realized volatility spikes far above what options had implied, and that is when buyers win big. Selling options is a steady income with a hidden cliff; buying them is a steady drain with an occasional windfall. Neither side gets a free lunch.\n\n## Using the comparison\n\nBecause IV and RV can be compared, a buyer can check whether an option is expensive before paying for it. Look up the stock's current implied volatility and its recent realized volatility. If IV sits far above RV, the market is charging for much more movement than the stock has lately delivered — the option is expensive, and buying shares or waiting may be the better choice. Brokers also show IV rank or IV percentile, which places today's IV within its own past range. The rule of thumb: buy options when IV is low relative to its own history, and sell them when it is high.\n\n## The crash paradox\n\nOne consequence catches many investors off guard. Right after a crash, implied volatility is at its highest, which means call options are most expensive at exactly the moment the stock is cheapest. Someone who wants to buy the bottom with calls pays a fear-inflated price, and as the panic fades and IV falls back, that premium drains away even if the rebound comes. That is why, for buying a bottom, the shares themselves often beat the options: shares have no time decay and no vega, so all of the rebound goes to the owner.\n\n## In the real world\n\nSuppose a leveraged ETF has realized a volatility of about 70% over the past month, while its options are priced at an implied volatility of 110% after a frightening week. A buyer of those options needs the fund to swing far more violently than it recently has just to break even on the volatility paid for. An options seller, on the other hand, is being paid an unusually rich premium — but takes on the risk that the frightening week turns into a frightening month. Reading the gap between implied and realized volatility turns \"should I buy calls here?\" from a gut feeling into a measurable question.\n\n## A practical comparison\n\nFor the leveraged ETF example, IV is 110% while recent RV is about 70%. That gap shows that the option price reflects substantially more movement than the recent month delivered. It does not prove future volatility will stay low: the seller receives a larger premium while accepting the possibility that a frightening week becomes a frightening month.",
+      "bodyLong": "# Implied vs. realized volatility\n\n## Implied vs. realized volatility: why options are usually overpriced\n\nThe first session showed that implied volatility is the one input to an option's price that nobody can observe, and that it largely decides whether an option is cheap or expensive. This closing session asks the obvious next question: is the market's guess any good? Comparing the volatility options predict with the volatility that actually follows reveals one of the most reliable patterns in markets — and explains who usually wins and loses when options change hands.\n\n## Two kinds of volatility\n\nImplied volatility (IV) looks forward: it is the swing the market expects, worked backward from option prices. Realized volatility (RV) looks backward: it is the swing that actually happened, measured from the stock's past daily price moves. One is a forecast; the other is the outcome. Because both are expressed in the same units — typically an annualized percentage — they can be compared directly. If an option was priced with an IV of 60% and the stock then swung at a realized volatility of 45%, the buyer paid for more movement than they got.\n\n## The volatility risk premium\n\nMeasured over many years, implied volatility runs a few points above the realized volatility that follows. Options, in other words, are usually overpriced relative to the movement that actually occurs. That gap is called the volatility risk premium. It exists for the same reason insurance premiums exceed average claims: buyers want protection against crashes and will pay extra for it, and sellers demand extra pay for carrying the risk of a sudden, catastrophic loss. Nobody would sell crash insurance at a price that merely breaks even on average, because the rare disaster can wipe the seller out.\n\n## Who wins, and when\n\nThe premium shapes outcomes on both sides. Option buyers, on average, lose a little — they pay for volatility that usually does not show up. Option sellers win small amounts most of the time, collecting premium month after month, but occasionally suffer an enormous loss, as in 2008 and March 2020. The exception is the crash itself: in a crash, realized volatility spikes far above what options had implied, and that is when buyers win big. Selling options is a steady income with a hidden cliff; buying them is a steady drain with an occasional windfall. Neither side gets a free lunch.\n\n## Using the comparison\n\nBecause IV and RV can be compared, a buyer can check whether an option is expensive before paying for it. Look up the stock's current implied volatility and its recent realized volatility. If IV sits far above RV, the market is charging for much more movement than the stock has lately delivered — the option is expensive, and buying shares or waiting may be the better choice. Brokers also show IV rank or IV percentile, which places today's IV within its own past range. The rule of thumb: buy options when IV is low relative to its own history, and sell them when it is high.\n\n## The crash paradox\n\nOne consequence catches many investors off guard. Right after a crash, implied volatility is at its highest, which means call options are most expensive at exactly the moment the stock is cheapest. Someone who wants to buy the bottom with calls pays a fear-inflated price, and as the panic fades and IV falls back, that premium drains away even if the rebound comes. That is why, for buying a bottom, the shares themselves often beat the options: shares have no time decay and no vega, so all of the rebound goes to the owner.\n\n## In the real world\n\nSuppose a leveraged ETF has realized a volatility of about 70% over the past month, while its options are priced at an implied volatility of 110% after a frightening week. A buyer of those options needs the fund to swing far more violently than it recently has just to break even on the volatility paid for. An options seller, on the other hand, is being paid an unusually rich premium — but takes on the risk that the frightening week turns into a frightening month. Reading the gap between implied and realized volatility turns \"should I buy calls here?\" from a gut feeling into a measurable question.\n\n## A practical comparison\n\nFor the leveraged ETF example, IV is 110% while recent RV is about 70%. That gap shows that the option price reflects substantially more movement than the recent month delivered. It does not prove future volatility will stay low: the seller receives a larger premium while accepting the possibility that a frightening week becomes a frightening month.\n\nKeep the time windows and units aligned when comparing IV and RV. A recent realized-volatility estimate describes a past interval; implied volatility embeds a market price for uncertainty over the option's remaining life. IV rank or percentile adds historical context for the same underlying, but neither measure removes tail risk or predicts the next move. Treat the gap as evidence about the price of movement, not as a promise that a trade will profit.",
+      "distractor": "Recent realized volatility determines future movements with certainty.",
+      "focus": [
+        "comparing IV and RV",
+        "volatility risk premium",
+        "crash risk for sellers",
+        "IV history",
+        "post-crash shares versus calls",
+        "forecast versus outcome",
+        "risk of rare losses"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about options cases",
+      "blurb": "Ungraded practice applying the course's options and volatility ideas to concrete cases.",
+      "lectureTitle": "Primer: How to reason about options cases",
+      "body": "# How to reason about options cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — a trader whose calls lost money even though the stock rose, an option seller collecting steady premium for months, an investor buying calls the day after a crash — and asks what the course's ideas tell you about it. Knowing the words \"theta\" or \"implied volatility\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n\n- Naming the right idea — match the situation to the concept that fits it: intrinsic vs. time value, the five pricing inputs, implied volatility, delta, gamma, theta, vega, vol crush, the volatility risk premium, or the IV-vs-RV comparison.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (the time to expiration, the level of IV, whether a crash just happened) rather than answering from a general impression.\n- Avoiding the \"right direction means profit\" story — the course replaces \"I was right about the stock, so I should have made money\" with careful accounting of what the option price already assumed. The best answers stay grounded in the numbers that drive the price.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Ungraded practice with analysis, inference, evaluation, deduction, and induction.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a strategy that worked in three past crashes is declared a sure thing.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Option pricing and the Greeks",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "option-pricing",
+          "prompt": "A friend bought a call option and is puzzled: the stock hasn't moved at all in three weeks, yet the option has lost a third of its value. Using the ideas of time value and theta, explain what happened. (3–5 sentences.)",
+          "correctAnswer": "With the stock unchanged, the option's intrinsic value may not have changed, but its time value declined because three weeks of the remaining opportunity to move have passed. Theta measures this loss from time passing, and decay becomes more pronounced as expiration approaches. The option can therefore lose value even when the stock price does not move.",
+          "explanation": "The answer should distinguish time value from intrinsic value and explain theta as the effect of time passing.",
+          "hint": "Separate the option's intrinsic value from its remaining time value."
+        },
+        {
+          "topicSlug": "option-pricing",
+          "prompt": "A stock rose 5% after earnings, but an investor's call option on it lost money. Using delta and vega, explain how this is possible. (3–5 sentences.)",
+          "correctAnswer": "Delta gave the call a gain from the stock's rise, but that gain was not the only force changing its price. If implied volatility fell after earnings, vega produced a loss that could exceed the delta gain. The stock can move in the expected direction while the option loses value because its volatility premium contracted.",
+          "explanation": "The answer should balance the directional effect measured by delta against a possible implied-volatility decline measured by vega.",
+          "hint": "Account for both the stock-price change and the implied-volatility change."
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Implied and realized volatility",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "implied-vs-realized",
+          "prompt": "An investor notices that the people selling options on a stock seem to make a little money almost every month. Using the volatility risk premium, explain why this happens — and what risk those sellers are carrying. (3–5 sentences.)",
+          "correctAnswer": "Implied volatility often exceeds the realized volatility that follows, so option sellers can collect more premium than the average movement ultimately costs. That volatility risk premium compensates sellers for taking the other side of buyers seeking protection or exposure. The income is not safe or steady in every period: a sudden crash can make realized volatility surge and create losses large enough to erase many smaller gains.",
+          "explanation": "The answer should explain the average premium and the rare, potentially severe losses borne by sellers.",
+          "hint": "Explain why the premium exists, then describe what happens in a volatility spike."
+        },
+        {
+          "topicSlug": "implied-vs-realized",
+          "prompt": "A stock's options show an implied volatility of 90%, while its realized volatility over the past month was 50%. Explain what this comparison tells a would-be option buyer, and what they might do instead. (3–5 sentences.)",
+          "correctAnswer": "The option price implies a much larger future swing than the stock delivered over the recent month, so the buyer is paying a substantial volatility premium. This comparison does not prove future volatility will remain at 50%, but it is evidence that the options are expensive relative to recent movement. The investor could wait, compare IV with its historical rank or percentile, or consider shares instead of paying for elevated option volatility.",
+          "explanation": "The answer should interpret IV versus past RV without treating recent volatility as a certain forecast.",
+          "hint": "Treat the comparison as a price signal, not a guarantee about future volatility."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Options and Volatility",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "option-pricing",
+          "prompt": "A skeptical colleague objects: \"Options prices are just whatever traders feel like paying — there's no logic to them.\" Using the course's ideas, respond: explain the five inputs to an option's price, what implied volatility is and how it is extracted from the price, and what the Black-Scholes idea of \"expected payoff\" means. (4–6 sentences.)",
+          "correctAnswer": "An option's price depends on the stock price, strike, time to expiration, interest rate, and volatility. Because future volatility cannot be directly observed, implied volatility is found by taking the market price and solving backward for the volatility that makes the pricing formula produce that price. Black-Scholes frames fair value as the discounted expected payoff across possible stock-price paths under an assumed volatility. The model gives a structure for pricing, but its result is only as good as its assumptions about future movement.",
+          "explanation": "The response should name all five inputs, define implied volatility as a value inferred from the market price, and summarize expected payoff under an assumed volatility.",
+          "hint": "Explain which four inputs are observable and which one the market price lets you infer."
+        },
+        {
+          "topicSlug": "implied-vs-realized",
+          "prompt": "Right after a market crash, an investor wants to buy the bottom and is choosing between buying shares and buying call options. Explain why calls are especially expensive at that moment, what will likely happen to implied volatility as the panic fades, and why shares may be the better choice. (4–6 sentences.)",
+          "correctAnswer": "A crash drives fear and implied volatility higher, and that elevated IV is embedded in the price of calls. If panic fades, IV may fall and reduce option value through vega even if the stock rebounds. Shares have no expiration, theta decay, or vega exposure, so the investor receives the rebound without first overcoming those option-specific costs. This explains why shares can be a cleaner way to express a view about recovery, though neither choice guarantees a profit.",
+          "explanation": "The response should connect crash-related IV to call premiums, explain a possible volatility contraction, and contrast shares with options' time and volatility exposure.",
+          "hint": "Track the call premium both at the crash and as volatility normalizes."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Options and Volatility",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "option-pricing",
+          "prompt": "Someone insists, \"If I'm right about which way a stock is going, buying options is the best way to profit from it.\" Using the course's ideas about time value, theta, vega, and implied volatility, argue why being right about direction is not enough. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "An option buyer must be right about more than direction: the stock must move far enough, soon enough, to overcome the premium paid. The premium includes time value, which theta erodes as expiration approaches. It also reflects implied volatility, so a buyer can lose through vega if volatility falls even while the stock rises. For example, after a sharp selloff, calls on a semiconductor fund may be expensive because IV is extreme; an 8% rebound can still produce little option profit when vega and theta offset delta. Shares avoid expiration, theta, and vega, although they still carry market risk. The Greeks show why a directional forecast alone does not establish that an option is attractively priced.",
+          "explanation": "The answer should combine time value, theta, vega, implied volatility, and a concrete example to show why direction alone is insufficient.",
+          "hint": "Use the post-selloff rebound case and account for all the forces changing the option premium."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the option-pricing session",
+      "twothirds": "After the volatility session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory: use plain language and let a thoughtful newcomer reason from the facts given.",
+        "topicFocus": "Option premiums, intrinsic and time value, expiration, stock price, and strike. Define any needed term in the question and make uncertainty explicit."
+      },
+      "third": {
+        "level": "Early-course: require one clear inference from an observed market scenario and one reason for it.",
+        "topicFocus": "The five option-pricing inputs, implied volatility, Black-Scholes expected payoff, and delta and gamma. Ground every question in a concrete options case."
+      },
+      "twothirds": {
+        "level": "Intermediate: require direct application of the volatility comparison to a concrete case.",
+        "topicFocus": "Theta, vega, time decay, volatility crush, long- versus short-dated options, implied versus realized volatility, and the volatility risk premium."
+      },
+      "after": {
+        "level": "Cumulative: use concise cases that combine the course's pricing and volatility ideas.",
+        "topicFocus": "The complete two-session course: option value, the Greeks, implied versus realized volatility, the volatility risk premium, and why a correct directional view can still lose money."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A call costs $8. The stock is $55 and the strike is $50. How much of the premium is intrinsic value, and what is the rest?",
+          "options": [
+            "It has $5 of intrinsic value and $3 of time value.",
+            "It has $8 of intrinsic value and no time value.",
+            "It has no intrinsic value because the option has not expired.",
+            "It has $3 of intrinsic value and $5 of time value."
+          ],
+          "modelAnswer": "A call's intrinsic value is stock price minus strike when positive; the remaining premium is time value."
+        },
+        {
+          "prompt": "A call has no intrinsic value and one month remains before expiration. What happens to its time value as expiration approaches if nothing else changes?",
+          "options": [
+            "Time value generally shrinks because less time remains for a favorable stock move.",
+            "Time value becomes intrinsic value automatically.",
+            "Time value grows because expiration is closer.",
+            "The option's buyer receives the original premium back."
+          ],
+          "modelAnswer": "Time value reflects the remaining opportunity for movement and reaches zero at expiration."
+        },
+        {
+          "prompt": "A trader can observe the stock price, strike, expiration, and interest rate but wants to know the volatility embedded in an option's market price. What can be inferred?",
+          "options": [
+            "Implied volatility can be solved backward from the option price using the other pricing inputs.",
+            "Future volatility is known with certainty.",
+            "Realized volatility must equal the option's implied volatility.",
+            "The option price contains no information about volatility."
+          ],
+          "modelAnswer": "Implied volatility is the volatility value that makes a pricing formula reproduce the market price."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A call has a delta of 0.50. If the stock rises by $1 and other inputs stay fixed, what is the approximate immediate option-price change?",
+          "options": [
+            "The call gains about $0.50; gamma describes how its delta may change as the stock moves.",
+            "The call gains exactly $1.50.",
+            "The call's price cannot change until expiration.",
+            "The call loses about $0.50 because delta measures time decay."
+          ],
+          "modelAnswer": "Delta estimates the option's price sensitivity to a $1 stock move, while gamma measures the change in delta.",
+          "skillArea": "inference"
+        },
+        {
+          "prompt": "A near-expiration, at-the-money call has unusually high gamma. What does this imply about a small stock-price move?",
+          "options": [
+            "The option's delta can change quickly, so its directional sensitivity may shift sharply.",
+            "The option's time value can no longer change.",
+            "Its implied volatility is guaranteed to rise.",
+            "Its seller's potential loss is capped at the premium received."
+          ],
+          "modelAnswer": "Gamma measures how fast delta changes; near-expiration at-the-money options can have especially high gamma.",
+          "skillArea": "analysis"
+        },
+        {
+          "prompt": "A trader buys a call before earnings. The stock rises 5%, but implied volatility falls sharply afterward. How can the call lose value?",
+          "options": [
+            "Delta helps the option as the stock rises, but a vega loss from falling implied volatility can outweigh that gain.",
+            "Vega measures only the effect of the stock's move.",
+            "A call must gain whenever the stock rises.",
+            "Theta reverses direction after earnings and raises the option price."
+          ],
+          "modelAnswer": "Option value reflects multiple sensitivities; falling implied volatility can offset the favorable delta effect.",
+          "skillArea": "evaluation"
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "A trader buys short-dated options because they are inexpensive. The stock does not move quickly, and the options lose value each day. What best explains the loss?",
+          "options": [
+            "Theta erodes time value as expiration approaches, and short-dated options can be especially exposed to that decay.",
+            "Delta guarantees a gain if the stock eventually moves.",
+            "Vega prevents time value from declining.",
+            "Intrinsic value increases automatically with each day."
+          ],
+          "modelAnswer": "Theta measures time decay; short-dated options can lose much of their value if the expected move does not arrive soon.",
+          "skillArea": "evaluation"
+        },
+        {
+          "prompt": "After a crash, an investor's call rises only slightly when the stock rebounds. Panic has faded and implied volatility has dropped. Which explanation best fits?",
+          "options": [
+            "Delta contributed to the gain, but a vega loss from falling implied volatility and theta decay offset much of it.",
+            "The rebound proves that the option's intrinsic value is zero.",
+            "Implied volatility and vega do not affect call prices.",
+            "Realized volatility must equal the call's delta."
+          ],
+          "modelAnswer": "A post-crash volatility contraction can reduce an option's premium even when the stock moves favorably.",
+          "skillArea": "evaluation"
+        },
+        {
+          "prompt": "A stock's options imply 90% volatility while its realized volatility over the past month was 50%. What is the most careful conclusion?",
+          "options": [
+            "The option is priced for more movement than occurred recently, but past realized volatility does not guarantee what happens next.",
+            "Future realized volatility must be exactly 50%.",
+            "The option seller has a guaranteed profit.",
+            "The implied volatility is the stock's realized movement."
+          ],
+          "modelAnswer": "IV is forward-looking and RV is backward-looking; the gap informs price but does not guarantee an outcome.",
+          "skillArea": "inference"
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A trader sells options and collects small premiums for several months, then suffers a very large loss during a sudden market shock. Which course idea best accounts for this pattern?",
+          "options": [
+            "The volatility risk premium can reward sellers on average while leaving them exposed to rare, severe volatility spikes.",
+            "A positive delta guarantees that selling options is profitable.",
+            "Implied volatility always remains below realized volatility.",
+            "The loss proves that option premiums have no pricing logic."
+          ],
+          "modelAnswer": "Option sellers may collect premium frequently but carry crash risk that can outweigh many smaller gains.",
+          "skillArea": "induction"
+        },
+        {
+          "prompt": "An investor says a strategy must be safe because it earned a premium in each of the last six months. What is the strongest evaluation?",
+          "options": [
+            "Six calm periods do not rule out rare losses; the conclusion ignores the seller's exposure to a sudden volatility spike.",
+            "The strategy is safe because every month was profitable.",
+            "The strategy cannot be assessed without knowing the trader's age.",
+            "A crash would affect buyers only, not option sellers."
+          ],
+          "modelAnswer": "A short run of small gains is weak evidence about a strategy with infrequent, potentially large losses.",
+          "skillArea": "evaluation"
+        },
+        {
+          "prompt": "A call buyer sees IV at 110% and recent RV around 70% for a leveraged fund. Which conclusion follows most carefully?",
+          "options": [
+            "The option premium reflects more movement than the recent month delivered, but the gap is not a guarantee that future volatility will stay low.",
+            "The call is certain to lose money.",
+            "The next month's realized volatility must be 70%.",
+            "The option seller cannot lose while IV exceeds RV."
+          ],
+          "modelAnswer": "The comparison is useful for assessing the price of movement but is not a forecast guarantee.",
+          "skillArea": "deduction"
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949.",
+          "Box A contains no copies."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity.",
+          "The survey proves a biological mechanism."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence.",
+          "Affluent districts never use programs."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer.",
+          "A confident statement from its sales director."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries.",
+          "Late work is difficult."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Reason from each concrete options or volatility case; distinguish the observed price changes, the relevant Greeks, and what remains uncertain",
+    "blurb": "Explain changes in option premiums using stock moves, time to expiration, and volatility.",
+    "thirdCallout": "Check in on your reasoning after option pricing. Ungraded practice.",
+    "twothirdsCallout": "Check in again after volatility. Ungraded practice.",
+    "scanText": "Comparing implied and realized volatility can reveal how much uncertainty is priced into an option, but an abrupt market shock can still produce large losses for sellers.",
+    "equivalence": {
+      "prompt": "A stock rises after earnings, but a call loses value as implied volatility drops. Explain how.",
+      "correctAnswer": "The positive delta effect was outweighed by the vega loss as implied volatility fell.",
+      "userAnswer": "The rise helped the call, but the drop in expected swings took away even more premium."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "options pricing",
+    "concept": "options",
+    "advisory": "option pricing, the Greeks, and implied versus realized volatility",
+    "grading": "option value, the Greeks, and volatility",
+    "expertise": "option pricing and volatility risk",
+    "tutor": "price, time decay, and volatility effects",
+    "finalFocus": "Explain why a correct directional forecast can lose money using time value, theta, vega and implied volatility in a new case",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"What's the difference between delta and gamma?\"\n- GOOD: \"A trader sees the stock rebound after a crash but the call barely gains; explain how fading fear can offset the rebound.\"\n- BAD: \"What is theta?\"\n- GOOD: \"A buyer holds a call while the stock stays flat for three weeks; explain why the premium may still shrink.\"\n\n"
+  }
+}

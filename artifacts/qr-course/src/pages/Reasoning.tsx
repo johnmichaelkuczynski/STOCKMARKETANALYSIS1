@@ -1,3 +1,4 @@
+import { course } from "@/lib/course";
 import React from "react";
 import { useListReasoningAssessments, listReasoningAssessments, getListReasoningAssessmentsQueryKey } from "@workspace/api-client-react";
 import type { ReasoningAssessmentSummary } from "@workspace/api-client-react";
@@ -13,8 +14,8 @@ type Instrument = "subject" | "general";
 
 const PHASE_LABELS: Record<string, string> = {
   before: "Before the course",
-  third: "After the option-pricing session",
-  twothirds: "After the volatility session",
+  third: course.third,
+  twothirds: course.twothirds,
   after: "After the course",
 };
 
@@ -23,13 +24,13 @@ const PHASE_ORDER = ["before", "third", "twothirds", "after"];
 const INSTRUMENT_ORDER: Instrument[] = ["subject", "general"];
 
 const INSTRUMENT_LABELS: Record<Instrument, string> = {
-  subject: "Options and Volatility",
+  subject: course.subject,
   general: "General Reasoning",
 };
 
 const INSTRUMENT_BLURBS: Record<Instrument, string> = {
   subject:
-    "Explain changes in option premiums using stock moves, time to expiration, and volatility.",
+    course.diagnosticBlurb,
   general:
     "Apply analysis, inference, evaluation, deduction, and induction to everyday claims and evidence.",
 };
@@ -214,7 +215,7 @@ export default function Reasoning() {
             Diagnostic Checks
           </h1>
           <p className="text-muted-foreground">
-            Two kinds of check — <strong>Options and Volatility</strong> (about the
+            Two kinds of check — <strong>{course.subject}</strong> (about the
             course material) and <strong>General Reasoning</strong> — offered at
             four points in your journey: before the course, after each session, and after the intensive. Pick any one anytime, in the format
             (Multiple Choice, Hybrid, or Written) and length (Short, Medium, or

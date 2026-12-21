@@ -1,3 +1,4 @@
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter } from "express";
 import { asc, desc, eq, sql } from "drizzle-orm";
 import { createHash } from "node:crypto";
@@ -73,9 +74,9 @@ router.get("/diagnostics/system", async (_req, res) => {
       const a = await db.select().from(assignmentsTable).where(eq(assignmentsTable.weekNumber, 1));
       const p = await db.select().from(problemsTable).where(sql`assignment_id in (select id from assignments where week_number=1)`);
       const courseTopics = t.filter((topic) => topic.position < 900);
-      if (courseTopics.length !== 2)
-        throw new Error(`expected 2 curriculum topics, found ${courseTopics.length}`);
-      if (l.length < 4) throw new Error(`only ${l.length} lectures`);
+      if (courseTopics.length !== course().topics.length)
+        throw new Error(`expected ${course().topics.length} curriculum topics, found ${courseTopics.length}`);
+      if (l.length < course().topics.length + course().primers.length) throw new Error(`only ${l.length} lectures`);
       if (a.length < 1) throw new Error("no assignments");
       if (p.length < 1) throw new Error("no problems");
       return `${t.length} topics · ${l.length} lectures · ${a.length} assignments · ${p.length} problems`;
@@ -126,7 +127,7 @@ router.get("/diagnostics/system", async (_req, res) => {
       if (!process.env.GPTZERO_API_KEY)
         throw new Error("GPTZERO_API_KEY is not set");
       const score = await gptzeroAiScore(
-        "Comparing implied and realized volatility can reveal how much uncertainty is priced into an option, but an abrupt market shock can still produce large losses for sellers.",
+        course().diagnostics.scanText,
       );
       if (score == null)
         throw new Error("GPTZero returned no score (key invalid or API down)");
@@ -136,15 +137,8 @@ router.get("/diagnostics/system", async (_req, res) => {
 
   steps.push(
     await run("Grader: equivalence check", async () => {
-      const g = await gradeAnswer({
-        prompt:
-          "A stock rises after earnings, but a call loses value as implied volatility drops. Explain how.",
-        correctAnswer:
-          "The positive delta effect was outweighed by the vega loss as implied volatility fell.",
-        userAnswer:
-          "The rise helped the call, but the drop in expected swings took away even more premium.",
-      });
-      if (!g.correct) throw new Error("equivalent options answer was rejected");
+      const g = await gradeAnswer(course().diagnostics.equivalence);
+      if (!g.correct) throw new Error(`equivalent ${course().teaching.concept} answer was rejected`);
       return "semantic equivalence ok";
     }),
   );
@@ -175,7 +169,7 @@ async function generateSubstantiveAnswer(
 ): Promise<{ answer: string; source: "live AI" | "deterministic fallback" }> {
   const generated = await chatText(
     [
-      "Write a substantive student answer to the supplied options and volatility assignment question.",
+      `Write a substantive student answer to the supplied ${course().subject.toLowerCase()} assignment question.`,
       "Use the supplied model answer as the factual standard.",
       "Follow the response-length instruction in the question exactly; if none is given, answer in one or two sentences.",
       "Do not use headings, labels, bullets, a preface, or quotation marks around the answer.",
@@ -708,7 +702,7 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
           correctAnswer: string;
           explanation: string;
         }>(
-           `You generate a single Stock Market Analysis 1 practice problem on "${topic.title}" at easy difficulty. Use a specific, realistic, tasteful case with generic roles instead of unnecessary personal names, organizations, products, or invented named entities, and require a reasoned 2-4 sentence answer. Every question and answer must be fully supportable from the supplied antecedent lecture plus the case facts; never require outside knowledge. Test the underlying idea instead of asking for the name of a law, rule, theory, principle, mechanism, stage, or technical label. Never ask which concept, idea, formulation, mechanism, or stage a case illustrates. Ask for a complete plain-language explanation supported by the case. Minimize named labels; if an unfamiliar label is indispensable and absent from the lecture, define it plainly inside the question. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Avoid investment recommendations. Respond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}.`,
+           `You generate a single ${course().title} practice problem on "${topic.title}" at easy difficulty. Use a specific, realistic, tasteful case with generic roles instead of unnecessary personal names, organizations, products, or invented named entities, and require a reasoned 2-4 sentence answer. Every question and answer must be fully supportable from the supplied antecedent lecture plus the case facts; never require outside knowledge. Test the underlying idea instead of asking for the name of a law, rule, theory, principle, mechanism, stage, or technical label. Never ask which concept, idea, formulation, mechanism, or stage a case illustrates. Ask for a complete plain-language explanation supported by the case. Minimize named labels; if an unfamiliar label is indispensable and absent from the lecture, define it plainly inside the question. Never ask for definitions, abstract comparisons, terminology recall, one-word answers, or bare yes/no. Avoid investment recommendations. Respond as strict JSON: {"prompt": string, "correctAnswer": string, "explanation": string}.`,
            `New problem on ${topic.title}.\n\nANTECEDENT LECTURE:\n${antecedent.body}`,
         );
         const [stored] = await db
@@ -757,7 +751,7 @@ router.post("/diagnostics/synthetic-run", async (_req, res) => {
   steps.push(
     await run("AI detection scan (pasted-style text should flag)", async () => {
       const r = await detect(
-        "Comparing implied and realized volatility can reveal how much uncertainty is priced into an option, but an abrupt market shock can still produce large losses for sellers.",
+        course().diagnostics.scanText,
         {
           keystrokeCount: 8,
           eraseCount: 0,
@@ -1009,7 +1003,7 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
           // course's own lecture material, blind to the seeded key, so the
           // verdict can't just rubber-stamp the key.
           const derived = await chatText(
-            "You are a strong student in Stock Market Analysis 1 answering a scenario-based problem. " +
+            `You are a strong student in ${course().title} answering a scenario-based problem. ` +
               `Base your answer on ${sourceLabel} provided, using its framework and terminology rather than outside theories. ` +
               "Answer the prompt directly with concise, multi-sentence reasoning tied to the scenario. " +
               "Do not restate the prompt or add commentary.\n\n=== COURSE LECTURE MATERIAL ===\n" +
@@ -1025,7 +1019,7 @@ router.post("/diagnostics/quality-control", async (_req, res) => {
             confidence: number;
             rationale: string;
           }>(
-            "You are an academic quality-control reviewer for Stock Market Analysis 1. " +
+            `You are an academic quality-control reviewer for ${course().title}. ` +
               `You are given ${sourceLabel} the problem is drawn from, a problem prompt, the SHORT answer key the course grades students against, and an independently derived answer produced without seeing the key. ` +
               "Judge the key ONLY against what the provided course material teaches — its definitions, framework, terminology, and examples — not against outside or mainstream treatments that the course does not use. " +
               "When the provided material contains multiple lectures, an example or term taught in ANY of them counts as taught by the course; do not flag a key merely because the example appears in a different lecture than the one most associated with the prompt. " +
@@ -1124,7 +1118,7 @@ router.post("/diagnostics/expand-lectures", async (req, res) => {
   const ratio = level === "long" ? "roughly 2x to 3x the length of the SHORT version" : "roughly 1.5x to 2x the length of the SHORT version";
   const moreExamples =
     level === "long"
-      ? "At least TWO additional worked-through options cases for every concept beyond what the short version has—use contrasting observations, alternative formulations, and evidential limits."
+      ? `At least TWO additional worked-through ${course().teaching.concept} cases for every concept beyond what the short version has—use contrasting observations, alternative formulations, and evidential limits.`
       : "At least ONE additional fully worked example for every concept beyond what the short version has.";
   const moreExplanation =
     level === "long"
@@ -1132,7 +1126,7 @@ router.post("/diagnostics/expand-lectures", async (req, res) => {
        : "Noticeably more explanation: clarify each concept, motivate each inference, and add a short evidential-limits note where useful.";
 
   const sys =
-    `You are a options pricing lecturer producing the ${level.toUpperCase()} version of a lecture. ` +
+    `You are a ${course().teaching.lectureSubject} lecturer producing the ${level.toUpperCase()} version of a lecture. ` +
     "You are given the SHORT version of the lecture. Rewrite it as a longer teaching version. RULES, no exceptions:\n" +
     "1. KEEP every heading and every concept from the SHORT version, in the same order, with the same names. You may add new sub-sections only when needed to introduce additional examples — but no new top-level topics.\n" +
     `2. ${moreExplanation}\n` +

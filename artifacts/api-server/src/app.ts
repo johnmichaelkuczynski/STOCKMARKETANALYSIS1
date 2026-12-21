@@ -7,6 +7,8 @@ import fs from "node:fs";
 import { clerkMiddleware } from "@clerk/express";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
 import router from "./routes";
+import { catalog } from "./lib/courseFiles";
+import { selectCourse } from "./lib/courseScope";
 import { logger } from "./lib/logger";
 import { identifyUsage } from "./lib/usage";
 import { processStripeWebhook } from "./lib/stripeWebhook";
@@ -72,6 +74,10 @@ app.use(
 );
 app.use(identifyUsage);
 
+app.get("/api/courses", (_req, res) => {
+  res.set("Cache-Control", "no-store").json(catalog());
+});
+app.use("/api/courses/:courseId/api", selectCourse, router);
 app.use("/api", router);
 
 // In production, serve the built qr-course frontend from the same process.

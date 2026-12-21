@@ -1,3 +1,4 @@
+import { course, courseApi } from "@/lib/course";
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck } from "lucide-react";
@@ -40,7 +41,7 @@ export function Sidebar() {
             />
           </a>
           <Link href="/dashboard">
-            <span className="font-serif font-semibold text-lg tracking-tight">Stock Market Analysis 1</span>
+            <span className="font-serif font-semibold text-lg tracking-tight">{course.title}</span>
           </Link>
         </div>
       </div>
@@ -72,7 +73,7 @@ export function Sidebar() {
         >
           CONTACT@ZHISYSTEMS.AI
         </a>
-        <span>Stock Market Analysis 1</span>
+        <span>{course.title}</span>
       </div>
     </div>
   );
@@ -95,7 +96,7 @@ function TopBar() {
       // A single bulk request that rewrites all lectures for both levels takes
       // many minutes and gets killed by the proxy, so we drive it client-side
       // with short (~30s) requests and live progress instead.
-      const ovRes = await fetch(`${basePath}/api/course/overview`);
+      const ovRes = await fetch(`${courseApi}/course/overview`);
       if (!ovRes.ok) throw new Error(`HTTP ${ovRes.status}`);
       const overview = (await ovRes.json()) as {
         weeks: Array<{ lectures: Array<{ id: number }> }>;
@@ -112,7 +113,7 @@ function TopBar() {
         setExpandProgress(`Rewriting ${done}/${total}…`);
         try {
           const res = await fetch(
-            `${basePath}/api/diagnostics/expand-lectures?level=${job.level}&id=${job.id}`,
+            `${courseApi}/diagnostics/expand-lectures?level=${job.level}&id=${job.id}`,
             { method: "POST" },
           );
           if (!res.ok) {
@@ -140,7 +141,7 @@ function TopBar() {
   async function handleReset() {
     setResetting(true);
     try {
-      const res = await fetch("/api/diagnostics/reset", { method: "POST" });
+      const res = await fetch(`${courseApi}/diagnostics/reset`, { method: "POST" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await qc.invalidateQueries();
       setLocation("/");

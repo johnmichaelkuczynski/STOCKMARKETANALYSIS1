@@ -1,3 +1,4 @@
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter } from "express";
 import { randomUUID } from "node:crypto";
 import { asc, desc, eq, sql } from "drizzle-orm";
@@ -212,7 +213,7 @@ router.post("/analytics/report", async (_req, res) => {
   let recommendations: string[] = [];
   try {
     const out = await chatJson<{ narrative: string; recommendations: string[] }>(
-      "You are an academic advisor for Stock Market Analysis 1, covering option pricing, the Greeks, and implied versus realized volatility. Write a 2-paragraph, encouraging but honest narrative summary, then list 3 concrete next-step recommendations. Strict JSON: {\"narrative\": string, \"recommendations\": string[]}.",
+      `You are an academic advisor for ${course().title}, covering ${course().teaching.advisory}. Write a 2-paragraph, encouraging but honest narrative summary, then list 3 concrete next-step recommendations. Strict JSON: {\"narrative\": string, \"recommendations\": string[]}.`,
       JSON.stringify({
         officialAverage,
         attempts: submitted.length,

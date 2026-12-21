@@ -1,3 +1,4 @@
+import { course } from "../lib/courseFiles";
 import { Router, type IRouter } from "express";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import {
@@ -60,7 +61,7 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
   }
 
   const SYSTEM_PROMPT =
-    'You are a rigorous options pricing tutor writing study questions. Reply as strict JSON of the form {"questions":[{"prompt":string,"answerOutline":string,"supportQuote":string,"semanticFingerprint":string}]} with NO other keys. supportQuote must be a short exact verbatim excerpt copied from the supplied lecture that directly supports the answerOutline.';
+    `You are a rigorous ${course().teaching.lectureSubject} tutor writing study questions. Reply as strict JSON of the form {"questions":[{"prompt":string,"answerOutline":string,"supportQuote":string,"semanticFingerprint":string}]} with NO other keys. supportQuote must be a short exact verbatim excerpt copied from the supplied lecture that directly supports the answerOutline.`;
   const buildUserPrompt = (
     extra: string,
     recentFingerprints: string[],
@@ -75,14 +76,10 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
     `- Questions about terminology, labels, or what something is "called".\n` +
     `- Any question whose answer depends on material not present in the lecture or scenario.\n` +
     `- Gratuitous proper names or named principles when ordinary descriptive language tests the same understanding.\n` +
-    `- Options vocabulary labels in the learner-facing question; describe the process in plain language and ask the learner to reason through it instead.\n` +
+    `- ${course().teaching.concept.charAt(0).toUpperCase() + course().teaching.concept.slice(1)} vocabulary labels in the learner-facing question; describe the process in plain language and ask the learner to reason through it instead.\n` +
     `- One-word, terminology-recall, or bare yes/no questions; every answer must require exactly one reasoned sentence.\n\n` +
     `If a question does not give a concrete example and ask the student to reason about it from the reading, REWRITE it until it does.\n\n` +
-    `GOOD vs BAD:\n` +
-    `- BAD: "What's the difference between delta and gamma?"\n` +
-    `- GOOD: "A trader sees the stock rebound after a crash but the call barely gains; explain how fading fear can offset the rebound."\n` +
-    `- BAD: "What is theta?"\n` +
-    `- GOOD: "A buyer holds a call while the stock stays flat for three weeks; explain why the premium may still shrink."\n\n` +
+    course().teaching.starterExamples +
     `Cover different major ideas from the reading across the requested questions. One clear sentence each (roughly 18–35 words), no compound double-questions. Each must require exactly one reasoned sentence as the answer.\n\n` +
     `For every question, provide an internal answerOutline showing the one-sentence reasoning the reading supports and a short supportQuote copied EXACTLY and VERBATIM from the lecture. These fields are validation evidence and are not shown to the learner.\n\n` +
     `For every question also return semanticFingerprint using exactly these abstract labeled fields: "structure: ...; relationships: ...; sequence: ...; decisive evidence: ...; reasoning task: ...". Do not copy prompt wording, names, organizations, products, or cosmetic details into it.\n\n` +
@@ -266,7 +263,7 @@ router.get("/tutor/suggestions/:lectureId", async (req, res): Promise<void> => {
           'You are a strict grounding and semantic-novelty judge. Return JSON exactly shaped {"accepted":boolean,"rejections":[{"candidateIndex":number,"reason":string}]}.',
           JSON.stringify({
             task:
-              "Accept only candidates fully answerable from the supplied antecedent lecture plus scenario facts, without outside knowledge or terminology recall. Reject learner-facing options vocabulary labels, gratuitous named laws, rules, theories, principles, mechanisms, stages, technical labels, people, organizations, or products; these starter questions must test the idea in plain descriptive language. For novelty, reject only a near-duplicate that substantially matches a comparator across at least three of these four dimensions: roles/dynamics, event sequence, decisive evidence, and required inference. The same lecture concept, general role, response format, or broad inference by itself is explicitly NOT duplication. Cosmetic renaming does not create novelty. Return one concise repair reason for each rejected index and no rejection for accepted candidates.",
+              `Accept only candidates fully answerable from the supplied antecedent lecture plus scenario facts, without outside knowledge or terminology recall. Reject learner-facing ${course().teaching.concept} vocabulary labels, gratuitous named laws, rules, theories, principles, mechanisms, stages, technical labels, people, organizations, or products; these starter questions must test the idea in plain descriptive language. For novelty, reject only a near-duplicate that substantially matches a comparator across at least three of these four dimensions: roles/dynamics, event sequence, decisive evidence, and required inference. The same lecture concept, general role, response format, or broad inference by itself is explicitly NOT duplication. Cosmetic renaming does not create novelty. Return one concise repair reason for each rejected index and no rejection for accepted candidates.`,
             antecedentReading: { title: lecture.title, body: lecture.body },
             comparisonGroups: missingIndices.map((index) => ({
               candidatePosition: index + 1,
@@ -409,7 +406,7 @@ router.post("/tutor/ask", async (req, res): Promise<void> => {
   const { message, selectedLectureText } = parsed.data;
 
   const sys =
-    "You tutor Stock Market Analysis 1: Options and Volatility. Ground explanations in the reading and the case facts. Guide learners through price, time decay, and volatility effects, distinguishing model estimates from certain outcomes. Avoid personalized investment advice. Reply in 3–6 sentences unless more detail is requested.";
+    `You tutor ${course().fullTitle}. Ground explanations in the reading and the case facts. Guide learners through ${course().teaching.tutor}, distinguishing model estimates from certain outcomes. Avoid personalized investment advice. Reply in 3–6 sentences unless more detail is requested.`;
   const user = selectedLectureText
     ? `Context from the lecture the student is reading:\n"""\n${selectedLectureText}\n"""\n\nStudent question: ${message}`
     : message;

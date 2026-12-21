@@ -1,8 +1,9 @@
+import { course, coursePath } from "@/lib/course";
 import { useAuth, useClerk } from "@clerk/react";
 import { Link } from "wouter";
 import { Loader2, LogIn, LogOut } from "lucide-react";
 
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const basePath = coursePath(course.id);
 
 export function AuthButton({ className }: { className?: string }) {
   const { isLoaded, isSignedIn } = useAuth();

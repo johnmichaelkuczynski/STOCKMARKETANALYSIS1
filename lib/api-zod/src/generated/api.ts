@@ -17,6 +17,28 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
+ * @summary List available course files without answer keys
+ */
+export const ListCoursesResponseItem = zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "subject": zod.string(),
+  "description": zod.string(),
+  "takeaway": zod.string(),
+  "filename": zod.string(),
+  "third": zod.string(),
+  "twothirds": zod.string(),
+  "diagnosticBlurb": zod.string(),
+  "thirdCallout": zod.string(),
+  "twothirdsCallout": zod.string(),
+  "lectureSubject": zod.string(),
+  "topics": zod.array(zod.string()),
+  "sampleCount": zod.number().int()
+})
+export const ListCoursesResponse = zod.array(ListCoursesResponseItem)
+
+
+/**
  * @summary Course-level overview with weeks, assignments, and progress
  */
 export const GetCourseOverviewResponse = zod.object({
