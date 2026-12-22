@@ -1,0 +1,366 @@
+{
+  "title": "Stock Market Analysis 5",
+  "subject": "Drawdowns and Diversification",
+  "version": "sma5-1",
+  "summary": "Calculate the return needed to recover from a loss and assess how holdings move together in a crash.",
+  "description": "An index returns to its peak. Why might a 3x fund still be far below it? Trace the recovery from a deep loss and see how seemingly different holdings can fall together.",
+  "takeaway": "Calculate the cost of a drawdown and identify the shared risks behind a long list of holdings.",
+  "topics": [
+    {
+      "slug": "drawdowns-leverage",
+      "title": "Drawdowns and how leverage compounds them",
+      "blurb": "Measure the fall from a peak, the climb back and the effect of leverage on the whole account.",
+      "body": "# Drawdowns and how leverage compounds them\n\n## The number that decides whether you survive\n\nInvestors usually judge a strategy by its average return. But two strategies with the same average return can feel completely different to hold, and can end in completely different places, because of how far they fall along the way. The size of those falls, and how long it takes to climb out of them, often matters more than the average. This session covers how drawdowns work, why the math of recovery is lopsided, and how leverage turns ordinary declines into near-total losses.\n\n## Definitions\n\nA drawdown is the drop from a peak to a later low, measured as a percentage of the peak. If a portfolio rises to $100,000, falls to $60,000, and then recovers, its drawdown was 40%. The maximum drawdown is the worst such drop over the whole history. Recovery time is how long it takes to regain the old peak, and it is often far longer than the fall itself. Markets tend to fall fast and climb slowly.\n\n## The asymmetry of recovery\n\nLosses and the gains needed to recover from them are not symmetric. A 20% loss needs a 25% gain to get back to even. A 50% loss needs 100%. A 75% loss needs 300%. A 90% loss needs 900%. The reason is simple: after a loss, you are growing a smaller base. Every additional percentage point of loss makes the climb back disproportionately steeper.\n\n## Recovery takes years\n\nThat steep climb translates into time. Starting from a 90% loss, even an excellent return of 30% a year takes about nine years to get back to the old peak. Starting from a 50% loss, the same 30% a year takes under three years. Deep drawdowns don't just cost money; they cost the years in which that money would otherwise have been compounding.\n\n## Leverage multiplies the fall\n\nA 3x leveraged fund loses about three times the index on any single day. Over a long decline the arithmetic is less extreme than tripling, because the fund's exposure shrinks as it falls: an index that falls 50% does not take a 3x fund down 150%, which would be impossible, but somewhere around 85% to 90%. That is still close to wiping it out. In the 2022 semiconductor bust, the index fell roughly 45% and the 3x semiconductor fund fell roughly 90%.\n\n## The rebound is the real problem\n\nThe deeper damage comes after the bottom. A fund down 90% needs a 900% gain to recover. Even if the index recovers fully, the leveraged fund gains less than three times the index's rebound if the recovery is choppy, because volatility decay eats away at it along the way. So the leveraged fund usually takes far longer than the index to regain its old peak. The Nasdaq-100 fell about 83% from 2000 to 2002. No 3x Nasdaq fund existed then, but a simulated one would have lost about 99.9% of its value and taken well over a decade to recover.\n\n## Volatility drag on any portfolio\n\nThe same lopsided math applies to every portfolio, leveraged or not. A gain of 50% followed by a loss of 50% averages to 0%, yet it leaves you down 25%: $100 becomes $150, then $75. Average returns overstate actual growth whenever returns swing around. A useful rule: long-run growth is roughly the average return minus half the variance. Two portfolios with the same average return will grow at different rates if one is more volatile; the steadier one ends up ahead. Cutting volatility raises real growth even when the average stays the same.\n\n## Judging positions by the worst case\n\nThe practical lesson is to judge a position by its worst plausible drawdown, not its expected return. The question to ask before buying is: \"If this falls another 80% or 90%, can I hold it without being forced to sell, and what does that loss do to my total capital?\" A position that survives its worst case can be held through the recovery. A position that doesn't will be sold at the bottom, turning a temporary loss into a permanent one.\n\n## Buying drawdowns vs. carrying leverage into them\n\nThere is a crucial difference between buying after a deep drawdown and holding leverage into one. Shares of a leveraged fund bought after a 90% fall have already absorbed most of the damage; they start from the bottom. Shares bought at the peak absorb the whole fall. The first is a recovery bet with a bounded starting point. The second is what wipes investors out.\n\n## Limiting portfolio drawdown\n\nAt the portfolio level, the defense is to keep the leveraged part small enough that its complete loss would cost, say, 20% to 25% of total capital at most. Rebalancing helps too: trimming the leveraged part after a big rally takes some gains off the table before the next drawdown, and topping it up after a fall buys more at lower prices.\n\n## In the real world\n\nTwo investors each hold $500,000. The first puts all of it into a 3x semiconductor fund at a market peak. The sector falls 45% over the next year, the fund falls 90%, and the position is worth $50,000. Even if the sector then rallies hard, the fund needs a 900% gain to restore the original stake, and a choppy recovery means it may take most of a decade. The second investor puts $100,000 into the same fund and the rest into a broad index fund and cash. The fund position drops to $10,000, the index position falls perhaps 20%, and the total portfolio is down roughly 30%. That is painful but survivable, and the cash lets the investor buy the leveraged fund near its low, at a price that has already absorbed the damage.",
+      "bodyMedium": "# Drawdowns and how leverage compounds them\n\n## The number that decides whether you survive\n\nInvestors usually judge a strategy by its average return. But two strategies with the same average return can feel completely different to hold, and can end in completely different places, because of how far they fall along the way. The size of those falls, and how long it takes to climb out of them, often matters more than the average. This session covers how drawdowns work, why the math of recovery is lopsided, and how leverage turns ordinary declines into near-total losses.\n\n## Definitions\n\nA drawdown is the drop from a peak to a later low, measured as a percentage of the peak. If a portfolio rises to $100,000, falls to $60,000, and then recovers, its drawdown was 40%. The maximum drawdown is the worst such drop over the whole history. Recovery time is how long it takes to regain the old peak, and it is often far longer than the fall itself. Markets tend to fall fast and climb slowly.\n\n## The asymmetry of recovery\n\nLosses and the gains needed to recover from them are not symmetric. A 20% loss needs a 25% gain to get back to even. A 50% loss needs 100%. A 75% loss needs 300%. A 90% loss needs 900%. The reason is simple: after a loss, you are growing a smaller base. Every additional percentage point of loss makes the climb back disproportionately steeper.\n\n## Recovery takes years\n\nThat steep climb translates into time. Starting from a 90% loss, even an excellent return of 30% a year takes about nine years to get back to the old peak. Starting from a 50% loss, the same 30% a year takes under three years. Deep drawdowns don't just cost money; they cost the years in which that money would otherwise have been compounding.\n\n## Leverage multiplies the fall\n\nA 3x leveraged fund loses about three times the index on any single day. Over a long decline the arithmetic is less extreme than tripling, because the fund's exposure shrinks as it falls: an index that falls 50% does not take a 3x fund down 150%, which would be impossible, but somewhere around 85% to 90%. That is still close to wiping it out. In the 2022 semiconductor bust, the index fell roughly 45% and the 3x semiconductor fund fell roughly 90%.\n\n## The rebound is the real problem\n\nThe deeper damage comes after the bottom. A fund down 90% needs a 900% gain to recover. Even if the index recovers fully, the leveraged fund gains less than three times the index's rebound if the recovery is choppy, because volatility decay eats away at it along the way. So the leveraged fund usually takes far longer than the index to regain its old peak. The Nasdaq-100 fell about 83% from 2000 to 2002. No 3x Nasdaq fund existed then, but a simulated one would have lost about 99.9% of its value and taken well over a decade to recover.\n\n## Volatility drag on any portfolio\n\nThe same lopsided math applies to every portfolio, leveraged or not. A gain of 50% followed by a loss of 50% averages to 0%, yet it leaves you down 25%: $100 becomes $150, then $75. Average returns overstate actual growth whenever returns swing around. A useful rule: long-run growth is roughly the average return minus half the variance. Two portfolios with the same average return will grow at different rates if one is more volatile; the steadier one ends up ahead. Cutting volatility raises real growth even when the average stays the same.\n\n## Judging positions by the worst case\n\nThe practical lesson is to judge a position by its worst plausible drawdown, not its expected return. The question to ask before buying is: \"If this falls another 80% or 90%, can I hold it without being forced to sell, and what does that loss do to my total capital?\" A position that survives its worst case can be held through the recovery. A position that doesn't will be sold at the bottom, turning a temporary loss into a permanent one.\n\n## Buying drawdowns vs. carrying leverage into them\n\nThere is a crucial difference between buying after a deep drawdown and holding leverage into one. Shares of a leveraged fund bought after a 90% fall have already absorbed most of the damage; they start from the bottom. Shares bought at the peak absorb the whole fall. The first is a recovery bet with a bounded starting point. The second is what wipes investors out.\n\n## Limiting portfolio drawdown\n\nAt the portfolio level, the defense is to keep the leveraged part small enough that its complete loss would cost, say, 20% to 25% of total capital at most. Rebalancing helps too: trimming the leveraged part after a big rally takes some gains off the table before the next drawdown, and topping it up after a fall buys more at lower prices.\n\n## In the real world\n\nTwo investors each hold $500,000. The first puts all of it into a 3x semiconductor fund at a market peak. The sector falls 45% over the next year, the fund falls 90%, and the position is worth $50,000. Even if the sector then rallies hard, the fund needs a 900% gain to restore the original stake, and a choppy recovery means it may take most of a decade. The second investor puts $100,000 into the same fund and the rest into a broad index fund and cash. The fund position drops to $10,000, the index position falls perhaps 20%, and the total portfolio is down roughly 30%. That is painful but survivable, and the cash lets the investor buy the leveraged fund near its low, at a price that has already absorbed the damage.\n\n## Worked example: ten years, two paths\n\nStart each strategy at 100 with no deposits or withdrawals. Strategy A gains 40% in the first year and loses 30% in the second. Its balance goes from 100 to 140 to 98. The arithmetic average is positive: (40% − 30%) ÷ 2 = 5%. But each two-year cycle multiplies the account by 1.40 × 0.70 = 0.98. After five cycles it holds 100 × 0.98⁵, about 90.39.\n\nStrategy B earns 6% each year. After ten years it holds 100 × 1.06¹⁰, about 179.08. The averages in the homework are close, not identical. To isolate the effect of volatility, change B to a steady 5%. Even with exactly the same arithmetic average as A, B finishes at 162.89. The size of the swings matters because each return acts on a different balance.",
+      "bodyLong": "# Drawdowns and how leverage compounds them\n\n## The number that decides whether you survive\n\nInvestors usually judge a strategy by its average return. But two strategies with the same average return can feel completely different to hold, and can end in completely different places, because of how far they fall along the way. The size of those falls, and how long it takes to climb out of them, often matters more than the average. This session covers how drawdowns work, why the math of recovery is lopsided, and how leverage turns ordinary declines into near-total losses.\n\n## Definitions\n\nA drawdown is the drop from a peak to a later low, measured as a percentage of the peak. If a portfolio rises to $100,000, falls to $60,000, and then recovers, its drawdown was 40%. The maximum drawdown is the worst such drop over the whole history. Recovery time is how long it takes to regain the old peak, and it is often far longer than the fall itself. Markets tend to fall fast and climb slowly.\n\n## The asymmetry of recovery\n\nLosses and the gains needed to recover from them are not symmetric. A 20% loss needs a 25% gain to get back to even. A 50% loss needs 100%. A 75% loss needs 300%. A 90% loss needs 900%. The reason is simple: after a loss, you are growing a smaller base. Every additional percentage point of loss makes the climb back disproportionately steeper.\n\n## Recovery takes years\n\nThat steep climb translates into time. Starting from a 90% loss, even an excellent return of 30% a year takes about nine years to get back to the old peak. Starting from a 50% loss, the same 30% a year takes under three years. Deep drawdowns don't just cost money; they cost the years in which that money would otherwise have been compounding.\n\n## Leverage multiplies the fall\n\nA 3x leveraged fund loses about three times the index on any single day. Over a long decline the arithmetic is less extreme than tripling, because the fund's exposure shrinks as it falls: an index that falls 50% does not take a 3x fund down 150%, which would be impossible, but somewhere around 85% to 90%. That is still close to wiping it out. In the 2022 semiconductor bust, the index fell roughly 45% and the 3x semiconductor fund fell roughly 90%.\n\n## The rebound is the real problem\n\nThe deeper damage comes after the bottom. A fund down 90% needs a 900% gain to recover. Even if the index recovers fully, the leveraged fund gains less than three times the index's rebound if the recovery is choppy, because volatility decay eats away at it along the way. So the leveraged fund usually takes far longer than the index to regain its old peak. The Nasdaq-100 fell about 83% from 2000 to 2002. No 3x Nasdaq fund existed then, but a simulated one would have lost about 99.9% of its value and taken well over a decade to recover.\n\n## Volatility drag on any portfolio\n\nThe same lopsided math applies to every portfolio, leveraged or not. A gain of 50% followed by a loss of 50% averages to 0%, yet it leaves you down 25%: $100 becomes $150, then $75. Average returns overstate actual growth whenever returns swing around. A useful rule: long-run growth is roughly the average return minus half the variance. Two portfolios with the same average return will grow at different rates if one is more volatile; the steadier one ends up ahead. Cutting volatility raises real growth even when the average stays the same.\n\n## Judging positions by the worst case\n\nThe practical lesson is to judge a position by its worst plausible drawdown, not its expected return. The question to ask before buying is: \"If this falls another 80% or 90%, can I hold it without being forced to sell, and what does that loss do to my total capital?\" A position that survives its worst case can be held through the recovery. A position that doesn't will be sold at the bottom, turning a temporary loss into a permanent one.\n\n## Buying drawdowns vs. carrying leverage into them\n\nThere is a crucial difference between buying after a deep drawdown and holding leverage into one. Shares of a leveraged fund bought after a 90% fall have already absorbed most of the damage; they start from the bottom. Shares bought at the peak absorb the whole fall. The first is a recovery bet with a bounded starting point. The second is what wipes investors out.\n\n## Limiting portfolio drawdown\n\nAt the portfolio level, the defense is to keep the leveraged part small enough that its complete loss would cost, say, 20% to 25% of total capital at most. Rebalancing helps too: trimming the leveraged part after a big rally takes some gains off the table before the next drawdown, and topping it up after a fall buys more at lower prices.\n\n## In the real world\n\nTwo investors each hold $500,000. The first puts all of it into a 3x semiconductor fund at a market peak. The sector falls 45% over the next year, the fund falls 90%, and the position is worth $50,000. Even if the sector then rallies hard, the fund needs a 900% gain to restore the original stake, and a choppy recovery means it may take most of a decade. The second investor puts $100,000 into the same fund and the rest into a broad index fund and cash. The fund position drops to $10,000, the index position falls perhaps 20%, and the total portfolio is down roughly 30%. That is painful but survivable, and the cash lets the investor buy the leveraged fund near its low, at a price that has already absorbed the damage.\n\n## Worked example: ten years, two paths\n\nStart each strategy at 100 with no deposits or withdrawals. Strategy A gains 40% in the first year and loses 30% in the second. Its balance goes from 100 to 140 to 98. The arithmetic average is positive: (40% − 30%) ÷ 2 = 5%. But each two-year cycle multiplies the account by 1.40 × 0.70 = 0.98. After five cycles it holds 100 × 0.98⁵, about 90.39.\n\nStrategy B earns 6% each year. After ten years it holds 100 × 1.06¹⁰, about 179.08. The averages in the homework are close, not identical. To isolate the effect of volatility, change B to a steady 5%. Even with exactly the same arithmetic average as A, B finishes at 162.89. The size of the swings matters because each return acts on a different balance.\n\n## Worked example: finding the right peak\n\nAn account moves from 100 to 125, down to 95, up to 115 and then down to 75. The first decline is 30 ÷ 125 = 24%. The recovery to 115 does not establish a new peak. The maximum drawdown is therefore 50 ÷ 125 = 40%, not the 25% loss measured from the initial deposit. To get back to 125 from 75, the account needs a gain of 50 ÷ 75, or about 66.7%.\n\n## Same fund, different starting dates\n\nOne buyer pays 100 and watches the price fall to 10. Another pays 10. When the price reaches 20, the second buyer has doubled the investment while the first is still down 80%. But at 10 neither buyer knows the bottom. Another fall from 10 to 5 would cost each half the value held at 10.\n\n## Separate position loss from portfolio loss\n\nSuppose 20 of every 100 is in a leveraged fund, 50 in a broad index and 30 in cash. A 90% fund loss costs 18. A simultaneous 20% index loss costs another 10. With cash unchanged, the balance is 72. Recovering the lost 28 requires about 38.9% on 72. Limiting the fund’s weight bounded its contribution to the loss, not the loss of the whole account.",
+      "distractor": "A fund that targets three times the daily return must regain its peak before its index does.",
+      "focus": [
+        "peak-to-trough losses",
+        "recovery from a smaller base",
+        "time to regain a peak",
+        "daily leverage in a prolonged decline",
+        "choppy recoveries",
+        "average versus compound growth",
+        "stress-testing a position",
+        "buying after a fall versus holding through it",
+        "rebalancing after a rally"
+      ]
+    },
+    {
+      "slug": "correlation-diversification",
+      "title": "Correlation and diversification",
+      "blurb": "Compare co-movement in calm and stressed markets and group holdings by the forces that drive them.",
+      "body": "# Correlation and diversification\n\n## Why owning many things isn't always diversification\n\nThe standard advice is to diversify: don't put everything in one basket. But spreading money across many holdings only reduces risk if those holdings behave differently from one another. Ten stocks that rise and fall together are one bet split into ten pieces. This session covers how to measure whether assets really move independently, why that independence tends to vanish exactly when it's needed, and which assets really do protect a portfolio in a crash.\n\n## Correlation\n\nCorrelation measures how closely two assets move together, on a scale from −1 to +1. At +1 they move in lockstep: whenever one rises, the other rises proportionally. At 0 their moves are unrelated. At −1 they move in opposite directions. Diversification only reduces risk when correlations are below +1, and the further below, the more it helps.\n\n## How much diversification helps\n\nThe effect can be calculated. Take two assets, each with a volatility of 20% a year, held in equal amounts. If their correlation is 0, the combined portfolio's volatility is about 14%. If it is 0.3, about 16%. If it is 0.9, about 19.5%, barely less than holding either one alone. The same principle scales up: owning many assets cuts risk sharply only when they aren't strongly correlated. Owning ten technology stocks gives you far less protection than the count suggests, because they share the same drivers: interest rates, tech spending, investor appetite for growth.\n\n## The crash problem\n\nCorrelations are not fixed. In calm markets, stocks are moderately correlated, typically around 0.3 to 0.6. In a crash they jump toward 0.9 or higher, because investors sell everything at once: to meet margin calls, to raise cash, or simply out of fear. Assets that seemed to move independently suddenly fall together. So diversification among stocks fails exactly when you need it most. A portfolio built to be diversified on the evidence of calm years turns out to be one concentrated bet when the market breaks.\n\n## What actually diversifies\n\nSome assets have historically behaved differently in crashes. Long-term government bonds have often risen when stocks crashed, as investors fled to safety and central banks cut rates; they did so in 2008 and 2020. But when inflation is the cause of the crash, bonds can fall alongside stocks, as both did in 2022, when rising rates hit them together. Cash never falls in nominal terms and gives you buying power at the bottom. Gold has a low correlation with stocks over long periods but behaves inconsistently in short crashes. Trend-following strategies, which bet on continuing trends in either direction across many markets, have historically made money in long bear markets such as 2008 and 2022. Bitcoin, despite claims that it is a hedge, has tended to fall along with stocks in selloffs.\n\n## Sector correlations\n\nWithin the stock market, correlations follow economic drivers. Semiconductor funds, Nasdaq funds and large technology companies are all tied to the same forces and are highly correlated with one another. Energy companies often move differently: in 2022, while technology crashed, energy stocks rose. Insurance companies, consumer staples and generic drug makers are defensive businesses whose earnings hold up in recessions, so they tend to fall less in technology selloffs. A portfolio's real diversification depends on how many distinct economic drivers it is exposed to, not how many tickers it holds.\n\n## Counting real bets\n\nThe practical exercise is to count bets by sector and driver, not by ticker. Group holdings by what moves them. A portfolio holding a semiconductor fund, a Nasdaq fund and four large technology stocks holds one large technology bet, however many line items appear on the statement. Exposure to that one driver is usually larger than it looks.\n\n## Cash as the most reliable diversifier\n\nFor an investor whose strategy is to buy deep drawdowns, cash plays a special role. It is the only asset certain to be worth what it was worth at the bottom, and the bottom is exactly when a dip-buyer wants to spend. Bonds may or may not hold up; gold may or may not hold up; cash will. Its low return in good times is the price of having it available in bad times.\n\n## Don't count on diversification to save leverage\n\nBecause correlations rise in crashes, a leveraged position cannot be made safe by surrounding it with other stocks. In a broad selloff the other stocks fall too, and the leveraged position falls three times as hard. The defense for leverage is sizing — keeping the position small — not diversification.\n\n## In the real world\n\nAn investor holds what looks like a diversified portfolio: a semiconductor fund, a Nasdaq fund, five large technology stocks, a telecom company and a regional bank. In a calm year the pieces move somewhat independently, and the portfolio's volatility is modest. Then rates jump, technology sells off, and the semiconductor fund, the Nasdaq fund and the five technology stocks all fall 30% to 50% together, dragging the whole portfolio down nearly as much as if it had been one fund. A second investor with the same technology exposure, plus a meaningful slice in energy, short-term government bonds and cash, falls by far less and has money left to buy the technology holdings near their lows. The difference was not the number of holdings but the number of independent drivers behind them.",
+      "bodyMedium": "# Correlation and diversification\n\n## Why owning many things isn't always diversification\n\nThe standard advice is to diversify: don't put everything in one basket. But spreading money across many holdings only reduces risk if those holdings behave differently from one another. Ten stocks that rise and fall together are one bet split into ten pieces. This session covers how to measure whether assets really move independently, why that independence tends to vanish exactly when it's needed, and which assets really do protect a portfolio in a crash.\n\n## Correlation\n\nCorrelation measures how closely two assets move together, on a scale from −1 to +1. At +1 they move in lockstep: whenever one rises, the other rises proportionally. At 0 their moves are unrelated. At −1 they move in opposite directions. Diversification only reduces risk when correlations are below +1, and the further below, the more it helps.\n\n## How much diversification helps\n\nThe effect can be calculated. Take two assets, each with a volatility of 20% a year, held in equal amounts. If their correlation is 0, the combined portfolio's volatility is about 14%. If it is 0.3, about 16%. If it is 0.9, about 19.5%, barely less than holding either one alone. The same principle scales up: owning many assets cuts risk sharply only when they aren't strongly correlated. Owning ten technology stocks gives you far less protection than the count suggests, because they share the same drivers: interest rates, tech spending, investor appetite for growth.\n\n## The crash problem\n\nCorrelations are not fixed. In calm markets, stocks are moderately correlated, typically around 0.3 to 0.6. In a crash they jump toward 0.9 or higher, because investors sell everything at once: to meet margin calls, to raise cash, or simply out of fear. Assets that seemed to move independently suddenly fall together. So diversification among stocks fails exactly when you need it most. A portfolio built to be diversified on the evidence of calm years turns out to be one concentrated bet when the market breaks.\n\n## What actually diversifies\n\nSome assets have historically behaved differently in crashes. Long-term government bonds have often risen when stocks crashed, as investors fled to safety and central banks cut rates; they did so in 2008 and 2020. But when inflation is the cause of the crash, bonds can fall alongside stocks, as both did in 2022, when rising rates hit them together. Cash never falls in nominal terms and gives you buying power at the bottom. Gold has a low correlation with stocks over long periods but behaves inconsistently in short crashes. Trend-following strategies, which bet on continuing trends in either direction across many markets, have historically made money in long bear markets such as 2008 and 2022. Bitcoin, despite claims that it is a hedge, has tended to fall along with stocks in selloffs.\n\n## Sector correlations\n\nWithin the stock market, correlations follow economic drivers. Semiconductor funds, Nasdaq funds and large technology companies are all tied to the same forces and are highly correlated with one another. Energy companies often move differently: in 2022, while technology crashed, energy stocks rose. Insurance companies, consumer staples and generic drug makers are defensive businesses whose earnings hold up in recessions, so they tend to fall less in technology selloffs. A portfolio's real diversification depends on how many distinct economic drivers it is exposed to, not how many tickers it holds.\n\n## Counting real bets\n\nThe practical exercise is to count bets by sector and driver, not by ticker. Group holdings by what moves them. A portfolio holding a semiconductor fund, a Nasdaq fund and four large technology stocks holds one large technology bet, however many line items appear on the statement. Exposure to that one driver is usually larger than it looks.\n\n## Cash as the most reliable diversifier\n\nFor an investor whose strategy is to buy deep drawdowns, cash plays a special role. It is the only asset certain to be worth what it was worth at the bottom, and the bottom is exactly when a dip-buyer wants to spend. Bonds may or may not hold up; gold may or may not hold up; cash will. Its low return in good times is the price of having it available in bad times.\n\n## Don't count on diversification to save leverage\n\nBecause correlations rise in crashes, a leveraged position cannot be made safe by surrounding it with other stocks. In a broad selloff the other stocks fall too, and the leveraged position falls three times as hard. The defense for leverage is sizing — keeping the position small — not diversification.\n\n## In the real world\n\nAn investor holds what looks like a diversified portfolio: a semiconductor fund, a Nasdaq fund, five large technology stocks, a telecom company and a regional bank. In a calm year the pieces move somewhat independently, and the portfolio's volatility is modest. Then rates jump, technology sells off, and the semiconductor fund, the Nasdaq fund and the five technology stocks all fall 30% to 50% together, dragging the whole portfolio down nearly as much as if it had been one fund. A second investor with the same technology exposure, plus a meaningful slice in energy, short-term government bonds and cash, falls by far less and has money left to buy the technology holdings near their lows. The difference was not the number of holdings but the number of independent drivers behind them.\n\n## Worked example: what changes when correlation rises?\n\nConsider two equally weighted funds, each with annual volatility of 20%. For this equal-weight, equal-volatility case, portfolio volatility is 20% × √((1 + correlation) ÷ 2). At zero correlation the result is 14.14%. At 0.3 it is 16.12%. At 0.9 it is 19.49%.\n\nNeither fund became more volatile in this calculation. Only their tendency to move together changed. At a correlation of 0.9, splitting the money reduces volatility by barely half a percentage point compared with owning one fund. These figures describe variability, not the maximum loss in a crash. A zero correlation also does not guarantee that two assets will never fall together.",
+      "bodyLong": "# Correlation and diversification\n\n## Why owning many things isn't always diversification\n\nThe standard advice is to diversify: don't put everything in one basket. But spreading money across many holdings only reduces risk if those holdings behave differently from one another. Ten stocks that rise and fall together are one bet split into ten pieces. This session covers how to measure whether assets really move independently, why that independence tends to vanish exactly when it's needed, and which assets really do protect a portfolio in a crash.\n\n## Correlation\n\nCorrelation measures how closely two assets move together, on a scale from −1 to +1. At +1 they move in lockstep: whenever one rises, the other rises proportionally. At 0 their moves are unrelated. At −1 they move in opposite directions. Diversification only reduces risk when correlations are below +1, and the further below, the more it helps.\n\n## How much diversification helps\n\nThe effect can be calculated. Take two assets, each with a volatility of 20% a year, held in equal amounts. If their correlation is 0, the combined portfolio's volatility is about 14%. If it is 0.3, about 16%. If it is 0.9, about 19.5%, barely less than holding either one alone. The same principle scales up: owning many assets cuts risk sharply only when they aren't strongly correlated. Owning ten technology stocks gives you far less protection than the count suggests, because they share the same drivers: interest rates, tech spending, investor appetite for growth.\n\n## The crash problem\n\nCorrelations are not fixed. In calm markets, stocks are moderately correlated, typically around 0.3 to 0.6. In a crash they jump toward 0.9 or higher, because investors sell everything at once: to meet margin calls, to raise cash, or simply out of fear. Assets that seemed to move independently suddenly fall together. So diversification among stocks fails exactly when you need it most. A portfolio built to be diversified on the evidence of calm years turns out to be one concentrated bet when the market breaks.\n\n## What actually diversifies\n\nSome assets have historically behaved differently in crashes. Long-term government bonds have often risen when stocks crashed, as investors fled to safety and central banks cut rates; they did so in 2008 and 2020. But when inflation is the cause of the crash, bonds can fall alongside stocks, as both did in 2022, when rising rates hit them together. Cash never falls in nominal terms and gives you buying power at the bottom. Gold has a low correlation with stocks over long periods but behaves inconsistently in short crashes. Trend-following strategies, which bet on continuing trends in either direction across many markets, have historically made money in long bear markets such as 2008 and 2022. Bitcoin, despite claims that it is a hedge, has tended to fall along with stocks in selloffs.\n\n## Sector correlations\n\nWithin the stock market, correlations follow economic drivers. Semiconductor funds, Nasdaq funds and large technology companies are all tied to the same forces and are highly correlated with one another. Energy companies often move differently: in 2022, while technology crashed, energy stocks rose. Insurance companies, consumer staples and generic drug makers are defensive businesses whose earnings hold up in recessions, so they tend to fall less in technology selloffs. A portfolio's real diversification depends on how many distinct economic drivers it is exposed to, not how many tickers it holds.\n\n## Counting real bets\n\nThe practical exercise is to count bets by sector and driver, not by ticker. Group holdings by what moves them. A portfolio holding a semiconductor fund, a Nasdaq fund and four large technology stocks holds one large technology bet, however many line items appear on the statement. Exposure to that one driver is usually larger than it looks.\n\n## Cash as the most reliable diversifier\n\nFor an investor whose strategy is to buy deep drawdowns, cash plays a special role. It is the only asset certain to be worth what it was worth at the bottom, and the bottom is exactly when a dip-buyer wants to spend. Bonds may or may not hold up; gold may or may not hold up; cash will. Its low return in good times is the price of having it available in bad times.\n\n## Don't count on diversification to save leverage\n\nBecause correlations rise in crashes, a leveraged position cannot be made safe by surrounding it with other stocks. In a broad selloff the other stocks fall too, and the leveraged position falls three times as hard. The defense for leverage is sizing — keeping the position small — not diversification.\n\n## In the real world\n\nAn investor holds what looks like a diversified portfolio: a semiconductor fund, a Nasdaq fund, five large technology stocks, a telecom company and a regional bank. In a calm year the pieces move somewhat independently, and the portfolio's volatility is modest. Then rates jump, technology sells off, and the semiconductor fund, the Nasdaq fund and the five technology stocks all fall 30% to 50% together, dragging the whole portfolio down nearly as much as if it had been one fund. A second investor with the same technology exposure, plus a meaningful slice in energy, short-term government bonds and cash, falls by far less and has money left to buy the technology holdings near their lows. The difference was not the number of holdings but the number of independent drivers behind them.\n\n## Worked example: what changes when correlation rises?\n\nConsider two equally weighted funds, each with annual volatility of 20%. For this equal-weight, equal-volatility case, portfolio volatility is 20% × √((1 + correlation) ÷ 2). At zero correlation the result is 14.14%. At 0.3 it is 16.12%. At 0.9 it is 19.49%.\n\nNeither fund became more volatile in this calculation. Only their tendency to move together changed. At a correlation of 0.9, splitting the money reduces volatility by barely half a percentage point compared with owning one fund. These figures describe variability, not the maximum loss in a crash. A zero correlation also does not guarantee that two assets will never fall together.\n\n## Worked example: count the exposure, not just the accounts\n\nA portfolio holds 30% in a semiconductor fund, 25% in a technology-heavy index and 15% in individual software shares. The remaining 30% is cash. Suppose the three risky holdings fall 50%, 30% and 40%, respectively. Their losses cost 15, 7.5 and 6 percentage points of portfolio value. The account loses 28.5% even though no single holding had a majority weight.\n\n## Change the source of the shock\n\nReplace the cash in that example with long-term government bonds. If bonds rise 10% during a flight to safety, the bond position contributes three percentage points and the total loss falls to 25.5%. If rising rates instead push bonds down 10%, the loss rises to 31.5%. These are scenarios, not forecasts. The same allocation can behave differently depending on the cause of the decline.\n\n## What remains available?\n\nIn the cash version, 30 of the original 100 remains available without selling a depressed holding. That is a statement about nominal purchasing funds on the day of the decline. It does not mean that cash maintains its purchasing power against inflation over years or that the investor can identify the exact bottom.",
+      "distractor": "Different ticker symbols guarantee independent returns and protection during a broad selloff.",
+      "focus": [
+        "co-movement versus ticker count",
+        "equal weights at different correlations",
+        "forced selling in a crash",
+        "interest rates and inflation",
+        "conditional bond protection",
+        "shared technology exposure",
+        "nominal cash reserves",
+        "sizing leveraged exposure"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about drawdown and diversification cases",
+      "blurb": "Use the loss path, asset weights and common economic drivers to evaluate risk.",
+      "lectureTitle": "Primer: How to reason about drawdown and diversification cases",
+      "body": "# How to reason about drawdown and diversification cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an investor whose 3x fund lost 90% while the index lost 45%, a portfolio of twelve holdings that all fell together, two strategies with the same average return that ended in different places — and asks what the course's ideas tell you about it. Knowing the words \"drawdown\" or \"correlation\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: drawdown, recovery time, the asymmetry of recovery, leverage in declines, decay in rebounds, volatility drag, worst-case sizing, correlation, rising correlations in crashes, assets that diversify, sector drivers, cash as dry powder, or sizing instead of diversification for leverage.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (how deep the drawdown is, whether leverage was carried into the fall, what drives the holdings, whether the crash was caused by inflation) rather than answering from a general impression.\n- Avoiding the \"average return\" and \"many holdings\" stories — the course replaces \"it averages 15% a year\" with the path and depth of losses, and \"I own twenty stocks\" with the number of independent drivers. The best answers stay grounded in the arithmetic of recovery and the behavior of correlations under stress.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Distinguish evidence from assumptions about how markets behave.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when bonds rising in two past crashes is taken as proof they will rise in every crash.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Drawdowns and how leverage compounds them",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "drawdowns-leverage",
+          "prompt": "A portfolio falls 60% from its peak. Compute the gain needed to get back to even, and explain why recovering from deep drawdowns takes so much longer than the fall itself. (3–5 sentences.)",
+          "correctAnswer": "A fall of 60% leaves 40 of every 100. Replacing the lost 60 requires 60 ÷ 40 = 150% growth. Each gain initially acts on a much smaller base, so even strong positive returns can take years to restore the peak.",
+          "explanation": "The loss is measured against the peak and the recovery against the trough.",
+          "hint": "How much remains from 100, and how much must that balance earn?"
+        },
+        {
+          "topicSlug": "drawdowns-leverage",
+          "prompt": "Strategy A returns +40% and −30% in alternating years; Strategy B returns +6% every year. Both average roughly 5% a year. Using volatility drag, explain which ends up ahead after ten years and why. (3–5 sentences.)",
+          "correctAnswer": "Strategy A averages 5% but each pair of years multiplies its balance by 1.40 × 0.70 = 0.98. Five pairs leave about 90.39 of an initial 100. Strategy B compounds at 6% to about 179.08. B wins because it avoids the drag of reversals and has a slightly higher arithmetic average.",
+          "explanation": "The 30% loss acts on the larger balance after a 40% rise. Even steady 5% growth would end at about 162.89.",
+          "hint": "Follow the balance through two years before repeating the cycle five times."
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Correlation and diversification",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "correlation-diversification",
+          "prompt": "An investor owns fifteen stocks, all in technology and semiconductors, and considers the portfolio well diversified. Using correlation and sector drivers, explain why it isn't, and what would actually diversify it. (3–5 sentences.)",
+          "correctAnswer": "The fifteen stocks share exposure to interest rates, technology spending and demand for growth shares. Their returns can move together, especially under forced selling. Holdings with different economic drivers, such as energy or defensive businesses, can reduce that concentration. Cash preserves nominal funds for purchases during a selloff.",
+          "explanation": "Many names may represent one concentrated economic exposure.",
+          "hint": "What single change could hurt most of these companies at once?"
+        },
+        {
+          "topicSlug": "correlation-diversification",
+          "prompt": "In 2008 long-term government bonds rose while stocks crashed, but in 2022 both fell together. Explain what was different about the cause of each decline and what this implies for relying on bonds as a hedge. (3–5 sentences.)",
+          "correctAnswer": "In 2008 investors sought safety and falling rates supported long-term government bonds. In 2022 inflation and rising rates hurt both bonds and stocks. Bond protection therefore depends on the cause of the shock and cannot be assumed in every crash.",
+          "explanation": "The direction of interest rates helps distinguish these two episodes.",
+          "hint": "Compare the effect of falling rates with rising rates on the bond position."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Drawdowns and Diversification",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "correlation-diversification",
+          "prompt": "A colleague says, \"I hold thirty different stocks, so a crash can't hurt me much.\" Using the course's ideas, respond: explain what correlation measures, how much diversification helps at different correlations, what happens to correlations in crashes, and which assets have historically held up. (4–6 sentences.)",
+          "correctAnswer": "Correlation measures how closely returns move together. Two equally weighted assets with 20% volatility each have about 14% combined volatility at zero correlation but about 19.5% at 0.9. During a crash common selling pressure can push stock correlations toward 0.9, so thirty names may fall together. Government bonds helped in some flights to safety but fell alongside stocks during the inflation shock of 2022. Cash preserves nominal liquidity, and trend-following strategies have sometimes benefited in prolonged bear markets.",
+          "explanation": "The number of holdings does not establish how they behave during the same shock.",
+          "hint": "What happens to the benefit of spreading positions as correlations approach one?"
+        },
+        {
+          "topicSlug": "correlation-diversification",
+          "prompt": "An investor plans to hold a large leveraged fund position and protect it by also holding a broad mix of other stocks. Explain why this protection is likely to fail in a crash, how judging the position by its worst plausible drawdown would change the plan, and why cash matters for someone who intends to buy at the bottom. (4–6 sentences.)",
+          "correctAnswer": "In a crash the other stocks can decline with the leveraged fund as correlations rise. A 90% fall in a position worth half the portfolio costs 45% of total capital before counting other losses. Reducing that position to one fifth would limit the same direct loss to 18%. Cash can fund purchases without forcing sales of depressed stocks. It also leaves room to act if the decline lasts longer than expected.",
+          "explanation": "Stress-test the fund’s weight separately from simultaneous losses in the surrounding portfolio.",
+          "hint": "Multiply the weight by the potential loss and identify what would still be liquid."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Drawdowns and Diversification",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "drawdowns-leverage",
+          "prompt": "Someone insists, \"A 3x fund just triples my returns, so if the index eventually recovers from a crash, my leveraged fund will recover too, only faster.\" Using the course's ideas about drawdowns, the asymmetry of recovery, leverage in declines, and decay in rebounds, explain why this is wrong. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "A 3x fund targets daily returns, not three times the return over an entire recovery. Suppose an index falls from 100 to 55 and the fund falls from 100 to 10. The index needs about 81.8% to recover, while the fund needs 900%. Even a doubling of the fund leaves it at 20, far below its peak. Reversals during the rebound can erode gains through daily compounding. The index can therefore recover while the fund remains deeply underwater.",
+          "explanation": "Compare the gain required from each trough and distinguish a daily target from cumulative growth.",
+          "hint": "How many times its low must each investment reach to restore its peak?"
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the drawdowns session",
+      "twothirds": "After the diversification session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "State all premises. Ask about changing balances, common exposures and available cash using simple cases."
+      },
+      "third": {
+        "level": "Apply the drawdowns session",
+        "topicFocus": "Use only session one: peak-to-trough losses, recovery time, leverage, compounding and position size."
+      },
+      "twothirds": {
+        "level": "Apply the diversification session",
+        "topicFocus": "Compare equal-weight portfolios at different correlations, common drivers, forced selling, rate shocks and nominal cash reserves."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Integrate leveraged drawdowns, stress correlations, portfolio weights and recovery funding. Avoid guaranteed forecasts."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "An account falls from 100 to 50 and then gains half of its remaining balance. Where does it finish?",
+          "options": [
+            "It finishes at 75 because the gain is 25.",
+            "It finishes at 100 because the percentages match."
+          ],
+          "modelAnswer": "It finishes at 75 because the gain is 25."
+        },
+        {
+          "prompt": "Three funds each invest entirely in the same stock. What happens if that stock falls 20% and there are no other costs or flows?",
+          "options": [
+            "Each fund loses 20% because all own the same stock.",
+            "The loss is divided by three because there are three funds."
+          ],
+          "modelAnswer": "Each fund loses 20% because all own the same stock."
+        },
+        {
+          "prompt": "Of 100 units, 30 stay in cash and 70 are invested. The investment halves. How much is available without selling it?",
+          "options": [
+            "The unchanged cash balance provides 30.",
+            "The investment loss also halves cash to 15."
+          ],
+          "modelAnswer": "The unchanged cash balance provides 30."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A portfolio rises from 80 to 120 and then falls to 90. What decline did it suffer from the peak?",
+          "options": [
+            "It lost 25% of the peak because 30 was lost from 120.",
+            "It had no drawdown because it remains above 80."
+          ],
+          "modelAnswer": "It lost 25% of the peak because 30 was lost from 120."
+        },
+        {
+          "prompt": "A fund falls from 200 to 20 and then triples. Why is the holder still below the original peak?",
+          "options": [
+            "Tripling the reduced balance restores only 60.",
+            "A 200% gain always reverses a 90% fall."
+          ],
+          "modelAnswer": "Tripling the reduced balance restores only 60."
+        },
+        {
+          "prompt": "A fund accounts for 15% of a portfolio and loses 80%. All other assets hold steady. What is the portfolio loss?",
+          "options": [
+            "The loss is 12% because only 15% was exposed.",
+            "The entire account loses 80% because the fund did."
+          ],
+          "modelAnswer": "The loss is 12% because only 15% was exposed."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "Two equal holdings each have 20% volatility. Correlation rises from zero to 0.9. How does their combined risk change?",
+          "options": [
+            "Volatility rises from roughly 14% to 19.5% as they move together.",
+            "Volatility falls because stronger co-movement offsets risk."
+          ],
+          "modelAnswer": "Volatility rises from roughly 14% to 19.5% as they move together."
+        },
+        {
+          "prompt": "An inflation shock drives interest rates up and both stocks and long bonds decline. Why did bonds fail to cushion the fall?",
+          "options": [
+            "Rising rates hurt both holdings in this episode.",
+            "Government bonds must rise during every stock decline."
+          ],
+          "modelAnswer": "Rising rates hurt both holdings in this episode."
+        },
+        {
+          "prompt": "A chip fund and several software stocks all rely on strong technology spending. What risk remains?",
+          "options": [
+            "A spending slowdown could hurt several positions together.",
+            "Distinct tickers prevent a common loss."
+          ],
+          "modelAnswer": "A spending slowdown could hurt several positions together."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A 3x fund loses 90% and surrounding stocks fall too. Why might the portfolio be short of money to buy at lower prices?",
+          "options": [
+            "Raising funds may require selling other depressed holdings.",
+            "The other stocks automatically gain when the leveraged fund falls."
+          ],
+          "modelAnswer": "Raising funds may require selling other depressed holdings."
+        },
+        {
+          "prompt": "A portfolio holds 25% in a leveraged fund and 75% in unchanged cash. The fund falls 80%. What gain must the whole portfolio earn to recover?",
+          "options": [
+            "The portfolio lost 20%, so it needs 25% on the remaining 80%.",
+            "The entire portfolio needs 400% because the fund does."
+          ],
+          "modelAnswer": "The portfolio lost 20%, so it needs 25% on the remaining 80%."
+        },
+        {
+          "prompt": "An index regains its peak after sharp reversals, but its daily leveraged fund remains below its own peak. Why is that possible?",
+          "options": [
+            "A deeper starting loss and choppy compounding can delay the fund’s recovery.",
+            "Matching a daily multiple guarantees matching recovery dates."
+          ],
+          "modelAnswer": "A deeper starting loss and choppy compounding can delay the fund’s recovery."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the balances, return path or shared sources of risk in the case to support your conclusion",
+    "blurb": "Explain the climb back from a loss and assess whether holdings could fall together.",
+    "thirdCallout": "Trace a decline and the gain needed to recover. Ungraded practice.",
+    "twothirdsCallout": "Check how holdings behave under a common shock. Ungraded practice.",
+    "scanText": "A portfolio may contain many different stocks yet remain exposed to a single economic shock. When investors need cash at the same time, several of those holdings can decline together.",
+    "equivalence": {
+      "prompt": "Why does a fall from 100 to 25 require a 300% gain to recover?",
+      "correctAnswer": "The missing 75 is three times the remaining balance of 25.",
+      "userAnswer": "With only 25 left, the account needs to earn another three times that amount to reach 100."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "drawdowns and diversification",
+    "concept": "portfolio risk",
+    "advisory": "drawdown depth, recovery arithmetic and diversification under stress",
+    "grading": "losses relative to peaks, daily leverage, correlation and common risk drivers",
+    "expertise": "drawdowns and diversification",
+    "tutor": "recovery paths, portfolio weights and crisis correlations",
+    "finalFocus": "Use a concrete example to explain how a leveraged fund can lag an index recovery. Compare gains required from each trough and account for daily compounding through reversals.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define drawdown.\"\n- GOOD: \"A fund falls from 100 to 20 and then doubles; explain why the original investor remains below the peak.\"\n- BAD: \"Define correlation.\"\n- GOOD: \"An investor adds five chip stocks to a semiconductor fund; explain why a cut in technology spending could still hurt the entire account.\"\n\n"
+  }
+}
