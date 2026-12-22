@@ -15,11 +15,10 @@ test("bounds a stalled operation and aborts its request", async () => {
   assert.equal(signal?.aborted, true);
 });
 
-test("preserves server errors for login and subscription handling", async () => {
+test("preserves server errors for access errors", async () => {
   const failure = { status: 401 };
   await assert.rejects(assessmentRequest(async () => { throw failure; }, 100), (error) => error === failure);
-  assert.match(assessmentErrorMessage(failure), /sign in/);
-  assert.match(assessmentErrorMessage({ status: 402 }), /subscription/);
+  assert.match(assessmentErrorMessage(failure), /reload/);
 });
 
 test("cancelling a query aborts the operation", async () => {

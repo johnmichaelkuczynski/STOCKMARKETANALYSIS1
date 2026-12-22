@@ -10,7 +10,6 @@ import {
 } from "@workspace/db";
 import { AskTutorBody, AskTutorResponse } from "@workspace/api-zod";
 import { chatText, chatJson, TEXT_MODEL } from "../lib/ai";
-import { requireAiAllowance } from "../lib/usage";
 import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
@@ -411,7 +410,6 @@ router.post("/tutor/ask", async (req, res): Promise<void> => {
     ? `Context from the lecture the student is reading:\n"""\n${selectedLectureText}\n"""\n\nStudent question: ${message}`
     : message;
 
-  if (!(await requireAiAllowance(req, res, "ai_feedback"))) return;
 
   let text = "";
   try {

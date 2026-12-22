@@ -20,7 +20,6 @@ import {
 import { chatJson } from "../lib/ai";
 import { gradePracticeEssay } from "../lib/grading";
 import { validateAnswerFormat } from "../lib/answerFormat";
-import { requireAiAllowance } from "../lib/usage";
 import { practiceFormatAt, practiceResponseType } from "../lib/practiceFormats";
 import { generateFreshPracticeQuestion } from "../lib/freshQuestions";
 
@@ -149,7 +148,6 @@ router.post("/practice/sessions/:sessionId/next", async (req, res): Promise<void
     (sequenceRow.rows[0] as { count?: number } | undefined)?.count ?? 0,
   );
   const format = practiceFormatAt(sequenceIndex);
-  if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
   let generated: Awaited<ReturnType<typeof generateFreshPracticeQuestion>>;
   try {
     generated = await generateFreshPracticeQuestion({
@@ -250,13 +248,6 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
     prompt: problem.prompt,
     answer,
   });
-  if (
-    !isMultipleChoice &&
-    formatCheck.valid &&
-    !(await requireAiAllowance(req, res, "ai_feedback"))
-  ) {
-    return;
-  }
   const graded = !formatCheck.valid
     ? {
         correct: false,
@@ -281,13 +272,6 @@ router.post("/practice/sessions/:sessionId/grade", async (req, res): Promise<voi
 
   const shouldGenerateTutorTip =
     isMultipleChoice && session.tutorEnabled && !graded.correct;
-  if (
-    shouldGenerateTutorTip &&
-    !(await requireAiAllowance(req, res, "ai_feedback"))
-  ) {
-    return;
-  }
-
   await db.insert(practiceAttemptsTable).values({
     sessionId,
     problemId,

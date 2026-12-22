@@ -1,7 +1,6 @@
 import { course } from "../lib/courseFiles";
 import { Router, type IRouter, type Request, type Response } from "express";
-import { clerkClient, getAuth } from "@clerk/express";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
 import fs from "node:fs";
 import { asc, eq, sql } from "drizzle-orm";
@@ -24,11 +23,18 @@ type CertificateRow = {
   issued_at: Date | string;
 };
 
-function requireUser(req: Request, res: Response): string | null {
-  const auth = getAuth(req);
-  const id = auth?.sessionClaims?.userId || auth?.userId;
-  if (!id) res.status(401).json({ error: "Sign in is required for a named certificate." });
-  return id ? String(id) : null;
+// A signed browser cookie keeps certificate downloads private without an account.
+function certificateOwner(req: Request, res: Response): string {
+  let visitor = req.signedCookies?.course_visitor;
+  if (typeof visitor !== "string" || !/^[0-9a-f-]{36}$/i.test(visitor)) {
+    visitor = randomUUID();
+    res.cookie("course_visitor", visitor, {
+      signed: true, httpOnly: true, sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 365 * 24 * 60 * 60 * 1000,
+    });
+  }
+  return `anon:${visitor}`;
 }
 
 function publicCertificate(row: CertificateRow) {
@@ -79,17 +85,11 @@ async function courseCompletion() {
   };
 }
 
-async function learnerName(clerkUserId: string): Promise<string | null> {
-  const user = await clerkClient.users.getUser(clerkUserId);
-  const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ").trim();
-  return fullName || user.username || null;
-}
-
-async function certificateForUser(clerkUserId: string): Promise<CertificateRow | undefined> {
+async function certificateForUser(ownerId: string): Promise<CertificateRow | undefined> {
   const result = await db.execute(sql`
     select serial, clerk_user_id, learner_name, course_name, grade_percent, issued_at
     from course_certificates
-    where clerk_user_id = ${`${courseCode()}:${clerkUserId}`}
+    where clerk_user_id = ${`${courseCode()}:${ownerId}`}
   `);
   return result.rows[0] as CertificateRow | undefined;
 }
@@ -104,7 +104,7 @@ async function certificateBySerial(serial: string): Promise<CertificateRow | und
 }
 
 async function issueCertificate(
-  clerkUserId: string,
+  ownerId: string,
   name: string,
   gradePercent: number,
 ): Promise<CertificateRow> {
@@ -117,14 +117,14 @@ async function issueCertificate(
         insert into course_certificates (
           serial, clerk_user_id, learner_name, course_name, grade_percent
         ) values (
-          ${serial}, ${`${courseCode()}:${clerkUserId}`}, ${name}, ${course().fullTitle}, ${gradePercent}
+          ${serial}, ${`${courseCode()}:${ownerId}`}, ${name}, ${course().fullTitle}, ${gradePercent}
         )
         on conflict (clerk_user_id) do nothing
         returning serial, clerk_user_id, learner_name, course_name, grade_percent, issued_at
       `);
       const inserted = result.rows[0] as CertificateRow | undefined;
       if (inserted) return inserted;
-      const existing = await certificateForUser(clerkUserId);
+      const existing = await certificateForUser(ownerId);
       if (existing) return existing;
     } catch (error) {
       if (attempt === 2) throw error;
@@ -133,21 +133,22 @@ async function issueCertificate(
   throw new Error("Unable to issue certificate");
 }
 
-router.get("/certificates/mine", async (req, res): Promise<void> => {
-  const clerkUserId = requireUser(req, res);
-  if (!clerkUserId) return;
+async function myCertificate(req: Request, res: Response): Promise<void> {
+  const ownerId = certificateOwner(req, res);
 
   const completion = await courseCompletion();
-  let certificate = await certificateForUser(clerkUserId);
-  if (!certificate && completion.eligible) {
-    const name = await learnerName(clerkUserId);
-    if (!name) {
-      res.status(422).json({
-        error: "Add your first and last name to your account before issuing the certificate.",
-      });
+  let certificate = await certificateForUser(ownerId);
+  if (req.method === "POST" && !certificate) {
+    if (!completion.eligible) {
+      res.status(403).json({ error: "Course requirements not met." });
       return;
     }
-    certificate = await issueCertificate(clerkUserId, name, completion.gradePercent);
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    if (!req.is("application/json") || !name || name.length > 100 || /[\p{Cc}]/u.test(name)) {
+      res.status(400).json({ error: "Enter a valid certificate name." });
+      return;
+    }
+    certificate = await issueCertificate(ownerId, name, completion.gradePercent);
   }
   res.json(
     GetMyCertificateResponse.parse({
@@ -155,14 +156,16 @@ router.get("/certificates/mine", async (req, res): Promise<void> => {
       certificate: certificate ? publicCertificate(certificate) : null,
     }),
   );
-});
+}
+
+router.get("/certificates/mine", myCertificate);
+router.post("/certificates/mine", myCertificate);
 
 router.get("/certificates/:serial/pdf", async (req, res): Promise<void> => {
-  const clerkUserId = requireUser(req, res);
-  if (!clerkUserId) return;
+  const ownerId = certificateOwner(req, res);
   const serial = String(req.params.serial ?? "").trim().toUpperCase();
   const certificate = await certificateBySerial(serial);
-  if (!certificate || ![clerkUserId, `${courseCode()}:${clerkUserId}`].includes(certificate.clerk_user_id)) {
+  if (!certificate || ![ownerId, `${courseCode()}:${ownerId}`].includes(certificate.clerk_user_id)) {
     res.status(404).json({ error: "Certificate not found" });
     return;
   }

@@ -1,4 +1,4 @@
-import React from "react";
+import { courseApi } from "@/lib/course";
 import {
   downloadCertificate,
   getGetMyCertificateQueryKey,
@@ -9,8 +9,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
-import { useAuth } from "@clerk/react";
-import { Award, Download, LogIn } from "lucide-react";
+import { Award, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
@@ -39,15 +38,15 @@ function statusPill(status: string) {
 
 export default function Grades() {
   const { data: gb, isLoading } = useGetGradebook();
-  const { isLoaded, isSignedIn } = useAuth();
   const {
+    refetch,
     data: certificateStatus,
     isLoading: certificateLoading,
     isError: certificateError,
   } = useGetMyCertificate({
     query: {
       queryKey: getGetMyCertificateQueryKey(),
-      enabled: Boolean(isLoaded && isSignedIn && gb),
+      enabled: Boolean(gb),
     },
   });
   const [downloading, setDownloading] = useState(false);
@@ -113,22 +112,8 @@ export default function Grades() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
-                {!isLoaded || certificateLoading ? (
+                {certificateLoading ? (
                   <Skeleton className="h-16 w-full" />
-                ) : !isSignedIn ? (
-                  <>
-                    <p className="text-sm text-muted-foreground">
-                      Complete every coursework assignment with an overall grade of
-                      70% or better, then sign in so the certificate can identify you
-                      by name.
-                    </p>
-                    <Link href="/sign-in">
-                      <Button className="self-start">
-                        <LogIn className="h-4 w-4 mr-2" />
-                        Sign in for certificate
-                      </Button>
-                    </Link>
-                  </>
                 ) : certificateError ? (
                   <p role="alert" className="text-sm text-destructive">
                     Your certificate status could not be loaded. Please refresh this page.
@@ -160,6 +145,30 @@ export default function Grades() {
                       </p>
                     )}
                   </>
+                ) : certificateStatus?.eligible ? (
+                  <form className="flex flex-col gap-3" onSubmit={async (event) => {
+                    event.preventDefault();
+                    const name = new FormData(event.currentTarget).get("name");
+                    setDownloading(true);
+                    setDownloadError(null);
+                    try {
+                      const result = await fetch(`${courseApi}/certificates/mine`, {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name }),
+                      });
+                      if (!result.ok || !(await refetch()).data?.certificate) throw new Error();
+                    } catch {
+                      setDownloadError("Could not issue your certificate. Check the name and try again.");
+                    } finally {
+                      setDownloading(false);
+                    }
+                  }}>
+                    <label>Name on certificate
+                      <input className="block border rounded p-2 w-full" name="name" required maxLength={100} />
+                    </label>
+                    <Button disabled={downloading}>Issue certificate</Button>
+                    {downloadError && <p role="alert">{downloadError}</p>}
+                  </form>
                 ) : (
                   <p className="text-sm text-muted-foreground">
                     Complete all {certificateStatus?.totalAssignments ?? gb.coursework.length}{" "}

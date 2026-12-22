@@ -22,7 +22,6 @@ import {
 import { gradeAnswer } from "../lib/grading";
 import { detect } from "../lib/detection";
 import { gradeMultipleChoice } from "../lib/multipleChoiceGrading";
-import { requireAiAllowance } from "../lib/usage";
 import { validateAnswerFormat } from "../lib/answerFormat";
 import { generateFreshQuestions } from "../lib/freshQuestions";
 import { generateBeforePersisting } from "../lib/questionSafety";
@@ -417,7 +416,6 @@ router.post(
           : `The strongest answer is: ${multipleChoiceGrade.displayedCorrectAnswer} ${problem.explanation}`,
       };
     } else {
-      if (!(await requireAiAllowance(req, res, "ai_feedback"))) return;
       graded = await gradeAnswer({
         prompt: problem.prompt,
         correctAnswer: problem.correctAnswer,
@@ -505,7 +503,7 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
   const byProblem = new Map(savedAnswers.map((a) => [a.problemId, a]));
 
   // Do all fallible work before persisting the authoritative final answers or
-  // changing attempt status. Thus an allowance, grading, or detection failure
+  // changing attempt status. Thus a grading or detection failure
   // leaves this attempt recoverable and in progress.
   const perProblem: Array<{
     problemId: number;
@@ -552,7 +550,7 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
     } else if (previous?.answer === userAnswer && typeof previous.correct === "boolean") {
       // Written answers are graded as soon as the learner submits each
       // question. Reuse that authoritative result at finalization so the same
-      // answer is not sent to AI twice or charged against the allowance twice.
+      // answer is not sent to AI twice.
       graded = {
         correct: previous.correct,
         explanation: previous.correct
@@ -562,7 +560,6 @@ router.post("/assignments/attempts/:attemptId/submit", async (req, res): Promise
     } else {
       // Compatibility fallback for API clients that bypassed individual
       // grading before final submission.
-      if (!(await requireAiAllowance(req, res, "ai_feedback"))) return;
       graded = await gradeAnswer({
         prompt: p.prompt,
         correctAnswer: p.correctAnswer,

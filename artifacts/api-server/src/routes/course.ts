@@ -19,7 +19,6 @@ import {
 } from "@workspace/api-zod";
 import { chatText } from "../lib/ai";
 import { logger } from "../lib/logger";
-import { requireAiAllowance } from "../lib/usage";
 
 const router: IRouter = Router();
 
@@ -236,7 +235,6 @@ router.post(
       `STUDENT INSTRUCTION:\n"""\n${instruction}\n"""\n\n` +
       `CURRENT LECTURE:\n"""\n${sourceBody}\n"""`;
 
-    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     let rewritten = "";
     try {
@@ -347,7 +345,6 @@ router.post(
       `LECTURE TITLE: ${lecture.title}\n\n` +
       `CURRENT LECTURE:\n"""\n${sourceBody}\n"""`;
 
-    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     let augmented = "";
     try {
@@ -411,7 +408,6 @@ router.post(
       res.status(404).json({ error: "lecture not found" });
       return;
     }
-    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
 
     const sys =
       `You create concise study notes for a ${course().teaching.lectureSubject} lecture. ` +

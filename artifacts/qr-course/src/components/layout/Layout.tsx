@@ -5,9 +5,6 @@ import { Link, useLocation } from "wouter";
 import { LayoutDashboard, PenTool, BarChart3, Activity, RotateCcw, Sparkles, Scale, GraduationCap, ShieldCheck } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAdminMode } from "@/lib/adminMode";
-import { PaymentButton } from "@/components/PaymentButton";
-import { AuthButton } from "@/components/AuthButton";
-import { useUser } from "@clerk/react";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -204,8 +201,6 @@ function TopBar() {
         {adminMode ? "Admin: On" : "Admin: Off"}
       </button>
 
-      <PaymentButton className="px-3 py-1.5 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
-      <AuthButton className="px-3 py-1.5 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors" />
     </div>
   );
 }

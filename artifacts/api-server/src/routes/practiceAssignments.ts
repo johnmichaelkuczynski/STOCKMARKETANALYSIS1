@@ -17,7 +17,6 @@ import {
 } from "@workspace/api-zod";
 import { gradePracticeEssay } from "../lib/grading";
 import { validateAnswerFormat } from "../lib/answerFormat";
-import { requireAiAllowance } from "../lib/usage";
 import { generateFreshQuestions } from "../lib/freshQuestions";
 
 const router: IRouter = Router();
@@ -66,7 +65,6 @@ router.post(
       return;
     }
 
-    if (!(await requireAiAllowance(req, res, "ai_generation"))) return;
     let generated: Awaited<ReturnType<typeof generateFreshQuestions>>;
     try {
       generated = await generateFreshQuestions(assignmentId, "assignment_practice");
@@ -231,8 +229,6 @@ router.post(
           feedback: correct ? "Correct." : `The best answer is: ${problem.correctAnswer}`,
         };
       } else {
-        // Reserve the metered action directly before the only AI call.
-        if (!(await requireAiAllowance(req, res, "ai_feedback"))) return;
         graded = await gradePracticeEssay({
           prompt: problem.prompt,
           correctAnswer: problem.correctAnswer,

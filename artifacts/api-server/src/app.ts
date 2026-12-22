@@ -4,20 +4,11 @@ import cookieParser from "cookie-parser";
 import pinoHttp from "pino-http";
 import path from "node:path";
 import fs from "node:fs";
-import { clerkMiddleware } from "@clerk/express";
-import { publishableKeyFromHost } from "@clerk/shared/keys";
 import router from "./routes";
 import { catalog } from "./lib/courseFiles";
 import { selectCourse } from "./lib/courseScope";
 import { logger } from "./lib/logger";
-import { identifyUsage } from "./lib/usage";
 import { processStripeWebhook } from "./lib/stripeWebhook";
-import {
-  CLERK_PROXY_PATH,
-  clerkProxyMiddleware,
-  getClerkProxyHost,
-} from "./middlewares/clerkProxyMiddleware";
-
 const app: Express = express();
 
 app.use(
@@ -40,9 +31,9 @@ app.use(
   }),
 );
 
-app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
 app.use(cors({ credentials: true, origin: true }));
-app.use(cookieParser());
+if (!process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is required for browser access");
+app.use(cookieParser(process.env.SESSION_SECRET));
 app.post(
   "/api/stripe/webhook",
   express.raw({ type: "application/json" }),
@@ -64,15 +55,6 @@ app.post(
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(
-  clerkMiddleware((req) => ({
-    publishableKey: publishableKeyFromHost(
-      getClerkProxyHost(req) ?? "",
-      process.env.CLERK_PUBLISHABLE_KEY,
-    ),
-  })),
-);
-app.use(identifyUsage);
 
 app.get("/api/courses", (_req, res) => {
   res.set("Cache-Control", "no-store").json(catalog());

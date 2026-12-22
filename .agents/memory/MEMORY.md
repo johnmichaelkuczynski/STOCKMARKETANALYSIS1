@@ -1,5 +1,5 @@
 - [Course answer-key QC diagnostic](course-qc-diagnostic.md) — LLM key-legitimacy checks must judge against the course's own lecture text (not generic knowledge), or correct course-specific keys false-flag.
-- [App access model](api-auth-model.md) — Public landing/downloads; 5 anonymous actions, then Google login; 10 signed-in actions, then live Stripe subscription.
+- [App access model](api-auth-model.md) — Keep this course app free, without login or a paywall.
 - [Tutor starter-question style](tutor-starter-questions.md) — lecture starter questions must ALWAYS be concrete-case application; never definition/abstract/comparison questions (user mandate).
 - [Course content updates](course-content-reseed.md) — never wipe learner progress on seed-version drift; existing databases need targeted, non-destructive content migrations.
 - [Course database selection](database-url-override.md) — the stock market clone inherited a different app's Neon setting; verify database identity before switching or initializing.

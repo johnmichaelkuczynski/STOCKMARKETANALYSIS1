@@ -38,8 +38,7 @@ export async function assessmentRequest<T>(
 
 export function assessmentErrorMessage(error: unknown): string {
   const status = (error as { status?: number } | null)?.status;
-  if (status === 401) return "Please sign in to continue, then try again.";
-  if (status === 402) return "Please check your subscription, then try again.";
+  if (status === 401) return "Please reload the course and try again.";
   if (status === 404) return "This assessment could not be found. Return to Assessments and choose it again.";
   if (error instanceof Error && error.message.includes("took too long")) return error.message;
   return "We couldn’t load your assessment. Please try again. Your completed assessments have not been changed.";
