@@ -1,0 +1,367 @@
+{
+  "title": "Stock Market Analysis 10",
+  "subject": "Valuation and Earnings",
+  "version": "sma10-1",
+  "summary": "Connect the price investors pay for earnings with growth, required returns and the outlook in a quarterly report.",
+  "description": "A chipmaker beats earnings estimates by 8% and reports record gross margins. The stock falls 9%. What did investors hear on the earnings call that changed their minds?",
+  "takeaway": "Calculate how a change in valuation affects a stock price, then compare reported earnings and guidance with what investors expected.",
+  "topics": [
+    {
+      "slug": "valuation",
+      "title": "Valuation: P/E, earnings and discount rates",
+      "blurb": "Work out how much investors pay for each dollar of profit and why a low multiple can be misleading.",
+      "body": "# Valuation: P/E, earnings and discount rates\n\n## What a price means\n\nA stock price on its own says almost nothing. A $500 stock can be cheap and a $5 stock expensive; what matters is what you are paying relative to what the company earns and is likely to earn. Valuation is the discipline of comparing price with earnings power, and of understanding which assumptions a given price already contains. This session covers the main valuation measures, the simple model that ties them to interest rates and growth, and the traps that make cheap-looking stocks expensive and expensive-looking ones cheap.\n\n## The price-to-earnings ratio\n\nThe most common measure is the price-to-earnings ratio, or P/E: the share price divided by earnings per share. A stock at $100 earning $5 a share has a P/E of 20: you are paying $20 for each dollar of annual profit. Turned upside down, the same number is the earnings yield: $5 ÷ $100 = 5%, the profit the company earns on the price you pay. Earnings yield can be compared directly with a bond yield, which makes it a useful bridge between stocks and interest rates.\n\n## Trailing and forward\n\nP/E comes in two versions. Trailing P/E uses the past twelve months' actual earnings. Forward P/E uses analysts' estimates for the next twelve months. For a company whose earnings are changing quickly, the two can differ dramatically, and the market cares mainly about the future. A forward P/E is only as good as the estimates behind it, which tend to be optimistic and to lag at turning points.\n\n## Other measures\n\nWhen earnings are tiny or negative, P/E breaks down, so investors use other ratios. Price-to-sales compares the company's value with its revenue, useful for young or temporarily unprofitable companies. Enterprise value to EBITDA (earnings before interest, taxes, depreciation and amortization) includes debt in the company's value and compares it with a rough measure of operating cash profit, which makes companies with different debt levels easier to compare. The PEG ratio divides the P/E by the expected earnings growth rate, a rough way to ask whether a high P/E is justified by fast growth.\n\n## What sets the P/E\n\nA simple model links the P/E to three forces. If a company pays out part of its earnings and grows at a steady rate, its fair P/E is roughly the payout ratio divided by the difference between the discount rate (the return investors require) and the growth rate. Take a company paying out 60% of its earnings, growing 5% a year, with investors requiring 8%: 0.60 ÷ (0.08 − 0.05) = a P/E of 20. Raise the required return to 9%, and the P/E falls to 0.60 ÷ 0.04 = 15, a 25% drop in the stock price with no change in the business. This is the valuation side of Course 6's lesson about interest rates: when rates rise, the required return rises, and P/E ratios contract, most of all for companies whose value rests on growth.\n\n## Growth expectations are in the price\n\nThe same model shows that a high P/E is a bet on growth. A P/E of 40 implies the market expects earnings to grow fast for a long time. If they do, the price may prove reasonable; if growth merely slows from spectacular to good, the P/E can halve even while earnings keep rising. This is why a high-growth stock can fall sharply on news that sounds positive: the question isn't whether the company is growing but whether it is growing as fast as the price assumed.\n\n## The cyclical P/E trap\n\nFor cyclical companies, including semiconductor makers, P/E ratios mislead in a specific way. At the top of the cycle, earnings are at a peak, so the P/E looks low and the stock looks cheap, just before earnings collapse. At the bottom of the cycle, earnings are depressed, so the P/E looks very high and the stock looks expensive, just before earnings recover. The pattern Course 6 described — chip stocks bottoming while earnings are still falling — means they often bottom at very high P/E ratios. For cyclicals, a better guide is price relative to normalized earnings, an estimate of what the company earns on average across a full cycle, or relative to sales.\n\n## Index valuation\n\nThe same tools apply to whole indexes. The S&P 500's trailing P/E has historically averaged in the mid-teens, with large swings: far higher at the peak of the 1999–2000 bubble, far lower in the early 1980s when interest rates were very high. A popular variant, the cyclically adjusted P/E or CAPE, divides the price by ten years of inflation-adjusted average earnings to smooth out the business cycle. High index valuations have historically been followed by lower long-run returns over the next decade, but they are a poor timing tool: markets can stay expensive, and get more expensive, for years.\n\n## Valuation and leveraged funds\n\nA leveraged fund has no earnings of its own, so it has no P/E. Its fair value depends on the index it tracks. Valuation analysis for such a fund means valuing the underlying index or sector, then remembering that the fund's path depends on volatility and decay as well as on where the index ends up.\n\n## In the real world\n\nPicture two technology stocks at the start of a year in which long-term interest rates rise from 2% to 4%. One is a mature software company at a P/E of 18 with steady 6% growth; the other is a fast-growing company at a P/E of 60 whose value rests on earnings years away. Both meet their earnings forecasts exactly. The mature company's P/E slips to 15, and its stock falls about 12% even after its 6% earnings growth. The fast grower's P/E compresses to 30, and despite earnings rising 40%, its stock falls roughly 30%. Neither business disappointed. The higher discount rate shrank what investors would pay for future profits, and it shrank the far-future profits the most.",
+      "bodyMedium": "# Valuation: P/E, earnings and discount rates\n\n## What a price means\n\nA stock price on its own says almost nothing. A $500 stock can be cheap and a $5 stock expensive; what matters is what you are paying relative to what the company earns and is likely to earn. Valuation is the discipline of comparing price with earnings power, and of understanding which assumptions a given price already contains. This session covers the main valuation measures, the simple model that ties them to interest rates and growth, and the traps that make cheap-looking stocks expensive and expensive-looking ones cheap.\n\n## The price-to-earnings ratio\n\nThe most common measure is the price-to-earnings ratio, or P/E: the share price divided by earnings per share. A stock at $100 earning $5 a share has a P/E of 20: you are paying $20 for each dollar of annual profit. Turned upside down, the same number is the earnings yield: $5 ÷ $100 = 5%, the profit the company earns on the price you pay. Earnings yield can be compared directly with a bond yield, which makes it a useful bridge between stocks and interest rates.\n\n## Trailing and forward\n\nP/E comes in two versions. Trailing P/E uses the past twelve months' actual earnings. Forward P/E uses analysts' estimates for the next twelve months. For a company whose earnings are changing quickly, the two can differ dramatically, and the market cares mainly about the future. A forward P/E is only as good as the estimates behind it, which tend to be optimistic and to lag at turning points.\n\n## Other measures\n\nWhen earnings are tiny or negative, P/E breaks down, so investors use other ratios. Price-to-sales compares the company's value with its revenue, useful for young or temporarily unprofitable companies. Enterprise value to EBITDA (earnings before interest, taxes, depreciation and amortization) includes debt in the company's value and compares it with a rough measure of operating cash profit, which makes companies with different debt levels easier to compare. The PEG ratio divides the P/E by the expected earnings growth rate, a rough way to ask whether a high P/E is justified by fast growth.\n\n## What sets the P/E\n\nA simple model links the P/E to three forces. If a company pays out part of its earnings and grows at a steady rate, its fair P/E is roughly the payout ratio divided by the difference between the discount rate (the return investors require) and the growth rate. Take a company paying out 60% of its earnings, growing 5% a year, with investors requiring 8%: 0.60 ÷ (0.08 − 0.05) = a P/E of 20. Raise the required return to 9%, and the P/E falls to 0.60 ÷ 0.04 = 15, a 25% drop in the stock price with no change in the business. This is the valuation side of Course 6's lesson about interest rates: when rates rise, the required return rises, and P/E ratios contract, most of all for companies whose value rests on growth.\n\n## Growth expectations are in the price\n\nThe same model shows that a high P/E is a bet on growth. A P/E of 40 implies the market expects earnings to grow fast for a long time. If they do, the price may prove reasonable; if growth merely slows from spectacular to good, the P/E can halve even while earnings keep rising. This is why a high-growth stock can fall sharply on news that sounds positive: the question isn't whether the company is growing but whether it is growing as fast as the price assumed.\n\n## The cyclical P/E trap\n\nFor cyclical companies, including semiconductor makers, P/E ratios mislead in a specific way. At the top of the cycle, earnings are at a peak, so the P/E looks low and the stock looks cheap, just before earnings collapse. At the bottom of the cycle, earnings are depressed, so the P/E looks very high and the stock looks expensive, just before earnings recover. The pattern Course 6 described — chip stocks bottoming while earnings are still falling — means they often bottom at very high P/E ratios. For cyclicals, a better guide is price relative to normalized earnings, an estimate of what the company earns on average across a full cycle, or relative to sales.\n\n## Index valuation\n\nThe same tools apply to whole indexes. The S&P 500's trailing P/E has historically averaged in the mid-teens, with large swings: far higher at the peak of the 1999–2000 bubble, far lower in the early 1980s when interest rates were very high. A popular variant, the cyclically adjusted P/E or CAPE, divides the price by ten years of inflation-adjusted average earnings to smooth out the business cycle. High index valuations have historically been followed by lower long-run returns over the next decade, but they are a poor timing tool: markets can stay expensive, and get more expensive, for years.\n\n## Valuation and leveraged funds\n\nA leveraged fund has no earnings of its own, so it has no P/E. Its fair value depends on the index it tracks. Valuation analysis for such a fund means valuing the underlying index or sector, then remembering that the fund's path depends on volatility and decay as well as on where the index ends up.\n\n## In the real world\n\nPicture two technology stocks at the start of a year in which long-term interest rates rise from 2% to 4%. One is a mature software company at a P/E of 18 with steady 6% growth; the other is a fast-growing company at a P/E of 60 whose value rests on earnings years away. Both meet their earnings forecasts exactly. The mature company's P/E slips to 15, and its stock falls about 12% even after its 6% earnings growth. The fast grower's P/E compresses to 30, and despite earnings rising 40%, its stock falls roughly 30%. Neither business disappointed. The higher discount rate shrank what investors would pay for future profits, and it shrank the far-future profits the most.\n\n## Reconstruct the share price\n\nGive the fast-growing company in the example starting earnings of $2 per share. At 60 times earnings, one share costs $120. A year later earnings are $2.80. If investors still paid 60 times earnings, the stock would trade at $168. At 30 times earnings, however, it trades at $84. That is $36 below the starting price, a 30% decline.\n\nThe two changes multiply. Every dollar of original earnings became $1.40, but the price paid per dollar of earnings fell by half. Multiplying 1.40 by 0.50 gives 0.70. Subtracting the 50% contraction from the 40% earnings gain would give the wrong answer because the new multiple applies to the new earnings.",
+      "bodyLong": "# Valuation: P/E, earnings and discount rates\n\n## What a price means\n\nA stock price on its own says almost nothing. A $500 stock can be cheap and a $5 stock expensive; what matters is what you are paying relative to what the company earns and is likely to earn. Valuation is the discipline of comparing price with earnings power, and of understanding which assumptions a given price already contains. This session covers the main valuation measures, the simple model that ties them to interest rates and growth, and the traps that make cheap-looking stocks expensive and expensive-looking ones cheap.\n\n## The price-to-earnings ratio\n\nThe most common measure is the price-to-earnings ratio, or P/E: the share price divided by earnings per share. A stock at $100 earning $5 a share has a P/E of 20: you are paying $20 for each dollar of annual profit. Turned upside down, the same number is the earnings yield: $5 ÷ $100 = 5%, the profit the company earns on the price you pay. Earnings yield can be compared directly with a bond yield, which makes it a useful bridge between stocks and interest rates.\n\n## Trailing and forward\n\nP/E comes in two versions. Trailing P/E uses the past twelve months' actual earnings. Forward P/E uses analysts' estimates for the next twelve months. For a company whose earnings are changing quickly, the two can differ dramatically, and the market cares mainly about the future. A forward P/E is only as good as the estimates behind it, which tend to be optimistic and to lag at turning points.\n\n## Other measures\n\nWhen earnings are tiny or negative, P/E breaks down, so investors use other ratios. Price-to-sales compares the company's value with its revenue, useful for young or temporarily unprofitable companies. Enterprise value to EBITDA (earnings before interest, taxes, depreciation and amortization) includes debt in the company's value and compares it with a rough measure of operating cash profit, which makes companies with different debt levels easier to compare. The PEG ratio divides the P/E by the expected earnings growth rate, a rough way to ask whether a high P/E is justified by fast growth.\n\n## What sets the P/E\n\nA simple model links the P/E to three forces. If a company pays out part of its earnings and grows at a steady rate, its fair P/E is roughly the payout ratio divided by the difference between the discount rate (the return investors require) and the growth rate. Take a company paying out 60% of its earnings, growing 5% a year, with investors requiring 8%: 0.60 ÷ (0.08 − 0.05) = a P/E of 20. Raise the required return to 9%, and the P/E falls to 0.60 ÷ 0.04 = 15, a 25% drop in the stock price with no change in the business. This is the valuation side of Course 6's lesson about interest rates: when rates rise, the required return rises, and P/E ratios contract, most of all for companies whose value rests on growth.\n\n## Growth expectations are in the price\n\nThe same model shows that a high P/E is a bet on growth. A P/E of 40 implies the market expects earnings to grow fast for a long time. If they do, the price may prove reasonable; if growth merely slows from spectacular to good, the P/E can halve even while earnings keep rising. This is why a high-growth stock can fall sharply on news that sounds positive: the question isn't whether the company is growing but whether it is growing as fast as the price assumed.\n\n## The cyclical P/E trap\n\nFor cyclical companies, including semiconductor makers, P/E ratios mislead in a specific way. At the top of the cycle, earnings are at a peak, so the P/E looks low and the stock looks cheap, just before earnings collapse. At the bottom of the cycle, earnings are depressed, so the P/E looks very high and the stock looks expensive, just before earnings recover. The pattern Course 6 described — chip stocks bottoming while earnings are still falling — means they often bottom at very high P/E ratios. For cyclicals, a better guide is price relative to normalized earnings, an estimate of what the company earns on average across a full cycle, or relative to sales.\n\n## Index valuation\n\nThe same tools apply to whole indexes. The S&P 500's trailing P/E has historically averaged in the mid-teens, with large swings: far higher at the peak of the 1999–2000 bubble, far lower in the early 1980s when interest rates were very high. A popular variant, the cyclically adjusted P/E or CAPE, divides the price by ten years of inflation-adjusted average earnings to smooth out the business cycle. High index valuations have historically been followed by lower long-run returns over the next decade, but they are a poor timing tool: markets can stay expensive, and get more expensive, for years.\n\n## Valuation and leveraged funds\n\nA leveraged fund has no earnings of its own, so it has no P/E. Its fair value depends on the index it tracks. Valuation analysis for such a fund means valuing the underlying index or sector, then remembering that the fund's path depends on volatility and decay as well as on where the index ends up.\n\n## In the real world\n\nPicture two technology stocks at the start of a year in which long-term interest rates rise from 2% to 4%. One is a mature software company at a P/E of 18 with steady 6% growth; the other is a fast-growing company at a P/E of 60 whose value rests on earnings years away. Both meet their earnings forecasts exactly. The mature company's P/E slips to 15, and its stock falls about 12% even after its 6% earnings growth. The fast grower's P/E compresses to 30, and despite earnings rising 40%, its stock falls roughly 30%. Neither business disappointed. The higher discount rate shrank what investors would pay for future profits, and it shrank the far-future profits the most.\n\n## Reconstruct the share price\n\nGive the fast-growing company in the example starting earnings of $2 per share. At 60 times earnings, one share costs $120. A year later earnings are $2.80. If investors still paid 60 times earnings, the stock would trade at $168. At 30 times earnings, however, it trades at $84. That is $36 below the starting price, a 30% decline.\n\nThe two changes multiply. Every dollar of original earnings became $1.40, but the price paid per dollar of earnings fell by half. Multiplying 1.40 by 0.50 gives 0.70. Subtracting the 50% contraction from the 40% earnings gain would give the wrong answer because the new multiple applies to the new earnings.\n\n## What has to be true for the price to hold?\n\nAt $2.80 of earnings, the company needs a multiple of about 42.86 to keep its original $120 price. Alternatively, at 30 times earnings it needs $4 of profit per share. Neither calculation predicts the future. Each identifies a condition that the forecast must meet.\n\nNow consider a steady business paying out 60% of earnings. At a required return of 8% and growth of 5%, the gap is three percentage points and the model gives a multiple of 20. Reducing growth to 4% widens the gap to four points and cuts the multiple to 15. Raising the required return to 9% while keeping growth at 5% produces the same result. The multiple alone cannot tell us which assumption changed. The steady-growth calculation requires the return to exceed growth; it cannot support a permanent growth assumption above that rate.\n\n## Compare two points in a cycle\n\nA chipmaker earns $12 per share during a shortage and trades at $96. Later it earns $1 and trades at $70. The trailing multiple rises from 8 to 70 even though the shares cost less. Suppose average sustainable earnings across the cycle are $6. The corresponding multiples on that common basis are 16 and about 11.7. If competition has permanently reduced sustainable earnings, the $6 estimate needs revisiting. Normalizing earnings is useful only when the comparison still represents the business.",
+      "distractor": "A low trailing P/E guarantees that the shares are cheap even if current earnings are unusually high.",
+      "focus": [
+        "P/E and earnings yield",
+        "trailing versus forward estimates",
+        "sales and enterprise value measures",
+        "payout and required return",
+        "growth embedded in the price",
+        "normalized cyclical earnings",
+        "index valuation and CAPE",
+        "leveraged fund exposure",
+        "earnings growth versus multiple contraction"
+      ]
+    },
+    {
+      "slug": "earnings-guidance",
+      "title": "Reading earnings reports and guidance",
+      "blurb": "Compare revenue, margins and management forecasts with market expectations and the move priced into options.",
+      "body": "# Reading earnings reports and guidance\n\n## Four days a year\n\nFour times a year, every public company reports its results, and those days account for a disproportionate share of each stock's movement. A company can rise 15% or fall 20% in a single session on an earnings report, often in a direction that seems to contradict the headline. Making sense of those reactions requires knowing what the market was expecting, which numbers matter most, and why the company's outlook usually outweighs the quarter just finished. This session covers how to read an earnings report the way the market does.\n\n## Beats and misses\n\nBefore each report, analysts publish estimates for revenue and earnings per share, and their average is the consensus. A result above consensus is a beat; below it, a miss. But companies have become skilled at guiding analysts to estimates they can clear, so beating by a small margin is the norm, not a surprise. Large companies beat consensus earnings estimates most of the time. What matters is the size of the beat relative to what investors privately expected, sometimes called the whisper number, and the quality of the beat.\n\n## Quality of the beat\n\nNot all beats are equal. A beat driven by higher revenue and expanding profit margins signals real strength. A beat driven by a lower tax rate, a one-time gain, cost cuts or a share buyback signals much less. Buybacks raise earnings per share by reducing the number of shares, even when total profit is flat. Companies also report adjusted (non-GAAP) earnings that exclude items they consider unusual; when the adjustments are large and recurring, the adjusted figure flatters the business. Revenue is harder to manipulate than earnings, which is why many investors look at revenue and gross margin first.\n\n## Guidance matters more than the quarter\n\nThe quarter being reported is already over; the market wants to know about the next one. Most companies give guidance: their own forecast of revenue, margins or earnings for the coming quarter or year. A company that beats the past quarter but guides the next one below consensus will often fall, because the price was built on the future, not the past. A company that misses slightly but raises guidance can rise. In cyclical industries, the direction of guidance is especially important: as Course 6 described, semiconductor stocks tend to bottom when guidance stops getting worse, and to peak when guidance stops getting better.\n\n## The earnings call\n\nAfter the numbers, management holds a call with analysts. The tone and the answers to questions often move the stock as much as the numbers: comments on order trends, pricing, inventory levels, capital spending plans and demand from major customers. For semiconductor companies, remarks about customer inventory and order patterns are among the most closely watched signals of where the cycle stands.\n\n## Reading the market's expectation from options\n\nThe options market shows how big a move investors expect around a report. The price of an at-the-money straddle — one call and one put at the same strike, expiring just after the report — divided by the stock price gives the implied move. A $100 stock with a straddle costing $8 implies a move of about 8% in either direction. If the stock moves less than that, option buyers lose; if more, they win. This is also why option prices collapse the day after earnings: the event bump in implied volatility from Course 2 disappears once the news is out, whatever the stock did.\n\n## Asymmetric reactions\n\nReactions are not symmetrical. A stock priced for perfection can fall hard on a small disappointment and rise only modestly on a strong beat; a stock that is deeply out of favor can rise sharply on results that are merely less bad than feared. Before a report, the useful question is not \"will the results be good?\" but \"what is the stock already priced for?\" A stock that has run up 40% into earnings needs an excellent report just to hold its gains.\n\n## Post-earnings drift\n\nPrices do not always absorb earnings news immediately. Stocks with large positive surprises have historically tended to keep drifting upward for weeks after the report, and stocks with large negative surprises to keep drifting downward, a pattern called post-earnings announcement drift. It is a short-term form of the momentum described in Course 3, driven by the same slow absorption of news.\n\n## Sector read-through\n\nOne company's report often moves its whole industry. When the largest chipmaker reports strong demand and raises its capital spending plans, equipment makers and other chip stocks often move with it the same day. For an investor in a sector fund, the reports of the sector's biggest companies, and especially their guidance, are the events that move the fund. A leveraged sector fund magnifies those moves threefold, so earnings season brings concentrated risk to leveraged positions even though the fund itself reports nothing.\n\n## In the real world\n\nA large chip company reports quarterly revenue 4% above consensus and earnings 8% above, with record gross margins. The stock falls 9% the next day. On the call, management guides next-quarter revenue below consensus and says customers are \"digesting\" the inventory they built up. The options market had implied a 7% move, so the stock moved slightly more than expected, in the direction few predicted from the headline. Other chip stocks fall 3% to 6% in sympathy, and the 3x semiconductor fund falls about 13%. Two quarters later the company misses estimates but says customer inventories have normalized and orders are stabilizing; the stock rises 11%. The market was reading the direction of the cycle in the guidance, not the quarter's results.",
+      "bodyMedium": "# Reading earnings reports and guidance\n\n## Four days a year\n\nFour times a year, every public company reports its results, and those days account for a disproportionate share of each stock's movement. A company can rise 15% or fall 20% in a single session on an earnings report, often in a direction that seems to contradict the headline. Making sense of those reactions requires knowing what the market was expecting, which numbers matter most, and why the company's outlook usually outweighs the quarter just finished. This session covers how to read an earnings report the way the market does.\n\n## Beats and misses\n\nBefore each report, analysts publish estimates for revenue and earnings per share, and their average is the consensus. A result above consensus is a beat; below it, a miss. But companies have become skilled at guiding analysts to estimates they can clear, so beating by a small margin is the norm, not a surprise. Large companies beat consensus earnings estimates most of the time. What matters is the size of the beat relative to what investors privately expected, sometimes called the whisper number, and the quality of the beat.\n\n## Quality of the beat\n\nNot all beats are equal. A beat driven by higher revenue and expanding profit margins signals real strength. A beat driven by a lower tax rate, a one-time gain, cost cuts or a share buyback signals much less. Buybacks raise earnings per share by reducing the number of shares, even when total profit is flat. Companies also report adjusted (non-GAAP) earnings that exclude items they consider unusual; when the adjustments are large and recurring, the adjusted figure flatters the business. Revenue is harder to manipulate than earnings, which is why many investors look at revenue and gross margin first.\n\n## Guidance matters more than the quarter\n\nThe quarter being reported is already over; the market wants to know about the next one. Most companies give guidance: their own forecast of revenue, margins or earnings for the coming quarter or year. A company that beats the past quarter but guides the next one below consensus will often fall, because the price was built on the future, not the past. A company that misses slightly but raises guidance can rise. In cyclical industries, the direction of guidance is especially important: as Course 6 described, semiconductor stocks tend to bottom when guidance stops getting worse, and to peak when guidance stops getting better.\n\n## The earnings call\n\nAfter the numbers, management holds a call with analysts. The tone and the answers to questions often move the stock as much as the numbers: comments on order trends, pricing, inventory levels, capital spending plans and demand from major customers. For semiconductor companies, remarks about customer inventory and order patterns are among the most closely watched signals of where the cycle stands.\n\n## Reading the market's expectation from options\n\nThe options market shows how big a move investors expect around a report. The price of an at-the-money straddle — one call and one put at the same strike, expiring just after the report — divided by the stock price gives the implied move. A $100 stock with a straddle costing $8 implies a move of about 8% in either direction. If the stock moves less than that, option buyers lose; if more, they win. This is also why option prices collapse the day after earnings: the event bump in implied volatility from Course 2 disappears once the news is out, whatever the stock did.\n\n## Asymmetric reactions\n\nReactions are not symmetrical. A stock priced for perfection can fall hard on a small disappointment and rise only modestly on a strong beat; a stock that is deeply out of favor can rise sharply on results that are merely less bad than feared. Before a report, the useful question is not \"will the results be good?\" but \"what is the stock already priced for?\" A stock that has run up 40% into earnings needs an excellent report just to hold its gains.\n\n## Post-earnings drift\n\nPrices do not always absorb earnings news immediately. Stocks with large positive surprises have historically tended to keep drifting upward for weeks after the report, and stocks with large negative surprises to keep drifting downward, a pattern called post-earnings announcement drift. It is a short-term form of the momentum described in Course 3, driven by the same slow absorption of news.\n\n## Sector read-through\n\nOne company's report often moves its whole industry. When the largest chipmaker reports strong demand and raises its capital spending plans, equipment makers and other chip stocks often move with it the same day. For an investor in a sector fund, the reports of the sector's biggest companies, and especially their guidance, are the events that move the fund. A leveraged sector fund magnifies those moves threefold, so earnings season brings concentrated risk to leveraged positions even though the fund itself reports nothing.\n\n## In the real world\n\nA large chip company reports quarterly revenue 4% above consensus and earnings 8% above, with record gross margins. The stock falls 9% the next day. On the call, management guides next-quarter revenue below consensus and says customers are \"digesting\" the inventory they built up. The options market had implied a 7% move, so the stock moved slightly more than expected, in the direction few predicted from the headline. Other chip stocks fall 3% to 6% in sympathy, and the 3x semiconductor fund falls about 13%. Two quarters later the company misses estimates but says customer inventories have normalized and orders are stabilizing; the stock rises 11%. The market was reading the direction of the cycle in the guidance, not the quarter's results.\n\n## Separate a change in profit from a change in share count\n\nA business earns $100 million on 100 million shares, or $1 per share. A year later profit is still $100 million but the average share count is 90 million. Earnings per share are now about $1.11. Against a forecast of $1.05, that looks like a beat. The business did not earn an extra dollar of total profit.\n\nCompare that result with another company earning $111 million on an unchanged 100 million shares. It also reports $1.11 per share. If its sales grew and gross margin improved, the second report offers stronger evidence of operating improvement. To judge whether that improvement can last, look for comments on future orders and pricing.",
+      "bodyLong": "# Reading earnings reports and guidance\n\n## Four days a year\n\nFour times a year, every public company reports its results, and those days account for a disproportionate share of each stock's movement. A company can rise 15% or fall 20% in a single session on an earnings report, often in a direction that seems to contradict the headline. Making sense of those reactions requires knowing what the market was expecting, which numbers matter most, and why the company's outlook usually outweighs the quarter just finished. This session covers how to read an earnings report the way the market does.\n\n## Beats and misses\n\nBefore each report, analysts publish estimates for revenue and earnings per share, and their average is the consensus. A result above consensus is a beat; below it, a miss. But companies have become skilled at guiding analysts to estimates they can clear, so beating by a small margin is the norm, not a surprise. Large companies beat consensus earnings estimates most of the time. What matters is the size of the beat relative to what investors privately expected, sometimes called the whisper number, and the quality of the beat.\n\n## Quality of the beat\n\nNot all beats are equal. A beat driven by higher revenue and expanding profit margins signals real strength. A beat driven by a lower tax rate, a one-time gain, cost cuts or a share buyback signals much less. Buybacks raise earnings per share by reducing the number of shares, even when total profit is flat. Companies also report adjusted (non-GAAP) earnings that exclude items they consider unusual; when the adjustments are large and recurring, the adjusted figure flatters the business. Revenue is harder to manipulate than earnings, which is why many investors look at revenue and gross margin first.\n\n## Guidance matters more than the quarter\n\nThe quarter being reported is already over; the market wants to know about the next one. Most companies give guidance: their own forecast of revenue, margins or earnings for the coming quarter or year. A company that beats the past quarter but guides the next one below consensus will often fall, because the price was built on the future, not the past. A company that misses slightly but raises guidance can rise. In cyclical industries, the direction of guidance is especially important: as Course 6 described, semiconductor stocks tend to bottom when guidance stops getting worse, and to peak when guidance stops getting better.\n\n## The earnings call\n\nAfter the numbers, management holds a call with analysts. The tone and the answers to questions often move the stock as much as the numbers: comments on order trends, pricing, inventory levels, capital spending plans and demand from major customers. For semiconductor companies, remarks about customer inventory and order patterns are among the most closely watched signals of where the cycle stands.\n\n## Reading the market's expectation from options\n\nThe options market shows how big a move investors expect around a report. The price of an at-the-money straddle — one call and one put at the same strike, expiring just after the report — divided by the stock price gives the implied move. A $100 stock with a straddle costing $8 implies a move of about 8% in either direction. If the stock moves less than that, option buyers lose; if more, they win. This is also why option prices collapse the day after earnings: the event bump in implied volatility from Course 2 disappears once the news is out, whatever the stock did.\n\n## Asymmetric reactions\n\nReactions are not symmetrical. A stock priced for perfection can fall hard on a small disappointment and rise only modestly on a strong beat; a stock that is deeply out of favor can rise sharply on results that are merely less bad than feared. Before a report, the useful question is not \"will the results be good?\" but \"what is the stock already priced for?\" A stock that has run up 40% into earnings needs an excellent report just to hold its gains.\n\n## Post-earnings drift\n\nPrices do not always absorb earnings news immediately. Stocks with large positive surprises have historically tended to keep drifting upward for weeks after the report, and stocks with large negative surprises to keep drifting downward, a pattern called post-earnings announcement drift. It is a short-term form of the momentum described in Course 3, driven by the same slow absorption of news.\n\n## Sector read-through\n\nOne company's report often moves its whole industry. When the largest chipmaker reports strong demand and raises its capital spending plans, equipment makers and other chip stocks often move with it the same day. For an investor in a sector fund, the reports of the sector's biggest companies, and especially their guidance, are the events that move the fund. A leveraged sector fund magnifies those moves threefold, so earnings season brings concentrated risk to leveraged positions even though the fund itself reports nothing.\n\n## In the real world\n\nA large chip company reports quarterly revenue 4% above consensus and earnings 8% above, with record gross margins. The stock falls 9% the next day. On the call, management guides next-quarter revenue below consensus and says customers are \"digesting\" the inventory they built up. The options market had implied a 7% move, so the stock moved slightly more than expected, in the direction few predicted from the headline. Other chip stocks fall 3% to 6% in sympathy, and the 3x semiconductor fund falls about 13%. Two quarters later the company misses estimates but says customer inventories have normalized and orders are stabilizing; the stock rises 11%. The market was reading the direction of the cycle in the guidance, not the quarter's results.\n\n## Separate a change in profit from a change in share count\n\nA business earns $100 million on 100 million shares, or $1 per share. A year later profit is still $100 million but the average share count is 90 million. Earnings per share are now about $1.11. Against a forecast of $1.05, that looks like a beat. The business did not earn an extra dollar of total profit.\n\nCompare that result with another company earning $111 million on an unchanged 100 million shares. It also reports $1.11 per share. If its sales grew and gross margin improved, the second report offers stronger evidence of operating improvement. To judge whether that improvement can last, look for comments on future orders and pricing.\n\n## Read the two forecasts separately\n\nAnalysts expected a supplier to report $10 billion in sales for the quarter just ended and $11 billion for the next one. The supplier reports $10.4 billion but projects only $10.45 billion for the next quarter. Sales beat the old forecast by 4%. Management still expects sequential growth, yet its next forecast falls 5% short of the market’s $11 billion estimate.\n\nOn the call, the supplier says customers are using inventory already on their shelves. A buyer who ordered extra units last quarter may order fewer now even if final demand has not collapsed. That distinction gives the investor a specific question for the next call: have inventories returned to normal, and have orders stabilized?\n\n## Compare the move with the price of both options\n\nBefore the report a $100 stock has a $100 call priced at $4.25 and a $100 put at $3.75. Buying both costs $8 per share. At expiration, a close at $94 makes the put worth $6 and the call worthless. The buyer loses $2 per share before fees despite a conspicuous price decline. A close at $89 gives the put $11 of value and leaves a $3 profit. A close at $111 produces the same profit through the call.\n\nThese are expiration results. Immediately after the report, any time remaining and the new implied volatility also affect resale prices. The initial 8% estimate describes the size of the move priced into the pair. It does not identify which direction will pay off.",
+      "distractor": "A company that beats published earnings estimates must rise regardless of its outlook.",
+      "focus": [
+        "consensus versus private expectations",
+        "revenue and margin trends",
+        "buybacks and one-time gains",
+        "recurring earnings adjustments",
+        "guidance and customer inventories",
+        "implied move and volatility after earnings",
+        "asymmetric price reactions",
+        "post-earnings drift",
+        "sector effects on leveraged funds"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about valuation and earnings cases",
+      "blurb": "Use earnings, valuation and guidance to explain a particular price reaction.",
+      "lectureTitle": "Primer: How to reason about valuation and earnings cases",
+      "body": "# How to reason about valuation and earnings cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — a stock that fell after beating estimates, a chipmaker at a P/E of 60 near a cycle bottom, a growth stock whose earnings rose while its price fell — and asks what the course's ideas tell you about it. Knowing the words \"P/E\" or \"guidance\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: P/E and earnings yield, trailing vs. forward, price-to-sales and EV/EBITDA, the payout-over-(discount minus growth) model, growth expectations in the price, the cyclical P/E trap, index valuation and CAPE, beats and misses, quality of earnings, guidance, the implied move, asymmetric reactions, post-earnings drift, or sector read-through.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (the change in interest rates, where the cycle stands, what the guidance said, what the options implied, how far the stock ran up beforehand) rather than answering from a general impression.\n- Avoiding the \"good results, so up\" story — the course replaces \"the company beat estimates, so the stock should rise\" with careful accounting of what the price already assumed. The best answers compare the news with the expectation built into the price.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Judge whether the evidence from past reports supports a prediction about the next one.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a stock's jump after its last two earnings beats is taken as proof it will jump after the next one.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Valuation: P/E, earnings and discount rates",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "valuation",
+          "prompt": "A company pays out 50% of its earnings, is expected to grow 4% a year, and investors require a 9% return. Using the payout-over-(discount minus growth) model, compute its fair P/E, then recompute it with a required return of 10%, and explain what the difference shows about interest rates. (3–5 sentences.)",
+          "correctAnswer": "At 9% the model gives 0.50 divided by (0.09 minus 0.04), or 10. At 10% the result is 0.50 divided by 0.06, or about 8.33. If rising rates increase the required return, the wider gap reduces the multiple and the implied price by about 16.7% at unchanged earnings.",
+          "explanation": "The denominator grows while the payout and growth assumptions stay fixed.",
+          "hint": "Subtract growth from each required return before dividing."
+        },
+        {
+          "topicSlug": "valuation",
+          "prompt": "A semiconductor company trades at a P/E of 8 at the peak of a chip boom and at a P/E of 70 near the bottom of the following bust. Using the cyclical P/E trap, explain why the low P/E was the riskier moment to buy. (3–5 sentences.)",
+          "correctAnswer": "Peak profits made the denominator unusually large, making the shares look cheap at eight times earnings. A downturn could sharply reduce those profits and leave the buyer paying a high price for sustainable earnings. Near the bottom, temporarily depressed earnings inflated the multiple to 70 even though recovery could be approaching. Comparing both prices with full-cycle earnings is more informative than treating either multiple as a timing signal.",
+          "explanation": "The reported profit can change much faster than the price across a cycle.",
+          "hint": "Consider whether the company can repeat its peak profits."
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Reading earnings reports and guidance",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "earnings-guidance",
+          "prompt": "A company beats consensus earnings by 10%, but the stock falls 12% the next day. Give two reasons, drawn from the course, why this can happen. (3–5 sentences.)",
+          "correctAnswer": "Management may have forecast next-quarter revenue below consensus, lowering expected future profits. Investors may also have anticipated a beat larger than 10% after a strong run in the shares. The report can therefore clear the published estimate but disappoint relative to the price already paid.",
+          "explanation": "The published estimate for the completed quarter is only one benchmark.",
+          "hint": "Compare the forward outlook with estimates and the result with private expectations."
+        },
+        {
+          "topicSlug": "earnings-guidance",
+          "prompt": "A $60 stock has an at-the-money straddle expiring just after earnings priced at $4.80. Compute the implied move, and explain what happens to the option holders if the stock moves 5% after the report. (3–5 sentences.)",
+          "correctAnswer": "The implied move is $4.80 divided by $60, or 8%. A 5% move is $3 in either direction, leaving the purchased straddle worth $3 at expiration if the stock stays there. That is a loss of $1.80 per share before fees. Immediately after the report the event premium typically falls, though remaining time can affect the exact resale value.",
+          "explanation": "Only one leg has exercise value at expiration, but the buyer paid for both.",
+          "hint": "Compare the dollar move with the total premium."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Valuation and Earnings",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "valuation",
+          "prompt": "A colleague asks why a fast-growing company's stock fell 30% in a year when its earnings rose 40%. Using the course's ideas, explain how the discount rate, growth expectations and P/E compression combine to produce this result. (4–6 sentences.)",
+          "correctAnswer": "Suppose earnings start at $2 and the shares trade at 60 times earnings, or $120. A 40% increase brings earnings to $2.80. A higher required return reduces the present value of distant profits, and slower expected future growth can further reduce what investors will pay. If the multiple halves to 30, the new price is $84, a 30% decline. The original price already assumed strong growth, so delivering it need not prevent a loss.",
+          "explanation": "The new price reflects both the earnings factor of 1.4 and the multiple factor of 0.5.",
+          "hint": "Multiply the new earnings by the new multiple."
+        },
+        {
+          "topicSlug": "earnings-guidance",
+          "prompt": "An investor holds a 3x semiconductor fund going into earnings season. Explain how the reports of the sector's largest companies can move the fund, why guidance matters more than results, and what the options market's implied moves tell the investor about the risk. (4–6 sentences.)",
+          "correctAnswer": "Large chipmakers influence the sector index directly and through what they reveal about demand for suppliers and peers. Guidance about orders and inventories can change expectations for future profits despite a strong past quarter. The fund targets roughly three times the daily move of its index, not of any single company. A near-expiry at-the-money straddle divided by the share price estimates the scale of a possible event move without predicting direction. Several correlated reactions can concentrate risk during earnings season.",
+          "explanation": "The underlying index transmits both constituent returns and industry-wide revisions to the leveraged fund.",
+          "hint": "Distinguish the weight of one company from the move of the whole sector."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Valuation and Earnings",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "valuation",
+          "prompt": "Someone insists, \"This chip stock is cheap at a P/E of 10, and the company just beat earnings, so it's a safe buy.\" Using the course's ideas about the cyclical P/E trap, growth expectations, quality of earnings and guidance, explain what this reasoning misses. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "A $100 chip stock earning $10 trades at ten times current earnings, but the profit may reflect a temporary shortage. If normal earnings are $5, the same price is twenty times normalized earnings. Investors may already have expected faster growth than the published estimate implied. A tax benefit or buyback can lift earnings per share without stronger sales or margins. If customers have excess inventory and management guides below expectations, future earnings forecasts may fall. Neither the low trailing multiple nor the beat establishes that the purchase is safe.",
+          "explanation": "Check the sustainability of the denominator and the expectations embedded in the price.",
+          "hint": "Recalculate the multiple using normal profits and inspect the reason for the beat."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the valuation session",
+      "twothirds": "After the earnings session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "Provide all premises. Compare prices per dollar of profit, forecasts with results and changes in quantities."
+      },
+      "third": {
+        "level": "Apply valuation",
+        "topicFocus": "Calculate multiples and earnings yields, evaluate changes in required return and compare peak profits with normalized earnings."
+      },
+      "twothirds": {
+        "level": "Apply earnings analysis",
+        "topicFocus": "Use sales, margins, share counts, forward guidance and option premiums to compare the news with expectations."
+      },
+      "after": {
+        "level": "Cumulative valuation and earnings analysis",
+        "topicFocus": "Connect changes in multiples, sustainable earnings, implied moves and guidance to the reaction in shares and sector funds."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A share costs $80 and earns $4 per year. Another costs $30 and earns $1 per year. Which costs less per dollar of annual profit?",
+          "options": [
+            "The $80 share costs $20 per dollar earned rather than $30.",
+            "The $30 share is cheaper per dollar earned because its price is lower."
+          ],
+          "modelAnswer": "The $80 share costs $20 per dollar earned rather than $30."
+        },
+        {
+          "prompt": "A store expected 120 orders after receiving 100 last month. It receives 110. How did it do?",
+          "options": [
+            "Orders beat the forecast by 10 because they grew.",
+            "Orders grew by 10 but missed the forecast by 10."
+          ],
+          "modelAnswer": "Orders grew by 10 but missed the forecast by 10."
+        },
+        {
+          "prompt": "A business divides the same $60 profit equally among six owners instead of ten. What changes?",
+          "options": [
+            "Each owner receives $10 instead of $6 despite flat total profit.",
+            "The larger amount per owner proves that total profit increased."
+          ],
+          "modelAnswer": "Each owner receives $10 instead of $6 despite flat total profit."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A $120 share earned $6 last year and analysts expect $8 next year. Which comparison is correct?",
+          "options": [
+            "The trailing multiple is 15 and the forecast multiple is 20.",
+            "The trailing multiple is 20 and the forecast multiple is 15."
+          ],
+          "modelAnswer": "The trailing multiple is 20 and the forecast multiple is 15."
+        },
+        {
+          "prompt": "A company distributes 60% of profits and grows at 4%. The required return rises from 7% to 8%. How does the steady-growth multiple change?",
+          "options": [
+            "It falls from 20 to 15 as the gap widens.",
+            "It rises from 15 to 20 because investors demand more."
+          ],
+          "modelAnswer": "It falls from 20 to 15 as the gap widens."
+        },
+        {
+          "prompt": "A chipmaker trades at $90 and earned $15 during a shortage. Average earnings across a cycle are $5. What changes when using that average?",
+          "options": [
+            "The multiple falls from 18 to 6, strengthening the apparent bargain.",
+            "The multiple rises from 6 to 18, weakening the apparent bargain."
+          ],
+          "modelAnswer": "The multiple rises from 6 to 18, weakening the apparent bargain."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "A company beats earnings after a tax refund while revenue falls and margins shrink. What does the beat establish?",
+          "options": [
+            "The refund helped reported earnings but does not demonstrate stronger operations.",
+            "The beat proves customer demand grew."
+          ],
+          "modelAnswer": "The refund helped reported earnings but does not demonstrate stronger operations."
+        },
+        {
+          "prompt": "A $50 stock has a $4 at-the-money straddle and closes at $53 at expiration. What happened to the buyer before fees?",
+          "options": [
+            "The buyer gained $3 per share because the stock rose.",
+            "The buyer lost $1 per share because the $3 move fell short of the premium."
+          ],
+          "modelAnswer": "The buyer lost $1 per share because the $3 move fell short of the premium."
+        },
+        {
+          "prompt": "A chipmaker misses estimates slightly but reports normal inventories and rising orders after several weak quarters. Why might shares rise?",
+          "options": [
+            "The miss guarantees that next quarter will beat estimates.",
+            "The outlook improved even though the completed quarter missed expectations."
+          ],
+          "modelAnswer": "The outlook improved even though the completed quarter missed expectations."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A company earns 20% more per share, but its multiple drops from 30 to 20. How does the share price change?",
+          "options": [
+            "The new price is 1.2 times two-thirds of the old price, a 20% decline.",
+            "The price rises 20% because earnings rose by that amount."
+          ],
+          "modelAnswer": "The new price is 1.2 times two-thirds of the old price, a 20% decline."
+        },
+        {
+          "prompt": "A supplier trades at eight times peak profits. Its earnings beat comes from buybacks while customers cancel orders. What deserves scrutiny?",
+          "options": [
+            "The low multiple and the beat establish that demand is improving.",
+            "Peak profits may not persist and fewer shares can lift reported earnings per share without stronger demand."
+          ],
+          "modelAnswer": "Peak profits may not persist and fewer shares can lift reported earnings per share without stronger demand."
+        },
+        {
+          "prompt": "A major chipmaker falls 9% after cutting guidance. Its sector index loses 4% that day. What daily move would a fund targeting three times that index roughly seek?",
+          "options": [
+            "About a 12% decline based on the index.",
+            "About a 27% decline based on the individual chipmaker."
+          ],
+          "modelAnswer": "About a 12% decline based on the index."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Compare the price, sustainable earnings, expectations and outlook using evidence from the case",
+    "blurb": "Explain what the share price assumed and which new facts changed that assessment.",
+    "thirdCallout": "Compare valuation multiples across rates and business cycles. Ungraded practice.",
+    "twothirdsCallout": "Weigh reported results against guidance and market expectations. Ungraded practice.",
+    "scanText": "A chipmaker can look cheap when a shortage lifts earnings to an unsustainable peak. Comparing the share price with average earnings across the cycle can reveal that the apparent bargain depends on the shortage continuing.",
+    "equivalence": {
+      "prompt": "A firm earns $100 million in both years but its average share count falls from 100 million to 90 million. Why does profit per share rise?",
+      "correctAnswer": "The unchanged total profit is divided among fewer shares.",
+      "userAnswer": "Each of the remaining shares gets a bigger fraction of the same earnings because there are ten million fewer shares."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "equity valuation, quarterly earnings and management guidance",
+    "concept": "valuation and earnings",
+    "advisory": "earnings quality, growth expectations and valuation risk",
+    "grading": "earnings multiples, required returns, normalized profits, guidance and implied moves",
+    "expertise": "equity valuation and earnings analysis",
+    "tutor": "share prices, profit per share, cycle position, forecasts and the evidence in management commentary",
+    "finalFocus": "Use a numerical chipmaker case to explain how peak earnings and a weak-quality beat can mask high valuation and deteriorating guidance.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define P/E.\"\n- GOOD: \"A chipmaker at $90 earns $15 during a shortage but normally earns $5. How does that change the apparent bargain?\"\n- BAD: \"What is guidance?\"\n- GOOD: \"A supplier beats estimates but reports that customers have stopped ordering while using old stock. Why might the share price fall?\""
+  }
+}
