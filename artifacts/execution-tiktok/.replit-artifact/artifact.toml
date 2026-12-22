@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "9:16"
+previewPath = "/execution-tiktok/"
+title = "Stock Market Analysis 7 • Lesson 2 — Execution | TikTok"
+description = "Vertical TikTok on trade execution from the second lesson of Taxes and Execution."
+version = "1.0.0"
+id = "artifacts/execution-tiktok"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/execution-tiktok/" ]
+localPort = 19065
+
+[services.development]
+run = "pnpm --filter @workspace/execution-tiktok run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/execution-tiktok", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/execution-tiktok/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19065"
+BASE_PATH = "/execution-tiktok/"

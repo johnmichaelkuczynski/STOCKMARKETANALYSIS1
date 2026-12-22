@@ -54,6 +54,7 @@ uri = "file://artifacts/options-tiktok/public/audio/vo1.mp3"
 type = "audio"
 title = "vo1"
 description = "Text-to-speech audio: The stock rose five percent."
+logical_id = "700ce992-b80b-4ffe-8796-35bc0bc12202"
 
 [[outputs]]
 id = "iJtk6JdwwSged9-3boKo8"
@@ -61,6 +62,7 @@ uri = "file://artifacts/options-tiktok/public/audio/vo2.mp3"
 type = "audio"
 title = "vo2"
 description = "Text-to-speech audio: So why did the call... lose money?"
+logical_id = "719b3b92-e367-4a2f-9e50-35961620aff6"
 
 [[outputs]]
 id = "mDxz05dYZ1t-60YFpZYM-"
@@ -68,6 +70,7 @@ uri = "file://artifacts/options-tiktok/public/audio/vo3.mp3"
 type = "audio"
 title = "vo3"
 description = "Text-to-speech audio: Before earnings, you paid for uncertainty. When the news landed, the uncertainty vanished, and it took your premium with it."
+logical_id = "ea908777-bf4c-4069-bc71-dee6de897529"
 
 [[outputs]]
 id = "_vROwCND1Z42vOvDLj_Ua"
@@ -75,6 +78,7 @@ uri = "file://artifacts/options-tiktok/public/audio/vo4.mp3"
 type = "audio"
 title = "vo4"
 description = "Text-to-speech audio: How far does the stock have to move to justify the premium?"
+logical_id = "3c00d275-0ff3-492d-8f74-c7ae5c4bebc2"
 
 [[outputs]]
 id = "dG-fTvumeayaCQpDN1Ly1"
@@ -82,6 +86,7 @@ uri = "file://artifacts/options-tiktok/public/audio/vo5.mp3"
 type = "audio"
 title = "vo5"
 description = "Text-to-speech audio: Stock Market Analysis One. A one-day, interactive course on options and volatility."
+logical_id = "7fab5de2-2c8a-4c58-800e-aeefc9c6814e"
 
 [[outputs]]
 id = "EV9fQVaPIVtUgpVqEdXaC"
@@ -89,6 +94,7 @@ uri = "file://artifacts/options-tiktok/public/audio/vo6.mp3"
 type = "audio"
 title = "vo6"
 description = "Text-to-speech audio: An AI tutor reads your reasoning, finds where it slipped, and hands you a fresh case."
+logical_id = "7b7266b7-b30c-4fd4-ba5a-4f052b985966"
 
 [[outputs]]
 id = "gbw8C79riyF6Zyiq7uP2l"
@@ -96,3 +102,46 @@ uri = "file://artifacts/options-tiktok/public/audio/vo7.mp3"
 type = "audio"
 title = "vo7"
 description = "Text-to-speech audio: Learn what the market already priced in."
+logical_id = "5b313b50-827f-42b8-bcf3-28f5c10256d4"
+
+[[outputs]]
+id = "_f3frPKQCj6SNm_EsWBTy"
+uri = "file://artifacts/execution-tiktok/public/audio/vo1.mp3"
+type = "audio"
+title = "vo 1"
+description = "Text-to-speech audio: The price went up. And you still lost money."
+
+[[outputs]]
+id = "WSfnhdAGtcjL3AYyyE4Xr"
+uri = "file://artifacts/execution-tiktok/public/audio/vo2.mp3"
+type = "audio"
+title = "vo 2"
+description = "Text-to-speech audio: Here's how. An option opens at two dollars bid, two-forty ask. You buy at the ask. Two-forty."
+
+[[outputs]]
+id = "cfo3EBjFf17qnuhHt7GFV"
+uri = "file://artifacts/execution-tiktok/public/audio/vo3.mp3"
+type = "audio"
+title = "vo 3"
+description = "Text-to-speech audio: Later, the quote is two-twenty bid, two-sixty ask. The midpoint rose, from two-twenty to two-forty."
+
+[[outputs]]
+id = "K2QeEhmqfAWNiKIBFz_RY"
+uri = "file://artifacts/execution-tiktok/public/audio/vo4.mp3"
+type = "audio"
+title = "vo 4"
+description = "Text-to-speech audio: But a sale hits the bid. Two-twenty. That's a twenty-cent loss per share, twenty dollars a contract."
+
+[[outputs]]
+id = "vpAnUWrLFMxrV2os5iRAP"
+uri = "file://artifacts/execution-tiktok/public/audio/vo5.mp3"
+type = "audio"
+title = "vo 5"
+description = "Text-to-speech audio: The fix? Offer the midpoint. A limit at two-twenty caps what you pay. It just might never fill."
+
+[[outputs]]
+id = "8KET2Bp7N36S5cwE46XLA"
+uri = "file://artifacts/execution-tiktok/public/audio/vo6.mp3"
+type = "audio"
+title = "vo 6"
+description = "Text-to-speech audio: The spread is a real cost. Price every order. Lesson two: execution."
