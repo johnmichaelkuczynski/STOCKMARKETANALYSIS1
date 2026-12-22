@@ -1,0 +1,367 @@
+{
+  "title": "Stock Market Analysis 7",
+  "subject": "Taxes and Execution",
+  "version": "sma7-1",
+  "summary": "Follow a trade from the quoted price through the actual fill to the gain or loss recognized for U.S. federal tax purposes.",
+  "description": "An option rises in value, but the trader still loses money. How much did the spread cost? What happens to the loss if the trader buys back in? Follow the trade from the first quote to the tax return.",
+  "takeaway": "Calculate what a trader keeps after execution costs and taxes, and identify obligations that can outlast the trade.",
+  "topics": [
+    {
+      "slug": "taxes",
+      "title": "Taxes on trading and investing (US)",
+      "blurb": "Compare holding periods, replacement purchases, account types and option contracts under the reader’s U.S. federal tax assumptions.",
+      "body": "# Taxes on trading and investing (US)\n\n## The cost you control\n\nEvery trade has costs that never appear on a price chart, and taxes are usually the largest. Two investors with identical trades can keep very different amounts, simply because one understood how gains are taxed and planned around it. Unlike market returns, tax rules are known in advance, which makes them one of the few costs an investor can reliably control. This session covers the core US federal rules for stocks, funds and options. Tax law changes and individual situations differ, so specific decisions belong with a tax professional; the aim here is to understand the mechanics well enough to ask the right questions.\n\n## Short-term vs. long-term gains\n\nThe single most important rule is the holding period. Gains on investments held one year or less are short-term and taxed as ordinary income, at the same rates as wages, up to 37% federally. Gains on investments held more than one year are long-term and taxed at 0%, 15% or 20% depending on income. Higher earners pay an additional 3.8% tax on investment income above a threshold ($200,000 for a single filer). State income tax usually applies on top. The gap between short- and long-term rates can reach 15 to 20 percentage points, so checking the purchase date before selling a winner is one of the most valuable habits an investor can have. Selling a big winner one week before the one-year mark can cost a fifth of the gain for no reason.\n\n## Losses\n\nRealized losses first offset realized gains. If losses exceed gains, up to $3,000 a year of the excess can be deducted against ordinary income, and anything beyond that carries forward to future years indefinitely. This makes losses useful, not just painful. Tax-loss harvesting is the practice of deliberately selling positions that are down to realize losses that offset gains elsewhere, then reinvesting the money so the portfolio's market exposure stays roughly the same.\n\n## The wash-sale rule\n\nThe catch is the wash-sale rule. If you sell a security at a loss and buy the same or a substantially identical security within 30 days before or after the sale, the loss is disallowed for now. It isn't lost forever: it is added to the cost basis of the new purchase, so it reduces the taxable gain when that position is eventually sold. The rule applies across all your accounts, including IRAs, where a disallowed loss can be lost permanently. It also reaches options: buying a call on the same stock within the window can trigger it. The standard workaround is to switch into a similar but not identical investment for 31 days, for example from one semiconductor fund to a different semiconductor fund that tracks a different index, so market exposure is maintained while the loss is realized.\n\n## How options are taxed\n\nOptions on individual stocks and on ordinary ETFs, including leveraged ETFs, are taxed like the stock itself: short-term or long-term depending on how long you held the option. Since most options are held for less than a year, most option gains are short-term. An option that expires worthless produces a capital loss on its expiration date. When you exercise a call, no gain or loss is recognized at that moment: the premium you paid is added to the cost basis of the shares you receive, and the holding period of those shares starts at exercise, not when you bought the option.\n\n## Section 1256: index options\n\nOptions on broad-based indexes, such as the S&P 500 index (SPX) and the Nasdaq-100 index (NDX), are treated differently. They fall under Section 1256 of the tax code, which taxes their gains as 60% long-term and 40% short-term regardless of how long they were held, even for a trade lasting minutes. For an active trader whose gains would otherwise be entirely short-term, this blended treatment lowers the effective rate considerably. These positions are also marked to market at year end: open positions are treated as if sold on the last trading day, and the gain or loss is taxed that year.\n\n## Inherited shares: the stepped-up basis\n\nInherited investments receive one of the most generous treatments in the tax code. The cost basis resets to the market value on the date of death (or, if the estate elects it, an alternate valuation date six months later). All the gains that built up during the original owner's lifetime are permanently untaxed. If inherited shares are sold immediately, there is little or no gain to tax. And inherited shares are automatically treated as long-term, even if sold the day after they are received. What matters in practice is that the stepped-up basis is correctly recorded in the account where the shares end up, because brokers sometimes carry the original owner's basis forward by mistake, which would make the heir pay tax on gains the law has already forgiven.\n\n## Tax-advantaged accounts\n\nFrequent trading produces short-term gains taxed at the highest rates, every year. Holding that activity inside a tax-advantaged account — a traditional or Roth IRA, or a Solo 401(k) for the self-employed — defers or eliminates the annual tax, so gains compound untaxed. These accounts have contribution limits and restrictions, including limits on some options strategies, but they are the natural home for an active strategy.\n\n## Paying as you go\n\nThe tax system expects payment during the year, not just at filing time. In a year with large trading gains, estimated quarterly tax payments may be required to avoid underpayment penalties. The amount owed and the safe-harbor rules depend on prior-year tax and current income, which is another place where a tax professional earns their fee, especially once the portfolio is large enough that the savings far exceed the cost of advice.\n\n## In the real world\n\nTwo traders each make $200,000 of gains in a year trading options on a leveraged semiconductor fund, all held for a few weeks. Both pay short-term rates, and at high income the federal bill can exceed $70,000. A third trader makes the same gain trading options on the Nasdaq-100 index instead; under the 60/40 rule, the federal bill drops by roughly $20,000. A fourth makes the same trades inside an IRA and pays nothing that year, the gains compounding untouched. Meanwhile a fifth investor sells a losing fund position in December to harvest a loss, then buys it back nine days later, and finds at tax time that the wash-sale rule has disallowed the loss. None of these outcomes depended on market skill. All of them depended on knowing the rules.",
+      "bodyMedium": "# Taxes on trading and investing (US)\n\n## The cost you control\n\nEvery trade has costs that never appear on a price chart, and taxes are usually the largest. Two investors with identical trades can keep very different amounts, simply because one understood how gains are taxed and planned around it. Unlike market returns, tax rules are known in advance, which makes them one of the few costs an investor can reliably control. This session covers the core US federal rules for stocks, funds and options. Tax law changes and individual situations differ, so specific decisions belong with a tax professional; the aim here is to understand the mechanics well enough to ask the right questions.\n\n## Short-term vs. long-term gains\n\nThe single most important rule is the holding period. Gains on investments held one year or less are short-term and taxed as ordinary income, at the same rates as wages, up to 37% federally. Gains on investments held more than one year are long-term and taxed at 0%, 15% or 20% depending on income. Higher earners pay an additional 3.8% tax on investment income above a threshold ($200,000 for a single filer). State income tax usually applies on top. The gap between short- and long-term rates can reach 15 to 20 percentage points, so checking the purchase date before selling a winner is one of the most valuable habits an investor can have. Selling a big winner one week before the one-year mark can cost a fifth of the gain for no reason.\n\n## Losses\n\nRealized losses first offset realized gains. If losses exceed gains, up to $3,000 a year of the excess can be deducted against ordinary income, and anything beyond that carries forward to future years indefinitely. This makes losses useful, not just painful. Tax-loss harvesting is the practice of deliberately selling positions that are down to realize losses that offset gains elsewhere, then reinvesting the money so the portfolio's market exposure stays roughly the same.\n\n## The wash-sale rule\n\nThe catch is the wash-sale rule. If you sell a security at a loss and buy the same or a substantially identical security within 30 days before or after the sale, the loss is disallowed for now. It isn't lost forever: it is added to the cost basis of the new purchase, so it reduces the taxable gain when that position is eventually sold. The rule applies across all your accounts, including IRAs, where a disallowed loss can be lost permanently. It also reaches options: buying a call on the same stock within the window can trigger it. The standard workaround is to switch into a similar but not identical investment for 31 days, for example from one semiconductor fund to a different semiconductor fund that tracks a different index, so market exposure is maintained while the loss is realized.\n\n## How options are taxed\n\nOptions on individual stocks and on ordinary ETFs, including leveraged ETFs, are taxed like the stock itself: short-term or long-term depending on how long you held the option. Since most options are held for less than a year, most option gains are short-term. An option that expires worthless produces a capital loss on its expiration date. When you exercise a call, no gain or loss is recognized at that moment: the premium you paid is added to the cost basis of the shares you receive, and the holding period of those shares starts at exercise, not when you bought the option.\n\n## Section 1256: index options\n\nOptions on broad-based indexes, such as the S&P 500 index (SPX) and the Nasdaq-100 index (NDX), are treated differently. They fall under Section 1256 of the tax code, which taxes their gains as 60% long-term and 40% short-term regardless of how long they were held, even for a trade lasting minutes. For an active trader whose gains would otherwise be entirely short-term, this blended treatment lowers the effective rate considerably. These positions are also marked to market at year end: open positions are treated as if sold on the last trading day, and the gain or loss is taxed that year.\n\n## Inherited shares: the stepped-up basis\n\nInherited investments receive one of the most generous treatments in the tax code. The cost basis resets to the market value on the date of death (or, if the estate elects it, an alternate valuation date six months later). All the gains that built up during the original owner's lifetime are permanently untaxed. If inherited shares are sold immediately, there is little or no gain to tax. And inherited shares are automatically treated as long-term, even if sold the day after they are received. What matters in practice is that the stepped-up basis is correctly recorded in the account where the shares end up, because brokers sometimes carry the original owner's basis forward by mistake, which would make the heir pay tax on gains the law has already forgiven.\n\n## Tax-advantaged accounts\n\nFrequent trading produces short-term gains taxed at the highest rates, every year. Holding that activity inside a tax-advantaged account — a traditional or Roth IRA, or a Solo 401(k) for the self-employed — defers or eliminates the annual tax, so gains compound untaxed. These accounts have contribution limits and restrictions, including limits on some options strategies, but they are the natural home for an active strategy.\n\n## Paying as you go\n\nThe tax system expects payment during the year, not just at filing time. In a year with large trading gains, estimated quarterly tax payments may be required to avoid underpayment penalties. The amount owed and the safe-harbor rules depend on prior-year tax and current income, which is another place where a tax professional earns their fee, especially once the portfolio is large enough that the savings far exceed the cost of advice.\n\n## In the real world\n\nTwo traders each make $200,000 of gains in a year trading options on a leveraged semiconductor fund, all held for a few weeks. Both pay short-term rates, and at high income the federal bill can exceed $70,000. A third trader makes the same gain trading options on the Nasdaq-100 index instead; under the 60/40 rule, the federal bill drops by roughly $20,000. A fourth makes the same trades inside an IRA and pays nothing that year, the gains compounding untouched. Meanwhile a fifth investor sells a losing fund position in December to harvest a loss, then buys it back nine days later, and finds at tax time that the wash-sale rule has disallowed the loss. None of these outcomes depended on market skill. All of them depended on knowing the rules.\n\n## Worked example: follow the deferred loss\n\nAn investor pays 12,000 for shares in a taxable account and sells them for 9,000. Ten days later the investor buys the same number of identical shares in that account for 9,500. Assume there are no other trades. The 3,000 loss is disallowed for now. Adding it to the 9,500 replacement cost gives an adjusted basis of 12,500.\n\nIf the investor later sells all the replacement shares for 14,000 without another wash sale, the gain is 1,500, not 4,500. Check the cash flows: the first trade lost 3,000 and the second earned 4,500 before the basis adjustment. Counting both a current loss and the increased basis would count the loss twice. Do not assume this basis adjustment applies when the replacement is bought in an IRA.",
+      "bodyLong": "# Taxes on trading and investing (US)\n\n## The cost you control\n\nEvery trade has costs that never appear on a price chart, and taxes are usually the largest. Two investors with identical trades can keep very different amounts, simply because one understood how gains are taxed and planned around it. Unlike market returns, tax rules are known in advance, which makes them one of the few costs an investor can reliably control. This session covers the core US federal rules for stocks, funds and options. Tax law changes and individual situations differ, so specific decisions belong with a tax professional; the aim here is to understand the mechanics well enough to ask the right questions.\n\n## Short-term vs. long-term gains\n\nThe single most important rule is the holding period. Gains on investments held one year or less are short-term and taxed as ordinary income, at the same rates as wages, up to 37% federally. Gains on investments held more than one year are long-term and taxed at 0%, 15% or 20% depending on income. Higher earners pay an additional 3.8% tax on investment income above a threshold ($200,000 for a single filer). State income tax usually applies on top. The gap between short- and long-term rates can reach 15 to 20 percentage points, so checking the purchase date before selling a winner is one of the most valuable habits an investor can have. Selling a big winner one week before the one-year mark can cost a fifth of the gain for no reason.\n\n## Losses\n\nRealized losses first offset realized gains. If losses exceed gains, up to $3,000 a year of the excess can be deducted against ordinary income, and anything beyond that carries forward to future years indefinitely. This makes losses useful, not just painful. Tax-loss harvesting is the practice of deliberately selling positions that are down to realize losses that offset gains elsewhere, then reinvesting the money so the portfolio's market exposure stays roughly the same.\n\n## The wash-sale rule\n\nThe catch is the wash-sale rule. If you sell a security at a loss and buy the same or a substantially identical security within 30 days before or after the sale, the loss is disallowed for now. It isn't lost forever: it is added to the cost basis of the new purchase, so it reduces the taxable gain when that position is eventually sold. The rule applies across all your accounts, including IRAs, where a disallowed loss can be lost permanently. It also reaches options: buying a call on the same stock within the window can trigger it. The standard workaround is to switch into a similar but not identical investment for 31 days, for example from one semiconductor fund to a different semiconductor fund that tracks a different index, so market exposure is maintained while the loss is realized.\n\n## How options are taxed\n\nOptions on individual stocks and on ordinary ETFs, including leveraged ETFs, are taxed like the stock itself: short-term or long-term depending on how long you held the option. Since most options are held for less than a year, most option gains are short-term. An option that expires worthless produces a capital loss on its expiration date. When you exercise a call, no gain or loss is recognized at that moment: the premium you paid is added to the cost basis of the shares you receive, and the holding period of those shares starts at exercise, not when you bought the option.\n\n## Section 1256: index options\n\nOptions on broad-based indexes, such as the S&P 500 index (SPX) and the Nasdaq-100 index (NDX), are treated differently. They fall under Section 1256 of the tax code, which taxes their gains as 60% long-term and 40% short-term regardless of how long they were held, even for a trade lasting minutes. For an active trader whose gains would otherwise be entirely short-term, this blended treatment lowers the effective rate considerably. These positions are also marked to market at year end: open positions are treated as if sold on the last trading day, and the gain or loss is taxed that year.\n\n## Inherited shares: the stepped-up basis\n\nInherited investments receive one of the most generous treatments in the tax code. The cost basis resets to the market value on the date of death (or, if the estate elects it, an alternate valuation date six months later). All the gains that built up during the original owner's lifetime are permanently untaxed. If inherited shares are sold immediately, there is little or no gain to tax. And inherited shares are automatically treated as long-term, even if sold the day after they are received. What matters in practice is that the stepped-up basis is correctly recorded in the account where the shares end up, because brokers sometimes carry the original owner's basis forward by mistake, which would make the heir pay tax on gains the law has already forgiven.\n\n## Tax-advantaged accounts\n\nFrequent trading produces short-term gains taxed at the highest rates, every year. Holding that activity inside a tax-advantaged account — a traditional or Roth IRA, or a Solo 401(k) for the self-employed — defers or eliminates the annual tax, so gains compound untaxed. These accounts have contribution limits and restrictions, including limits on some options strategies, but they are the natural home for an active strategy.\n\n## Paying as you go\n\nThe tax system expects payment during the year, not just at filing time. In a year with large trading gains, estimated quarterly tax payments may be required to avoid underpayment penalties. The amount owed and the safe-harbor rules depend on prior-year tax and current income, which is another place where a tax professional earns their fee, especially once the portfolio is large enough that the savings far exceed the cost of advice.\n\n## In the real world\n\nTwo traders each make $200,000 of gains in a year trading options on a leveraged semiconductor fund, all held for a few weeks. Both pay short-term rates, and at high income the federal bill can exceed $70,000. A third trader makes the same gain trading options on the Nasdaq-100 index instead; under the 60/40 rule, the federal bill drops by roughly $20,000. A fourth makes the same trades inside an IRA and pays nothing that year, the gains compounding untouched. Meanwhile a fifth investor sells a losing fund position in December to harvest a loss, then buys it back nine days later, and finds at tax time that the wash-sale rule has disallowed the loss. None of these outcomes depended on market skill. All of them depended on knowing the rules.\n\n## Worked example: follow the deferred loss\n\nAn investor pays 12,000 for shares in a taxable account and sells them for 9,000. Ten days later the investor buys the same number of identical shares in that account for 9,500. Assume there are no other trades. The 3,000 loss is disallowed for now. Adding it to the 9,500 replacement cost gives an adjusted basis of 12,500.\n\nIf the investor later sells all the replacement shares for 14,000 without another wash sale, the gain is 1,500, not 4,500. Check the cash flows: the first trade lost 3,000 and the second earned 4,500 before the basis adjustment. Counting both a current loss and the increased basis would count the loss twice. Do not assume this basis adjustment applies when the replacement is bought in an IRA.\n\n## Worked example: same gain, different contract\n\nAssume a trader buys and sells options within a month, earning 10,000. For illustration, use a 32% short-term rate and a 15% long-term rate. Ignore other gains, losses, surtaxes and state taxes. These are assumptions for the arithmetic, not a determination of anyone’s tax bracket.\n\nFor ordinary ETF options, the short-term gain produces 10,000 × 0.32 = 3,200 in tax. For qualifying broad-based index options, 6,000 × 0.15 plus 4,000 × 0.32 gives 2,180. The difference is 1,020. The 60/40 split describes portions of the gain, not tax rates. Two contracts can have different exposures as well as different tax treatment.\n\n## A change of ownership\n\nSuppose an investor inherits shares originally bought for 8,000. Their applicable estate valuation is 35,000 and the heir sells them for 35,600. With the usual inherited basis and no other adjustments, only 600 is a gain. A statement showing 8,000 as the heir’s basis would instead imply a gain of 27,600. Confirm the valuation date and records before relying on the statement.\n\n## A loss larger than the year’s gains\n\nUnder the reader’s 3,000 annual deduction assumption, 12,000 of allowable capital losses against 5,000 of capital gains leaves 7,000 of net losses. If the full deduction is available, 3,000 offsets ordinary income and 4,000 carries forward. Check which losses are currently allowable before doing the subtraction.",
+      "distractor": "Every security receives the same tax treatment regardless of the holding period, account or contract.",
+      "focus": [
+        "short versus long holding periods",
+        "loss offsets and carryforwards",
+        "wash-sale dates and replacement basis",
+        "replacement purchases across accounts",
+        "exercise and premium basis",
+        "qualifying Section 1256 contracts and year-end valuation",
+        "basis of inherited shares",
+        "tax-advantaged accounts",
+        "estimated payments"
+      ]
+    },
+    {
+      "slug": "execution",
+      "title": "Execution: spreads, orders, liquidity and assignment",
+      "blurb": "Calculate spread costs, compare order types and follow what happens to option buyers and sellers at expiration.",
+      "body": "# Execution: spreads, orders, liquidity and assignment\n\n## From idea to filled order\n\nA trading idea only becomes a trade when an order is filled, and the details of that step — what kind of order, at what price, at what time, in which contract — determine how much of the idea's value actually reaches the account. For liquid stocks and funds, the cost of careless execution is small. For options, it can easily swallow the entire edge. This session covers the mechanics of getting trades filled at fair prices and the obligations that come with selling options.\n\n## The bid-ask spread\n\nEvery traded security has two prices at any moment. The bid is the highest price a buyer is currently willing to pay; the ask is the lowest price a seller is currently willing to accept. The difference is the spread, and it is a cost paid on every round trip: buy at the ask, sell at the bid, and you have lost the spread even if the price never moved. For heavily traded stocks and large ETFs, including the big leveraged funds, the spread is typically a penny, which is negligible. For options it can be wide: 5% to 20% of the option's price on less-traded strikes and expirations. An option with a bid of $1.80 and an ask of $2.20 costs 20 cents, or 10%, the moment it is bought at the ask, and the same again when it is sold at the bid.\n\n## Order types\n\nA market order fills immediately at whatever price is available. In a liquid stock during normal hours that is fine, but in an option, or at the market open, a market order can fill far from the fair price. A limit order fills only at your specified price or better, and if the market never reaches your price, it simply doesn't fill. Limit orders protect against bad fills at the cost of sometimes missing a trade, and they should be the default for everything. A stop order becomes a market order once a trigger price is hit. In a fast crash, the resulting fill can be far below the stop price, and an overnight gap can skip right past it, so a stop is not the guaranteed exit it appears to be.\n\n## The midpoint tactic\n\nFor options, the practical approach is to place a limit order at the midpoint between bid and ask, wait a minute or so, and if it doesn't fill, move the limit a few cents toward the ask (when buying) or toward the bid (when selling). Market makers often fill orders at or near the midpoint, especially in liquid contracts, so this routinely saves a meaningful share of the spread.\n\n## Liquidity\n\nLiquidity determines how tight spreads are and how easily a position can be entered and exited. For options, two numbers indicate it: volume, the number of contracts traded today, and open interest, the number of contracts currently outstanding. Strikes with open interest in the thousands and tight spreads are the ones to prefer. Standard monthly expirations and round-number strikes tend to be the most liquid; unusual strikes and weekly expirations are often thinner. For a popular leveraged fund, options near the current price are usually liquid, while far out-of-the-money strikes and long-dated contracts (LEAPS) get thinner, with wider spreads. A rule of thumb: if the spread is wider than about 5% of the option's price, look for a different strike or expiration.\n\n## Timing\n\nWhen an order is placed matters too. In roughly the first 15 minutes after the open, spreads are widest and prices most erratic, as overnight news and orders are absorbed. The last hour of trading has good liquidity but can be volatile. Extended-hours trading, before the open and after the close, has thin liquidity and wide spreads, so only limit orders should be used there, if at all.\n\n## Large orders\n\nAn order that is large relative to normal trading volume can move the price against itself. For very liquid stocks, this is rarely a concern at individual-investor scale. For less liquid securities, or for large positions, splitting an order into pieces over time, or using limit orders that wait for the market to come to them, avoids paying more than necessary.\n\n## Assignment: the obligation of selling options\n\nBuying an option gives you a right; selling one creates an obligation. If you sell a put, you can be assigned: required to buy the shares at the strike price. If you sell a covered call, your shares can be called away: sold at the strike price. For American-style options, which include options on stocks and ETFs, assignment can happen at any time before expiration, though it is most common close to expiration and just before a stock goes ex-dividend, when call holders may exercise to capture the dividend. Option buyers carry no assignment risk.\n\n## Expiration mechanics\n\nOptions that finish in the money by a small threshold (typically one cent) are exercised automatically at expiration. An option buyer who holds an in-the-money call through expiration will end up owning the shares and needing the cash to pay for them; an option seller may wake up owning or having sold shares. The simple rule is to close option positions before expiration unless you actually want the shares.\n\n## In the real world\n\nA trader buys 20 call contracts on a thinly traded strike of a leveraged fund with a market order at the open. The quote was $1.50 bid, $1.90 ask, but in the opening scramble the order fills at $2.05. Over the following week the fund rises and the calls' fair value reaches $2.40, but the bid is only $2.15, so selling captures a profit of just 10 cents a contract. A second trader buys the same position an hour after the open, in a standard monthly expiration with open interest in the thousands and a 5-cent spread, using a limit order at the midpoint. Same view, same move in the fund, but the second trader keeps most of the gain while the first gave nearly all of it away in the spread and in a poor fill.",
+      "bodyMedium": "# Execution: spreads, orders, liquidity and assignment\n\n## From idea to filled order\n\nA trading idea only becomes a trade when an order is filled, and the details of that step — what kind of order, at what price, at what time, in which contract — determine how much of the idea's value actually reaches the account. For liquid stocks and funds, the cost of careless execution is small. For options, it can easily swallow the entire edge. This session covers the mechanics of getting trades filled at fair prices and the obligations that come with selling options.\n\n## The bid-ask spread\n\nEvery traded security has two prices at any moment. The bid is the highest price a buyer is currently willing to pay; the ask is the lowest price a seller is currently willing to accept. The difference is the spread, and it is a cost paid on every round trip: buy at the ask, sell at the bid, and you have lost the spread even if the price never moved. For heavily traded stocks and large ETFs, including the big leveraged funds, the spread is typically a penny, which is negligible. For options it can be wide: 5% to 20% of the option's price on less-traded strikes and expirations. An option with a bid of $1.80 and an ask of $2.20 costs 20 cents, or 10%, the moment it is bought at the ask, and the same again when it is sold at the bid.\n\n## Order types\n\nA market order fills immediately at whatever price is available. In a liquid stock during normal hours that is fine, but in an option, or at the market open, a market order can fill far from the fair price. A limit order fills only at your specified price or better, and if the market never reaches your price, it simply doesn't fill. Limit orders protect against bad fills at the cost of sometimes missing a trade, and they should be the default for everything. A stop order becomes a market order once a trigger price is hit. In a fast crash, the resulting fill can be far below the stop price, and an overnight gap can skip right past it, so a stop is not the guaranteed exit it appears to be.\n\n## The midpoint tactic\n\nFor options, the practical approach is to place a limit order at the midpoint between bid and ask, wait a minute or so, and if it doesn't fill, move the limit a few cents toward the ask (when buying) or toward the bid (when selling). Market makers often fill orders at or near the midpoint, especially in liquid contracts, so this routinely saves a meaningful share of the spread.\n\n## Liquidity\n\nLiquidity determines how tight spreads are and how easily a position can be entered and exited. For options, two numbers indicate it: volume, the number of contracts traded today, and open interest, the number of contracts currently outstanding. Strikes with open interest in the thousands and tight spreads are the ones to prefer. Standard monthly expirations and round-number strikes tend to be the most liquid; unusual strikes and weekly expirations are often thinner. For a popular leveraged fund, options near the current price are usually liquid, while far out-of-the-money strikes and long-dated contracts (LEAPS) get thinner, with wider spreads. A rule of thumb: if the spread is wider than about 5% of the option's price, look for a different strike or expiration.\n\n## Timing\n\nWhen an order is placed matters too. In roughly the first 15 minutes after the open, spreads are widest and prices most erratic, as overnight news and orders are absorbed. The last hour of trading has good liquidity but can be volatile. Extended-hours trading, before the open and after the close, has thin liquidity and wide spreads, so only limit orders should be used there, if at all.\n\n## Large orders\n\nAn order that is large relative to normal trading volume can move the price against itself. For very liquid stocks, this is rarely a concern at individual-investor scale. For less liquid securities, or for large positions, splitting an order into pieces over time, or using limit orders that wait for the market to come to them, avoids paying more than necessary.\n\n## Assignment: the obligation of selling options\n\nBuying an option gives you a right; selling one creates an obligation. If you sell a put, you can be assigned: required to buy the shares at the strike price. If you sell a covered call, your shares can be called away: sold at the strike price. For American-style options, which include options on stocks and ETFs, assignment can happen at any time before expiration, though it is most common close to expiration and just before a stock goes ex-dividend, when call holders may exercise to capture the dividend. Option buyers carry no assignment risk.\n\n## Expiration mechanics\n\nOptions that finish in the money by a small threshold (typically one cent) are exercised automatically at expiration. An option buyer who holds an in-the-money call through expiration will end up owning the shares and needing the cash to pay for them; an option seller may wake up owning or having sold shares. The simple rule is to close option positions before expiration unless you actually want the shares.\n\n## In the real world\n\nA trader buys 20 call contracts on a thinly traded strike of a leveraged fund with a market order at the open. The quote was $1.50 bid, $1.90 ask, but in the opening scramble the order fills at $2.05. Over the following week the fund rises and the calls' fair value reaches $2.40, but the bid is only $2.15, so selling captures a profit of just 10 cents a contract. A second trader buys the same position an hour after the open, in a standard monthly expiration with open interest in the thousands and a 5-cent spread, using a limit order at the midpoint. Same view, same move in the fund, but the second trader keeps most of the gain while the first gave nearly all of it away in the spread and in a poor fill.\n\n## Worked example: convert the quote into dollars\n\nIn the opening-order example, the buyer pays 2.05 and sells for 2.15. The difference of 0.10 is a quoted gain per underlying share. For a standard contract covering 100 shares, the gain is 0.10 × 100 = 10 dollars per contract. Across 20 such contracts the gain is 200 dollars before fees and taxes. Check the actual contract multiplier before using this conversion.\n\nAt entry the displayed midpoint was (1.50 + 1.90) ÷ 2 = 1.70. Paying 2.05 gave up 0.35 relative to that reference. At exit, receiving 2.15 rather than the estimated value of 2.40 gave up another 0.25. The apparent 0.70 improvement shrank to 0.10. Neither reference price was a guaranteed fill.",
+      "bodyLong": "# Execution: spreads, orders, liquidity and assignment\n\n## From idea to filled order\n\nA trading idea only becomes a trade when an order is filled, and the details of that step — what kind of order, at what price, at what time, in which contract — determine how much of the idea's value actually reaches the account. For liquid stocks and funds, the cost of careless execution is small. For options, it can easily swallow the entire edge. This session covers the mechanics of getting trades filled at fair prices and the obligations that come with selling options.\n\n## The bid-ask spread\n\nEvery traded security has two prices at any moment. The bid is the highest price a buyer is currently willing to pay; the ask is the lowest price a seller is currently willing to accept. The difference is the spread, and it is a cost paid on every round trip: buy at the ask, sell at the bid, and you have lost the spread even if the price never moved. For heavily traded stocks and large ETFs, including the big leveraged funds, the spread is typically a penny, which is negligible. For options it can be wide: 5% to 20% of the option's price on less-traded strikes and expirations. An option with a bid of $1.80 and an ask of $2.20 costs 20 cents, or 10%, the moment it is bought at the ask, and the same again when it is sold at the bid.\n\n## Order types\n\nA market order fills immediately at whatever price is available. In a liquid stock during normal hours that is fine, but in an option, or at the market open, a market order can fill far from the fair price. A limit order fills only at your specified price or better, and if the market never reaches your price, it simply doesn't fill. Limit orders protect against bad fills at the cost of sometimes missing a trade, and they should be the default for everything. A stop order becomes a market order once a trigger price is hit. In a fast crash, the resulting fill can be far below the stop price, and an overnight gap can skip right past it, so a stop is not the guaranteed exit it appears to be.\n\n## The midpoint tactic\n\nFor options, the practical approach is to place a limit order at the midpoint between bid and ask, wait a minute or so, and if it doesn't fill, move the limit a few cents toward the ask (when buying) or toward the bid (when selling). Market makers often fill orders at or near the midpoint, especially in liquid contracts, so this routinely saves a meaningful share of the spread.\n\n## Liquidity\n\nLiquidity determines how tight spreads are and how easily a position can be entered and exited. For options, two numbers indicate it: volume, the number of contracts traded today, and open interest, the number of contracts currently outstanding. Strikes with open interest in the thousands and tight spreads are the ones to prefer. Standard monthly expirations and round-number strikes tend to be the most liquid; unusual strikes and weekly expirations are often thinner. For a popular leveraged fund, options near the current price are usually liquid, while far out-of-the-money strikes and long-dated contracts (LEAPS) get thinner, with wider spreads. A rule of thumb: if the spread is wider than about 5% of the option's price, look for a different strike or expiration.\n\n## Timing\n\nWhen an order is placed matters too. In roughly the first 15 minutes after the open, spreads are widest and prices most erratic, as overnight news and orders are absorbed. The last hour of trading has good liquidity but can be volatile. Extended-hours trading, before the open and after the close, has thin liquidity and wide spreads, so only limit orders should be used there, if at all.\n\n## Large orders\n\nAn order that is large relative to normal trading volume can move the price against itself. For very liquid stocks, this is rarely a concern at individual-investor scale. For less liquid securities, or for large positions, splitting an order into pieces over time, or using limit orders that wait for the market to come to them, avoids paying more than necessary.\n\n## Assignment: the obligation of selling options\n\nBuying an option gives you a right; selling one creates an obligation. If you sell a put, you can be assigned: required to buy the shares at the strike price. If you sell a covered call, your shares can be called away: sold at the strike price. For American-style options, which include options on stocks and ETFs, assignment can happen at any time before expiration, though it is most common close to expiration and just before a stock goes ex-dividend, when call holders may exercise to capture the dividend. Option buyers carry no assignment risk.\n\n## Expiration mechanics\n\nOptions that finish in the money by a small threshold (typically one cent) are exercised automatically at expiration. An option buyer who holds an in-the-money call through expiration will end up owning the shares and needing the cash to pay for them; an option seller may wake up owning or having sold shares. The simple rule is to close option positions before expiration unless you actually want the shares.\n\n## In the real world\n\nA trader buys 20 call contracts on a thinly traded strike of a leveraged fund with a market order at the open. The quote was $1.50 bid, $1.90 ask, but in the opening scramble the order fills at $2.05. Over the following week the fund rises and the calls' fair value reaches $2.40, but the bid is only $2.15, so selling captures a profit of just 10 cents a contract. A second trader buys the same position an hour after the open, in a standard monthly expiration with open interest in the thousands and a 5-cent spread, using a limit order at the midpoint. Same view, same move in the fund, but the second trader keeps most of the gain while the first gave nearly all of it away in the spread and in a poor fill.\n\n## Worked example: convert the quote into dollars\n\nIn the opening-order example, the buyer pays 2.05 and sells for 2.15. The difference of 0.10 is a quoted gain per underlying share. For a standard contract covering 100 shares, the gain is 0.10 × 100 = 10 dollars per contract. Across 20 such contracts the gain is 200 dollars before fees and taxes. Check the actual contract multiplier before using this conversion.\n\nAt entry the displayed midpoint was (1.50 + 1.90) ÷ 2 = 1.70. Paying 2.05 gave up 0.35 relative to that reference. At exit, receiving 2.15 rather than the estimated value of 2.40 gave up another 0.25. The apparent 0.70 improvement shrank to 0.10. Neither reference price was a guaranteed fill.\n\n## Worked example: a rising midpoint and a losing trade\n\nAn option opens at 2.00 bid and 2.40 ask. A buyer pays 2.40. Later the quote is 2.20 bid and 2.60 ask. The midpoint rose from 2.20 to 2.40, but a sale at 2.20 realizes a loss of 0.20 per share. A buyer who instead offered 2.20 at entry would have limited the purchase price, but the order might never have filled.\n\n## The difference between a trigger and a price limit\n\nA fund closes at 52 with a sell stop at 50. News breaks overnight and trading resumes at 44. If the stop triggers and converts to a market order, the execution can occur near 44 rather than 50. A sell limit at 50 would prevent a lower fill but might leave the investor holding the entire position.\n\n## What the put seller must fund\n\nSuppose a trader sells two American-style puts with a strike of 40, each covering 100 shares, and collects 1.50 per share. Assignment on both requires 2 × 100 × 40 = 8,000 in purchase funds. If the shares then trade at 30, they are worth 6,000. The 300 premium offsets only part of the 2,000 difference, leaving a loss of 1,700 before costs if the shares are sold at 30.\n\nThe seller’s obligation differs from a call buyer’s exercise decision. A buyer can still face a large cash requirement if an in-the-money call is automatically exercised. Check the broker’s exercise procedures and deadlines rather than assuming a position disappears at expiration.",
+      "distractor": "A displayed midpoint guarantees a fill at that price and selling an option creates no further obligation.",
+      "focus": [
+        "full spread versus half spread",
+        "midpoint limits and missed trades",
+        "stop orders and overnight gaps",
+        "volume versus open interest",
+        "liquidity across strikes and expirations",
+        "opening quotes and order size",
+        "put assignment and covered calls",
+        "early exercise and dividends",
+        "expiration funding"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about tax and execution cases",
+      "blurb": "Use the dates, contract type and actual fills to explain what the trader keeps.",
+      "lectureTitle": "Primer: How to reason about tax and execution cases",
+      "body": "# How to reason about tax and execution cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an investor whose harvested loss was disallowed, a trader who sold a winner eleven months after buying it, a market order on an option that filled far above the ask, a put seller who was assigned shares — and asks what the course's ideas tell you about it. Knowing the words \"wash sale\" or \"bid-ask spread\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: short- vs. long-term gains, loss offsets and carryforwards, tax-loss harvesting, the wash-sale rule, option taxation, Section 1256 treatment, stepped-up basis, tax-advantaged accounts, estimated payments, the bid-ask spread, market vs. limit vs. stop orders, the midpoint tactic, liquidity, timing, assignment, or automatic exercise.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (how long the position was held, the dates of the sale and repurchase, what kind of option was traded, the size of the spread, what order type was used) rather than answering from a general impression.\n- Avoiding the \"gross return\" story — the course replaces \"the trade made 30%\" with careful accounting of what was actually kept after spreads, fills and taxes. The best answers follow the money all the way to the after-tax result.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Distinguish evidence from assumptions about how markets behave.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a few good fills on market orders are taken as proof that market orders are always fine for options.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Taxes on trading and investing (US)",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "taxes",
+          "prompt": "An investor sells a fund at a $20,000 loss on December 10 and buys it back on December 28 because they still like it. Explain what happens to the loss under the wash-sale rule and how they could have kept their market exposure while still realizing the loss. (3–5 sentences.)",
+          "correctAnswer": "The December 28 purchase is 18 days after the loss sale, within the wash-sale window. Assuming full replacement in a taxable account, the 20,000 loss is deferred and added to the replacement shares’ basis. To maintain exposure, the investor could use a similar but not substantially identical fund and wait at least 31 days before buying the original back. Purchases during the preceding 30 days and in other accounts also matter.",
+          "explanation": "The replacement date and identity of the security determine whether the loss can be used now.",
+          "hint": "Count the days between the sale and the replacement purchase."
+        },
+        {
+          "topicSlug": "taxes",
+          "prompt": "A trader makes $100,000 in gains on options held for a few weeks each. Compare how those gains would be taxed if the options were on a leveraged ETF versus on the S&P 500 index (SPX), and explain why. (3–5 sentences.)",
+          "correctAnswer": "Assuming purchased options sold after a few weeks in a taxable account, the leveraged ETF option gain is generally 100,000 short-term. Qualifying SPX options receive Section 1256 treatment, so 60,000 is long-term and 40,000 short-term. The split follows the contract type even though the trade lasted only weeks. The actual tax depends on the applicable rates.",
+          "explanation": "A fund option is not automatically a qualifying broad-based index option.",
+          "hint": "Which contract receives a split regardless of holding period?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Execution: spreads, orders, liquidity and assignment",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "execution",
+          "prompt": "An option is quoted at $3.00 bid and $3.60 ask. Calculate the round-trip cost of buying at the ask and selling at the bid as a percentage of the option's midpoint price, and describe how a trader could reduce that cost. (3–5 sentences.)",
+          "correctAnswer": "The midpoint is 3.30 and the full spread is 0.60. With an unchanged quote, the round trip costs 0.60 ÷ 3.30, or about 18.18% of the midpoint. A trader could try a midpoint limit and adjust gradually or compare more liquid strikes with tighter quotes. A limit may not fill.",
+          "explanation": "The round trip crosses the entire spread, not just half of it.",
+          "hint": "Subtract the bid from the ask and divide by their average."
+        },
+        {
+          "topicSlug": "execution",
+          "prompt": "An investor sells put options on a fund to collect premium, believing they can never lose more than the premium received. Explain what assignment is, when it is most likely, and what the investor's real obligation is. (3–5 sentences.)",
+          "correctAnswer": "Assignment requires the put seller to buy the underlying shares at the strike even if their market value is much lower. For American-style puts it can occur before expiration and is particularly relevant near expiration when the put is in the money. The premium cushions only part of any loss and does not cap it.",
+          "explanation": "A put buyer has a right to sell; the assigned writer must buy.",
+          "hint": "Compare the purchase obligation with the value of the shares after a sharp decline."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Taxes and Execution",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "taxes",
+          "prompt": "A colleague inherits a portfolio of stocks that rose enormously over the original owner's lifetime and assumes selling them will trigger a huge tax bill. Using the course's ideas, respond: explain the stepped-up basis, how the holding period is treated for inherited shares, and what the heir should check with the brokerage. (4–6 sentences.)",
+          "correctAnswer": "Inherited shares generally take the market value at death as their basis unless an applicable alternate estate valuation is used. A sale near that value therefore produces little taxable gain despite a large lifetime increase. The inherited shares generally receive long-term treatment even if sold promptly. The heir should compare the brokerage basis with estate valuation records and correct any use of the original owner’s purchase price.",
+          "explanation": "Only the difference from the applicable inherited basis generally enters the heir’s gain calculation.",
+          "hint": "Which date determines the heir’s basis?"
+        },
+        {
+          "topicSlug": "execution",
+          "prompt": "A trader plans to run an active options strategy on a leveraged fund in a regular brokerage account, using market orders at the open and holding positions through expiration. Explain the tax, execution and expiration problems with this plan and how each could be fixed. (4–6 sentences.)",
+          "correctAnswer": "Frequent purchases and sales of ordinary leveraged ETF options generally produce short-term gains in a taxable account. Compare after-tax results and check whether the strategy is permitted in a suitable tax-advantaged account. Market orders at the open can encounter wide spreads, so compare liquid contracts and consider midpoint limits once trading settles. An in-the-money call may exercise automatically and require cash, while a short option may be assigned even before expiration. Close positions before expiration if delivery is unwanted, while monitoring early assignment risk.",
+          "explanation": "Contract choice, execution and settlement each affect what the trader keeps or must fund.",
+          "hint": "Trace the tax category, the opening price and the possible share obligation separately."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Taxes and Execution",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "taxes",
+          "prompt": "Someone insists, \"Only the trade matters — taxes and order types are details I can ignore.\" Using the course's ideas about short- and long-term gains, the wash-sale rule, Section 1256, bid-ask spreads and order types, explain how these \"details\" can turn a profitable strategy into a losing one. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "Suppose an option’s midpoint rises from 2.00 to 2.20 but the spread stays at 0.60. Buying at the first ask of 2.30 and selling at the later bid of 1.90 loses 0.40 per share despite the apparent gain. Midpoint limits could reduce the cost but might not fill. In a taxable account, short-term gains on ordinary ETF options generally face ordinary rates, while gains held over a year may receive lower rates. Qualifying Section 1256 options instead split gains 60% long-term and 40% short-term. Repurchasing substantially identical securities inside the wash-sale window can defer a loss while other gains remain taxable. A positive paper result can therefore conceal a trading loss and a current tax bill.",
+          "explanation": "Separate quoted performance from realized fills, then identify taxable gains and currently deductible losses.",
+          "hint": "Compare the actual entry ask with the later exit bid before considering taxes."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the U.S. tax session",
+      "twothirds": "After the execution session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "Supply all needed premises. Compare purchase and sale amounts, dates and basic obligations without assuming tax knowledge."
+      },
+      "third": {
+        "level": "Apply the tax session",
+        "topicFocus": "Use simple taxable-account cases involving dates, loss offsets, inherited basis, call exercise or qualifying Section 1256 options. Supply all needed numerical rates."
+      },
+      "twothirds": {
+        "level": "Apply the execution session",
+        "topicFocus": "Compare the full spread with a midpoint, order price limits, gap risk, liquidity, assignment and expiration funding."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Connect actual fills, account and contract type, dates, capital losses and share obligations. Use hypothetical assumptions rather than personalized tax advice."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A buyer pays 2.20 and can immediately sell for 1.90. What happens to each unit sold before fees?",
+          "options": [
+            "The buyer loses 0.30 because the sale brings in less than the purchase cost.",
+            "The buyer earns 0.30 because the purchase price was higher."
+          ],
+          "modelAnswer": "The buyer loses 0.30 because the sale brings in less than the purchase cost."
+        },
+        {
+          "prompt": "A rule allows a benefit only after more than twelve months. An investor sells at exactly twelve months. What follows?",
+          "options": [
+            "The investor has not exceeded the required period.",
+            "Exactly twelve months is more than twelve months."
+          ],
+          "modelAnswer": "The investor has not exceeded the required period."
+        },
+        {
+          "prompt": "A contract requires someone to buy 100 shares at 30 each. The shares now trade at 20. What payment does the contract require?",
+          "options": [
+            "The agreed price requires 3,000.",
+            "The lower market price reduces the payment to 2,000."
+          ],
+          "modelAnswer": "The agreed price requires 3,000."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "An investor sells shares at a loss and replaces the entire position ten days later in the same taxable account. Where does the deferred loss go?",
+          "options": [
+            "It increases the replacement shares’ basis.",
+            "It reduces the replacement shares’ basis."
+          ],
+          "modelAnswer": "It increases the replacement shares’ basis."
+        },
+        {
+          "prompt": "A qualifying broad-based index option earns 5,000 in one day. How is the gain split?",
+          "options": [
+            "The long-term part is 3,000 and the short-term part is 2,000.",
+            "The entire gain is short-term because the trade lasted one day."
+          ],
+          "modelAnswer": "The long-term part is 3,000 and the short-term part is 2,000."
+        },
+        {
+          "prompt": "An heir sells shares for 21,000 with an applicable inherited basis of 20,000. The original owner paid 4,000. Which gain is relevant?",
+          "options": [
+            "The gain is 1,000 above the inherited basis.",
+            "The gain is 17,000 above the original purchase price."
+          ],
+          "modelAnswer": "The gain is 1,000 above the inherited basis."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "An option is quoted at 1.80 bid and 2.20 ask. What does an immediate purchase at the ask and sale at the bid cost per share?",
+          "options": [
+            "The full spread costs 0.40.",
+            "The round trip costs only the 0.20 distance from ask to midpoint."
+          ],
+          "modelAnswer": "The full spread costs 0.40."
+        },
+        {
+          "prompt": "A buy limit is 4.10 but no seller accepts less than 4.20 before the order expires. What happens?",
+          "options": [
+            "The order expires unfilled because the price exceeds the limit.",
+            "The order must fill at 4.20 when it expires."
+          ],
+          "modelAnswer": "The order expires unfilled because the price exceeds the limit."
+        },
+        {
+          "prompt": "A put seller is assigned at a strike of 50 while shares trade at 35. What is required?",
+          "options": [
+            "The seller must buy at 50 despite the lower market price.",
+            "The seller can decline to buy and simply forfeit the premium."
+          ],
+          "modelAnswer": "The seller must buy at 50 despite the lower market price."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A purchased ordinary ETF call is bought for 3.10 and sold for 3.00 a week later in a taxable account. With no replacement purchase, how does a higher displayed midpoint affect the result?",
+          "options": [
+            "The fills still produce a short-term loss of 0.10 per share before fees.",
+            "The higher midpoint makes the position a taxable gain."
+          ],
+          "modelAnswer": "The fills still produce a short-term loss of 0.10 per share before fees."
+        },
+        {
+          "prompt": "A trader exercises a purchased call with a strike of 40 and a premium of 2 per share. What is the share basis before fees?",
+          "options": [
+            "The premium increases the basis to 42 per share.",
+            "Only the 40 strike enters the basis."
+          ],
+          "modelAnswer": "The premium increases the basis to 42 per share."
+        },
+        {
+          "prompt": "A trader holds an in-the-money stock call through expiration expecting it to disappear. What funding issue can arise?",
+          "options": [
+            "Automatic exercise can require payment for the underlying shares.",
+            "Paying the premium has already paid for all the shares."
+          ],
+          "modelAnswer": "Automatic exercise can require payment for the underlying shares."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the stated transaction dates, account type, quotes or contract obligations to explain the outcome",
+    "blurb": "Trace the actual fill, the taxable result and any shares that must be bought or delivered.",
+    "thirdCallout": "Check the holding period and replacement dates. Ungraded practice.",
+    "twothirdsCallout": "Compare quoted prices with actual fills and obligations. Ungraded practice.",
+    "scanText": "A trader who buys at the ask and sells at the bid can lose money even when the displayed midpoint rises. The difference between the actual purchase and sale prices determines the trading result before fees.",
+    "equivalence": {
+      "prompt": "Why can a sell stop at 50 execute at 44 after an overnight gap?",
+      "correctAnswer": "The stop triggers a market order rather than guaranteeing a sale at 50.",
+      "userAnswer": "Fifty starts the sale. If trading reopens at 44, the order can fill at that available price."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "U.S. investment tax and order execution",
+    "concept": "tax and execution",
+    "advisory": "taxable gains, trading costs and delivery obligations",
+    "grading": "holding periods, cost basis, option classification, execution prices and assignment",
+    "expertise": "U.S. trading taxes and execution",
+    "tutor": "transaction dates, contract terms and actual cash flows using the reader’s educational assumptions",
+    "finalFocus": "Show how fills can erase a paper gain and how holding periods, wash sales and qualifying Section 1256 contracts affect the current taxable result. Use a concrete example.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define a wash sale.\"\n- GOOD: \"A trader replaces all shares in the same taxable account ten days after selling at a loss; explain how that changes the cost of the replacement shares for tax purposes.\"\n- BAD: \"What is a stop order?\"\n- GOOD: \"A fund opens below a sell stop after overnight news; explain why the trader may receive less than the trigger price.\"\n\n"
+  }
+}
