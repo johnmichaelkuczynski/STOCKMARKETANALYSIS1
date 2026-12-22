@@ -1,0 +1,367 @@
+{
+  "title": "Stock Market Analysis 9",
+  "subject": "Hedging and the VIX",
+  "version": "sma9-1",
+  "summary": "Compare the cost and coverage of portfolio hedges and use VIX futures prices to interpret market stress.",
+  "description": "The VIX starts and ends the year at 15. A fund holding VIX futures loses 45%. Where did the money go, and what would have protected the portfolio instead?",
+  "takeaway": "Calculate how much of a crash a hedge covers, what it costs in a quiet year and how rolling futures changes a fund’s return.",
+  "topics": [
+    {
+      "slug": "hedging-tail-risk",
+      "title": "Hedging and tail risk: puts, collars and put spreads",
+      "blurb": "Compare puts, collars, put spreads and cash under different crash and rebound scenarios.",
+      "body": "# Hedging and tail risk: puts, collars and put spreads\n\n## Insurance for a portfolio\n\nEarlier courses showed that diversification within stocks fails in crashes and that the defense for leveraged positions is sizing. Hedging is a third defense: buying protection that pays off when the portfolio falls. Like any insurance, it costs money, and buying too much of it, or buying it at the wrong time, can cost more over the years than the losses it prevents. This session covers the main hedging tools, what each one costs, and how to judge whether a hedge is worth having.\n\n## Tail risk\n\nTail risk is the risk of rare, extreme losses: the crashes in the far left tail of the distribution of returns. Market returns have fatter tails than a simple bell curve predicts, which means large crashes happen more often than standard models suggest. Most of the time a portfolio's risk looks moderate; then, once or twice a decade, a 30% to 50% decline arrives in weeks or months. Hedging is about the tail. Its purpose isn't to smooth ordinary ups and downs but to cap the damage from the rare event that could force a sale at the bottom or end a strategy entirely.\n\n## The protective put\n\nThe simplest hedge is a protective put: owning a put option on the asset you hold, or on an index that tracks it. A put with a strike 10% below the current price guarantees that, at expiration, you can sell at that strike, so the loss beyond 10% is covered. The cost is the put's premium. For a broad stock index in normal markets, a one-year put 10% out of the money typically costs a few percent of the position's value. That premium is lost in every year without a crash. Hedging continuously with puts can therefore cost several percent a year, a drag that compounds over time, which is why it is rarely worth doing on an entire portfolio all the time.\n\n## The cost of insurance and the volatility risk premium\n\nPuts are expensive for a reason the earlier courses explained: the volatility risk premium, and the skew that makes downside puts carry the highest implied volatility. Put buyers, on average, pay more than the puts later turn out to be worth. A permanent put hedge is a permanent payment of that premium. The economics improve only if the hedge is used selectively: bought when it is cheap, sized to the risk that actually threatens the portfolio, and structured to reduce its cost.\n\n## Collars\n\nA collar reduces the cost of a protective put by selling an upside call against the same position. Own the asset, buy a put 10% below the current price, and sell a call 15% above it; the call premium can pay for much or all of the put, a structure called a zero-cost collar. The result is a band: losses beyond 10% are covered, and gains beyond 15% are given up. A collar suits an investor who has a large gain to protect, or who must avoid a deep loss over a specific period, and who is willing to give up the big upside in exchange. It is a poor fit for an investor whose whole strategy depends on capturing a large rebound.\n\n## Put spreads\n\nA put spread buys one put and sells a cheaper put at a lower strike. Buy a put 10% below the current price and sell one 30% below: the position pays off for declines between 10% and 30%, and the sold put cuts the cost substantially. The trade-off is that protection stops below the lower strike. For many portfolios this is a sensible design. A 10% to 30% decline is the range that hurts most often, while protection against a 50% collapse is expensive and needed rarely.\n\n## Deep out-of-the-money puts\n\nAt the other extreme are puts far out of the money, say 30% or more below the current price. They are cheap in dollar terms and almost always expire worthless. In a genuine crash, though, their value can multiply many times over, because they are priced for an event the market treats as remote. A small allocation to such puts behaves like a lottery ticket that pays out in exactly the situation where every other asset is falling. Their weakness is that even modest crashes may not reach the strike, and most years' premium is simply lost.\n\n## Basis risk\n\nA hedge protects only to the extent it moves with what it is meant to protect. Hedging a leveraged semiconductor fund with puts on a broad market index leaves a gap: the fund may fall 60% while the index falls 15%, and the puts barely pay. This mismatch is called basis risk. The closer the hedge's underlying matches the position — the same fund, or at least the same sector — the less basis risk, though options on the exact instrument are often more expensive or less liquid. The size of the hedge must also reflect the position's sensitivity: a 3x fund moves roughly three times its index, so hedging it with index puts requires about three times as much index exposure.\n\n## Timing the hedge\n\nThe worst time to buy protection is after a crash has begun: implied volatility has spiked, puts cost several times their calm-market price, and much of the damage is already done. The best time is when markets are calm, implied volatility is low, and protection is cheap, which is exactly when hedging feels least necessary. The same crash paradox from Course 1 applies in reverse: insurance is cheapest when no one wants it.\n\n## Cash as the simplest hedge\n\nFor many portfolios, the most reliable hedge is simply holding less risk. Cash can't lose value in a crash, has no premium, no basis risk and no expiration, and it provides the money to buy at the bottom. Reducing a leveraged position from 40% of capital to 20% cuts its crash exposure in half with certainty, while a put hedge cuts it only if the crash lands within the put's range and before it expires. Options hedges earn their cost mainly when there is a reason not to reduce the position: a tax liability that selling would trigger, a concentrated holding that must be kept, or a specific event the investor wants to get through.\n\n## In the real world\n\nAn investor holds $1 million in a Nasdaq-100 fund after a strong year and is wary of a downturn. Option one: buy one-year puts 10% out of the money for about 4%, or $40,000. If the index falls 35%, the puts pay about $250,000, capping the loss near 14% including the premium; if the index rises, the investor keeps the gains minus $40,000. Option two: a zero-cost collar, buying the same puts and selling one-year calls 15% out of the money. The downside is capped at 10% for no premium, but if the index rises 30%, the investor keeps only 15%. Option three: sell a quarter of the fund and hold cash. A 35% decline then costs about 26% of the portfolio, with no premium paid, no upside cap on what remains, and $250,000 ready to deploy at the bottom. None of these is right in every case; each trades away something different to buy protection.",
+      "bodyMedium": "# Hedging and tail risk: puts, collars and put spreads\n\n## Insurance for a portfolio\n\nEarlier courses showed that diversification within stocks fails in crashes and that the defense for leveraged positions is sizing. Hedging is a third defense: buying protection that pays off when the portfolio falls. Like any insurance, it costs money, and buying too much of it, or buying it at the wrong time, can cost more over the years than the losses it prevents. This session covers the main hedging tools, what each one costs, and how to judge whether a hedge is worth having.\n\n## Tail risk\n\nTail risk is the risk of rare, extreme losses: the crashes in the far left tail of the distribution of returns. Market returns have fatter tails than a simple bell curve predicts, which means large crashes happen more often than standard models suggest. Most of the time a portfolio's risk looks moderate; then, once or twice a decade, a 30% to 50% decline arrives in weeks or months. Hedging is about the tail. Its purpose isn't to smooth ordinary ups and downs but to cap the damage from the rare event that could force a sale at the bottom or end a strategy entirely.\n\n## The protective put\n\nThe simplest hedge is a protective put: owning a put option on the asset you hold, or on an index that tracks it. A put with a strike 10% below the current price guarantees that, at expiration, you can sell at that strike, so the loss beyond 10% is covered. The cost is the put's premium. For a broad stock index in normal markets, a one-year put 10% out of the money typically costs a few percent of the position's value. That premium is lost in every year without a crash. Hedging continuously with puts can therefore cost several percent a year, a drag that compounds over time, which is why it is rarely worth doing on an entire portfolio all the time.\n\n## The cost of insurance and the volatility risk premium\n\nPuts are expensive for a reason the earlier courses explained: the volatility risk premium, and the skew that makes downside puts carry the highest implied volatility. Put buyers, on average, pay more than the puts later turn out to be worth. A permanent put hedge is a permanent payment of that premium. The economics improve only if the hedge is used selectively: bought when it is cheap, sized to the risk that actually threatens the portfolio, and structured to reduce its cost.\n\n## Collars\n\nA collar reduces the cost of a protective put by selling an upside call against the same position. Own the asset, buy a put 10% below the current price, and sell a call 15% above it; the call premium can pay for much or all of the put, a structure called a zero-cost collar. The result is a band: losses beyond 10% are covered, and gains beyond 15% are given up. A collar suits an investor who has a large gain to protect, or who must avoid a deep loss over a specific period, and who is willing to give up the big upside in exchange. It is a poor fit for an investor whose whole strategy depends on capturing a large rebound.\n\n## Put spreads\n\nA put spread buys one put and sells a cheaper put at a lower strike. Buy a put 10% below the current price and sell one 30% below: the position pays off for declines between 10% and 30%, and the sold put cuts the cost substantially. The trade-off is that protection stops below the lower strike. For many portfolios this is a sensible design. A 10% to 30% decline is the range that hurts most often, while protection against a 50% collapse is expensive and needed rarely.\n\n## Deep out-of-the-money puts\n\nAt the other extreme are puts far out of the money, say 30% or more below the current price. They are cheap in dollar terms and almost always expire worthless. In a genuine crash, though, their value can multiply many times over, because they are priced for an event the market treats as remote. A small allocation to such puts behaves like a lottery ticket that pays out in exactly the situation where every other asset is falling. Their weakness is that even modest crashes may not reach the strike, and most years' premium is simply lost.\n\n## Basis risk\n\nA hedge protects only to the extent it moves with what it is meant to protect. Hedging a leveraged semiconductor fund with puts on a broad market index leaves a gap: the fund may fall 60% while the index falls 15%, and the puts barely pay. This mismatch is called basis risk. The closer the hedge's underlying matches the position — the same fund, or at least the same sector — the less basis risk, though options on the exact instrument are often more expensive or less liquid. The size of the hedge must also reflect the position's sensitivity: a 3x fund moves roughly three times its index, so hedging it with index puts requires about three times as much index exposure.\n\n## Timing the hedge\n\nThe worst time to buy protection is after a crash has begun: implied volatility has spiked, puts cost several times their calm-market price, and much of the damage is already done. The best time is when markets are calm, implied volatility is low, and protection is cheap, which is exactly when hedging feels least necessary. The same crash paradox from Course 1 applies in reverse: insurance is cheapest when no one wants it.\n\n## Cash as the simplest hedge\n\nFor many portfolios, the most reliable hedge is simply holding less risk. Cash can't lose value in a crash, has no premium, no basis risk and no expiration, and it provides the money to buy at the bottom. Reducing a leveraged position from 40% of capital to 20% cuts its crash exposure in half with certainty, while a put hedge cuts it only if the crash lands within the put's range and before it expires. Options hedges earn their cost mainly when there is a reason not to reduce the position: a tax liability that selling would trigger, a concentrated holding that must be kept, or a specific event the investor wants to get through.\n\n## In the real world\n\nAn investor holds $1 million in a Nasdaq-100 fund after a strong year and is wary of a downturn. Option one: buy one-year puts 10% out of the money for about 4%, or $40,000. If the index falls 35%, the puts pay about $250,000, capping the loss near 14% including the premium; if the index rises, the investor keeps the gains minus $40,000. Option two: a zero-cost collar, buying the same puts and selling one-year calls 15% out of the money. The downside is capped at 10% for no premium, but if the index rises 30%, the investor keeps only 15%. Option three: sell a quarter of the fund and hold cash. A 35% decline then costs about 26% of the portfolio, with no premium paid, no upside cap on what remains, and $250,000 ready to deploy at the bottom. None of these is right in every case; each trades away something different to buy protection.\n\n## Follow the cash through a decline\n\nStart with one share worth $100. A $90 put costs $4. A $115 call brings in $4. Compare the put alone with a collar that uses the call to finance it. Assume the options cover the same share, expire together and have no trading costs. Ignore dividends and interest.\n\nAt $65, the share loses $35 and the put pays $25. The put buyer loses $14 including the premium. The collar loses $10 because the call expired unused and its premium covered the put. Both positions absorbed the first $10 of the decline.\n\nAt $130, the put buyer earns $26 after the premium. The collar earns $15 because the investor delivers the share for $115. The call paid for the put at the outset, but the investor gave up $15 of share appreciation in this outcome.",
+      "bodyLong": "# Hedging and tail risk: puts, collars and put spreads\n\n## Insurance for a portfolio\n\nEarlier courses showed that diversification within stocks fails in crashes and that the defense for leveraged positions is sizing. Hedging is a third defense: buying protection that pays off when the portfolio falls. Like any insurance, it costs money, and buying too much of it, or buying it at the wrong time, can cost more over the years than the losses it prevents. This session covers the main hedging tools, what each one costs, and how to judge whether a hedge is worth having.\n\n## Tail risk\n\nTail risk is the risk of rare, extreme losses: the crashes in the far left tail of the distribution of returns. Market returns have fatter tails than a simple bell curve predicts, which means large crashes happen more often than standard models suggest. Most of the time a portfolio's risk looks moderate; then, once or twice a decade, a 30% to 50% decline arrives in weeks or months. Hedging is about the tail. Its purpose isn't to smooth ordinary ups and downs but to cap the damage from the rare event that could force a sale at the bottom or end a strategy entirely.\n\n## The protective put\n\nThe simplest hedge is a protective put: owning a put option on the asset you hold, or on an index that tracks it. A put with a strike 10% below the current price guarantees that, at expiration, you can sell at that strike, so the loss beyond 10% is covered. The cost is the put's premium. For a broad stock index in normal markets, a one-year put 10% out of the money typically costs a few percent of the position's value. That premium is lost in every year without a crash. Hedging continuously with puts can therefore cost several percent a year, a drag that compounds over time, which is why it is rarely worth doing on an entire portfolio all the time.\n\n## The cost of insurance and the volatility risk premium\n\nPuts are expensive for a reason the earlier courses explained: the volatility risk premium, and the skew that makes downside puts carry the highest implied volatility. Put buyers, on average, pay more than the puts later turn out to be worth. A permanent put hedge is a permanent payment of that premium. The economics improve only if the hedge is used selectively: bought when it is cheap, sized to the risk that actually threatens the portfolio, and structured to reduce its cost.\n\n## Collars\n\nA collar reduces the cost of a protective put by selling an upside call against the same position. Own the asset, buy a put 10% below the current price, and sell a call 15% above it; the call premium can pay for much or all of the put, a structure called a zero-cost collar. The result is a band: losses beyond 10% are covered, and gains beyond 15% are given up. A collar suits an investor who has a large gain to protect, or who must avoid a deep loss over a specific period, and who is willing to give up the big upside in exchange. It is a poor fit for an investor whose whole strategy depends on capturing a large rebound.\n\n## Put spreads\n\nA put spread buys one put and sells a cheaper put at a lower strike. Buy a put 10% below the current price and sell one 30% below: the position pays off for declines between 10% and 30%, and the sold put cuts the cost substantially. The trade-off is that protection stops below the lower strike. For many portfolios this is a sensible design. A 10% to 30% decline is the range that hurts most often, while protection against a 50% collapse is expensive and needed rarely.\n\n## Deep out-of-the-money puts\n\nAt the other extreme are puts far out of the money, say 30% or more below the current price. They are cheap in dollar terms and almost always expire worthless. In a genuine crash, though, their value can multiply many times over, because they are priced for an event the market treats as remote. A small allocation to such puts behaves like a lottery ticket that pays out in exactly the situation where every other asset is falling. Their weakness is that even modest crashes may not reach the strike, and most years' premium is simply lost.\n\n## Basis risk\n\nA hedge protects only to the extent it moves with what it is meant to protect. Hedging a leveraged semiconductor fund with puts on a broad market index leaves a gap: the fund may fall 60% while the index falls 15%, and the puts barely pay. This mismatch is called basis risk. The closer the hedge's underlying matches the position — the same fund, or at least the same sector — the less basis risk, though options on the exact instrument are often more expensive or less liquid. The size of the hedge must also reflect the position's sensitivity: a 3x fund moves roughly three times its index, so hedging it with index puts requires about three times as much index exposure.\n\n## Timing the hedge\n\nThe worst time to buy protection is after a crash has begun: implied volatility has spiked, puts cost several times their calm-market price, and much of the damage is already done. The best time is when markets are calm, implied volatility is low, and protection is cheap, which is exactly when hedging feels least necessary. The same crash paradox from Course 1 applies in reverse: insurance is cheapest when no one wants it.\n\n## Cash as the simplest hedge\n\nFor many portfolios, the most reliable hedge is simply holding less risk. Cash can't lose value in a crash, has no premium, no basis risk and no expiration, and it provides the money to buy at the bottom. Reducing a leveraged position from 40% of capital to 20% cuts its crash exposure in half with certainty, while a put hedge cuts it only if the crash lands within the put's range and before it expires. Options hedges earn their cost mainly when there is a reason not to reduce the position: a tax liability that selling would trigger, a concentrated holding that must be kept, or a specific event the investor wants to get through.\n\n## In the real world\n\nAn investor holds $1 million in a Nasdaq-100 fund after a strong year and is wary of a downturn. Option one: buy one-year puts 10% out of the money for about 4%, or $40,000. If the index falls 35%, the puts pay about $250,000, capping the loss near 14% including the premium; if the index rises, the investor keeps the gains minus $40,000. Option two: a zero-cost collar, buying the same puts and selling one-year calls 15% out of the money. The downside is capped at 10% for no premium, but if the index rises 30%, the investor keeps only 15%. Option three: sell a quarter of the fund and hold cash. A 35% decline then costs about 26% of the portfolio, with no premium paid, no upside cap on what remains, and $250,000 ready to deploy at the bottom. None of these is right in every case; each trades away something different to buy protection.\n\n## Follow the cash through a decline\n\nStart with one share worth $100. A $90 put costs $4. A $115 call brings in $4. Compare the put alone with a collar that uses the call to finance it. Assume the options cover the same share, expire together and have no trading costs. Ignore dividends and interest.\n\nAt $65, the share loses $35 and the put pays $25. The put buyer loses $14 including the premium. The collar loses $10 because the call expired unused and its premium covered the put. Both positions absorbed the first $10 of the decline.\n\nAt $130, the put buyer earns $26 after the premium. The collar earns $15 because the investor delivers the share for $115. The call paid for the put at the outset, but the investor gave up $15 of share appreciation in this outcome.\n\n## Where the second put changes the outcome\n\nSuppose the investor keeps the $90 put but sells a $70 put for $1 instead of selling the call. Protection now costs $3. At $80, the long put pays $10 and the lower put expires worthless. The combined loss on the share and spread is $20 minus $10 plus $3, or $13.\n\nAt $50 the long put pays $40, but the short put costs $20 to settle. The spread pays only $20. The loss is $50 minus $20 plus $3, or $33. Below $70 the spread still has value, but its payout no longer increases. Each additional dollar of decline costs the investor another dollar.\n\n## Match the trigger to the loss\n\nConsider a $100,000 sector position that falls by half. A broad index falls from 100 to 92. A put on that index with a strike of 90 pays nothing at expiration. Doubling the number of identical puts doubles the premium and leaves the payout at zero. The investor first needs to ask whether the proposed hedge responds to the event at all. Only then does it make sense to calculate the quantity.\n\nIf half the sector holding had been moved to cash beforehand, the remaining $50,000 position would have lost $25,000. The cash avoids the mismatch and expiration date, but it also misses any rally. The relevant comparison depends on how much loss the investor can bear and whether the original shares must be retained.",
+      "distractor": "Any broad index put guarantees a loss limit on a leveraged sector fund of the same dollar value.",
+      "focus": [
+        "rare severe losses",
+        "protective put floor net of premium",
+        "volatility risk premium and skew",
+        "collar upside cap",
+        "put spread payout limit",
+        "deep out-of-the-money protection",
+        "basis risk and hedge size",
+        "cost of waiting for panic",
+        "cash versus option protection"
+      ]
+    },
+    {
+      "slug": "vix",
+      "title": "The VIX and its term structure",
+      "blurb": "Estimate daily swings from the VIX and trace how a futures fund can lose money while the index ends unchanged.",
+      "body": "# The VIX and its term structure\n\n## The market's fear gauge\n\nThe VIX is the most widely quoted measure of market fear. When it spikes, financial news reports that panic has set in; when it is low, commentators warn of complacency. It is useful, but it is also widely misunderstood: many investors treat it as something they can simply buy as protection, and lose most of their money doing so. This session covers what the VIX measures, how to read it, how its futures behave, and why trading it is harder than it looks.\n\n## What the VIX measures\n\nThe VIX is the 30-day implied volatility of the S&P 500 index, calculated from the prices of a wide range of S&P 500 index options. It is expressed as an annualized percentage. A VIX of 20 means options are priced for the index to swing at an annualized rate of about 20% over the next month. Because it is derived from option prices, it measures expected volatility, not actual volatility, and like all implied volatility it usually runs somewhat above the volatility that follows, the volatility risk premium from Course 1.\n\n## Reading the level\n\nA rough translation: divide the VIX by 16 to get the market's expected typical daily move. (There are about 252 trading days in a year, and the square root of 252 is close to 16.) A VIX of 16 implies typical daily moves of about 1%; a VIX of 32 implies about 2%. Over its history the VIX has averaged around 19 to 20, with long stretches in the low teens during calm bull markets. Readings above 30 signal serious stress, and readings above 40 have occurred only in major crises. It closed above 80 in late 2008 and again in March 2020.\n\n## Spikes and mean reversion\n\nThe VIX behaves very differently from a stock price. It can't trend upward forever, because sustained extreme volatility doesn't last: panics end. It spikes sharply and suddenly when the market falls, then decays back toward its average over weeks or months. This makes it one of the most reliably mean-reverting series in finance. It is also inversely related to stocks: when the S&P 500 falls sharply, the VIX almost always jumps, which is why it is called the fear gauge.\n\n## You can't buy the VIX\n\nThe VIX itself is an index, not a tradable asset. What can be traded are VIX futures, VIX options (which are based on the futures), and exchange-traded products that hold VIX futures. Futures are contracts on where the VIX will be on a future date, and their prices reflect what the market expects the VIX to be then, which is usually not where it is today.\n\n## The futures term structure\n\nWhen the VIX is low, futures for later months typically trade above the current VIX, because the market expects volatility to drift back up toward its average. This upward-sloping state is contango, and it is the normal condition most of the time. When the VIX spikes, near-term futures typically trade below the current VIX and above later ones, because the market expects the panic to fade. This is backwardation. As with the options term structure in Course 2, backwardation in VIX futures is a sign of acute fear, and its return to contango is a sign that the acute phase may be passing.\n\n## Why long-VIX products bleed\n\nProducts that hold VIX futures to give \"long volatility\" exposure must keep selling the expiring contract and buying the next one. In contango, the next contract costs more than the expiring one, and as each contract approaches expiration its price tends to drift down toward the lower spot VIX. The product therefore loses value month after month, even if the VIX itself stays flat. This roll cost is severe: long-VIX products have historically lost well over 90% of their value over multi-year periods, punctuated by brief, spectacular gains during spikes. They are short-term trading tools, not holdings.\n\n## The short-volatility trap\n\nThe roll cost tempts some investors to do the opposite: bet against volatility, collecting the steady decay. It works most of the time, much like selling options collects the volatility risk premium, and then fails catastrophically. In February 2018, the VIX roughly doubled in a single day, and some short-volatility products lost almost all their value overnight; at least one was closed shortly afterwards. Short volatility is the cleanest example of the steady-income-with-a-hidden-cliff pattern from Course 1.\n\n## Using the VIX as information\n\nFor most investors, the VIX is more useful as information than as a trade. A very high VIX means options are expensive, so buying protection or buying calls is costly, while selling options or buying shares is relatively attractive. A very low VIX means protection is cheap, the best time to buy hedges if they are wanted. Backwardation in VIX futures signals acute panic; a return to contango after a spike suggests the worst of the fear may have passed. A falling VIX while stocks are still near their lows can be an early sign that selling pressure is exhausting. None of these is a precise timing signal, but together they describe how frightened the market is and how much it is charging for that fear.\n\n## Volatility for other markets\n\nThe same idea extends beyond the S&P 500. There are volatility indexes for the Nasdaq-100 and for individual large stocks, and any option chain has its own implied volatility. For a leveraged sector fund, its own option IV, compared with its realized volatility and its own history, is a more direct measure than the VIX. The VIX remains the broad backdrop: when it spikes, every risk asset's options become more expensive at once.\n\n## In the real world\n\nIn a calm year the VIX sits near 13, implying typical daily moves of less than 1%. One investor buys a long-VIX product as crash protection and holds it; after twelve months with no crisis, it has lost about half its value to the roll, even though the VIX ended the year near where it began. Another investor uses the low VIX differently: buys one-year index put spreads at a low price, and otherwise keeps a cash reserve. When a sharp selloff arrives, the VIX jumps to 45, the futures curve flips into backwardation, and the put spreads pay off. The investor sells them into the spike rather than holding them while the panic fades. Weeks later, as the futures curve returns to contango and the VIX falls back toward 25, the investor uses the proceeds and the cash to buy stocks that are still well below their peak.",
+      "bodyMedium": "# The VIX and its term structure\n\n## The market's fear gauge\n\nThe VIX is the most widely quoted measure of market fear. When it spikes, financial news reports that panic has set in; when it is low, commentators warn of complacency. It is useful, but it is also widely misunderstood: many investors treat it as something they can simply buy as protection, and lose most of their money doing so. This session covers what the VIX measures, how to read it, how its futures behave, and why trading it is harder than it looks.\n\n## What the VIX measures\n\nThe VIX is the 30-day implied volatility of the S&P 500 index, calculated from the prices of a wide range of S&P 500 index options. It is expressed as an annualized percentage. A VIX of 20 means options are priced for the index to swing at an annualized rate of about 20% over the next month. Because it is derived from option prices, it measures expected volatility, not actual volatility, and like all implied volatility it usually runs somewhat above the volatility that follows, the volatility risk premium from Course 1.\n\n## Reading the level\n\nA rough translation: divide the VIX by 16 to get the market's expected typical daily move. (There are about 252 trading days in a year, and the square root of 252 is close to 16.) A VIX of 16 implies typical daily moves of about 1%; a VIX of 32 implies about 2%. Over its history the VIX has averaged around 19 to 20, with long stretches in the low teens during calm bull markets. Readings above 30 signal serious stress, and readings above 40 have occurred only in major crises. It closed above 80 in late 2008 and again in March 2020.\n\n## Spikes and mean reversion\n\nThe VIX behaves very differently from a stock price. It can't trend upward forever, because sustained extreme volatility doesn't last: panics end. It spikes sharply and suddenly when the market falls, then decays back toward its average over weeks or months. This makes it one of the most reliably mean-reverting series in finance. It is also inversely related to stocks: when the S&P 500 falls sharply, the VIX almost always jumps, which is why it is called the fear gauge.\n\n## You can't buy the VIX\n\nThe VIX itself is an index, not a tradable asset. What can be traded are VIX futures, VIX options (which are based on the futures), and exchange-traded products that hold VIX futures. Futures are contracts on where the VIX will be on a future date, and their prices reflect what the market expects the VIX to be then, which is usually not where it is today.\n\n## The futures term structure\n\nWhen the VIX is low, futures for later months typically trade above the current VIX, because the market expects volatility to drift back up toward its average. This upward-sloping state is contango, and it is the normal condition most of the time. When the VIX spikes, near-term futures typically trade below the current VIX and above later ones, because the market expects the panic to fade. This is backwardation. As with the options term structure in Course 2, backwardation in VIX futures is a sign of acute fear, and its return to contango is a sign that the acute phase may be passing.\n\n## Why long-VIX products bleed\n\nProducts that hold VIX futures to give \"long volatility\" exposure must keep selling the expiring contract and buying the next one. In contango, the next contract costs more than the expiring one, and as each contract approaches expiration its price tends to drift down toward the lower spot VIX. The product therefore loses value month after month, even if the VIX itself stays flat. This roll cost is severe: long-VIX products have historically lost well over 90% of their value over multi-year periods, punctuated by brief, spectacular gains during spikes. They are short-term trading tools, not holdings.\n\n## The short-volatility trap\n\nThe roll cost tempts some investors to do the opposite: bet against volatility, collecting the steady decay. It works most of the time, much like selling options collects the volatility risk premium, and then fails catastrophically. In February 2018, the VIX roughly doubled in a single day, and some short-volatility products lost almost all their value overnight; at least one was closed shortly afterwards. Short volatility is the cleanest example of the steady-income-with-a-hidden-cliff pattern from Course 1.\n\n## Using the VIX as information\n\nFor most investors, the VIX is more useful as information than as a trade. A very high VIX means options are expensive, so buying protection or buying calls is costly, while selling options or buying shares is relatively attractive. A very low VIX means protection is cheap, the best time to buy hedges if they are wanted. Backwardation in VIX futures signals acute panic; a return to contango after a spike suggests the worst of the fear may have passed. A falling VIX while stocks are still near their lows can be an early sign that selling pressure is exhausting. None of these is a precise timing signal, but together they describe how frightened the market is and how much it is charging for that fear.\n\n## Volatility for other markets\n\nThe same idea extends beyond the S&P 500. There are volatility indexes for the Nasdaq-100 and for individual large stocks, and any option chain has its own implied volatility. For a leveraged sector fund, its own option IV, compared with its realized volatility and its own history, is a more direct measure than the VIX. The VIX remains the broad backdrop: when it spikes, every risk asset's options become more expensive at once.\n\n## In the real world\n\nIn a calm year the VIX sits near 13, implying typical daily moves of less than 1%. One investor buys a long-VIX product as crash protection and holds it; after twelve months with no crisis, it has lost about half its value to the roll, even though the VIX ended the year near where it began. Another investor uses the low VIX differently: buys one-year index put spreads at a low price, and otherwise keeps a cash reserve. When a sharp selloff arrives, the VIX jumps to 45, the futures curve flips into backwardation, and the put spreads pay off. The investor sells them into the spike rather than holding them while the panic fades. Weeks later, as the futures curve returns to contango and the VIX falls back toward 25, the investor uses the proceeds and the cash to buy stocks that are still well below their peak.\n\n## Translate the reading before using it\n\nA VIX reading of 24 refers to expectations over the next 30 days expressed at an annual rate. Dividing 24 by 16 gives a rough daily scale of 1.5%. With an index at 5,000, that translates to about 75 points. This estimate specifies neither the direction of the next move nor a boundary that the market cannot cross.\n\nSuppose a month later the VIX reaches 48. The same approximation gives 3%, twice the previous daily scale. That does not imply that a particular put has doubled in price. The underlying price, strike, remaining time and volatility quoted for that particular option all matter. For a concentrated sector holding, the broad index reading is only a starting point.",
+      "bodyLong": "# The VIX and its term structure\n\n## The market's fear gauge\n\nThe VIX is the most widely quoted measure of market fear. When it spikes, financial news reports that panic has set in; when it is low, commentators warn of complacency. It is useful, but it is also widely misunderstood: many investors treat it as something they can simply buy as protection, and lose most of their money doing so. This session covers what the VIX measures, how to read it, how its futures behave, and why trading it is harder than it looks.\n\n## What the VIX measures\n\nThe VIX is the 30-day implied volatility of the S&P 500 index, calculated from the prices of a wide range of S&P 500 index options. It is expressed as an annualized percentage. A VIX of 20 means options are priced for the index to swing at an annualized rate of about 20% over the next month. Because it is derived from option prices, it measures expected volatility, not actual volatility, and like all implied volatility it usually runs somewhat above the volatility that follows, the volatility risk premium from Course 1.\n\n## Reading the level\n\nA rough translation: divide the VIX by 16 to get the market's expected typical daily move. (There are about 252 trading days in a year, and the square root of 252 is close to 16.) A VIX of 16 implies typical daily moves of about 1%; a VIX of 32 implies about 2%. Over its history the VIX has averaged around 19 to 20, with long stretches in the low teens during calm bull markets. Readings above 30 signal serious stress, and readings above 40 have occurred only in major crises. It closed above 80 in late 2008 and again in March 2020.\n\n## Spikes and mean reversion\n\nThe VIX behaves very differently from a stock price. It can't trend upward forever, because sustained extreme volatility doesn't last: panics end. It spikes sharply and suddenly when the market falls, then decays back toward its average over weeks or months. This makes it one of the most reliably mean-reverting series in finance. It is also inversely related to stocks: when the S&P 500 falls sharply, the VIX almost always jumps, which is why it is called the fear gauge.\n\n## You can't buy the VIX\n\nThe VIX itself is an index, not a tradable asset. What can be traded are VIX futures, VIX options (which are based on the futures), and exchange-traded products that hold VIX futures. Futures are contracts on where the VIX will be on a future date, and their prices reflect what the market expects the VIX to be then, which is usually not where it is today.\n\n## The futures term structure\n\nWhen the VIX is low, futures for later months typically trade above the current VIX, because the market expects volatility to drift back up toward its average. This upward-sloping state is contango, and it is the normal condition most of the time. When the VIX spikes, near-term futures typically trade below the current VIX and above later ones, because the market expects the panic to fade. This is backwardation. As with the options term structure in Course 2, backwardation in VIX futures is a sign of acute fear, and its return to contango is a sign that the acute phase may be passing.\n\n## Why long-VIX products bleed\n\nProducts that hold VIX futures to give \"long volatility\" exposure must keep selling the expiring contract and buying the next one. In contango, the next contract costs more than the expiring one, and as each contract approaches expiration its price tends to drift down toward the lower spot VIX. The product therefore loses value month after month, even if the VIX itself stays flat. This roll cost is severe: long-VIX products have historically lost well over 90% of their value over multi-year periods, punctuated by brief, spectacular gains during spikes. They are short-term trading tools, not holdings.\n\n## The short-volatility trap\n\nThe roll cost tempts some investors to do the opposite: bet against volatility, collecting the steady decay. It works most of the time, much like selling options collects the volatility risk premium, and then fails catastrophically. In February 2018, the VIX roughly doubled in a single day, and some short-volatility products lost almost all their value overnight; at least one was closed shortly afterwards. Short volatility is the cleanest example of the steady-income-with-a-hidden-cliff pattern from Course 1.\n\n## Using the VIX as information\n\nFor most investors, the VIX is more useful as information than as a trade. A very high VIX means options are expensive, so buying protection or buying calls is costly, while selling options or buying shares is relatively attractive. A very low VIX means protection is cheap, the best time to buy hedges if they are wanted. Backwardation in VIX futures signals acute panic; a return to contango after a spike suggests the worst of the fear may have passed. A falling VIX while stocks are still near their lows can be an early sign that selling pressure is exhausting. None of these is a precise timing signal, but together they describe how frightened the market is and how much it is charging for that fear.\n\n## Volatility for other markets\n\nThe same idea extends beyond the S&P 500. There are volatility indexes for the Nasdaq-100 and for individual large stocks, and any option chain has its own implied volatility. For a leveraged sector fund, its own option IV, compared with its realized volatility and its own history, is a more direct measure than the VIX. The VIX remains the broad backdrop: when it spikes, every risk asset's options become more expensive at once.\n\n## In the real world\n\nIn a calm year the VIX sits near 13, implying typical daily moves of less than 1%. One investor buys a long-VIX product as crash protection and holds it; after twelve months with no crisis, it has lost about half its value to the roll, even though the VIX ended the year near where it began. Another investor uses the low VIX differently: buys one-year index put spreads at a low price, and otherwise keeps a cash reserve. When a sharp selloff arrives, the VIX jumps to 45, the futures curve flips into backwardation, and the put spreads pay off. The investor sells them into the spike rather than holding them while the panic fades. Weeks later, as the futures curve returns to contango and the VIX falls back toward 25, the investor uses the proceeds and the cash to buy stocks that are still well below their peak.\n\n## Translate the reading before using it\n\nA VIX reading of 24 refers to expectations over the next 30 days expressed at an annual rate. Dividing 24 by 16 gives a rough daily scale of 1.5%. With an index at 5,000, that translates to about 75 points. This estimate specifies neither the direction of the next move nor a boundary that the market cannot cross.\n\nSuppose a month later the VIX reaches 48. The same approximation gives 3%, twice the previous daily scale. That does not imply that a particular put has doubled in price. The underlying price, strike, remaining time and volatility quoted for that particular option all matter. For a concentrated sector holding, the broad index reading is only a starting point.\n\n## Trace two futures contracts separately\n\nImagine the VIX remains at 15. A fund buys a future at 18. By the time the fund sells it, the price has fallen to 16. That contract lost two points. The next contract trades at 19. If it later falls to 16, that second contract loses three more points. With one contract held at a time and an unchanged multiplier, the total loss is five points times the multiplier, before costs.\n\nThe change from a sale quote of 16 to a purchase quote of 19 is not a separate three-point loss to add to the five. Those prices belong to different contracts. The example shows how repeatedly taking exposure to a higher-priced future that then declines can erode value. To compute a fund’s percentage return, one would also need its capital, contract quantities and trading schedule.\n\n## Read the curve during a shock\n\nNow suppose the VIX jumps to 50, the nearest future trades at 42 and a later future trades at 34. A fund holding the nearest future participates in the move of that contract, not the entire change in the VIX. The downward slope is consistent with severe near-term stress that traders expect to ease. It does not set a deadline for the recovery.\n\nIf the VIX subsequently falls to 23 and the two nearest contracts trade at 24 and 26, the slope has turned upward. An investor can infer a change in the pricing of fear without concluding that stocks have made their final low. A hedge should be judged against what the portfolio needed during the decline, including how much capital remained available when prices were depressed.",
+      "distractor": "A fund rolling VIX futures must finish flat whenever the VIX ends the year where it began.",
+      "focus": [
+        "30-day implied versus realized volatility",
+        "annualized readings and typical daily moves",
+        "spikes and mean reversion",
+        "spot index versus futures prices",
+        "contango and backwardation",
+        "roll costs",
+        "short volatility losses",
+        "market stress versus precise timing",
+        "sector volatility versus the broad index"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about hedging and VIX cases",
+      "blurb": "Use the hedge terms, market conditions and futures prices to explain what actually happened.",
+      "lectureTitle": "Primer: How to reason about hedging and VIX cases",
+      "body": "# How to reason about hedging and VIX cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an investor whose long-VIX holding lost half its value in a quiet year, a leveraged-fund position hedged with broad index puts, someone buying puts the day after a crash — and asks what the course's ideas tell you about it. Knowing the words \"collar\" or \"contango\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: tail risk, protective puts, the cost of insurance, collars, put spreads, deep out-of-the-money puts, basis risk, hedge timing, cash as a hedge, what the VIX measures, the divide-by-16 rule, spikes and mean reversion, futures contango and backwardation, roll cost, or the short-volatility trap.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (the level of the VIX, the shape of the futures curve, what the hedge is written on, how much it costs, when it was bought) rather than answering from a general impression.\n- Avoiding the \"protection is always good\" story — the course replaces \"hedging makes a portfolio safe\" with careful accounting of what each hedge costs, what it actually covers, and when it pays. The best answers weigh the premium against the specific risk being insured.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Separate evidence from assumptions when a strategy has worked for several quiet years.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when several years of steady profits from betting against volatility are taken as proof the strategy is safe.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Hedging and tail risk: puts, collars and put spreads",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "hedging-tail-risk",
+          "prompt": "An investor with a large gain in a stock buys a put 10% below the current price and sells a call 15% above it, paying nothing net. Explain what this position is called, what outcomes it protects against, and what the investor gives up. (3–5 sentences.)",
+          "correctAnswer": "This is a zero-cost collar because the call premium finances the put. At expiration the matched put limits the loss from the current share price to 10%, leaving the first 10% exposed. The sold call gives up gains above 15%, so the investor cannot capture the full benefit of a sharp rally.",
+          "explanation": "The put sets the floor and the call sets the ceiling, even when the net premium is zero.",
+          "hint": "Start with a $100 share and compare finishes at $60 and $140."
+        },
+        {
+          "topicSlug": "hedging-tail-risk",
+          "prompt": "An investor holds a 3x semiconductor fund and hedges it with a small number of S&P 500 index puts. During a chip selloff, the fund falls 50% while the S&P 500 falls 8%, and the puts expire worthless. Using basis risk and hedge sizing, explain what went wrong. (3–5 sentences.)",
+          "correctAnswer": "The sector fund and the broad index did not move together, so the puts missed the loss they were meant to cover. This is basis risk: the index stayed above the strike despite the sector crash. A small position also understates the leveraged exposure even when both markets decline together. More of the same worthless puts would still pay nothing, so the investor must consider both a closer underlying and the appropriate exposure.",
+          "explanation": "The hedge must respond to the actual decline before its size can help.",
+          "hint": "Would twice as many puts have paid anything at this index level?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — The VIX and its term structure",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "vix",
+          "prompt": "The VIX reads 24. Using the divide-by-16 rule, estimate the market's expected typical daily move, and explain what the reading says about the cost of buying S&P 500 put protection at that moment. (3–5 sentences.)",
+          "correctAnswer": "Dividing 24 by 16 gives a typical daily move of about 1.5% in either direction. The reading is above the historical average described in the course, so comparable index protection is likely to cost more than in a quiet market. The precise premium still depends on strike, expiration and the individual option quote.",
+          "explanation": "The VIX gives an implied scale of movement, not a directional forecast or exact premium.",
+          "hint": "Compare 24 with a calm reading of 16."
+        },
+        {
+          "topicSlug": "vix",
+          "prompt": "The VIX begins and ends a year at about 15, yet a fund holding VIX futures loses 45% over the year. Using the futures term structure and roll cost, explain how this happened. (3–5 sentences.)",
+          "correctAnswer": "The fund held futures rather than the spot index. In contango it repeatedly replaced expiring exposure with higher-priced later contracts. As those contracts approached expiration they could drift toward a lower spot level, producing repeated losses. Identical starting and ending VIX readings do not undo the losses on successive contracts.",
+          "explanation": "The fund earns the returns of the contracts it actually holds.",
+          "hint": "Trace a future bought at 18 that falls toward a spot level of 15."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Hedging and the VIX",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "hedging-tail-risk",
+          "prompt": "A colleague asks why professional investors don't simply buy puts on their whole portfolio at all times. Using the course's ideas, respond: explain the cost of continuous protection, the volatility risk premium and skew, the role of timing, and how collars, put spreads and cash change the trade-off. (4–6 sentences.)",
+          "correctAnswer": "Repeated premiums reduce compound returns in quiet years. The volatility risk premium and the higher implied volatility of downside strikes can make permanent protection particularly costly. Buying after a crash begins often means paying more after losses have already occurred. A collar finances protection by surrendering some upside, while a put spread lowers cost by limiting the payout in deeper declines. Holding cash reduces exposure without an expiration date but sacrifices participation in a rally.",
+          "explanation": "Each alternative changes either the price, the coverage or the amount invested.",
+          "hint": "Compare quiet years, a large rally and a severe crash."
+        },
+        {
+          "topicSlug": "vix",
+          "prompt": "After a sharp selloff, the VIX is at 50 and VIX futures are in steep backwardation. An investor who owns no hedges wants to buy puts now. Explain why protection is expensive at this moment, what the futures curve signals, and what the investor might do instead. (4–6 sentences.)",
+          "correctAnswer": "A VIX of 50 reflects unusually high implied volatility, so fresh index puts are likely to be expensive and cannot reimburse losses already sustained. Steep backwardation means near futures are priced above later contracts, consistent with acute stress expected to ease. Neither the timing of that easing nor a market bottom is certain. Reducing exposure and holding cash avoids paying a panic premium. If shares must be kept, a collar or put spread may lower the premium at the cost of some upside or deep-loss protection.",
+          "explanation": "A stress signal describes current pricing rather than guaranteeing a reversal.",
+          "hint": "Which losses occurred before the proposed protection would begin?"
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Hedging and the VIX",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "vix",
+          "prompt": "Someone insists, \"The VIX goes up when stocks crash, so holding a VIX fund is the perfect permanent hedge for my portfolio.\" Using the course's ideas about what the VIX measures, the futures term structure, roll cost and the alternatives for hedging, explain why this plan fails and what would work better. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "The VIX measures the annualized volatility implied by S&P 500 options over the next 30 days, and the spot index cannot be bought directly. A long-VIX fund typically holds futures which may respond less than spot to a sudden crash. In contango the fund rolls into higher-priced contracts that can lose value as they approach expiration. For example, with spot near 15, repeated declines in futures from 18 toward 15 can erode the holding even if spot ends unchanged. A spike may therefore come after much of the protection budget has disappeared. A matched protective put bought in calm conditions can establish a specific floor through expiration, while a put spread costs less but caps the payout. Holding cash instead reduces exposure without ongoing roll costs but misses some upside.",
+          "explanation": "An inverse relationship during a crash does not establish an affordable hedge over the entire waiting period.",
+          "hint": "Compare a calm year of holding futures with the specific loss a put would cover."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the hedging session",
+      "twothirds": "After the VIX session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "State every rule in the case. Use simple costs, limits, dates and differences between insured and actual losses."
+      },
+      "third": {
+        "level": "Apply portfolio protection",
+        "topicFocus": "Compare protective puts, collars, put spreads, hedge size and basis risk with the trade-offs of cash."
+      },
+      "twothirds": {
+        "level": "Apply the VIX session",
+        "topicFocus": "Use the daily move approximation, spot versus futures, curve direction, roll costs and sudden short-volatility losses."
+      },
+      "after": {
+        "level": "Cumulative hedge analysis",
+        "topicFocus": "Connect the event at risk, coverage period, potential payout and cost of carrying a hedge through calm and stressed markets."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "Insurance costs $4 and pays $18 after a $30 loss. Including the fee, how much does the owner lose?",
+          "options": [
+            "The remaining loss is $16 because the fee adds to the uncovered $12.",
+            "The owner loses $12 because the fee no longer matters."
+          ],
+          "modelAnswer": "The remaining loss is $16 because the fee adds to the uncovered $12."
+        },
+        {
+          "prompt": "A policy pays only if a regional price falls below 80. A local price falls to 60 but the regional price ends at 85. What happens?",
+          "options": [
+            "The policy pays because the local price fell below 80.",
+            "There is no payment because the regional trigger was not reached."
+          ],
+          "modelAnswer": "There is no payment because the regional trigger was not reached."
+        },
+        {
+          "prompt": "An investor keeps $400 unchanged in cash and invests $600 in shares. The shares lose half their value. How much remains?",
+          "options": [
+            "The investor retains $700 including cash.",
+            "The whole account halves to $500."
+          ],
+          "modelAnswer": "The investor retains $700 including cash."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A $100 share closes at $65. Its owner paid $4 for a $90 put expiring then. What is the combined loss?",
+          "options": [
+            "The loss is $10 because the put erases its own cost.",
+            "The loss is $14 after the $25 payout and $4 cost."
+          ],
+          "modelAnswer": "The loss is $14 after the $25 payout and $4 cost."
+        },
+        {
+          "prompt": "A zero-premium collar on a $100 share uses a $90 put and a $115 call. The share finishes at $145. What gain remains?",
+          "options": [
+            "The investor earns $15 because delivery is at $115.",
+            "The investor earns $45 because neither option cost anything net."
+          ],
+          "modelAnswer": "The investor earns $15 because delivery is at $115."
+        },
+        {
+          "prompt": "A $90/$70 put spread covers a share that falls from $100 to $55. What is the spread payout before premiums?",
+          "options": [
+            "The spread pays $35 because only the higher strike matters.",
+            "The spread pays $20 because the lower put offsets $15 of the $35 payout."
+          ],
+          "modelAnswer": "The spread pays $20 because the lower put offsets $15 of the $35 payout."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "The VIX rises to 32. What does the daily approximation suggest?",
+          "options": [
+            "A typical daily swing around 2%, without specifying direction.",
+            "A guaranteed drop of 2% the next day."
+          ],
+          "modelAnswer": "A typical daily swing around 2%, without specifying direction."
+        },
+        {
+          "prompt": "Spot volatility is 48, the nearest future is 40 and a later one is 32. What inference fits these prices?",
+          "options": [
+            "The prices guarantee stocks will recover by the later expiration.",
+            "The market prices more stress nearby than later, without guaranteeing a recovery."
+          ],
+          "modelAnswer": "The market prices more stress nearby than later, without guaranteeing a recovery."
+        },
+        {
+          "prompt": "A fund buys a future at 19 and sells it at 16 while the spot VIX stays at 15. What happened before costs?",
+          "options": [
+            "The fund broke even because the index stayed flat.",
+            "The fund lost three points on the contract it held."
+          ],
+          "modelAnswer": "The fund lost three points on the contract it held."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A sector fund collapses while the broad index stays above the strike of an expiring index put. Would doubling the number of identical puts have covered the loss?",
+          "options": [
+            "Both quantities pay zero because the hedge tracks the wrong price for this event.",
+            "Doubling the contracts forces the index puts to track the sector fund."
+          ],
+          "modelAnswer": "Both quantities pay zero because the hedge tracks the wrong price for this event."
+        },
+        {
+          "prompt": "A portfolio must keep its shares and retain all rally gains. The VIX is low. Which structure offers a floor at expiration without selling upside?",
+          "options": [
+            "A collar leaves every dollar of upside intact because the call finances the put.",
+            "A matched protective put leaves the upside intact after its premium."
+          ],
+          "modelAnswer": "A matched protective put leaves the upside intact after its premium."
+        },
+        {
+          "prompt": "A trader points to years of profits betting against volatility as proof the position will cover a stock crash. What is missing?",
+          "options": [
+            "A sudden volatility spike can cause severe losses just when stocks fall.",
+            "The steady returns establish that the position gains in a crisis."
+          ],
+          "modelAnswer": "A sudden volatility spike can cause severe losses just when stocks fall."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the hedge terms, premiums, price changes and futures curve to explain the outcome",
+    "blurb": "Trace what a hedge pays and what it costs while the investor waits.",
+    "thirdCallout": "Compare premiums, loss limits and gaps in protection. Ungraded practice.",
+    "twothirdsCallout": "Read the VIX and follow the fund’s futures positions. Ungraded practice.",
+    "scanText": "A portfolio can lose half its value while a broad market index falls only slightly. If the index remains above the strike at expiration, puts on that index pay nothing despite the portfolio loss.",
+    "equivalence": {
+      "prompt": "An investor buys a $90 put and sells a $70 put. Why does the spread pay the same at $60 and $50 at expiration?",
+      "correctAnswer": "Below $70, the rising payout on the purchased put is offset by the increasing obligation on the sold put.",
+      "userAnswer": "The extra ten dollars from the higher strike go straight to the buyer of the lower strike, so the spread still pays twenty dollars."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "portfolio hedging, tail risk and the VIX futures curve",
+    "concept": "hedging and volatility",
+    "advisory": "protection costs, uncovered losses and changes in market stress",
+    "grading": "hedge payoffs, premiums, basis risk, VIX levels, futures prices and roll costs",
+    "expertise": "portfolio insurance and VIX futures",
+    "tutor": "the actual asset, hedge size, expiration, premiums and futures prices, distinguishing expected volatility from realized outcomes",
+    "finalFocus": "Use a concrete case to explain why a long-VIX futures fund can lose money despite an unchanged spot reading. Compare the cost and coverage of matched puts, collars, put spreads and cash.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define basis risk.\"\n- GOOD: \"A chip fund lost half its value while broad index puts expired worthless. Why would twice as many of those puts still fail?\"\n- BAD: \"What is contango?\"\n- GOOD: \"A fund bought a future at 18 and sold at 16 while the VIX stayed at 15. Which price explains its loss?\""
+  }
+}
