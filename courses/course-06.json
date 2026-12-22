@@ -1,0 +1,368 @@
+{
+  "title": "Stock Market Analysis 6",
+  "subject": "Rates and the Semiconductor Cycle",
+  "version": "sma6-1",
+  "summary": "Trace how interest rates affect technology valuations and how inventories, orders and capacity drive the semiconductor cycle.",
+  "description": "Why can stocks fall after a Fed rate cut? Why can chip stocks rally while earnings are still falling? Compare what markets expected with what Treasury yields, inventories and memory prices reveal.",
+  "takeaway": "Separate changes in the value of future profits from changes in chip demand, and recognize when the two signals disagree.",
+  "topics": [
+    {
+      "slug": "rates-fed",
+      "title": "Interest rates and the Fed",
+      "blurb": "Connect the Fed’s decisions, market expectations and longer-term yields to the value of future profits.",
+      "body": "# Interest rates and the Fed\n\n## The price of time\n\nOf all the forces that move the stock market, interest rates are the most pervasive. They affect every stock at once, they explain why whole sectors rise and fall together, and they account for many of the market's largest swings. This session covers why rates matter so much to stock prices, what the Federal Reserve does and doesn't control, which numbers to watch, and what history says about how rate cycles end.\n\n## Why rates move stock prices\n\nA stock is a claim on a company's future profits, and its value is what those future profits are worth today. Money in the future is worth less than money now, and the interest rate sets how much less. When rates rise, every future dollar is worth less today, so stock values fall. The effect depends heavily on how far in the future the profits lie. At a 3% discount rate, $100 of profit ten years from now is worth about $74 today; at 5%, it is worth about $61, a drop of 17%. The same change shrinks the value of $100 one year out only from about $97 to about $95, a drop of 2%.\n\n## Long-duration stocks\n\nThat arithmetic explains which stocks rates hit hardest. Growth and technology companies earn much of their expected profit years in the future, so they behave like long-dated bonds: their prices are highly sensitive to rates. Mature value companies that earn steady profits now behave like short-dated bonds and are far less affected. When rates rise sharply, technology falls hardest; when rates fall, it rises fastest.\n\n## Semiconductors: doubly sensitive\n\nSemiconductor stocks feel rates twice. They are long-duration growth stocks, so higher rates shrink the present value of their future profits. And they are cyclical, so higher rates slow the economy, which cuts spending on the phones, computers, cars and data centers that buy chips. A rate shock therefore hits semiconductors through both valuation and demand at the same time.\n\n## What the Fed controls\n\nThe Federal Reserve sets the federal funds rate, the short-term rate banks charge each other overnight. Raising it tightens financial conditions across the economy; cutting it loosens them. The Fed also manages its balance sheet: buying bonds (quantitative easing, or QE) pumps money into the financial system and tends to support asset prices, while shrinking its holdings (quantitative tightening, or QT) drains that money back out. Its third tool is guidance: what it signals about future moves. Because markets look ahead, a clear signal of future cuts or hikes often moves prices more than the rate change itself.\n\n## What the Fed doesn't control\n\nThe Fed sets the short-term rate, but long-term rates — most importantly the 10-year Treasury yield — are set by the bond market, based on expected inflation, expected growth, and expectations of future Fed policy. The 10-year yield is the rate that matters most for stock valuations, because it is the benchmark for discounting long-term profits. It can rise even while the Fed is cutting, if investors fear inflation, and fall even while the Fed is hiking, if they fear recession.\n\n## Markets move on surprises\n\nA rate move that everyone expects is already in the price before it happens. What moves markets is the gap between what was expected and what occurred: a hike that is larger than expected, a cut that comes sooner than expected, a statement more hawkish or dovish than expected. This is why stocks sometimes rise on a rate hike (it was smaller than feared) and fall on a cut (it signals the Fed sees trouble ahead).\n\n## What to watch\n\nA handful of numbers capture most of what matters. The 10-year Treasury yield: rising is bad for technology, falling is good. Inflation readings, the Consumer Price Index (CPI) and the Personal Consumption Expenditures index (PCE): hot readings keep the Fed tight, cool readings make cuts more likely. The Fed's eight scheduled meetings a year, and especially the press conference after each. The market-implied odds of future moves, published by the CME as FedWatch. And the yield curve, the gap between the 10-year and 2-year Treasury yields: when the 2-year rises above the 10-year, the curve is inverted, a pattern that has preceded most U.S. recessions.\n\n## How rate cycles end\n\nHistory shows a consistent pattern. Hiking cycles tend to end when something breaks — a bubble bursts, a lender fails, growth stalls — as in 2000, 2007 and 2022. Technology stocks tend to bottom shortly before or after the Fed pivots from hiking to cutting. But the first cut is not reliably the bottom. In 2001 and 2007–08, the Fed began cutting and stocks kept falling for many months, because the cuts were a response to a recession that was still unfolding. A cut made because inflation has cooled is bullish; a cut made because the economy is collapsing can come early in a long decline.\n\n## In the real world\n\nPicture the 2022 sequence. Inflation surges, the Fed signals aggressive hikes, and the 10-year yield climbs from under 2% to over 4% within the year. Broad stocks fall about 20%; the Nasdaq-100 falls about a third; the semiconductor index falls roughly 45%, hit through both valuation and demand as customers cut orders. Then, as inflation readings begin to cool and the market starts to price an end to hikes, the 10-year yield stops rising, and technology stocks begin to recover months before the Fed actually cuts. An investor watching only the Fed's rate decisions would have been late at every turn. One watching the 10-year yield and the inflation readings would have seen the turn as it happened.",
+      "bodyMedium": "# Interest rates and the Fed\n\n## The price of time\n\nOf all the forces that move the stock market, interest rates are the most pervasive. They affect every stock at once, they explain why whole sectors rise and fall together, and they account for many of the market's largest swings. This session covers why rates matter so much to stock prices, what the Federal Reserve does and doesn't control, which numbers to watch, and what history says about how rate cycles end.\n\n## Why rates move stock prices\n\nA stock is a claim on a company's future profits, and its value is what those future profits are worth today. Money in the future is worth less than money now, and the interest rate sets how much less. When rates rise, every future dollar is worth less today, so stock values fall. The effect depends heavily on how far in the future the profits lie. At a 3% discount rate, $100 of profit ten years from now is worth about $74 today; at 5%, it is worth about $61, a drop of 17%. The same change shrinks the value of $100 one year out only from about $97 to about $95, a drop of 2%.\n\n## Long-duration stocks\n\nThat arithmetic explains which stocks rates hit hardest. Growth and technology companies earn much of their expected profit years in the future, so they behave like long-dated bonds: their prices are highly sensitive to rates. Mature value companies that earn steady profits now behave like short-dated bonds and are far less affected. When rates rise sharply, technology falls hardest; when rates fall, it rises fastest.\n\n## Semiconductors: doubly sensitive\n\nSemiconductor stocks feel rates twice. They are long-duration growth stocks, so higher rates shrink the present value of their future profits. And they are cyclical, so higher rates slow the economy, which cuts spending on the phones, computers, cars and data centers that buy chips. A rate shock therefore hits semiconductors through both valuation and demand at the same time.\n\n## What the Fed controls\n\nThe Federal Reserve sets the federal funds rate, the short-term rate banks charge each other overnight. Raising it tightens financial conditions across the economy; cutting it loosens them. The Fed also manages its balance sheet: buying bonds (quantitative easing, or QE) pumps money into the financial system and tends to support asset prices, while shrinking its holdings (quantitative tightening, or QT) drains that money back out. Its third tool is guidance: what it signals about future moves. Because markets look ahead, a clear signal of future cuts or hikes often moves prices more than the rate change itself.\n\n## What the Fed doesn't control\n\nThe Fed sets the short-term rate, but long-term rates — most importantly the 10-year Treasury yield — are set by the bond market, based on expected inflation, expected growth, and expectations of future Fed policy. The 10-year yield is the rate that matters most for stock valuations, because it is the benchmark for discounting long-term profits. It can rise even while the Fed is cutting, if investors fear inflation, and fall even while the Fed is hiking, if they fear recession.\n\n## Markets move on surprises\n\nA rate move that everyone expects is already in the price before it happens. What moves markets is the gap between what was expected and what occurred: a hike that is larger than expected, a cut that comes sooner than expected, a statement more hawkish or dovish than expected. This is why stocks sometimes rise on a rate hike (it was smaller than feared) and fall on a cut (it signals the Fed sees trouble ahead).\n\n## What to watch\n\nA handful of numbers capture most of what matters. The 10-year Treasury yield: rising is bad for technology, falling is good. Inflation readings, the Consumer Price Index (CPI) and the Personal Consumption Expenditures index (PCE): hot readings keep the Fed tight, cool readings make cuts more likely. The Fed's eight scheduled meetings a year, and especially the press conference after each. The market-implied odds of future moves, published by the CME as FedWatch. And the yield curve, the gap between the 10-year and 2-year Treasury yields: when the 2-year rises above the 10-year, the curve is inverted, a pattern that has preceded most U.S. recessions.\n\n## How rate cycles end\n\nHistory shows a consistent pattern. Hiking cycles tend to end when something breaks — a bubble bursts, a lender fails, growth stalls — as in 2000, 2007 and 2022. Technology stocks tend to bottom shortly before or after the Fed pivots from hiking to cutting. But the first cut is not reliably the bottom. In 2001 and 2007–08, the Fed began cutting and stocks kept falling for many months, because the cuts were a response to a recession that was still unfolding. A cut made because inflation has cooled is bullish; a cut made because the economy is collapsing can come early in a long decline.\n\n## In the real world\n\nPicture the 2022 sequence. Inflation surges, the Fed signals aggressive hikes, and the 10-year yield climbs from under 2% to over 4% within the year. Broad stocks fall about 20%; the Nasdaq-100 falls about a third; the semiconductor index falls roughly 45%, hit through both valuation and demand as customers cut orders. Then, as inflation readings begin to cool and the market starts to price an end to hikes, the 10-year yield stops rising, and technology stocks begin to recover months before the Fed actually cuts. An investor watching only the Fed's rate decisions would have been late at every turn. One watching the 10-year yield and the inflation readings would have seen the turn as it happened.\n\n## Worked example: one payment, two dates\n\nImagine a single payment of 100 due in ten years. At a constant annual discount rate of 3%, its present value is 100 ÷ 1.03¹⁰, or 74.41. At 5% it is 100 ÷ 1.05¹⁰, or 61.39. The loss in value is 13.02, about 17.5% of the original 74.41.\n\nMove the same payment to one year from today. Its value falls from 97.09 to 95.24, about 1.9%. The promised amount never changed. The difference comes from how many years the higher rate applies. A company has many future payments, so these examples illustrate sensitivity rather than predict a particular share-price decline.",
+      "bodyLong": "# Interest rates and the Fed\n\n## The price of time\n\nOf all the forces that move the stock market, interest rates are the most pervasive. They affect every stock at once, they explain why whole sectors rise and fall together, and they account for many of the market's largest swings. This session covers why rates matter so much to stock prices, what the Federal Reserve does and doesn't control, which numbers to watch, and what history says about how rate cycles end.\n\n## Why rates move stock prices\n\nA stock is a claim on a company's future profits, and its value is what those future profits are worth today. Money in the future is worth less than money now, and the interest rate sets how much less. When rates rise, every future dollar is worth less today, so stock values fall. The effect depends heavily on how far in the future the profits lie. At a 3% discount rate, $100 of profit ten years from now is worth about $74 today; at 5%, it is worth about $61, a drop of 17%. The same change shrinks the value of $100 one year out only from about $97 to about $95, a drop of 2%.\n\n## Long-duration stocks\n\nThat arithmetic explains which stocks rates hit hardest. Growth and technology companies earn much of their expected profit years in the future, so they behave like long-dated bonds: their prices are highly sensitive to rates. Mature value companies that earn steady profits now behave like short-dated bonds and are far less affected. When rates rise sharply, technology falls hardest; when rates fall, it rises fastest.\n\n## Semiconductors: doubly sensitive\n\nSemiconductor stocks feel rates twice. They are long-duration growth stocks, so higher rates shrink the present value of their future profits. And they are cyclical, so higher rates slow the economy, which cuts spending on the phones, computers, cars and data centers that buy chips. A rate shock therefore hits semiconductors through both valuation and demand at the same time.\n\n## What the Fed controls\n\nThe Federal Reserve sets the federal funds rate, the short-term rate banks charge each other overnight. Raising it tightens financial conditions across the economy; cutting it loosens them. The Fed also manages its balance sheet: buying bonds (quantitative easing, or QE) pumps money into the financial system and tends to support asset prices, while shrinking its holdings (quantitative tightening, or QT) drains that money back out. Its third tool is guidance: what it signals about future moves. Because markets look ahead, a clear signal of future cuts or hikes often moves prices more than the rate change itself.\n\n## What the Fed doesn't control\n\nThe Fed sets the short-term rate, but long-term rates — most importantly the 10-year Treasury yield — are set by the bond market, based on expected inflation, expected growth, and expectations of future Fed policy. The 10-year yield is the rate that matters most for stock valuations, because it is the benchmark for discounting long-term profits. It can rise even while the Fed is cutting, if investors fear inflation, and fall even while the Fed is hiking, if they fear recession.\n\n## Markets move on surprises\n\nA rate move that everyone expects is already in the price before it happens. What moves markets is the gap between what was expected and what occurred: a hike that is larger than expected, a cut that comes sooner than expected, a statement more hawkish or dovish than expected. This is why stocks sometimes rise on a rate hike (it was smaller than feared) and fall on a cut (it signals the Fed sees trouble ahead).\n\n## What to watch\n\nA handful of numbers capture most of what matters. The 10-year Treasury yield: rising is bad for technology, falling is good. Inflation readings, the Consumer Price Index (CPI) and the Personal Consumption Expenditures index (PCE): hot readings keep the Fed tight, cool readings make cuts more likely. The Fed's eight scheduled meetings a year, and especially the press conference after each. The market-implied odds of future moves, published by the CME as FedWatch. And the yield curve, the gap between the 10-year and 2-year Treasury yields: when the 2-year rises above the 10-year, the curve is inverted, a pattern that has preceded most U.S. recessions.\n\n## How rate cycles end\n\nHistory shows a consistent pattern. Hiking cycles tend to end when something breaks — a bubble bursts, a lender fails, growth stalls — as in 2000, 2007 and 2022. Technology stocks tend to bottom shortly before or after the Fed pivots from hiking to cutting. But the first cut is not reliably the bottom. In 2001 and 2007–08, the Fed began cutting and stocks kept falling for many months, because the cuts were a response to a recession that was still unfolding. A cut made because inflation has cooled is bullish; a cut made because the economy is collapsing can come early in a long decline.\n\n## In the real world\n\nPicture the 2022 sequence. Inflation surges, the Fed signals aggressive hikes, and the 10-year yield climbs from under 2% to over 4% within the year. Broad stocks fall about 20%; the Nasdaq-100 falls about a third; the semiconductor index falls roughly 45%, hit through both valuation and demand as customers cut orders. Then, as inflation readings begin to cool and the market starts to price an end to hikes, the 10-year yield stops rising, and technology stocks begin to recover months before the Fed actually cuts. An investor watching only the Fed's rate decisions would have been late at every turn. One watching the 10-year yield and the inflation readings would have seen the turn as it happened.\n\n## Worked example: one payment, two dates\n\nImagine a single payment of 100 due in ten years. At a constant annual discount rate of 3%, its present value is 100 ÷ 1.03¹⁰, or 74.41. At 5% it is 100 ÷ 1.05¹⁰, or 61.39. The loss in value is 13.02, about 17.5% of the original 74.41.\n\nMove the same payment to one year from today. Its value falls from 97.09 to 95.24, about 1.9%. The promised amount never changed. The difference comes from how many years the higher rate applies. A company has many future payments, so these examples illustrate sensitivity rather than predict a particular share-price decline.\n\n## Worked example: a cut that disappoints\n\nSuppose the overnight policy rate starts at 5%. Investors expect it to fall to 4.25%, but the announcement takes it to 4.50%. The rate fell by half a percentage point and still ended a quarter point above expectations. A trader comparing only yesterday’s rate with today’s misses that difference.\n\nNow suppose the 10-year yield rises from 4.0% to 4.3% because investors expect more persistent inflation. In that case the benchmark for valuing distant profits moved up even though the overnight rate moved down. Check the bond market’s response before attributing a technology rally or selloff to the announcement.\n\n## Two separate pressures on chips\n\nA chip company expects most of its profit from future data-center projects. A higher long-term yield reduces the present value of those profits even if every project proceeds. If customers also postpone projects because financing is expensive, expected sales fall. To distinguish the effects, compare the yield change with revisions to orders and earnings forecasts. A falling yield can relieve the first pressure while the second persists.",
+      "distractor": "The Fed directly sets the 10-year Treasury yield, so a rate cut always makes technology shares rise.",
+      "focus": [
+        "discounting near versus distant profits",
+        "valuation and demand effects on chips",
+        "overnight policy versus the 10-year yield",
+        "balance sheet changes",
+        "forward guidance",
+        "expected moves versus surprises",
+        "inflation reports and market odds",
+        "yield curve inversion",
+        "recession cuts versus cooling inflation"
+      ]
+    },
+    {
+      "slug": "semi-cycle",
+      "title": "The semiconductor cycle",
+      "blurb": "Follow orders from shortage through excess supply and identify signs that the inventory glut is clearing.",
+      "body": "# The semiconductor cycle\n\n## Boom and bust by design\n\nThe semiconductor industry is one of the most cyclical in the economy. Its stocks swing through booms and busts far larger than the broad market's, and its busts can be severe even when the long-term growth story is intact. The cause lies in how chips are made and bought. Understanding the cycle — and the indicators that reveal where in it the industry stands — is essential for anyone trading semiconductor stocks or funds, and doubly so for anyone trading them with leverage.\n\n## Why semis are cyclical\n\nThe root cause is long lead times. A new chip factory, or fab, takes two to three years to build and costs $10 billion to $20 billion or more. So supply can't respond quickly to demand. When demand surges, shortages develop: prices rise, customers double-order to secure supply, and chipmakers launch massive new capacity. By the time that capacity comes online, demand has often cooled. Now there is too much supply, customers stop ordering while they work through the stock they hoarded, and prices and orders collapse together. A typical cycle runs about three to four years from peak to peak. The semiconductor index typically falls 30% to 50% in a normal bust, and has fallen far more in severe ones, as in 2000–02.\n\n## Inventory is the key\n\nThe swings in orders are larger than the swings in actual end demand, and inventory is the reason. During a shortage, customers order more than they need, building stockpiles as insurance. When the shortage ends, they stop ordering until those stockpiles are used up, even if their own sales are fine. So chipmakers see orders fall far more steeply than end demand. The telling numbers are inventory days — how many days of sales a company holds in stock — at chipmakers and their customers. Rising inventory alongside falling sales signals a bust under way. Falling inventory signals that the glut is clearing and a bottom is forming.\n\n## Memory chips lead\n\nNot all chips are equally cyclical. Memory chips — DRAM and NAND flash — are close to commodities: interchangeable, priced by supply and demand, and made by a few large producers. They swing the hardest and turn first. Memory prices and memory makers' results are therefore an early signal for the sector as a whole. When memory prices stop falling after a slump, the broader cycle is often near its bottom.\n\n## Capex\n\nCapital spending (capex) by chipmakers is the cycle's other engine. Rising capex signals confidence in future demand, but too much of it plants the seeds of the next glut. The equipment makers that sell to chipmakers — the companies that build lithography, etching and inspection tools — swing with capex and fall hard when it is cut. The capex guidance given by the largest foundries in their quarterly results is one of the most watched numbers in the industry.\n\n## Leading indicators\n\nSeveral indicators give a real-time read on where the cycle stands. Monthly revenue reports from the largest contract chipmaker, released around the tenth of each month, are among the most timely gauges of chip demand. Industry-wide semiconductor billings are published monthly. Spot prices for DRAM and NAND show the memory cycle in close to real time; prices stabilizing after a fall often mark the bottom. And company guidance matters in a specific way: the sector usually bottoms when guidance stops getting worse, not when it starts getting better.\n\n## The key pattern: stocks lead fundamentals\n\nSemiconductor stocks turn well before the business does. They typically bottom months before revenues and earnings bottom, while results are still falling and the news is still terrible, because investors buy as soon as they can see the glut clearing. They also peak while earnings are still rising, because investors sell as soon as they can see the next glut forming. Two practical consequences follow. Waiting for good news before buying means missing the bottom. And record profits can be a late-cycle warning rather than a reason to buy.\n\n## The structural trend underneath\n\nLong-term demand growth sits underneath the cycle. Waves of new demand — personal computers, then smartphones, then cloud data centers, now AI accelerators — have pushed the industry's revenue up over decades, so each cycle's trough has tended to sit above the last one. That rising trend is why a semiconductor index's long-run trend line slopes steeply upward. But a strong structural trend does not abolish the cycle; it only lifts it. Busts still come, and a hot demand wave can itself feed the overbuilding that causes the next glut.\n\n## Leverage and the cycle\n\nA 3x semiconductor fund amplifies all of this. A normal 40% bust in the index can take the fund down 80% to 90%. That makes timing the cycle far more important for the leveraged fund than for the index: buying the fund near a cycle peak can mean years under water, while buying near a trough captures a leveraged recovery from an already crushed base.\n\n## In the real world\n\nPicture a typical cycle. Chip shortages drive prices up, customers double-order, and chipmakers announce record capex. Earnings hit records, and semiconductor stocks peak while the headlines are still triumphant. A year later, new capacity arrives as end demand cools; customers stop ordering while working through their stockpiles, inventory days soar, memory prices crash, and guidance is cut quarter after quarter. Stocks fall 45%, and the 3x fund falls about 90%. Then the signals shift while the news is still dismal: memory prices stop falling, inventory days peak and start declining, and guidance is cut by less than feared. Stocks bottom and begin to rise, while earnings keep falling for two more quarters. An investor who waited for earnings to recover bought after the stocks had already risen 50% from the low.",
+      "bodyMedium": "# The semiconductor cycle\n\n## Boom and bust by design\n\nThe semiconductor industry is one of the most cyclical in the economy. Its stocks swing through booms and busts far larger than the broad market's, and its busts can be severe even when the long-term growth story is intact. The cause lies in how chips are made and bought. Understanding the cycle — and the indicators that reveal where in it the industry stands — is essential for anyone trading semiconductor stocks or funds, and doubly so for anyone trading them with leverage.\n\n## Why semis are cyclical\n\nThe root cause is long lead times. A new chip factory, or fab, takes two to three years to build and costs $10 billion to $20 billion or more. So supply can't respond quickly to demand. When demand surges, shortages develop: prices rise, customers double-order to secure supply, and chipmakers launch massive new capacity. By the time that capacity comes online, demand has often cooled. Now there is too much supply, customers stop ordering while they work through the stock they hoarded, and prices and orders collapse together. A typical cycle runs about three to four years from peak to peak. The semiconductor index typically falls 30% to 50% in a normal bust, and has fallen far more in severe ones, as in 2000–02.\n\n## Inventory is the key\n\nThe swings in orders are larger than the swings in actual end demand, and inventory is the reason. During a shortage, customers order more than they need, building stockpiles as insurance. When the shortage ends, they stop ordering until those stockpiles are used up, even if their own sales are fine. So chipmakers see orders fall far more steeply than end demand. The telling numbers are inventory days — how many days of sales a company holds in stock — at chipmakers and their customers. Rising inventory alongside falling sales signals a bust under way. Falling inventory signals that the glut is clearing and a bottom is forming.\n\n## Memory chips lead\n\nNot all chips are equally cyclical. Memory chips — DRAM and NAND flash — are close to commodities: interchangeable, priced by supply and demand, and made by a few large producers. They swing the hardest and turn first. Memory prices and memory makers' results are therefore an early signal for the sector as a whole. When memory prices stop falling after a slump, the broader cycle is often near its bottom.\n\n## Capex\n\nCapital spending (capex) by chipmakers is the cycle's other engine. Rising capex signals confidence in future demand, but too much of it plants the seeds of the next glut. The equipment makers that sell to chipmakers — the companies that build lithography, etching and inspection tools — swing with capex and fall hard when it is cut. The capex guidance given by the largest foundries in their quarterly results is one of the most watched numbers in the industry.\n\n## Leading indicators\n\nSeveral indicators give a real-time read on where the cycle stands. Monthly revenue reports from the largest contract chipmaker, released around the tenth of each month, are among the most timely gauges of chip demand. Industry-wide semiconductor billings are published monthly. Spot prices for DRAM and NAND show the memory cycle in close to real time; prices stabilizing after a fall often mark the bottom. And company guidance matters in a specific way: the sector usually bottoms when guidance stops getting worse, not when it starts getting better.\n\n## The key pattern: stocks lead fundamentals\n\nSemiconductor stocks turn well before the business does. They typically bottom months before revenues and earnings bottom, while results are still falling and the news is still terrible, because investors buy as soon as they can see the glut clearing. They also peak while earnings are still rising, because investors sell as soon as they can see the next glut forming. Two practical consequences follow. Waiting for good news before buying means missing the bottom. And record profits can be a late-cycle warning rather than a reason to buy.\n\n## The structural trend underneath\n\nLong-term demand growth sits underneath the cycle. Waves of new demand — personal computers, then smartphones, then cloud data centers, now AI accelerators — have pushed the industry's revenue up over decades, so each cycle's trough has tended to sit above the last one. That rising trend is why a semiconductor index's long-run trend line slopes steeply upward. But a strong structural trend does not abolish the cycle; it only lifts it. Busts still come, and a hot demand wave can itself feed the overbuilding that causes the next glut.\n\n## Leverage and the cycle\n\nA 3x semiconductor fund amplifies all of this. A normal 40% bust in the index can take the fund down 80% to 90%. That makes timing the cycle far more important for the leveraged fund than for the index: buying the fund near a cycle peak can mean years under water, while buying near a trough captures a leveraged recovery from an already crushed base.\n\n## In the real world\n\nPicture a typical cycle. Chip shortages drive prices up, customers double-order, and chipmakers announce record capex. Earnings hit records, and semiconductor stocks peak while the headlines are still triumphant. A year later, new capacity arrives as end demand cools; customers stop ordering while working through their stockpiles, inventory days soar, memory prices crash, and guidance is cut quarter after quarter. Stocks fall 45%, and the 3x fund falls about 90%. Then the signals shift while the news is still dismal: memory prices stop falling, inventory days peak and start declining, and guidance is cut by less than feared. Stocks bottom and begin to rise, while earnings keep falling for two more quarters. An investor who waited for earnings to recover bought after the stocks had already risen 50% from the low.\n\n## Worked example: where did the orders go?\n\nA manufacturer uses 100 chips a month. During a shortage it receives 130 a month for four months. It accumulates 4 × 30 = 120 extra chips. Once deliveries become reliable, it orders and receives just 70 a month while still using 100. The missing 30 come from inventory. At that pace it takes four months to use the surplus.\n\nThe supplier sees monthly purchases fall from 130 to 70, a decline of about 46%. Final production has not fallen at all. Once the extra stock is exhausted, purchases can return to 100 without any increase in consumer demand. These figures assume deliveries match orders and the desired reserve stays unchanged.",
+      "bodyLong": "# The semiconductor cycle\n\n## Boom and bust by design\n\nThe semiconductor industry is one of the most cyclical in the economy. Its stocks swing through booms and busts far larger than the broad market's, and its busts can be severe even when the long-term growth story is intact. The cause lies in how chips are made and bought. Understanding the cycle — and the indicators that reveal where in it the industry stands — is essential for anyone trading semiconductor stocks or funds, and doubly so for anyone trading them with leverage.\n\n## Why semis are cyclical\n\nThe root cause is long lead times. A new chip factory, or fab, takes two to three years to build and costs $10 billion to $20 billion or more. So supply can't respond quickly to demand. When demand surges, shortages develop: prices rise, customers double-order to secure supply, and chipmakers launch massive new capacity. By the time that capacity comes online, demand has often cooled. Now there is too much supply, customers stop ordering while they work through the stock they hoarded, and prices and orders collapse together. A typical cycle runs about three to four years from peak to peak. The semiconductor index typically falls 30% to 50% in a normal bust, and has fallen far more in severe ones, as in 2000–02.\n\n## Inventory is the key\n\nThe swings in orders are larger than the swings in actual end demand, and inventory is the reason. During a shortage, customers order more than they need, building stockpiles as insurance. When the shortage ends, they stop ordering until those stockpiles are used up, even if their own sales are fine. So chipmakers see orders fall far more steeply than end demand. The telling numbers are inventory days — how many days of sales a company holds in stock — at chipmakers and their customers. Rising inventory alongside falling sales signals a bust under way. Falling inventory signals that the glut is clearing and a bottom is forming.\n\n## Memory chips lead\n\nNot all chips are equally cyclical. Memory chips — DRAM and NAND flash — are close to commodities: interchangeable, priced by supply and demand, and made by a few large producers. They swing the hardest and turn first. Memory prices and memory makers' results are therefore an early signal for the sector as a whole. When memory prices stop falling after a slump, the broader cycle is often near its bottom.\n\n## Capex\n\nCapital spending (capex) by chipmakers is the cycle's other engine. Rising capex signals confidence in future demand, but too much of it plants the seeds of the next glut. The equipment makers that sell to chipmakers — the companies that build lithography, etching and inspection tools — swing with capex and fall hard when it is cut. The capex guidance given by the largest foundries in their quarterly results is one of the most watched numbers in the industry.\n\n## Leading indicators\n\nSeveral indicators give a real-time read on where the cycle stands. Monthly revenue reports from the largest contract chipmaker, released around the tenth of each month, are among the most timely gauges of chip demand. Industry-wide semiconductor billings are published monthly. Spot prices for DRAM and NAND show the memory cycle in close to real time; prices stabilizing after a fall often mark the bottom. And company guidance matters in a specific way: the sector usually bottoms when guidance stops getting worse, not when it starts getting better.\n\n## The key pattern: stocks lead fundamentals\n\nSemiconductor stocks turn well before the business does. They typically bottom months before revenues and earnings bottom, while results are still falling and the news is still terrible, because investors buy as soon as they can see the glut clearing. They also peak while earnings are still rising, because investors sell as soon as they can see the next glut forming. Two practical consequences follow. Waiting for good news before buying means missing the bottom. And record profits can be a late-cycle warning rather than a reason to buy.\n\n## The structural trend underneath\n\nLong-term demand growth sits underneath the cycle. Waves of new demand — personal computers, then smartphones, then cloud data centers, now AI accelerators — have pushed the industry's revenue up over decades, so each cycle's trough has tended to sit above the last one. That rising trend is why a semiconductor index's long-run trend line slopes steeply upward. But a strong structural trend does not abolish the cycle; it only lifts it. Busts still come, and a hot demand wave can itself feed the overbuilding that causes the next glut.\n\n## Leverage and the cycle\n\nA 3x semiconductor fund amplifies all of this. A normal 40% bust in the index can take the fund down 80% to 90%. That makes timing the cycle far more important for the leveraged fund than for the index: buying the fund near a cycle peak can mean years under water, while buying near a trough captures a leveraged recovery from an already crushed base.\n\n## In the real world\n\nPicture a typical cycle. Chip shortages drive prices up, customers double-order, and chipmakers announce record capex. Earnings hit records, and semiconductor stocks peak while the headlines are still triumphant. A year later, new capacity arrives as end demand cools; customers stop ordering while working through their stockpiles, inventory days soar, memory prices crash, and guidance is cut quarter after quarter. Stocks fall 45%, and the 3x fund falls about 90%. Then the signals shift while the news is still dismal: memory prices stop falling, inventory days peak and start declining, and guidance is cut by less than feared. Stocks bottom and begin to rise, while earnings keep falling for two more quarters. An investor who waited for earnings to recover bought after the stocks had already risen 50% from the low.\n\n## Worked example: where did the orders go?\n\nA manufacturer uses 100 chips a month. During a shortage it receives 130 a month for four months. It accumulates 4 × 30 = 120 extra chips. Once deliveries become reliable, it orders and receives just 70 a month while still using 100. The missing 30 come from inventory. At that pace it takes four months to use the surplus.\n\nThe supplier sees monthly purchases fall from 130 to 70, a decline of about 46%. Final production has not fallen at all. Once the extra stock is exhausted, purchases can return to 100 without any increase in consumer demand. These figures assume deliveries match orders and the desired reserve stays unchanged.\n\n## Reading the turn before earnings improve\n\nImagine three quarterly reports. In the first, inventory rises to 120 days of sales and memory prices fall 15%. In the second, inventory reaches 130 days and memory prices fall another 5%. The decline in prices has slowed, but stockpiles are still growing relative to sales. The evidence is mixed.\n\nIn the third report, inventory falls to 105 days, memory prices hold steady and management leaves its sales outlook unchanged after two cuts. Earnings are still falling. Investors now have several reasons to expect less pressure on future orders. A rally at this point can reflect a smaller expected glut rather than a recovery in profits already reported.\n\n## Following a factory order\n\nA producer approves a new plant during a shortage. Equipment suppliers receive orders before the plant produces chips. Two years later the plant starts production just as customers reduce purchases. The producer may cut its next equipment budget, hurting suppliers even though the new plant is adding output today. Current capacity and planned capital spending describe different stages of the cycle.\n\nA continuing rise in demand for AI hardware can coexist with this sequence if capacity grows faster than demand for a time. A long-run forecast does not establish the date of the next trough.",
+      "distractor": "Strong long-term demand prevents excess chip capacity, so a leveraged fund is equally safe throughout the cycle.",
+      "focus": [
+        "multi-year factory lead times",
+        "double ordering during shortages",
+        "customer inventory depletion",
+        "memory prices as early indicators",
+        "capital spending and equipment demand",
+        "monthly revenue and billings",
+        "changes in guidance",
+        "shares leading earnings",
+        "structural growth versus temporary gluts",
+        "leverage during a bust"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about rates and semiconductor-cycle cases",
+      "blurb": "Compare policy surprises, yields and chip inventories with market expectations.",
+      "lectureTitle": "Primer: How to reason about rates and semiconductor-cycle cases",
+      "body": "# How to reason about rates and semiconductor-cycle cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — chip stocks rising while earnings are still falling, technology falling on a day the Fed cut rates, a sector peaking in a quarter of record profits — and asks what the course's ideas tell you about it. Knowing the words \"duration\" or \"inventory cycle\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: discounting future profits, long-duration stocks, double sensitivity, the fed funds rate, QE and QT, guidance, long-term yields, surprises vs. expectations, the yield curve, how hiking cycles end, long lead times, inventory, memory as a leader, capex, leading indicators, or stocks leading fundamentals.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (whether a move was expected, what the 10-year yield did, whether inventory is rising or falling, whether guidance is still getting worse) rather than answering from a general impression.\n- Avoiding the \"good news means buy\" story — the course replaces \"earnings are strong, so the stock will rise\" and \"the Fed cut, so stocks will rise\" with careful accounting of what was already priced in and where the cycle stands. The best answers look at what the market expected and which way the leading indicators are turning.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Distinguish evidence from assumptions about how markets behave.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when stocks rising after the Fed's first cut in one cycle is taken as proof that the first cut always marks the bottom.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Interest rates and the Fed",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "rates-fed",
+          "prompt": "When the 10-year Treasury yield rises sharply, a growth-heavy technology index falls 25% while a utilities index falls 5%. Using the idea of discounting future profits and long-duration stocks, explain the difference. (3–5 sentences.)",
+          "correctAnswer": "A higher 10-year yield raises the benchmark for discounting future profits. Much of the technology index’s expected profit lies far in the future, so the higher discount rate matters for many years. To the extent the utilities earn more of their value from near-term profits, their present values fall less.",
+          "explanation": "The same change in rates has a larger proportional effect on distant payments.",
+          "hint": "Which group depends more on profits many years away?"
+        },
+        {
+          "topicSlug": "rates-fed",
+          "prompt": "The Fed cuts rates by half a point, yet stocks fall 3% that day. Give two reasons, drawn from the course, why a rate cut can be followed by falling stock prices. (3–5 sentences.)",
+          "correctAnswer": "A half-point cut could disappoint investors who had priced in a larger reduction. Alternatively, the cut could reveal that the Fed sees a deeper recession ahead. A decline in expected earnings can outweigh the benefit of cheaper financing.",
+          "explanation": "Compare the announcement with expectations and distinguish the rate move from the information it conveys about growth.",
+          "hint": "What did investors expect, and why might the Fed have acted?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — The semiconductor cycle",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "semi-cycle",
+          "prompt": "Chip customers report healthy sales of their own products, yet chipmakers report that orders have fallen 30%. Using the inventory cycle, explain how both can be true and what signal would show the situation is ending. (3–5 sentences.)",
+          "correctAnswer": "Customers may have ordered more chips than they needed during the shortage. They can now use stockpiles to support healthy sales while ordering fewer replacements. A sustained decline in excess inventory days toward normal suggests that this adjustment is nearing its end.",
+          "explanation": "Purchases can fall below usage while inventories are being consumed.",
+          "hint": "Where can the customer obtain chips besides new deliveries?"
+        },
+        {
+          "topicSlug": "semi-cycle",
+          "prompt": "Semiconductor stocks rise 40% over six months while the sector's earnings fall in each of those quarters. Explain why this pattern is typical of the cycle and what it means for an investor who waits for earnings to recover before buying. (3–5 sentences.)",
+          "correctAnswer": "Stocks reflect expected future profits, so investors may bid up shares as inventories fall and memory prices stabilize. Current earnings can keep declining while the outlook stops worsening. Waiting for reported earnings to rise would have missed the 40% rally in this example.",
+          "explanation": "A change in expectations can precede the low in reported profits.",
+          "hint": "Which signals might turn before quarterly profits do?"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Rates and the Semiconductor Cycle",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "rates-fed",
+          "prompt": "A colleague says, \"The Fed controls interest rates, so all I need to watch is the Fed's rate decisions.\" Using the course's ideas, respond: explain what the Fed does and doesn't control, why the 10-year yield matters most for stocks, why markets react to surprises rather than announced moves, and what other indicators are worth watching. (4–6 sentences.)",
+          "correctAnswer": "The Fed targets the overnight rate and influences markets through its balance sheet and guidance. Bond investors set the 10-year yield based on inflation, growth and expected policy. That yield anchors the discounting of distant profits, so it can change technology valuations before the next meeting. An anticipated move may already be priced in, while unexpected guidance can change the outlook immediately. Compare inflation reports, the yield curve and market-implied policy odds with the announcement and press conference.",
+          "explanation": "The overnight policy rate and the market yield used to value long-term profits need not move together.",
+          "hint": "Which rate can move between meetings, and what might change expectations?"
+        },
+        {
+          "topicSlug": "semi-cycle",
+          "prompt": "An investor wants to buy a 3x semiconductor fund near the bottom of a chip downturn while the Fed is still hiking. Explain which semiconductor-cycle indicators would suggest a bottom is forming, which rate indicators would suggest pressure on valuations is easing, and why the first Fed cut alone should not be treated as the signal. (4–6 sentences.)",
+          "correctAnswer": "Falling inventory days after a peak, stable memory prices and guidance that stops deteriorating suggest the glut may be clearing. Cooler inflation reports, easing expectations for further hikes and a stabilizing or falling 10-year yield suggest less pressure on valuations. These shifts can precede the first policy cut. A cut prompted by recession can coincide with declining orders and earnings, so it cannot establish a bottom. A leveraged fund can still suffer a severe loss if the downturn continues.",
+          "explanation": "Industry conditions and discount rates provide different evidence. Neither fixes the date of a low.",
+          "hint": "Compare evidence from customer stockpiles with what the bond market is pricing."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Rates and the Semiconductor Cycle",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "semi-cycle",
+          "prompt": "Someone insists, \"Semiconductors are a structural growth story because of AI, so the old boom-and-bust cycle no longer applies, and a leveraged chip fund is safe to buy at any time.\" Using the course's ideas about long lead times, inventory, capex, the structural trend, and leverage, explain what is wrong with this view. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "AI demand can rise over many years without preventing a temporary glut. During a shortage customers may double-order while producers raise capital spending. Factories take two to three years to build, so the new capacity can arrive just as customers begin using stockpiles. Orders and prices can then fall even if final demand is still growing. For example, a 40% sector decline could coincide with an 80% to 90% loss in a daily 3x fund, depending on the path. Long-term growth therefore does not eliminate the risk of buying near a cycle peak.",
+          "explanation": "The timing of supply, customer orders and underlying use can diverge. Leverage amplifies the consequences.",
+          "hint": "Trace what happens to excess orders when the new factories finally open."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the interest rates session",
+      "twothirds": "After the semiconductor cycle session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "State every premise. Compare expected with actual changes, chip usage with deliveries and dates of future payments."
+      },
+      "third": {
+        "level": "Apply the rates session",
+        "topicFocus": "Use only session one: discounting, near versus distant earnings, the Fed and bond markets, inflation, policy surprises and recession risk."
+      },
+      "twothirds": {
+        "level": "Apply the semiconductor cycle session",
+        "topicFocus": "Compare final demand with orders, capacity delays, inventory days, memory prices, guidance and leveraged exposure."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Combine policy expectations and long yields with inventory, capacity and demand signals. Explain the limits of timing a leveraged position."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "Investors expected a rate cut of half a point. The actual cut was a quarter point. How did the result compare with expectations?",
+          "options": [
+            "The rate ended a quarter point higher than expected.",
+            "The rate ended a quarter point lower than expected."
+          ],
+          "modelAnswer": "The rate ended a quarter point higher than expected."
+        },
+        {
+          "prompt": "A factory uses 100 chips and receives only 70 this month. It has enough stored chips to fill the gap. What happens to its stockpile?",
+          "options": [
+            "The stockpile shrinks by 30 chips.",
+            "The stockpile grows by 30 chips."
+          ],
+          "modelAnswer": "The stockpile shrinks by 30 chips."
+        },
+        {
+          "prompt": "A plant needs three years to open. Construction starts today. Why can it not resolve a shortage next month?",
+          "options": [
+            "Production will not begin in time to supply next month’s customers.",
+            "Announcing the plant immediately increases available chips."
+          ],
+          "modelAnswer": "Production will not begin in time to supply next month’s customers."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "Two firms expect the same payment, one next year and one in ten years. Which payment loses more value today when discount rates rise?",
+          "options": [
+            "The distant payment loses more because the higher rate applies for longer.",
+            "The next payment loses more because it arrives sooner."
+          ],
+          "modelAnswer": "The distant payment loses more because the higher rate applies for longer."
+        },
+        {
+          "prompt": "The Fed holds rates steady but unexpectedly signals tighter policy ahead. Why might technology shares fall immediately?",
+          "options": [
+            "Investors can reprice future profits before the next meeting.",
+            "An unchanged policy rate prevents valuations from moving."
+          ],
+          "modelAnswer": "Investors can reprice future profits before the next meeting."
+        },
+        {
+          "prompt": "The Fed cuts while inflation fears rise. Why might the 10-year yield still climb?",
+          "options": [
+            "Bond investors may demand higher yields in response to inflation risk.",
+            "The Fed must have raised the overnight rate at the same time."
+          ],
+          "modelAnswer": "Bond investors may demand higher yields in response to inflation risk."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "Customers have extra chips and keep selling devices at a steady pace. Why might they order fewer chips?",
+          "options": [
+            "They can use existing inventories to maintain production.",
+            "Fewer orders prove that device sales have collapsed."
+          ],
+          "modelAnswer": "They can use existing inventories to maintain production."
+        },
+        {
+          "prompt": "Record profits coincide with large new plants opening and customer orders slowing. Why might shares weaken?",
+          "options": [
+            "Investors may anticipate excess supply and falling prices.",
+            "Record profits guarantee a continuing shortage."
+          ],
+          "modelAnswer": "Investors may anticipate excess supply and falling prices."
+        },
+        {
+          "prompt": "Memory prices stabilize, inventories shrink and guidance stops worsening. Why could shares rise with earnings still falling?",
+          "options": [
+            "Investors may anticipate a smaller glut before profits recover.",
+            "A rally proves reported earnings have already risen."
+          ],
+          "modelAnswer": "Investors may anticipate a smaller glut before profits recover."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "The Fed cuts because growth is collapsing. Chip inventories keep rising. Why might chip stocks still weaken?",
+          "options": [
+            "Weak demand and excess stock can outweigh the benefit of lower rates.",
+            "Any rate cut immediately eliminates excess chip supply."
+          ],
+          "modelAnswer": "Weak demand and excess stock can outweigh the benefit of lower rates."
+        },
+        {
+          "prompt": "Inflation cools, the 10-year yield falls and memory prices stabilize. Why might chip shares rally before a Fed cut?",
+          "options": [
+            "Discounting pressure is easing and the chip glut may be abating.",
+            "The rally proves the Fed has already cut rates."
+          ],
+          "modelAnswer": "Discounting pressure is easing and the chip glut may be abating."
+        },
+        {
+          "prompt": "New factories open as customers reduce orders. A trader calls a 3x chip fund safe because AI demand is growing. What risk is missing?",
+          "options": [
+            "Capacity can outrun demand temporarily and leverage can amplify the bust.",
+            "Long-term demand growth prevents short-term excess supply."
+          ],
+          "modelAnswer": "Capacity can outrun demand temporarily and leverage can amplify the bust."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Explain the case using the timing of profits, market expectations or changes in chip supply and demand",
+    "blurb": "Explain why shares can move before policy or earnings turn.",
+    "thirdCallout": "Compare the Fed announcement with the market’s expectations. Ungraded practice.",
+    "twothirdsCallout": "Read the signals in chip orders and inventory. Ungraded practice.",
+    "scanText": "When customers use chips accumulated during a shortage, new orders can fall even though sales of finished products remain steady. Orders may rise again once those reserves run low.",
+    "equivalence": {
+      "prompt": "Why can chip orders fall while a customer still makes the same number of devices?",
+      "correctAnswer": "The customer can draw down stockpiles instead of buying every chip it uses.",
+      "userAnswer": "It already has extra chips on hand, so it can keep producing while ordering fewer replacements."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "interest rates and semiconductor cycles",
+    "concept": "rates and semiconductor cycle",
+    "advisory": "policy surprises, long-term yields and the chip inventory cycle",
+    "grading": "discounting, expectations, inventory, capital spending and leading indicators",
+    "expertise": "monetary policy and semiconductor cycles",
+    "tutor": "changes in long yields, chip orders and expectations for future profits",
+    "finalFocus": "Use a concrete example to explain why structural AI demand does not eliminate chip gluts. Connect factory lead times, double orders, capital spending and leveraged losses.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define duration.\"\n- GOOD: \"Two companies expect equal profits at different dates; explain why the more distant payment loses more value when yields rise.\"\n- BAD: \"Define the chip cycle.\"\n- GOOD: \"A device maker keeps production steady but cuts chip orders after a shortage; explain how its inventory can bridge the gap.\"\n\n"
+  }
+}
