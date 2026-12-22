@@ -1,0 +1,367 @@
+{
+  "title": "Stock Market Analysis 8",
+  "subject": "Option Strategies and LEAPS",
+  "version": "sma8-1",
+  "summary": "Compare option combinations and long-dated calls by their cost, profit limits, downside risk and cash requirements.",
+  "description": "A fund rebounds 25%. One trader earns less than 50% on a call, while another earns nearly 180% on a spread. How did selling part of the upside improve the return?",
+  "takeaway": "Compare spreads, covered calls, cash-secured puts and LEAPS by working out what you keep in a rally and what you risk in a crash.",
+  "topics": [
+    {
+      "slug": "option-strategies",
+      "title": "Option strategies: spreads, covered calls and cash-secured puts",
+      "blurb": "Compare the cost of a bullish trade with the upside surrendered and the downside retained.",
+      "body": "# Option strategies: spreads, covered calls and cash-secured puts\n\n## Beyond buying a call\n\nEarlier courses treated options one at a time: buy a call if you are bullish, buy a put if you want protection. But options can be combined, with each other and with shares, to build positions that express a much more specific view: bullish, but only moderately; bullish, and willing to buy lower; bullish, but unwilling to pay for expensive volatility. This session covers the three most useful combinations — vertical spreads, covered calls and cash-secured puts — and what each one trades away to get what it offers.\n\n## Vertical spreads\n\nA vertical spread buys one option and sells another of the same type and expiration at a different strike. The most common bullish version is the bull call spread: buy a call at one strike and sell a call at a higher strike. Suppose a stock trades at $50. You buy the $50 call for $4.00 and sell the $60 call for $1.20, paying $2.80 in total. If the stock finishes at or above $60, the spread is worth the full $10 gap between the strikes, a profit of $7.20. If it finishes at or below $50, both calls expire worthless and you lose the $2.80. The breakeven is $52.80. Compared with buying the $50 call alone, the spread costs 30% less and breaks even sooner, but it caps the profit at $60.\n\n## Why spreads tame volatility\n\nThe sold call does more than reduce the cost. It offsets much of the position's exposure to implied volatility and time decay, because the option you sold loses value from falling IV and passing time just as the one you bought does. A spread is therefore far less exposed to vol crush than a single long call. That makes spreads especially useful when IV is high — after a selloff, for instance — when buying calls outright means paying an inflated price. The trade-off is the cap: a spread profits from a moderate move to the upper strike and gains nothing beyond it.\n\n## Credit spreads\n\nA spread can also be built to collect money up front. A bull put spread sells a put and buys a cheaper put at a lower strike. With the stock at $50, sell the $45 put for $2.00 and buy the $40 put for $0.80, collecting $1.20. If the stock stays above $45, both puts expire worthless and you keep the $1.20. If it falls below $40, you lose the $5 gap minus the $1.20 collected, or $3.80. This is a bet that the stock will not fall far, and it profits from time decay and from falling IV. Because the risk is capped by the bought put, it is a defined-risk way to collect the volatility risk premium that the earlier courses described.\n\n## Covered calls\n\nA covered call combines owning shares with selling a call against them. You own 100 shares at $50 and sell a one-month $55 call for $1.50. If the stock finishes below $55, the call expires worthless, you keep the $1.50, and you still own the shares. If it finishes above $55, the shares are called away at $55: your gain is capped at $5 of appreciation plus the $1.50 premium, a total of $6.50, or 13%. The premium also cushions a fall, but only by $1.50. A covered call turns some of a stock's upside into immediate income. It works best in flat or gently rising markets and worst in sharp rallies, when the shares are called away just as they surge.\n\n## Cash-secured puts\n\nA cash-secured put sells a put while holding enough cash to buy the shares if assigned. With the stock at $50, you sell a one-month $45 put for $2.00 and set aside $4,500. If the stock stays above $45, the put expires and you keep $2.00 a share, about 4.4% on the cash set aside, for one month. If it falls below $45, you are assigned and buy 100 shares at $45, for an effective cost of $43 after the premium. A cash-secured put is, in effect, a limit order to buy lower that pays you while you wait. For an investor who wants to buy a stock on a dip anyway, it can be the more efficient way to place the bid.\n\n## The hidden equivalence\n\nA covered call and a cash-secured put at the same strike and expiration have nearly the same payoff. Both keep a premium if the stock stays put or rises modestly, both cap the upside at the strike, and both take almost the full loss if the stock falls hard. This follows from a basic pricing relationship between calls, puts and stock, called put-call parity. The practical lesson is that selling either one is a bullish bet with limited upside and nearly full downside. Neither is a conservative strategy simply because it produces steady income. Some investors alternate the two — sell puts until assigned, then sell calls until the shares are called away, and repeat — a cycle known as \"the wheel.\" It earns premium in calm markets and absorbs the full decline in crashes.\n\n## Choosing a strategy\n\nEach strategy fits a specific view. Bullish with a big move expected, and IV cheap: buy calls. Moderately bullish, or IV expensive: a bull call spread. Neutral to mildly bullish, wanting income: a bull put spread or covered call. Wanting to own the stock at a lower price: a cash-secured put. The same choice should also take into account the skew and term structure from Course 2: selling options is most attractive where IV is richest, and buying is most attractive where it is cheapest.\n\n## In the real world\n\nAfter a sharp selloff, a leveraged chip fund trades at $20, and its options carry very high implied volatility. Investor A buys $20 calls expiring in two months for $3.40. Investor B buys the same $20 call and sells the $26 call for $1.60, paying $1.80. Investor C sells the $17 put for $1.50, keeping cash ready to buy at an effective $15.50. Two months later the fund has recovered to $25 while IV has fallen sharply. A's calls are worth about $5, a gain of under 50%, despite a 25% rise in the fund. B's spread is worth close to $5 as well, on a cost of $1.80, a gain of nearly 180%. C keeps the full $1.50. The fund's rebound was the same for all three; their returns differed because only A paid fully for the high IV, while B offset much of it and C collected it.",
+      "bodyMedium": "# Option strategies: spreads, covered calls and cash-secured puts\n\n## Beyond buying a call\n\nEarlier courses treated options one at a time: buy a call if you are bullish, buy a put if you want protection. But options can be combined, with each other and with shares, to build positions that express a much more specific view: bullish, but only moderately; bullish, and willing to buy lower; bullish, but unwilling to pay for expensive volatility. This session covers the three most useful combinations — vertical spreads, covered calls and cash-secured puts — and what each one trades away to get what it offers.\n\n## Vertical spreads\n\nA vertical spread buys one option and sells another of the same type and expiration at a different strike. The most common bullish version is the bull call spread: buy a call at one strike and sell a call at a higher strike. Suppose a stock trades at $50. You buy the $50 call for $4.00 and sell the $60 call for $1.20, paying $2.80 in total. If the stock finishes at or above $60, the spread is worth the full $10 gap between the strikes, a profit of $7.20. If it finishes at or below $50, both calls expire worthless and you lose the $2.80. The breakeven is $52.80. Compared with buying the $50 call alone, the spread costs 30% less and breaks even sooner, but it caps the profit at $60.\n\n## Why spreads tame volatility\n\nThe sold call does more than reduce the cost. It offsets much of the position's exposure to implied volatility and time decay, because the option you sold loses value from falling IV and passing time just as the one you bought does. A spread is therefore far less exposed to vol crush than a single long call. That makes spreads especially useful when IV is high — after a selloff, for instance — when buying calls outright means paying an inflated price. The trade-off is the cap: a spread profits from a moderate move to the upper strike and gains nothing beyond it.\n\n## Credit spreads\n\nA spread can also be built to collect money up front. A bull put spread sells a put and buys a cheaper put at a lower strike. With the stock at $50, sell the $45 put for $2.00 and buy the $40 put for $0.80, collecting $1.20. If the stock stays above $45, both puts expire worthless and you keep the $1.20. If it falls below $40, you lose the $5 gap minus the $1.20 collected, or $3.80. This is a bet that the stock will not fall far, and it profits from time decay and from falling IV. Because the risk is capped by the bought put, it is a defined-risk way to collect the volatility risk premium that the earlier courses described.\n\n## Covered calls\n\nA covered call combines owning shares with selling a call against them. You own 100 shares at $50 and sell a one-month $55 call for $1.50. If the stock finishes below $55, the call expires worthless, you keep the $1.50, and you still own the shares. If it finishes above $55, the shares are called away at $55: your gain is capped at $5 of appreciation plus the $1.50 premium, a total of $6.50, or 13%. The premium also cushions a fall, but only by $1.50. A covered call turns some of a stock's upside into immediate income. It works best in flat or gently rising markets and worst in sharp rallies, when the shares are called away just as they surge.\n\n## Cash-secured puts\n\nA cash-secured put sells a put while holding enough cash to buy the shares if assigned. With the stock at $50, you sell a one-month $45 put for $2.00 and set aside $4,500. If the stock stays above $45, the put expires and you keep $2.00 a share, about 4.4% on the cash set aside, for one month. If it falls below $45, you are assigned and buy 100 shares at $45, for an effective cost of $43 after the premium. A cash-secured put is, in effect, a limit order to buy lower that pays you while you wait. For an investor who wants to buy a stock on a dip anyway, it can be the more efficient way to place the bid.\n\n## The hidden equivalence\n\nA covered call and a cash-secured put at the same strike and expiration have nearly the same payoff. Both keep a premium if the stock stays put or rises modestly, both cap the upside at the strike, and both take almost the full loss if the stock falls hard. This follows from a basic pricing relationship between calls, puts and stock, called put-call parity. The practical lesson is that selling either one is a bullish bet with limited upside and nearly full downside. Neither is a conservative strategy simply because it produces steady income. Some investors alternate the two — sell puts until assigned, then sell calls until the shares are called away, and repeat — a cycle known as \"the wheel.\" It earns premium in calm markets and absorbs the full decline in crashes.\n\n## Choosing a strategy\n\nEach strategy fits a specific view. Bullish with a big move expected, and IV cheap: buy calls. Moderately bullish, or IV expensive: a bull call spread. Neutral to mildly bullish, wanting income: a bull put spread or covered call. Wanting to own the stock at a lower price: a cash-secured put. The same choice should also take into account the skew and term structure from Course 2: selling options is most attractive where IV is richest, and buying is most attractive where it is cheapest.\n\n## In the real world\n\nAfter a sharp selloff, a leveraged chip fund trades at $20, and its options carry very high implied volatility. Investor A buys $20 calls expiring in two months for $3.40. Investor B buys the same $20 call and sells the $26 call for $1.60, paying $1.80. Investor C sells the $17 put for $1.50, keeping cash ready to buy at an effective $15.50. Two months later the fund has recovered to $25 while IV has fallen sharply. A's calls are worth about $5, a gain of under 50%, despite a 25% rise in the fund. B's spread is worth close to $5 as well, on a cost of $1.80, a gain of nearly 180%. C keeps the full $1.50. The fund's rebound was the same for all three; their returns differed because only A paid fully for the high IV, while B offset much of it and C collected it.\n\n## A spread at three closing prices\n\nReturn to the $50 and $60 calls. The buyer pays $4 and receives $1.20, so the opening cost is $2.80 per share. At expiration, subtract that cost once from the difference between the two calls’ values. Ignore fees and assume both legs settle together.\n\n- At $48 neither call has exercise value. The loss is $2.80.\n- At $56 the lower call is worth $6 and the upper call is worth zero. Profit is $3.20.\n- At $68 the lower call is worth $18, but the upper call costs $8 to settle. Profit is $7.20.\n\nThe spread reaches its maximum profit at $60. The single $50 call needs a closing price of $61.20 to equal that profit. Between those two prices the spread has already stopped gaining, yet it still leads in dollars because it cost less to open.",
+      "bodyLong": "# Option strategies: spreads, covered calls and cash-secured puts\n\n## Beyond buying a call\n\nEarlier courses treated options one at a time: buy a call if you are bullish, buy a put if you want protection. But options can be combined, with each other and with shares, to build positions that express a much more specific view: bullish, but only moderately; bullish, and willing to buy lower; bullish, but unwilling to pay for expensive volatility. This session covers the three most useful combinations — vertical spreads, covered calls and cash-secured puts — and what each one trades away to get what it offers.\n\n## Vertical spreads\n\nA vertical spread buys one option and sells another of the same type and expiration at a different strike. The most common bullish version is the bull call spread: buy a call at one strike and sell a call at a higher strike. Suppose a stock trades at $50. You buy the $50 call for $4.00 and sell the $60 call for $1.20, paying $2.80 in total. If the stock finishes at or above $60, the spread is worth the full $10 gap between the strikes, a profit of $7.20. If it finishes at or below $50, both calls expire worthless and you lose the $2.80. The breakeven is $52.80. Compared with buying the $50 call alone, the spread costs 30% less and breaks even sooner, but it caps the profit at $60.\n\n## Why spreads tame volatility\n\nThe sold call does more than reduce the cost. It offsets much of the position's exposure to implied volatility and time decay, because the option you sold loses value from falling IV and passing time just as the one you bought does. A spread is therefore far less exposed to vol crush than a single long call. That makes spreads especially useful when IV is high — after a selloff, for instance — when buying calls outright means paying an inflated price. The trade-off is the cap: a spread profits from a moderate move to the upper strike and gains nothing beyond it.\n\n## Credit spreads\n\nA spread can also be built to collect money up front. A bull put spread sells a put and buys a cheaper put at a lower strike. With the stock at $50, sell the $45 put for $2.00 and buy the $40 put for $0.80, collecting $1.20. If the stock stays above $45, both puts expire worthless and you keep the $1.20. If it falls below $40, you lose the $5 gap minus the $1.20 collected, or $3.80. This is a bet that the stock will not fall far, and it profits from time decay and from falling IV. Because the risk is capped by the bought put, it is a defined-risk way to collect the volatility risk premium that the earlier courses described.\n\n## Covered calls\n\nA covered call combines owning shares with selling a call against them. You own 100 shares at $50 and sell a one-month $55 call for $1.50. If the stock finishes below $55, the call expires worthless, you keep the $1.50, and you still own the shares. If it finishes above $55, the shares are called away at $55: your gain is capped at $5 of appreciation plus the $1.50 premium, a total of $6.50, or 13%. The premium also cushions a fall, but only by $1.50. A covered call turns some of a stock's upside into immediate income. It works best in flat or gently rising markets and worst in sharp rallies, when the shares are called away just as they surge.\n\n## Cash-secured puts\n\nA cash-secured put sells a put while holding enough cash to buy the shares if assigned. With the stock at $50, you sell a one-month $45 put for $2.00 and set aside $4,500. If the stock stays above $45, the put expires and you keep $2.00 a share, about 4.4% on the cash set aside, for one month. If it falls below $45, you are assigned and buy 100 shares at $45, for an effective cost of $43 after the premium. A cash-secured put is, in effect, a limit order to buy lower that pays you while you wait. For an investor who wants to buy a stock on a dip anyway, it can be the more efficient way to place the bid.\n\n## The hidden equivalence\n\nA covered call and a cash-secured put at the same strike and expiration have nearly the same payoff. Both keep a premium if the stock stays put or rises modestly, both cap the upside at the strike, and both take almost the full loss if the stock falls hard. This follows from a basic pricing relationship between calls, puts and stock, called put-call parity. The practical lesson is that selling either one is a bullish bet with limited upside and nearly full downside. Neither is a conservative strategy simply because it produces steady income. Some investors alternate the two — sell puts until assigned, then sell calls until the shares are called away, and repeat — a cycle known as \"the wheel.\" It earns premium in calm markets and absorbs the full decline in crashes.\n\n## Choosing a strategy\n\nEach strategy fits a specific view. Bullish with a big move expected, and IV cheap: buy calls. Moderately bullish, or IV expensive: a bull call spread. Neutral to mildly bullish, wanting income: a bull put spread or covered call. Wanting to own the stock at a lower price: a cash-secured put. The same choice should also take into account the skew and term structure from Course 2: selling options is most attractive where IV is richest, and buying is most attractive where it is cheapest.\n\n## In the real world\n\nAfter a sharp selloff, a leveraged chip fund trades at $20, and its options carry very high implied volatility. Investor A buys $20 calls expiring in two months for $3.40. Investor B buys the same $20 call and sells the $26 call for $1.60, paying $1.80. Investor C sells the $17 put for $1.50, keeping cash ready to buy at an effective $15.50. Two months later the fund has recovered to $25 while IV has fallen sharply. A's calls are worth about $5, a gain of under 50%, despite a 25% rise in the fund. B's spread is worth close to $5 as well, on a cost of $1.80, a gain of nearly 180%. C keeps the full $1.50. The fund's rebound was the same for all three; their returns differed because only A paid fully for the high IV, while B offset much of it and C collected it.\n\n## A spread at three closing prices\n\nReturn to the $50 and $60 calls. The buyer pays $4 and receives $1.20, so the opening cost is $2.80 per share. At expiration, subtract that cost once from the difference between the two calls’ values. Ignore fees and assume both legs settle together.\n\n- At $48 neither call has exercise value. The loss is $2.80.\n- At $56 the lower call is worth $6 and the upper call is worth zero. Profit is $3.20.\n- At $68 the lower call is worth $18, but the upper call costs $8 to settle. Profit is $7.20.\n\nThe spread reaches its maximum profit at $60. The single $50 call needs a closing price of $61.20 to equal that profit. Between those two prices the spread has already stopped gaining, yet it still leads in dollars because it cost less to open.\n\n## Two routes to the same risk\n\nSuppose shares cost $50. One investor buys a share and sells a $50 call for $3. A second reserves $50 and sells a $50 put for $3 with the same expiration. For this illustration, ignore interest, dividends, fees and early exercise. Compare both positions at expiration.\n\nAt $65 the first investor delivers the share for $50 and keeps the premium. The second keeps the premium because the put expires unused. Each earns $3, while an unhedged share earned $15. At $32 the first still owns a share bought for $50. The second pays $50 to take delivery of a share worth $32. The $3 premium reduces each loss from $18 to $15. Having cash ready prevents a funding shortfall but does not erase that loss.\n\n## What changes when a second put is added?\n\nA trader instead sells the $45 put for $2 and buys the $40 put for $0.80. At $32, the obligation on the first costs $13 per share, but the second returns $8. Subtract the $1.20 net credit from the $5 difference to get a $3.80 loss. Below $40, each additional dollar lost on the sold put is offset by a dollar gained on the purchased put. The purchased leg, rather than the premium alone, creates the loss limit.",
+      "distractor": "A steady stream of premiums protects a covered stock position against a large decline.",
+      "focus": [
+        "bull call spread net cost",
+        "maximum spread profit and loss",
+        "breakeven versus a single call",
+        "offsetting volatility and time exposure",
+        "bull put spread credit and risk",
+        "covered call upside cap",
+        "cash-secured put assignment",
+        "equivalent expiration payoffs",
+        "the wheel in a crash"
+      ]
+    },
+    {
+      "slug": "leaps",
+      "title": "LEAPS: long-dated options as a stock substitute",
+      "blurb": "Separate the price of time from the value of exercising a call, then compare the capital at risk with owning shares.",
+      "body": "# LEAPS: long-dated options as a stock substitute\n\n## What LEAPS are\n\nLEAPS (Long-term Equity AnticiPation Securities) are simply options with long expirations, usually more than a year and up to about three years. They are priced by the same principles as any other option, but their long life changes how they behave. Time decay is slow, the value is driven mainly by the stock's direction and by implied volatility, and a deep in-the-money LEAPS call can behave much like owning the stock itself while tying up far less capital. This session covers how LEAPS work, what they cost, and how to use them without being surprised by them.\n\n## Slow theta\n\nTime decay accelerates as expiration approaches, especially in the last 30 days or so. A LEAPS call with two years to run loses only a small amount of value each day, because almost all of its decay lies far in the future. That makes LEAPS forgiving: if the expected move takes six months longer than hoped, a LEAPS holder still has time on the clock, while a holder of short-dated calls would already have lost everything. For a reversion strategy whose edge shows up over a year or more, that slow decay matches the strategy's time horizon.\n\n## High vega\n\nThe other side of a long life is sensitivity to implied volatility. Vega is highest on long-dated options, so a LEAPS position gains when IV rises and loses when IV falls, even if the stock doesn't move. Buying LEAPS when IV is high relative to its own history means paying for volatility that is likely to fade. As Course 2 described, an inverted term structure in a panic often makes LEAPS cheaper than short-dated options relative to the panic, but their IV can still fall as calm returns.\n\n## Deep in-the-money LEAPS as a stock substitute\n\nA LEAPS call with a strike well below the current price has a high delta, often around 0.80 or more, so it moves nearly dollar for dollar with the stock. Suppose a stock trades at $50 and a one-year $40 call costs $14. That call has $10 of intrinsic value and $4 of time value. For $1,400 it gives exposure to 100 shares, which would cost $5,000 to buy outright. The remaining $3,600 can sit in cash or Treasuries. If the stock rises to $70, the call is worth at least $30, a gain of more than 100% on the $1,400, while the shares would have gained 40%.\n\n## The cost of the substitute\n\nThat leverage isn't free. The $4 of time value in the example is the cost of controlling the shares for a year without buying them, about 8% of the stock price. Part of it reflects interest on the money you didn't have to spend, and part reflects the volatility premium. For a highly volatile stock or a leveraged ETF, the time value on a LEAPS can be much larger, sometimes 20% to 30% of the price or more for a year, so the substitute costs much more. The question to ask is whether the expected move over the LEAPS's life comfortably exceeds the time value you are paying.\n\n## The maximum loss is the premium\n\nThe strongest feature of a LEAPS call is that the loss is capped at what you paid. An investor who buys shares of a leveraged fund and watches them fall 80% loses 80% of the position. An investor who instead buys LEAPS calls with a fraction of the capital and keeps the rest in cash can lose at most the premium, with the cash untouched. If the stock falls far below the strike, though, the LEAPS can lose most or all of its value even while the shares would still be worth something. The cap applies to the dollars at risk, not to the percentage loss on the option itself.\n\n## Rolling\n\nLEAPS should rarely be held to expiration. As expiration draws near, typically within three to six months, time decay begins to accelerate and the option starts behaving like a short-dated contract. The usual practice is to sell the LEAPS and buy a new one further out, a roll, which restores the slow-decay profile at the cost of paying a new time premium. A LEAPS held for more than a year before being sold also qualifies for long-term capital gains treatment, as Course 7 described, which is another reason to buy expirations well beyond a year.\n\n## The poor man's covered call\n\nLEAPS can serve as the base for income strategies too. Instead of owning shares and selling covered calls against them, an investor owns a deep in-the-money LEAPS call and sells short-dated calls at a higher strike against it. This position, called a diagonal spread or \"poor man's covered call,\" gives a covered-call-like payoff for a fraction of the capital. It carries the same trade-off as a covered call — capped upside in sharp rallies — plus the risk that a fast rally pushes the short call deep into the money, forcing the investor to buy it back at a loss or close the whole position.\n\n## Liquidity\n\nLEAPS trade less than near-term options, especially far from the current price, so spreads are wider. The execution rules from Course 7 apply with extra force: use limit orders, start at the midpoint, check open interest, and favor standard expirations, typically January expirations, which are the most widely traded LEAPS.\n\n## In the real world\n\nA leveraged semiconductor fund has fallen 70% and trades at $15. An investor with $200,000 to commit considers buying 13,000 shares. Instead, the investor buys LEAPS calls with a $10 strike expiring in two years for $7.50 each, controlling the same 13,000 shares for about $97,500 and keeping the other $102,500 in Treasuries. If the fund falls another 50% to $7.50, the shares would have lost $97,500, while the LEAPS might lose most of their $97,500. The losses are similar, but the investor still has the $102,500 in Treasuries to redeploy. If instead the fund doubles to $30 within a year, the shares would have gained $195,000, while the LEAPS, worth at least $20 each, would have gained over $160,000 — nearly as much, while risking only half the capital. The investor gives up a little of the upside and pays the time value in exchange for holding the other half of the money in reserve.",
+      "bodyMedium": "# LEAPS: long-dated options as a stock substitute\n\n## What LEAPS are\n\nLEAPS (Long-term Equity AnticiPation Securities) are simply options with long expirations, usually more than a year and up to about three years. They are priced by the same principles as any other option, but their long life changes how they behave. Time decay is slow, the value is driven mainly by the stock's direction and by implied volatility, and a deep in-the-money LEAPS call can behave much like owning the stock itself while tying up far less capital. This session covers how LEAPS work, what they cost, and how to use them without being surprised by them.\n\n## Slow theta\n\nTime decay accelerates as expiration approaches, especially in the last 30 days or so. A LEAPS call with two years to run loses only a small amount of value each day, because almost all of its decay lies far in the future. That makes LEAPS forgiving: if the expected move takes six months longer than hoped, a LEAPS holder still has time on the clock, while a holder of short-dated calls would already have lost everything. For a reversion strategy whose edge shows up over a year or more, that slow decay matches the strategy's time horizon.\n\n## High vega\n\nThe other side of a long life is sensitivity to implied volatility. Vega is highest on long-dated options, so a LEAPS position gains when IV rises and loses when IV falls, even if the stock doesn't move. Buying LEAPS when IV is high relative to its own history means paying for volatility that is likely to fade. As Course 2 described, an inverted term structure in a panic often makes LEAPS cheaper than short-dated options relative to the panic, but their IV can still fall as calm returns.\n\n## Deep in-the-money LEAPS as a stock substitute\n\nA LEAPS call with a strike well below the current price has a high delta, often around 0.80 or more, so it moves nearly dollar for dollar with the stock. Suppose a stock trades at $50 and a one-year $40 call costs $14. That call has $10 of intrinsic value and $4 of time value. For $1,400 it gives exposure to 100 shares, which would cost $5,000 to buy outright. The remaining $3,600 can sit in cash or Treasuries. If the stock rises to $70, the call is worth at least $30, a gain of more than 100% on the $1,400, while the shares would have gained 40%.\n\n## The cost of the substitute\n\nThat leverage isn't free. The $4 of time value in the example is the cost of controlling the shares for a year without buying them, about 8% of the stock price. Part of it reflects interest on the money you didn't have to spend, and part reflects the volatility premium. For a highly volatile stock or a leveraged ETF, the time value on a LEAPS can be much larger, sometimes 20% to 30% of the price or more for a year, so the substitute costs much more. The question to ask is whether the expected move over the LEAPS's life comfortably exceeds the time value you are paying.\n\n## The maximum loss is the premium\n\nThe strongest feature of a LEAPS call is that the loss is capped at what you paid. An investor who buys shares of a leveraged fund and watches them fall 80% loses 80% of the position. An investor who instead buys LEAPS calls with a fraction of the capital and keeps the rest in cash can lose at most the premium, with the cash untouched. If the stock falls far below the strike, though, the LEAPS can lose most or all of its value even while the shares would still be worth something. The cap applies to the dollars at risk, not to the percentage loss on the option itself.\n\n## Rolling\n\nLEAPS should rarely be held to expiration. As expiration draws near, typically within three to six months, time decay begins to accelerate and the option starts behaving like a short-dated contract. The usual practice is to sell the LEAPS and buy a new one further out, a roll, which restores the slow-decay profile at the cost of paying a new time premium. A LEAPS held for more than a year before being sold also qualifies for long-term capital gains treatment, as Course 7 described, which is another reason to buy expirations well beyond a year.\n\n## The poor man's covered call\n\nLEAPS can serve as the base for income strategies too. Instead of owning shares and selling covered calls against them, an investor owns a deep in-the-money LEAPS call and sells short-dated calls at a higher strike against it. This position, called a diagonal spread or \"poor man's covered call,\" gives a covered-call-like payoff for a fraction of the capital. It carries the same trade-off as a covered call — capped upside in sharp rallies — plus the risk that a fast rally pushes the short call deep into the money, forcing the investor to buy it back at a loss or close the whole position.\n\n## Liquidity\n\nLEAPS trade less than near-term options, especially far from the current price, so spreads are wider. The execution rules from Course 7 apply with extra force: use limit orders, start at the midpoint, check open interest, and favor standard expirations, typically January expirations, which are the most widely traded LEAPS.\n\n## In the real world\n\nA leveraged semiconductor fund has fallen 70% and trades at $15. An investor with $200,000 to commit considers buying 13,000 shares. Instead, the investor buys LEAPS calls with a $10 strike expiring in two years for $7.50 each, controlling the same 13,000 shares for about $97,500 and keeping the other $102,500 in Treasuries. If the fund falls another 50% to $7.50, the shares would have lost $97,500, while the LEAPS might lose most of their $97,500. The losses are similar, but the investor still has the $102,500 in Treasuries to redeploy. If instead the fund doubles to $30 within a year, the shares would have gained $195,000, while the LEAPS, worth at least $20 each, would have gained over $160,000 — nearly as much, while risking only half the capital. The investor gives up a little of the upside and pays the time value in exchange for holding the other half of the money in reserve.\n\n## Compare equal starting budgets\n\nAn investor has $5,000. Buying 100 shares at $50 uses the entire budget. Buying one $40 call for $14 per share costs $1,400 and leaves $3,600 in cash. Assume no interest, dividends or trading costs. At expiration with the stock at $50, the call returns $1,000. The combined account is worth $4,600, even though the shares have not moved. The $400 of time value has expired.\n\nAt $70, the call returns $3,000. Adding the cash gives $6,600, a 32% gain on the original budget. The call alone gained about 114%, but the shares gained 40%. Both percentages for the call strategy are correct; they answer different questions about the money committed.",
+      "bodyLong": "# LEAPS: long-dated options as a stock substitute\n\n## What LEAPS are\n\nLEAPS (Long-term Equity AnticiPation Securities) are simply options with long expirations, usually more than a year and up to about three years. They are priced by the same principles as any other option, but their long life changes how they behave. Time decay is slow, the value is driven mainly by the stock's direction and by implied volatility, and a deep in-the-money LEAPS call can behave much like owning the stock itself while tying up far less capital. This session covers how LEAPS work, what they cost, and how to use them without being surprised by them.\n\n## Slow theta\n\nTime decay accelerates as expiration approaches, especially in the last 30 days or so. A LEAPS call with two years to run loses only a small amount of value each day, because almost all of its decay lies far in the future. That makes LEAPS forgiving: if the expected move takes six months longer than hoped, a LEAPS holder still has time on the clock, while a holder of short-dated calls would already have lost everything. For a reversion strategy whose edge shows up over a year or more, that slow decay matches the strategy's time horizon.\n\n## High vega\n\nThe other side of a long life is sensitivity to implied volatility. Vega is highest on long-dated options, so a LEAPS position gains when IV rises and loses when IV falls, even if the stock doesn't move. Buying LEAPS when IV is high relative to its own history means paying for volatility that is likely to fade. As Course 2 described, an inverted term structure in a panic often makes LEAPS cheaper than short-dated options relative to the panic, but their IV can still fall as calm returns.\n\n## Deep in-the-money LEAPS as a stock substitute\n\nA LEAPS call with a strike well below the current price has a high delta, often around 0.80 or more, so it moves nearly dollar for dollar with the stock. Suppose a stock trades at $50 and a one-year $40 call costs $14. That call has $10 of intrinsic value and $4 of time value. For $1,400 it gives exposure to 100 shares, which would cost $5,000 to buy outright. The remaining $3,600 can sit in cash or Treasuries. If the stock rises to $70, the call is worth at least $30, a gain of more than 100% on the $1,400, while the shares would have gained 40%.\n\n## The cost of the substitute\n\nThat leverage isn't free. The $4 of time value in the example is the cost of controlling the shares for a year without buying them, about 8% of the stock price. Part of it reflects interest on the money you didn't have to spend, and part reflects the volatility premium. For a highly volatile stock or a leveraged ETF, the time value on a LEAPS can be much larger, sometimes 20% to 30% of the price or more for a year, so the substitute costs much more. The question to ask is whether the expected move over the LEAPS's life comfortably exceeds the time value you are paying.\n\n## The maximum loss is the premium\n\nThe strongest feature of a LEAPS call is that the loss is capped at what you paid. An investor who buys shares of a leveraged fund and watches them fall 80% loses 80% of the position. An investor who instead buys LEAPS calls with a fraction of the capital and keeps the rest in cash can lose at most the premium, with the cash untouched. If the stock falls far below the strike, though, the LEAPS can lose most or all of its value even while the shares would still be worth something. The cap applies to the dollars at risk, not to the percentage loss on the option itself.\n\n## Rolling\n\nLEAPS should rarely be held to expiration. As expiration draws near, typically within three to six months, time decay begins to accelerate and the option starts behaving like a short-dated contract. The usual practice is to sell the LEAPS and buy a new one further out, a roll, which restores the slow-decay profile at the cost of paying a new time premium. A LEAPS held for more than a year before being sold also qualifies for long-term capital gains treatment, as Course 7 described, which is another reason to buy expirations well beyond a year.\n\n## The poor man's covered call\n\nLEAPS can serve as the base for income strategies too. Instead of owning shares and selling covered calls against them, an investor owns a deep in-the-money LEAPS call and sells short-dated calls at a higher strike against it. This position, called a diagonal spread or \"poor man's covered call,\" gives a covered-call-like payoff for a fraction of the capital. It carries the same trade-off as a covered call — capped upside in sharp rallies — plus the risk that a fast rally pushes the short call deep into the money, forcing the investor to buy it back at a loss or close the whole position.\n\n## Liquidity\n\nLEAPS trade less than near-term options, especially far from the current price, so spreads are wider. The execution rules from Course 7 apply with extra force: use limit orders, start at the midpoint, check open interest, and favor standard expirations, typically January expirations, which are the most widely traded LEAPS.\n\n## In the real world\n\nA leveraged semiconductor fund has fallen 70% and trades at $15. An investor with $200,000 to commit considers buying 13,000 shares. Instead, the investor buys LEAPS calls with a $10 strike expiring in two years for $7.50 each, controlling the same 13,000 shares for about $97,500 and keeping the other $102,500 in Treasuries. If the fund falls another 50% to $7.50, the shares would have lost $97,500, while the LEAPS might lose most of their $97,500. The losses are similar, but the investor still has the $102,500 in Treasuries to redeploy. If instead the fund doubles to $30 within a year, the shares would have gained $195,000, while the LEAPS, worth at least $20 each, would have gained over $160,000 — nearly as much, while risking only half the capital. The investor gives up a little of the upside and pays the time value in exchange for holding the other half of the money in reserve.\n\n## Compare equal starting budgets\n\nAn investor has $5,000. Buying 100 shares at $50 uses the entire budget. Buying one $40 call for $14 per share costs $1,400 and leaves $3,600 in cash. Assume no interest, dividends or trading costs. At expiration with the stock at $50, the call returns $1,000. The combined account is worth $4,600, even though the shares have not moved. The $400 of time value has expired.\n\nAt $70, the call returns $3,000. Adding the cash gives $6,600, a 32% gain on the original budget. The call alone gained about 114%, but the shares gained 40%. Both percentages for the call strategy are correct; they answer different questions about the money committed.\n\n## How much protection did the reserve buy?\n\nAt $40 the call expires worthless. The investor has $3,600 left; the share buyer has $4,000. A limited loss does not mean a smaller loss at every closing price. At $20 the call holder still has $3,600 while the shares are worth only $2,000. The two accounts finish level at $36 because 100 shares then equal the cash reserve. Buying more calls with the reserve would change the comparison entirely.\n\n## A roll has a price\n\nWith four months left, an investor can sell an existing call for $11.20 and buy a later call at the same strike for $14.60. The extra time costs $3.40 per share, or $340 for one standard contract. This outlay is separate from the gain or loss on the old contract. If the original price was $14, selling at $11.20 realizes a $280 loss before costs. A later expiration gives the forecast more time but does not undo that loss.\n\nSuppose the $14.60 offer is paired with a $13.80 bid. The midpoint is $14.20. A purchase there would save $40 on the new contract compared with paying the offer, but the seller may decline. A trader comparing rolls should use available prices and distinguish a proposed limit from a completed trade.",
+      "distractor": "A long expiration guarantees that the buyer can recover the premium if the stock eventually rebounds.",
+      "focus": [
+        "slow early time decay",
+        "sensitivity to implied volatility",
+        "deep in-the-money call exposure",
+        "intrinsic and time value",
+        "capital held in reserve",
+        "dollar loss versus percentage loss",
+        "rolling to a later expiration",
+        "short calls against LEAPS",
+        "liquidity and limit orders"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about option-strategy cases",
+      "blurb": "Use the strikes, premiums and market outcome to explain the payoff of a particular position.",
+      "lectureTitle": "Primer: How to reason about option-strategy cases",
+      "body": "# How to reason about option-strategy cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an investor whose covered calls were called away in a rally, a trader choosing between a call and a call spread when IV is high, someone buying LEAPS on a volatile fund — and asks what the course's ideas tell you about it. Knowing the words \"spread\" or \"LEAPS\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: bull call spread, credit spread, capped profit, volatility offset, covered call, cash-secured put, put-call equivalence, the wheel, slow theta, high vega, stock substitution, time value as the cost of leverage, capped dollar loss, rolling, or the poor man's covered call.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (the strikes, the premium paid or collected, the level of IV, how far the stock moved, the time to expiration) rather than answering from a general impression.\n- Avoiding the \"income is safe\" story — the course replaces \"selling options gives steady income, so it's conservative\" with careful accounting of the capped upside and the nearly full downside. The best answers work out the payoff at the outcomes that matter.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Distinguish what the evidence proves from what a trader assumes.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a year of steady covered-call income is taken as proof the strategy has no serious risk.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Option strategies: spreads, covered calls and cash-secured puts",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "option-strategies",
+          "prompt": "A stock trades at $100. You buy the $100 call for $6.00 and sell the $110 call for $2.50. Compute the net cost, the maximum profit, the maximum loss, and the breakeven price at expiration, and explain when this spread beats buying the $100 call alone. (3–5 sentences.)",
+          "correctAnswer": "The spread costs $3.50 per share, which is also its maximum loss. Maximum profit is $10 minus $3.50, or $6.50, and breakeven is $103.50. For equal contract counts at expiration the spread saves $2.50 through $110 and still leads until $112.50. At $112.50 dollar profits tie; above that the uncapped call wins.",
+          "explanation": "The upper call offsets the initial cost but gives away gains above $110.",
+          "hint": "Compare the premium received with the amount owed on the short call."
+        },
+        {
+          "topicSlug": "option-strategies",
+          "prompt": "An investor says, \"I only sell cash-secured puts, so my strategy is low-risk.\" Using the payoff of a cash-secured put and its equivalence to a covered call, explain what risk the investor is carrying and when it shows up. (3–5 sentences.)",
+          "correctAnswer": "The cash funds the purchase at the strike but does not protect the shares from falling. Below the strike the seller loses the gap between strike and market value less the premium received. Above the strike profit is limited to the premium. A covered call with matching terms has a similar downside and capped upside, so a crash can overwhelm many months of income.",
+          "explanation": "Cash covers payment, not a collapse in the value purchased.",
+          "hint": "Compare the amount paid on assignment with the market value received."
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — LEAPS: long-dated options as a stock substitute",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "leaps",
+          "prompt": "A stock trades at $80. A one-year $60 call costs $24. Compute the call's intrinsic value and time value, and explain what the time value represents for an investor using the call as a substitute for owning the shares. (3–5 sentences.)",
+          "correctAnswer": "Immediate exercise is worth $80 minus $60, or $20 per share. The other $4 of the $24 price is time value. It pays for exposure through expiration while leaving capital free. The call needs a price of $84 at expiration to break even before costs.",
+          "explanation": "The exercise value and the price of remaining time together make up the premium.",
+          "hint": "Subtract the strike from the share price before using the premium."
+        },
+        {
+          "topicSlug": "leaps",
+          "prompt": "An investor holds a LEAPS call that now has four months left until expiration. Explain why the option's behavior is changing and what the investor would typically do, and mention one tax reason for choosing long expirations in the first place. (3–5 sentences.)",
+          "correctAnswer": "With four months remaining, the call is approaching the period of faster time decay. The holder may sell it and buy a later expiration, paying a new time premium to restore a longer horizon. Under the U.S. assumptions in the reader, a qualifying purchased call held for more than a year before sale may receive long-term capital gains treatment. A long original maturity alone does not meet that holding period.",
+          "explanation": "Remaining duration affects decay; elapsed ownership affects the holding period.",
+          "hint": "Separate time left until expiration from time already held."
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Option Strategies and LEAPS",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "leaps",
+          "prompt": "A colleague wants to use LEAPS calls instead of shares to buy a beaten-down leveraged fund. Using the course's ideas, explain the advantages (slow theta, capped dollar loss, freed-up capital), the costs (time value, vega exposure), and how the high volatility of a leveraged fund affects the trade-off. (4–6 sentences.)",
+          "correctAnswer": "A deep in-the-money call can provide substantial exposure with less cash and slower initial decay than a short call. If the balance stays in reserve, the most the buyer can lose on the call is its premium, though that can be the entire option investment. A volatile fund can carry expensive time value, raising the recovery required by expiration. A fall in implied volatility can also depress the call before expiration. Compare the expected size and timing of the rebound with those costs and the value of keeping cash available.",
+          "explanation": "Compare like quantities of underlying exposure and account for the reserve.",
+          "hint": "Separate a limited dollar loss from a possible 100% option loss."
+        },
+        {
+          "topicSlug": "option-strategies",
+          "prompt": "An investor runs \"the wheel\" on a volatile fund, alternating cash-secured puts and covered calls, and has collected steady premium for a year. Explain what the strategy's payoff looks like in a sharp rally and in a crash, and why a year of steady income says little about its risk. (4–6 sentences.)",
+          "correctAnswer": "In a sharp rally a put seller may keep the premium but miss the rally, while shares behind a covered call may be delivered at the strike. In a crash the put seller can be assigned well above the market or the covered call writer can be left holding depreciated shares. Premiums cushion only part of that loss. A calm year does not show what happens in a severe decline, and one large loss can outweigh many small gains.",
+          "explanation": "Both stages trade away upside while retaining considerable downside.",
+          "hint": "Follow the shares in a rally and in a crash."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Option Strategies and LEAPS",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "option-strategies",
+          "prompt": "Someone insists, \"If I'm bullish, I should always just buy calls — spreads and covered calls only limit my profit.\" Using the course's ideas about vertical spreads, volatility offset, covered calls and cash-secured puts, explain when these alternatives beat buying calls outright. Use a concrete example with numbers. (5–7 sentences.)",
+          "correctAnswer": "At expiration with the stock at $56, a $50 call bought for $4 earns $2 per share. Selling the $60 call for $1.20 reduces the entry price to $2.80, so the spread earns $3.20 instead. The sold call partly offsets exposure to falling implied volatility before expiration, but caps profit at $7.20. In a flat market, a covered call can earn premium on existing shares while an at-the-money purchased call expires worthless. A cash-secured put can earn premium while its seller waits to buy lower, but assignment can mean substantial losses in a crash. A large rally can favor the uncapped call instead.",
+          "explanation": "Match the magnitude of the expected move and the cost of volatility to the position.",
+          "hint": "Compare net outcomes rather than the direction alone."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the option strategies session",
+      "twothirds": "After the LEAPS session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "Supply every premise and compare cash paid, money received and limits on gains."
+      },
+      "third": {
+        "level": "Apply the option strategies session",
+        "topicFocus": "Compare net premiums, expiration values, assignment risk and upside caps in spreads, covered calls and secured puts."
+      },
+      "twothirds": {
+        "level": "Apply the LEAPS session",
+        "topicFocus": "Distinguish time value, movement in implied volatility, cash reserves, rolling costs and execution risk."
+      },
+      "after": {
+        "level": "Cumulative case analysis",
+        "topicFocus": "Compare expiration outcomes, changing volatility, long-dated exposure and the cost of giving up upside."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A buyer pays $7 for a right and receives $3 for selling another right. How much cash leaves the account in total?",
+          "options": [
+            "The net outflow is $4 because the receipt offsets part of the cost.",
+            "The net outflow is $10 because both prices are costs."
+          ],
+          "modelAnswer": "The net outflow is $4 because the receipt offsets part of the cost."
+        },
+        {
+          "prompt": "A contract requires delivery at $55 even if the market reaches $70. The seller received $2 up front. What are total receipts per share on delivery?",
+          "options": [
+            "The seller receives $72 including the premium.",
+            "The seller receives $57 including the premium."
+          ],
+          "modelAnswer": "The seller receives $57 including the premium."
+        },
+        {
+          "prompt": "A buyer spends $900 on a contract that can expire worthless and leaves $2,100 in cash. If the contract expires worthless and nothing else changes, what remains?",
+          "options": [
+            "The untouched $2,100 remains.",
+            "All $3,000 disappears with the contract."
+          ],
+          "modelAnswer": "The untouched $2,100 remains."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A trader pays $3 for a $50/$60 bull call spread. Shares finish at $66. What is the expiration profit per share?",
+          "options": [
+            "The $16 gain above $50 less $3 leaves $13.",
+            "The $10 strike gap less $3 leaves $7."
+          ],
+          "modelAnswer": "The $10 strike gap less $3 leaves $7."
+        },
+        {
+          "prompt": "A seller receives $2 for a $45 put and is assigned when shares trade at $30. What is the net loss per share?",
+          "options": [
+            "The $15 shortfall less $2 leaves a $13 loss.",
+            "The $2 premium is the most the seller can lose."
+          ],
+          "modelAnswer": "The $15 shortfall less $2 leaves a $13 loss."
+        },
+        {
+          "prompt": "Shares bought at $50 back a $55 call sold for $1.50. The shares are delivered at expiration when the market is $70. What was earned per share?",
+          "options": [
+            "The full $20 rally plus the premium yields $21.50.",
+            "The $5 appreciation to delivery plus the premium yields $6.50."
+          ],
+          "modelAnswer": "The $5 appreciation to delivery plus the premium yields $6.50."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "A $40 call costs $14 while shares trade at $50. How much is paid above immediate exercise value?",
+          "options": [
+            "The buyer pays $4 beyond the $10 exercise value.",
+            "The buyer pays $10 beyond the $4 exercise value."
+          ],
+          "modelAnswer": "The buyer pays $4 beyond the $10 exercise value."
+        },
+        {
+          "prompt": "A two-year call loses value as implied volatility falls while shares stay flat. Why can this happen?",
+          "options": [
+            "The slow pace of time decay makes volatility irrelevant.",
+            "The long-dated call is sensitive to changes in implied volatility."
+          ],
+          "modelAnswer": "The long-dated call is sensitive to changes in implied volatility."
+        },
+        {
+          "prompt": "An investor sells a call with four months left for $9 and buys a later call for $12. What did extending the position cost before fees?",
+          "options": [
+            "The extra outlay is $12 because the sale does not count.",
+            "The extra outlay is $3 per share."
+          ],
+          "modelAnswer": "The extra outlay is $3 per share."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "A trader sells a short-dated $60 call against a deep in-the-money long-dated call. Shares jump to $80. Why might closing the short leg be costly?",
+          "options": [
+            "The right sold now lets the buyer buy $20 below the market.",
+            "The later expiration of the long call cancels the short obligation."
+          ],
+          "modelAnswer": "The right sold now lets the buyer buy $20 below the market."
+        },
+        {
+          "prompt": "A fund rebounds to $25 at expiration. A $20 call cost $3.40 and a $20/$26 call spread cost $1.80. Which earned more per share?",
+          "options": [
+            "The single call earned more because the spread has an upside cap.",
+            "Both are worth $5, so the spread earned $1.60 more."
+          ],
+          "modelAnswer": "Both are worth $5, so the spread earned $1.60 more."
+        },
+        {
+          "prompt": "A $5,000 account holds one $1,400 call and $3,600 in cash. An alternative account invested all $5,000 in shares that fell 40%. The call expired worthless. Which account kept more?",
+          "options": [
+            "The call account kept $3,600 versus $3,000 for the shares.",
+            "The shares kept more because only the option lost 100% of its price."
+          ],
+          "modelAnswer": "The call account kept $3,600 versus $3,000 for the shares."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the stated strikes, premiums, time remaining and market outcome to explain the result",
+    "blurb": "Work out what each position costs, what it can earn and what it can lose.",
+    "thirdCallout": "Compare spread payoffs and the risk behind premium income. Ungraded practice.",
+    "twothirdsCallout": "Compare a long-dated call with shares and a cash reserve. Ungraded practice.",
+    "scanText": "A call buyer pays fourteen dollars for the right to buy at forty when the stock trades at fifty. Ten dollars represent immediate exercise value. The remaining four dollars pay for time and disappear at expiration.",
+    "equivalence": {
+      "prompt": "An investor buys a $50 call for $4 and sells a $60 call for $1.20. Why does a finish at $70 pay no more than a finish at $60?",
+      "correctAnswer": "Above $60, each dollar gained on the purchased call is offset by a dollar owed on the sold call.",
+      "userAnswer": "The extra ten dollars earned by the lower call are given up on the higher call, leaving the same net profit."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "option strategies and LEAPS",
+    "concept": "option strategy and long-dated call",
+    "advisory": "premium income, capped gains, downside exposure and capital reserves",
+    "grading": "net premiums, strike differences, assignment, time value and total portfolio outcomes",
+    "expertise": "option spreads, covered calls, cash-secured puts and LEAPS",
+    "tutor": "strikes, premiums, expiration dates and actual cash flows, distinguishing expiration payoffs from earlier market values",
+    "finalFocus": "Compare a single call with a spread, a covered call and a cash-secured put using a numerical example. Explain how volatility, upside limits and downside exposure affect the choice.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define a spread.\"\n- GOOD: \"A trader pays $3 for a $50/$60 call spread and shares finish at $75. Why is profit only $7 per share?\"\n- BAD: \"What are LEAPS?\"\n- GOOD: \"An investor buys a $40 call for $14 with shares at $50. Why does the investor lose $4 if shares finish unchanged?\""
+  }
+}
