@@ -1,0 +1,367 @@
+{
+  "title": "Stock Market Analysis 11",
+  "subject": "Technical Analysis, Breadth and Sentiment",
+  "version": "sma11-1",
+  "summary": "Test chart rules against evidence and compare index performance with participation and investor positioning.",
+  "description": "The index hits a record high, yet only 40% of its stocks trade above their 200-day averages. Who is carrying the rally, and what can that tell you about when it might end?",
+  "takeaway": "Evaluate trend rules across market conditions, measure participation and distinguish a warning about risk from a signal to trade.",
+  "topics": [
+    {
+      "slug": "technical-analysis",
+      "title": "Technical analysis: what holds up and what doesn't",
+      "blurb": "Test moving averages, chart patterns and volume signals against a benchmark after costs.",
+      "body": "# Technical analysis: what holds up and what doesn't\n\n## Reading the chart\n\nTechnical analysis tries to forecast prices from the history of prices and trading volume alone, without looking at earnings or the economy. It ranges from simple rules, like buying when a price rises above its long-term average, to elaborate pattern-reading with names like \"head and shoulders\" and \"cup and handle.\" Some of it rests on effects that have held up across decades and markets; much of it does not survive careful testing. This session separates the two, using the tools from earlier courses: the random-walk baseline, the horizons of momentum and reversal, and the backtesting pitfalls.\n\n## The test any rule must pass\n\nCourse 3 showed that random price series produce apparent trends, reversals and patterns purely by chance, and Course 4 showed how easily a rule can be fitted to past noise. A technical rule earns trust only if it beats a simple baseline, works across many markets and periods, keeps working with sensible parameter choices rather than one magic setting, and survives realistic trading costs. Most chart patterns fail at least one of these tests. A few rules pass all of them.\n\n## Trend following: the strongest case\n\nThe best-supported technical approach is trend following, which is the momentum effect from Course 3 applied to whole markets. A typical rule: hold an index while its price is above its 200-day moving average, and move to cash or bonds when it falls below. Rules like this have historically cut exposure during long bear markets — the 2000–02 and 2008 declines both took the S&P 500 well below its 200-day average early in the fall — and so reduced maximum drawdowns substantially. The same idea, applied across stocks, bonds, currencies and commodities, underlies the trend-following funds that, as Course 5 noted, have tended to profit in prolonged bear markets.\n\n## The cost of trend following\n\nTrend rules have two costs. They are late by design: they exit after a decline has begun and re-enter after a recovery has started, so they never catch the top or the bottom. And in markets that chop sideways around the average, they whipsaw: sell below the line, buy back above it, sell again, each time at a slightly worse price. In strong, steady bull markets, a trend rule typically lags buy-and-hold. Its value is mainly as insurance against long, deep declines, not as a way to beat the market in normal years.\n\n## Oversold and overbought\n\nIndicators like the Relative Strength Index (RSI) measure how far and how fast a price has moved recently, on a scale from 0 to 100. Readings below 30 are called oversold, above 70 overbought. For broad indexes, buying after short-term oversold readings has historically had a modest edge, consistent with the short-term reversal effect from Course 3. For single stocks the edge is weaker, and a stock can stay oversold for months as it trends toward zero. These indicators work best as measures of how stretched a move is, not as standalone signals.\n\n## Support and resistance\n\nSupport and resistance are price levels where a decline has tended to stop or an advance to stall: a previous high, a previous low, a round number. The evidence that these levels have predictive power is mixed. There is some basis for them: large numbers of orders cluster at round numbers and prior highs and lows, and investors who bought at a prior peak may sell when the price returns there to get even. But the levels are easy to draw after the fact and hard to apply consistently before it, which makes them vulnerable to hindsight.\n\n## Chart patterns\n\nNamed chart patterns — head and shoulders, double tops, flags, triangles — have the weakest evidence. They are defined loosely, so two analysts can see different patterns on the same chart, and studies that test them under precise definitions generally find small or inconsistent effects after costs. Their persistence owes more to how convincing they look in hindsight than to their record in advance.\n\n## Volume\n\nVolume, the number of shares traded, adds context. A breakout on heavy volume suggests broad participation; a rally on shrinking volume suggests fewer buyers are committing. Capitulation — a sharp decline on extremely heavy volume — sometimes marks the exhaustion of forced selling near a bottom. Volume helps interpret a price move but is rarely a reliable signal by itself.\n\n## Technical tools for a reversion investor\n\nFor an investor using the long-horizon reversion approach from Course 3, the useful technical tools are modest and specific: a long-term moving average or trend line to define how far below normal the price has fallen; signs of fading downside momentum, such as smaller declines and higher lows; and volume patterns that suggest selling is exhausting. All three help with timing entries in a strategy whose edge comes from elsewhere. None of them is the edge.\n\n## In the real world\n\nPicture an index that falls 50% over eighteen months, then recovers fully over the next three years. A trend-following investor sells when the index drops below its 200-day average, about 12% below the peak, and buys back when it rises above the average again, about 25% above the low. Along the way the rule whipsaws twice, costing a few percent each time. The trend follower avoids most of the 50% decline but also misses the first quarter of the recovery. Over the full cycle the trend follower ends up ahead of the buy-and-hold investor, with far smaller drawdowns. In the following five years of steady gains, the same rule whipsaws in two minor corrections and lags buy-and-hold by several percentage points. The rule did exactly what trend rules do: it paid insurance in the calm years and collected in the crash.",
+      "bodyMedium": "# Technical analysis: what holds up and what doesn't\n\n## Reading the chart\n\nTechnical analysis tries to forecast prices from the history of prices and trading volume alone, without looking at earnings or the economy. It ranges from simple rules, like buying when a price rises above its long-term average, to elaborate pattern-reading with names like \"head and shoulders\" and \"cup and handle.\" Some of it rests on effects that have held up across decades and markets; much of it does not survive careful testing. This session separates the two, using the tools from earlier courses: the random-walk baseline, the horizons of momentum and reversal, and the backtesting pitfalls.\n\n## The test any rule must pass\n\nCourse 3 showed that random price series produce apparent trends, reversals and patterns purely by chance, and Course 4 showed how easily a rule can be fitted to past noise. A technical rule earns trust only if it beats a simple baseline, works across many markets and periods, keeps working with sensible parameter choices rather than one magic setting, and survives realistic trading costs. Most chart patterns fail at least one of these tests. A few rules pass all of them.\n\n## Trend following: the strongest case\n\nThe best-supported technical approach is trend following, which is the momentum effect from Course 3 applied to whole markets. A typical rule: hold an index while its price is above its 200-day moving average, and move to cash or bonds when it falls below. Rules like this have historically cut exposure during long bear markets — the 2000–02 and 2008 declines both took the S&P 500 well below its 200-day average early in the fall — and so reduced maximum drawdowns substantially. The same idea, applied across stocks, bonds, currencies and commodities, underlies the trend-following funds that, as Course 5 noted, have tended to profit in prolonged bear markets.\n\n## The cost of trend following\n\nTrend rules have two costs. They are late by design: they exit after a decline has begun and re-enter after a recovery has started, so they never catch the top or the bottom. And in markets that chop sideways around the average, they whipsaw: sell below the line, buy back above it, sell again, each time at a slightly worse price. In strong, steady bull markets, a trend rule typically lags buy-and-hold. Its value is mainly as insurance against long, deep declines, not as a way to beat the market in normal years.\n\n## Oversold and overbought\n\nIndicators like the Relative Strength Index (RSI) measure how far and how fast a price has moved recently, on a scale from 0 to 100. Readings below 30 are called oversold, above 70 overbought. For broad indexes, buying after short-term oversold readings has historically had a modest edge, consistent with the short-term reversal effect from Course 3. For single stocks the edge is weaker, and a stock can stay oversold for months as it trends toward zero. These indicators work best as measures of how stretched a move is, not as standalone signals.\n\n## Support and resistance\n\nSupport and resistance are price levels where a decline has tended to stop or an advance to stall: a previous high, a previous low, a round number. The evidence that these levels have predictive power is mixed. There is some basis for them: large numbers of orders cluster at round numbers and prior highs and lows, and investors who bought at a prior peak may sell when the price returns there to get even. But the levels are easy to draw after the fact and hard to apply consistently before it, which makes them vulnerable to hindsight.\n\n## Chart patterns\n\nNamed chart patterns — head and shoulders, double tops, flags, triangles — have the weakest evidence. They are defined loosely, so two analysts can see different patterns on the same chart, and studies that test them under precise definitions generally find small or inconsistent effects after costs. Their persistence owes more to how convincing they look in hindsight than to their record in advance.\n\n## Volume\n\nVolume, the number of shares traded, adds context. A breakout on heavy volume suggests broad participation; a rally on shrinking volume suggests fewer buyers are committing. Capitulation — a sharp decline on extremely heavy volume — sometimes marks the exhaustion of forced selling near a bottom. Volume helps interpret a price move but is rarely a reliable signal by itself.\n\n## Technical tools for a reversion investor\n\nFor an investor using the long-horizon reversion approach from Course 3, the useful technical tools are modest and specific: a long-term moving average or trend line to define how far below normal the price has fallen; signs of fading downside momentum, such as smaller declines and higher lows; and volume patterns that suggest selling is exhausting. All three help with timing entries in a strategy whose edge comes from elsewhere. None of them is the edge.\n\n## In the real world\n\nPicture an index that falls 50% over eighteen months, then recovers fully over the next three years. A trend-following investor sells when the index drops below its 200-day average, about 12% below the peak, and buys back when it rises above the average again, about 25% above the low. Along the way the rule whipsaws twice, costing a few percent each time. The trend follower avoids most of the 50% decline but also misses the first quarter of the recovery. Over the full cycle the trend follower ends up ahead of the buy-and-hold investor, with far smaller drawdowns. In the following five years of steady gains, the same rule whipsaws in two minor corrections and lags buy-and-hold by several percentage points. The rule did exactly what trend rules do: it paid insurance in the calm years and collected in the crash.\n\n## Follow one unit through the decline\n\nStart the index at 100. A fall of 50% takes it to 50. An investor who sells 12% below the peak receives 88. Buying back 25% above the low means paying 62.50, not 75. The two percentages use different starting points.\n\nWith no interest, dividends, fees or intervening trades, the investor can buy 88 divided by 62.50, or 1.408 units. When the index recovers to 100, those units are worth 140.80. The investor who held one unit throughout has 100. This calculation isolates the effect of avoiding part of a prolonged decline. The two false starts in the reader would reduce that advantage. Their exact cost is not specified.",
+      "bodyLong": "# Technical analysis: what holds up and what doesn't\n\n## Reading the chart\n\nTechnical analysis tries to forecast prices from the history of prices and trading volume alone, without looking at earnings or the economy. It ranges from simple rules, like buying when a price rises above its long-term average, to elaborate pattern-reading with names like \"head and shoulders\" and \"cup and handle.\" Some of it rests on effects that have held up across decades and markets; much of it does not survive careful testing. This session separates the two, using the tools from earlier courses: the random-walk baseline, the horizons of momentum and reversal, and the backtesting pitfalls.\n\n## The test any rule must pass\n\nCourse 3 showed that random price series produce apparent trends, reversals and patterns purely by chance, and Course 4 showed how easily a rule can be fitted to past noise. A technical rule earns trust only if it beats a simple baseline, works across many markets and periods, keeps working with sensible parameter choices rather than one magic setting, and survives realistic trading costs. Most chart patterns fail at least one of these tests. A few rules pass all of them.\n\n## Trend following: the strongest case\n\nThe best-supported technical approach is trend following, which is the momentum effect from Course 3 applied to whole markets. A typical rule: hold an index while its price is above its 200-day moving average, and move to cash or bonds when it falls below. Rules like this have historically cut exposure during long bear markets — the 2000–02 and 2008 declines both took the S&P 500 well below its 200-day average early in the fall — and so reduced maximum drawdowns substantially. The same idea, applied across stocks, bonds, currencies and commodities, underlies the trend-following funds that, as Course 5 noted, have tended to profit in prolonged bear markets.\n\n## The cost of trend following\n\nTrend rules have two costs. They are late by design: they exit after a decline has begun and re-enter after a recovery has started, so they never catch the top or the bottom. And in markets that chop sideways around the average, they whipsaw: sell below the line, buy back above it, sell again, each time at a slightly worse price. In strong, steady bull markets, a trend rule typically lags buy-and-hold. Its value is mainly as insurance against long, deep declines, not as a way to beat the market in normal years.\n\n## Oversold and overbought\n\nIndicators like the Relative Strength Index (RSI) measure how far and how fast a price has moved recently, on a scale from 0 to 100. Readings below 30 are called oversold, above 70 overbought. For broad indexes, buying after short-term oversold readings has historically had a modest edge, consistent with the short-term reversal effect from Course 3. For single stocks the edge is weaker, and a stock can stay oversold for months as it trends toward zero. These indicators work best as measures of how stretched a move is, not as standalone signals.\n\n## Support and resistance\n\nSupport and resistance are price levels where a decline has tended to stop or an advance to stall: a previous high, a previous low, a round number. The evidence that these levels have predictive power is mixed. There is some basis for them: large numbers of orders cluster at round numbers and prior highs and lows, and investors who bought at a prior peak may sell when the price returns there to get even. But the levels are easy to draw after the fact and hard to apply consistently before it, which makes them vulnerable to hindsight.\n\n## Chart patterns\n\nNamed chart patterns — head and shoulders, double tops, flags, triangles — have the weakest evidence. They are defined loosely, so two analysts can see different patterns on the same chart, and studies that test them under precise definitions generally find small or inconsistent effects after costs. Their persistence owes more to how convincing they look in hindsight than to their record in advance.\n\n## Volume\n\nVolume, the number of shares traded, adds context. A breakout on heavy volume suggests broad participation; a rally on shrinking volume suggests fewer buyers are committing. Capitulation — a sharp decline on extremely heavy volume — sometimes marks the exhaustion of forced selling near a bottom. Volume helps interpret a price move but is rarely a reliable signal by itself.\n\n## Technical tools for a reversion investor\n\nFor an investor using the long-horizon reversion approach from Course 3, the useful technical tools are modest and specific: a long-term moving average or trend line to define how far below normal the price has fallen; signs of fading downside momentum, such as smaller declines and higher lows; and volume patterns that suggest selling is exhausting. All three help with timing entries in a strategy whose edge comes from elsewhere. None of them is the edge.\n\n## In the real world\n\nPicture an index that falls 50% over eighteen months, then recovers fully over the next three years. A trend-following investor sells when the index drops below its 200-day average, about 12% below the peak, and buys back when it rises above the average again, about 25% above the low. Along the way the rule whipsaws twice, costing a few percent each time. The trend follower avoids most of the 50% decline but also misses the first quarter of the recovery. Over the full cycle the trend follower ends up ahead of the buy-and-hold investor, with far smaller drawdowns. In the following five years of steady gains, the same rule whipsaws in two minor corrections and lags buy-and-hold by several percentage points. The rule did exactly what trend rules do: it paid insurance in the calm years and collected in the crash.\n\n## Follow one unit through the decline\n\nStart the index at 100. A fall of 50% takes it to 50. An investor who sells 12% below the peak receives 88. Buying back 25% above the low means paying 62.50, not 75. The two percentages use different starting points.\n\nWith no interest, dividends, fees or intervening trades, the investor can buy 88 divided by 62.50, or 1.408 units. When the index recovers to 100, those units are worth 140.80. The investor who held one unit throughout has 100. This calculation isolates the effect of avoiding part of a prolonged decline. The two false starts in the reader would reduce that advantage. Their exact cost is not specified.\n\n## What if the market changes direction repeatedly?\n\nSuppose the index crosses below its average at 98, rebounds above it at 102, and repeats that sequence. A trader starting with one unit who sells at 98 and reinvests the proceeds at 102 now holds about 0.961 units. After two such round trips the holding is about 0.923 units. The index can finish at its starting level while the trader owns fewer units. Fees and spreads make each reversal more expensive.\n\nThat explains why the same rule can help in one period and hurt in another. A useful comparison reports both the largest decline from a prior peak and the ending wealth. An investor seeking smaller losses during extended declines might accept some lag in a rising market, but the two outcomes should be measured separately.\n\n## Count the warnings that went nowhere\n\nA chart reader finds a pattern before three crashes. Suppose the pattern also appeared on 27 other occasions without a crash in the following month. In this sample only three of 30 warnings were followed by a crash. Whether that 10% rate is informative depends on how often comparable months had crashes without the warning.\n\nBefore examining a new period, specify the pattern, the size of decline that counts as a crash and the time allowed for it to occur. Apply the same definitions to every eligible observation. Then compare a trading rule with simply holding the index after costs, including missed gains while out of the market. If a tiny change to the pattern destroys the result, the original choice may have captured noise.",
+      "distractor": "A chart pattern that appeared before three well-known crashes reliably forecasts the next one.",
+      "focus": [
+        "random patterns and hindsight",
+        "baseline and out-of-sample tests",
+        "robustness across settings and costs",
+        "moving averages in prolonged declines",
+        "lag and whipsaw",
+        "oversold readings across assets",
+        "support and resistance",
+        "volume and capitulation",
+        "entry timing versus strategy edge"
+      ]
+    },
+    {
+      "slug": "breadth-sentiment",
+      "title": "Breadth and sentiment indicators",
+      "blurb": "Compare index moves with the number of stocks participating, investor surveys and actual flows.",
+      "body": "# Breadth and sentiment indicators\n\n## What's under the surface\n\nA stock index is a single number summarizing hundreds of stocks, and it can hide a lot. An index near its high can be held up by a handful of giants while most of its members are falling. And the price alone says nothing about how investors feel: whether they are euphoric and fully invested or terrified and sitting in cash. Breadth indicators measure how many stocks are participating in a move; sentiment indicators measure the crowd's mood and positioning. Both are most useful at extremes, and both are better at describing conditions than at timing turns.\n\n## Breadth: participation\n\nThe simplest breadth measures count winners and losers. The advance-decline line adds up, day by day, the number of rising stocks minus the number of falling stocks. A healthy rally lifts most stocks, so the line rises with the index. Other measures track the percentage of stocks trading above their 200-day moving averages, or the number of stocks making new 52-week highs versus new lows.\n\n## Narrow leadership and divergence\n\nA divergence occurs when the index makes new highs while breadth weakens: fewer stocks rising, fewer above their long-term averages, more new lows. It means the index is being carried by a shrinking group of large stocks. This doesn't predict a decline on any particular schedule — narrow markets can persist for a long time, and a handful of dominant companies can keep rising — but it means the rally rests on a narrow base, and it has preceded several major tops.\n\n## Breadth at bottoms\n\nBreadth is also informative at bottoms. At the worst of a selloff, nearly every stock is falling and only a small share sits above its 200-day average. A sudden swing to extremely broad buying — a day or a run of days when the great majority of stocks rise on heavy volume — signals that selling pressure has flipped to buying across the market. Such \"breadth thrusts\" are rare, but they have historically occurred near the start of major advances. And when an index makes a lower low but fewer stocks make new lows than at the previous low, the decline is losing participation, the breadth version of the fading momentum described in Course 3.\n\n## Sentiment: the contrarian logic\n\nSentiment indicators rest on a simple logic. If almost everyone is bullish, most of them have already bought, so there are few buyers left to push prices higher. If almost everyone is bearish, most have already sold, so there are few sellers left. Extreme optimism therefore tends to precede weak returns and extreme pessimism strong ones. The key word is extreme: at moderate readings, sentiment tells you little.\n\n## Survey sentiment\n\nSome indicators simply ask investors. Weekly surveys of individual investors, such as the one published by the American Association of Individual Investors (AAII), report the percentage who are bullish and bearish about the next six months. Readings where bears heavily outnumber bulls have historically been followed by above-average returns, and lopsided bullishness by below-average returns, though the relationship is noisy. Surveys measure what people say; positioning measures what they do, and the two can differ.\n\n## Options and volatility sentiment\n\nThe put/call ratio compares the volume of puts traded with the volume of calls. A spike in put buying means investors are paying up for protection, a sign of fear; very low put buying signals complacency. The VIX, covered in Course 9, is the most widely watched fear gauge: very high readings coincide with panic and have tended to occur near bottoms, while very low readings reflect calm that can persist but leaves little cushion. Like the other measures, these work best at extremes and in combination.\n\n## Positioning and flows\n\nOther indicators track what investors are doing with their money. Fund flows show money moving into or out of stock funds; heavy outflows after a decline signal capitulation, heavy inflows after a long rise signal enthusiasm. Margin debt, money borrowed to buy stocks, tends to peak near market tops, and its forced unwinding deepens declines. Short interest, the share of a stock's shares sold short, shows how many investors are betting on a fall; very high short interest makes a stock vulnerable to a short squeeze, when short sellers are forced to buy back into a rising price.\n\n## Why sentiment is a poor timer\n\nThe great difficulty with sentiment is that extremes can grow more extreme. Euphoria can last for a year before a top, and fear can deepen for months before a bottom. Investors who sold every time sentiment looked frothy during a long bull market missed large gains. Sentiment is best used as a condition, not a trigger: extreme fear makes it more likely that a deep drawdown is near its end, and extreme euphoria makes it more likely that risk is underpriced, but the actual turn usually needs something else, such as improving breadth, fading momentum, or a change in the fundamentals.\n\n## In the real world\n\nPicture a technology-led bull market in its third year. The Nasdaq-100 sets new highs, but the share of Nasdaq stocks above their 200-day averages has fallen from 80% to 45%, new lows are rising, investor surveys show bulls outnumbering bears three to one, and margin debt is at a record. Nothing happens for five more months; the index climbs another 8%. Then rates jump and the index falls 35% over a year. Near the low, the picture has reversed: bears outnumber bulls two to one, the put/call ratio has spiked, stock funds have seen months of outflows, and the index makes one last lower low while far fewer stocks make new lows than in the prior selloff. Two weeks later, a broad rally lifts more than 90% of stocks on two consecutive days. None of these readings named the day of the turn, but at both extremes they described the risk accurately.",
+      "bodyMedium": "# Breadth and sentiment indicators\n\n## What's under the surface\n\nA stock index is a single number summarizing hundreds of stocks, and it can hide a lot. An index near its high can be held up by a handful of giants while most of its members are falling. And the price alone says nothing about how investors feel: whether they are euphoric and fully invested or terrified and sitting in cash. Breadth indicators measure how many stocks are participating in a move; sentiment indicators measure the crowd's mood and positioning. Both are most useful at extremes, and both are better at describing conditions than at timing turns.\n\n## Breadth: participation\n\nThe simplest breadth measures count winners and losers. The advance-decline line adds up, day by day, the number of rising stocks minus the number of falling stocks. A healthy rally lifts most stocks, so the line rises with the index. Other measures track the percentage of stocks trading above their 200-day moving averages, or the number of stocks making new 52-week highs versus new lows.\n\n## Narrow leadership and divergence\n\nA divergence occurs when the index makes new highs while breadth weakens: fewer stocks rising, fewer above their long-term averages, more new lows. It means the index is being carried by a shrinking group of large stocks. This doesn't predict a decline on any particular schedule — narrow markets can persist for a long time, and a handful of dominant companies can keep rising — but it means the rally rests on a narrow base, and it has preceded several major tops.\n\n## Breadth at bottoms\n\nBreadth is also informative at bottoms. At the worst of a selloff, nearly every stock is falling and only a small share sits above its 200-day average. A sudden swing to extremely broad buying — a day or a run of days when the great majority of stocks rise on heavy volume — signals that selling pressure has flipped to buying across the market. Such \"breadth thrusts\" are rare, but they have historically occurred near the start of major advances. And when an index makes a lower low but fewer stocks make new lows than at the previous low, the decline is losing participation, the breadth version of the fading momentum described in Course 3.\n\n## Sentiment: the contrarian logic\n\nSentiment indicators rest on a simple logic. If almost everyone is bullish, most of them have already bought, so there are few buyers left to push prices higher. If almost everyone is bearish, most have already sold, so there are few sellers left. Extreme optimism therefore tends to precede weak returns and extreme pessimism strong ones. The key word is extreme: at moderate readings, sentiment tells you little.\n\n## Survey sentiment\n\nSome indicators simply ask investors. Weekly surveys of individual investors, such as the one published by the American Association of Individual Investors (AAII), report the percentage who are bullish and bearish about the next six months. Readings where bears heavily outnumber bulls have historically been followed by above-average returns, and lopsided bullishness by below-average returns, though the relationship is noisy. Surveys measure what people say; positioning measures what they do, and the two can differ.\n\n## Options and volatility sentiment\n\nThe put/call ratio compares the volume of puts traded with the volume of calls. A spike in put buying means investors are paying up for protection, a sign of fear; very low put buying signals complacency. The VIX, covered in Course 9, is the most widely watched fear gauge: very high readings coincide with panic and have tended to occur near bottoms, while very low readings reflect calm that can persist but leaves little cushion. Like the other measures, these work best at extremes and in combination.\n\n## Positioning and flows\n\nOther indicators track what investors are doing with their money. Fund flows show money moving into or out of stock funds; heavy outflows after a decline signal capitulation, heavy inflows after a long rise signal enthusiasm. Margin debt, money borrowed to buy stocks, tends to peak near market tops, and its forced unwinding deepens declines. Short interest, the share of a stock's shares sold short, shows how many investors are betting on a fall; very high short interest makes a stock vulnerable to a short squeeze, when short sellers are forced to buy back into a rising price.\n\n## Why sentiment is a poor timer\n\nThe great difficulty with sentiment is that extremes can grow more extreme. Euphoria can last for a year before a top, and fear can deepen for months before a bottom. Investors who sold every time sentiment looked frothy during a long bull market missed large gains. Sentiment is best used as a condition, not a trigger: extreme fear makes it more likely that a deep drawdown is near its end, and extreme euphoria makes it more likely that risk is underpriced, but the actual turn usually needs something else, such as improving breadth, fading momentum, or a change in the fundamentals.\n\n## In the real world\n\nPicture a technology-led bull market in its third year. The Nasdaq-100 sets new highs, but the share of Nasdaq stocks above their 200-day averages has fallen from 80% to 45%, new lows are rising, investor surveys show bulls outnumbering bears three to one, and margin debt is at a record. Nothing happens for five more months; the index climbs another 8%. Then rates jump and the index falls 35% over a year. Near the low, the picture has reversed: bears outnumber bulls two to one, the put/call ratio has spiked, stock funds have seen months of outflows, and the index makes one last lower low while far fewer stocks make new lows than in the prior selloff. Two weeks later, a broad rally lifts more than 90% of stocks on two consecutive days. None of these readings named the day of the turn, but at both extremes they described the risk accurately.\n\n## A record high on a losing day for most stocks\n\nImagine an index of 100 stocks. Five large companies account for 60% of its starting value and each gains 3%. The other 95 companies account for 40% and each loses 1%. The large group contributes 1.8 percentage points and the rest subtract 0.4 points. The index gains 1.4%.\n\nThe advance-decline line counts companies rather than dollars. Five advances minus 95 declines reduces the line by 90. Both measures are accurate. One tells the investor how the weighted portfolio performed; the other shows how unusual a gain was among individual companies. Neither tells us when the five leaders will stop rising.",
+      "bodyLong": "# Breadth and sentiment indicators\n\n## What's under the surface\n\nA stock index is a single number summarizing hundreds of stocks, and it can hide a lot. An index near its high can be held up by a handful of giants while most of its members are falling. And the price alone says nothing about how investors feel: whether they are euphoric and fully invested or terrified and sitting in cash. Breadth indicators measure how many stocks are participating in a move; sentiment indicators measure the crowd's mood and positioning. Both are most useful at extremes, and both are better at describing conditions than at timing turns.\n\n## Breadth: participation\n\nThe simplest breadth measures count winners and losers. The advance-decline line adds up, day by day, the number of rising stocks minus the number of falling stocks. A healthy rally lifts most stocks, so the line rises with the index. Other measures track the percentage of stocks trading above their 200-day moving averages, or the number of stocks making new 52-week highs versus new lows.\n\n## Narrow leadership and divergence\n\nA divergence occurs when the index makes new highs while breadth weakens: fewer stocks rising, fewer above their long-term averages, more new lows. It means the index is being carried by a shrinking group of large stocks. This doesn't predict a decline on any particular schedule — narrow markets can persist for a long time, and a handful of dominant companies can keep rising — but it means the rally rests on a narrow base, and it has preceded several major tops.\n\n## Breadth at bottoms\n\nBreadth is also informative at bottoms. At the worst of a selloff, nearly every stock is falling and only a small share sits above its 200-day average. A sudden swing to extremely broad buying — a day or a run of days when the great majority of stocks rise on heavy volume — signals that selling pressure has flipped to buying across the market. Such \"breadth thrusts\" are rare, but they have historically occurred near the start of major advances. And when an index makes a lower low but fewer stocks make new lows than at the previous low, the decline is losing participation, the breadth version of the fading momentum described in Course 3.\n\n## Sentiment: the contrarian logic\n\nSentiment indicators rest on a simple logic. If almost everyone is bullish, most of them have already bought, so there are few buyers left to push prices higher. If almost everyone is bearish, most have already sold, so there are few sellers left. Extreme optimism therefore tends to precede weak returns and extreme pessimism strong ones. The key word is extreme: at moderate readings, sentiment tells you little.\n\n## Survey sentiment\n\nSome indicators simply ask investors. Weekly surveys of individual investors, such as the one published by the American Association of Individual Investors (AAII), report the percentage who are bullish and bearish about the next six months. Readings where bears heavily outnumber bulls have historically been followed by above-average returns, and lopsided bullishness by below-average returns, though the relationship is noisy. Surveys measure what people say; positioning measures what they do, and the two can differ.\n\n## Options and volatility sentiment\n\nThe put/call ratio compares the volume of puts traded with the volume of calls. A spike in put buying means investors are paying up for protection, a sign of fear; very low put buying signals complacency. The VIX, covered in Course 9, is the most widely watched fear gauge: very high readings coincide with panic and have tended to occur near bottoms, while very low readings reflect calm that can persist but leaves little cushion. Like the other measures, these work best at extremes and in combination.\n\n## Positioning and flows\n\nOther indicators track what investors are doing with their money. Fund flows show money moving into or out of stock funds; heavy outflows after a decline signal capitulation, heavy inflows after a long rise signal enthusiasm. Margin debt, money borrowed to buy stocks, tends to peak near market tops, and its forced unwinding deepens declines. Short interest, the share of a stock's shares sold short, shows how many investors are betting on a fall; very high short interest makes a stock vulnerable to a short squeeze, when short sellers are forced to buy back into a rising price.\n\n## Why sentiment is a poor timer\n\nThe great difficulty with sentiment is that extremes can grow more extreme. Euphoria can last for a year before a top, and fear can deepen for months before a bottom. Investors who sold every time sentiment looked frothy during a long bull market missed large gains. Sentiment is best used as a condition, not a trigger: extreme fear makes it more likely that a deep drawdown is near its end, and extreme euphoria makes it more likely that risk is underpriced, but the actual turn usually needs something else, such as improving breadth, fading momentum, or a change in the fundamentals.\n\n## In the real world\n\nPicture a technology-led bull market in its third year. The Nasdaq-100 sets new highs, but the share of Nasdaq stocks above their 200-day averages has fallen from 80% to 45%, new lows are rising, investor surveys show bulls outnumbering bears three to one, and margin debt is at a record. Nothing happens for five more months; the index climbs another 8%. Then rates jump and the index falls 35% over a year. Near the low, the picture has reversed: bears outnumber bulls two to one, the put/call ratio has spiked, stock funds have seen months of outflows, and the index makes one last lower low while far fewer stocks make new lows than in the prior selloff. Two weeks later, a broad rally lifts more than 90% of stocks on two consecutive days. None of these readings named the day of the turn, but at both extremes they described the risk accurately.\n\n## A record high on a losing day for most stocks\n\nImagine an index of 100 stocks. Five large companies account for 60% of its starting value and each gains 3%. The other 95 companies account for 40% and each loses 1%. The large group contributes 1.8 percentage points and the rest subtract 0.4 points. The index gains 1.4%.\n\nThe advance-decline line counts companies rather than dollars. Five advances minus 95 declines reduces the line by 90. Both measures are accurate. One tells the investor how the weighted portfolio performed; the other shows how unusual a gain was among individual companies. Neither tells us when the five leaders will stop rising.\n\n## Separate the time horizons\n\nSuppose 75 of those 100 companies traded above their own 200-day averages in January and only 40 do so in June. Participation on that measure has fallen 35 percentage points. That does not mean that 60 companies fell today. A stock can rise today while still trading far below its long-term average. The daily count and the long-term comparison answer different questions.\n\n## Look for changes during a selloff\n\nAn index falls to 800 as 65 members reach new 52-week lows. It later falls to 780, but only 22 members reach new lows. The index has weakened again, yet fewer stocks have broken their previous lows. This is evidence that the decline is narrowing. It does not establish that the other 78 stocks rose that day.\n\nNow suppose 92 members advance on heavy volume the next day and 94 advance the day after. The new evidence goes beyond a decline losing participants: buying has spread through the index. That sequence has more to say about demand than a bearish survey alone, even though another decline remains possible.\n\n## Compare words with commitments\n\nTwo surveys show equally intense fear. In the first market, funds continue to attract money and borrowing remains high. In the second, investors have withdrawn money for months and reduced debt. The argument that many potential sellers have already sold has more direct support in the second market. Even there, withdrawals describe past transactions. They do not count how many sellers remain or guarantee a rebound.",
+      "distractor": "A record high in a weighted index proves that most of its members are rising.",
+      "focus": [
+        "advance-decline line",
+        "share above long-term averages",
+        "narrow leadership",
+        "fewer new lows and breadth thrusts",
+        "contrarian logic at extremes",
+        "surveys versus positions",
+        "put/call ratio and VIX",
+        "outflows and margin debt",
+        "short squeezes and timing uncertainty"
+      ]
+    }
+  ],
+  "primers": [
+    {
+      "slug": "reasoning-primer-subject",
+      "title": "How to reason about technical, breadth and sentiment cases",
+      "blurb": "Use market conditions and test results to judge a claim about a turning point.",
+      "lectureTitle": "Primer: How to reason about technical, breadth and sentiment cases",
+      "body": "# How to reason about technical, breadth and sentiment cases\n\nThis short primer prepares you for the Stock Market Analysis diagnostic. That check is ungraded practice — it never affects your course grade. It is drawn from the two sessions of this one-day course and asks you to apply what you have learned to a specific situation, not to recite a definition.\n\n## It tests application, not memorization\n\nA diagnostic question gives you a small, concrete scene — an index at a record high while most of its stocks are falling, a trend rule that lagged for five years and then avoided a crash, an investor who sold on bullish sentiment and missed a year of gains — and asks what the course's ideas tell you about it. Knowing the words \"moving average\" or \"put/call ratio\" is not enough; the question wants you to recognize when you are looking at one and why it matters here.\n\n## What the questions reward\n- Naming the right idea — match the situation to the concept that fits it: the testing standard for technical rules, trend following, lag and whipsaw, oversold readings, support and resistance, chart patterns, volume and capitulation, breadth, divergence, breadth thrusts, contrarian sentiment, surveys, the put/call ratio, flows, margin debt, short interest, or sentiment as a condition rather than a trigger.\n- Using evidence from the scene — point to the detail in the situation that supports your answer (how many stocks are participating, how extreme the reading is, whether the market trended or chopped, whether the rule was tested out of sample) rather than answering from a general impression.\n- Avoiding the \"the chart says\" story — the course replaces confident pattern-reading with careful accounting of which signals have a tested record and how strong it is. The best answers separate signals that describe conditions from signals that predict turns.\n\n## How to do this activity well\n\n1. Read the situation first, then ask which topic it belongs to.\n2. Find the detail that decides it — what in the scene makes one answer better than another.\n3. For written items, give the core idea in a sentence or two — clear and correct beats long and padded.\n\nTake it as often as you like; the questions are freshly generated every time, and there is no penalty for any answer."
+    },
+    {
+      "slug": "reasoning-primer-general",
+      "title": "Core reasoning skills",
+      "blurb": "Look for missing comparisons, untested assumptions and false alarms in a specific case.",
+      "lectureTitle": "Primer: Core reasoning skills",
+      "body": "# Core reasoning skills\n\nThis short primer prepares you for the General Reasoning diagnostic — an ungraded check that tests five genuine reasoning skills. These are the same skills you use to decide what a set of facts really shows, so they matter directly for judging trades, price charts, and claims about the market.\n\n## The five skills\n- Analysis — break an argument into parts: find its point (the conclusion), the reasons given for it, and any hidden assumption it leans on. Ask: \"What is this trying to convince me of, and what does it take for granted?\"\n- Inference — work out what follows from what you're told, and how strongly. Tell apart what must be true, what is likely, and what is only possible.\n- Evaluation — judge how much the reasons actually support the point. Notice when evidence is beside the point, a source isn't trustworthy, or a step doesn't really connect.\n- Deduction — reasoning where true starting facts guarantee the conclusion. If the starting facts are true, the conclusion can't be false. Watch for sneaky forms that only look airtight.\n- Induction — reasoning from a few examples to a probable general rule or prediction. Strong induction uses many fair examples; weak induction over-generalizes from too few — as when a chart pattern that preceded three memorable crashes is declared a reliable warning, ignoring the many times it appeared and nothing happened.\n\n## A recurring trap: things that move together\n\nMost wrong answers are statements that sound reasonable but are not actually backed up by what you were told. The discipline this check rewards is the same one careful market analysis demands: keep apart what the facts show, what you're assuming, and what only sounds right. Two prices moving together does not prove one causes the other.\n\n## How to do this activity well\n\n1. Find the point (conclusion) first, then the reasons.\n2. Ask which of the five skills the question is testing (a hidden-assumption question is analysis; a \"what follows\" question is inference or deduction; a \"how good is this reasoning\" question is evaluation).\n3. Pick the option that follows only from what you were given — not the one that merely sounds true or appealing.\n\nTake it as often as you like; the questions are freshly generated every time, and it never affects your grade."
+    }
+  ],
+  "assignments": [
+    {
+      "kind": "homework",
+      "title": "Homework 1 — Technical analysis: what holds up and what doesn't",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "technical-analysis",
+          "prompt": "An investor follows a rule of holding an index only while it is above its 200-day moving average. Explain what this rule tends to accomplish in a long bear market, what it costs in a choppy sideways market, and why it usually lags buy-and-hold in a steady bull market. (3–5 sentences.)",
+          "correctAnswer": "In a long bear market the rule can move the investor out after the initial fall and avoid much of the remaining drawdown. Repeated crossings in a sideways market can force sales below the average and repurchases at higher prices, with trading costs on top. In a rising market an exit during a correction and a late reentry can leave the investor behind buy-and-hold. The benefit is mainly reduced exposure to sustained declines, not a guaranteed return advantage.",
+          "explanation": "The rule reacts to a move already underway, so its usefulness depends on whether the move persists.",
+          "hint": "Compare one prolonged decline with several quick reversals."
+        },
+        {
+          "topicSlug": "technical-analysis",
+          "prompt": "A trader points to three famous crashes that were each preceded by a \"head and shoulders\" pattern and concludes the pattern reliably predicts crashes. Using the testing standard from the course, explain what is wrong with this conclusion. (3–5 sentences.)",
+          "correctAnswer": "Choosing crashes first leaves out every time the pattern appeared without a crash. Loose definitions also make it easy to see the pattern with hindsight, even in random prices. Specify the pattern and prediction window in advance, count false alarms and missed crashes, and test on fresh periods and markets. Compare against a simple benchmark after realistic trading costs and vary the settings to check robustness.",
+          "explanation": "A pattern preceding selected crashes does not show how often its warnings succeed.",
+          "hint": "Which charts were excluded when the trader began with famous crashes?"
+        }
+      ]
+    },
+    {
+      "kind": "homework",
+      "title": "Homework 2 — Breadth and sentiment indicators",
+      "instructions": "Complete 12 case-based questions using the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "breadth-sentiment",
+          "prompt": "An index hits a new all-time high while the percentage of its stocks above their 200-day averages falls from 75% to 40%. Explain what this divergence means and why it doesn't by itself tell you when a decline will start. (3–5 sentences.)",
+          "correctAnswer": "The share above the long-term average fell 35 percentage points even as the index reached a high. A shrinking group of heavily weighted leaders can lift the index while many members weaken. This makes the advance less broadly supported, but those leaders can continue rising for months. The divergence warns of concentration without dating a reversal.",
+          "explanation": "Index weights and participation counts measure different things.",
+          "hint": "Compare how a large company affects the index with its single vote in the count."
+        },
+        {
+          "topicSlug": "breadth-sentiment",
+          "prompt": "A survey shows bears outnumbering bulls by a wide margin, the put/call ratio has spiked, and stock funds have seen heavy outflows for three months. Explain what the contrarian logic says about this combination and why it is better used as a condition than as a buy signal. (3–5 sentences.)",
+          "correctAnswer": "The survey points to widespread fear, the put/call spike suggests demand for protection and the outflows show investors have withdrawn money. If many potential sellers have already sold, less selling pressure may remain. Fear can still intensify and withdrawals can continue, so these readings do not identify the low. Fewer new lows on a further decline or broad buying on heavy volume would add evidence that conditions are changing.",
+          "explanation": "Evidence of pessimism is different from evidence that buyers have returned.",
+          "hint": "Which observation would show buying rather than fear?"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "title": "Course Test — Technical Analysis, Breadth and Sentiment",
+      "instructions": "Apply both sessions to 13 cases. Follow the response length in each prompt.",
+      "problems": [
+        {
+          "topicSlug": "breadth-sentiment",
+          "prompt": "A colleague says, \"The index is at a record high, so the market is healthy.\" Using the course's ideas, respond: explain what breadth measures, what a divergence between the index and its breadth indicates, and what breadth tends to look like at major bottoms. (4–6 sentences.)",
+          "correctAnswer": "Breadth measures how many stocks participate, using advances minus declines, new highs and lows or the fraction above long-term averages. A few large stocks can lift a weighted index to a record while those measures deteriorate. Such divergence suggests narrow leadership but does not date a top. Near major lows very few members may remain above their averages, followed by fewer new lows even as the index slips further. A subsequent surge of broad buying on heavy volume can signal improving demand without guaranteeing a lasting advance.",
+          "explanation": "A record in a weighted average need not describe the typical stock.",
+          "hint": "Contrast the index weights with a count of its advancing members."
+        },
+        {
+          "topicSlug": "breadth-sentiment",
+          "prompt": "An investor sold everything when sentiment surveys showed extreme bullishness, then watched the market rise another 15% over the next year. Explain the contrarian logic behind sentiment indicators, why extremes can become more extreme, and what additional evidence the investor might have waited for. (4–6 sentences.)",
+          "correctAnswer": "Extreme optimism can mean that many investors have already bought and fewer buyers remain. Survey opinions need not match actual holdings, however, and new money can keep entering for months. A further 15% rise illustrates the cost of treating a risk condition as an immediate exit signal. The investor could have looked for deteriorating participation, fading momentum or a break in the long-term trend. Fund flows and margin borrowing could also help check whether optimistic opinions were reflected in positions.",
+          "explanation": "An extreme reading describes the crowd without determining when demand will fade.",
+          "hint": "Separate evidence of enthusiasm from evidence that the advance is weakening."
+        }
+      ]
+    },
+    {
+      "kind": "final",
+      "title": "Final — Technical Analysis, Breadth and Sentiment",
+      "instructions": "Complete 13 cumulative cases, including a final written analysis.",
+      "problems": [
+        {
+          "topicSlug": "technical-analysis",
+          "prompt": "Someone insists, \"Technical analysis is either all nonsense or the only thing that matters.\" Using the course's ideas, explain which technical approaches have held up under testing, which have not, and why, and how the useful ones fit into a strategy whose edge comes from elsewhere. Use a concrete example. (5–7 sentences.)",
+          "correctAnswer": "A technical rule deserves weight when it beats a simple benchmark after costs across markets, fresh periods and reasonable variations in the settings. Long-term trend rules have historically reduced some prolonged drawdowns, but late entries and repeated reversals can hurt returns. Short-term oversold readings have shown a modest reversal tendency in broad indexes, not a dependable floor for individual stocks. Loosely drawn patterns invite hindsight and often fail when defined precisely and tested after costs. For example, a reversion investor with an independent reason to expect recovery might observe that an index far below its average is making higher lows after heavy selling. Those observations can help time entry without proving that the underlying recovery thesis is sound.",
+          "explanation": "Separate a repeatable rule from a retrospective pattern and distinguish execution timing from the source of expected return.",
+          "hint": "Explain what the investor already believed before consulting the chart."
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "labels": {
+      "before": "Before the course",
+      "third": "After the technical analysis session",
+      "twothirds": "After the breadth and sentiment session",
+      "after": "After the intensive"
+    },
+    "subjectSpecs": {
+      "before": {
+        "level": "Introductory, plain language",
+        "topicFocus": "State all premises. Compare selective examples with complete records and weighted results with individual counts."
+      },
+      "third": {
+        "level": "Apply technical analysis",
+        "topicFocus": "Evaluate moving-average rules across market paths, false alarms, costs and the limits of oversold readings."
+      },
+      "twothirds": {
+        "level": "Apply breadth and sentiment",
+        "topicFocus": "Compare daily participation, new lows, surveys, flows and evidence of broad buying."
+      },
+      "after": {
+        "level": "Cumulative evidence assessment",
+        "topicFocus": "Combine the price trend, volume, breadth and sentiment while separating market conditions from precise timing claims."
+      }
+    },
+    "generalSpecs": {
+      "before": {
+        "level": "Accessible, one-step reasoning.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "third": {
+        "level": "Accessible but slightly more demanding.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "twothirds": {
+        "level": "Moderately demanding, sometimes two-step.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      },
+      "after": {
+        "level": "Demanding multi-step reasoning where appropriate.",
+        "topicFocus": "Neutral everyday cases testing assumptions, inference, source quality, deduction, and generalization."
+      }
+    },
+    "subjectItems": {
+      "before": [
+        {
+          "prompt": "A warning appeared before three storms but also on 27 calm days. How often was a warning followed by a storm in this record?",
+          "options": [
+            "Three of 30 warnings were followed by storms.",
+            "All warnings succeeded because the three storms were preceded by warnings."
+          ],
+          "modelAnswer": "Three of 30 warnings were followed by storms."
+        },
+        {
+          "prompt": "One shop gains $100 in sales and nine others each lose $5. How can total sales rise?",
+          "options": [
+            "A rising total means most shops gained.",
+            "The $100 gain exceeds the combined $45 loss."
+          ],
+          "modelAnswer": "The $100 gain exceeds the combined $45 loss."
+        },
+        {
+          "prompt": "A survey finds 80 of 100 people plan to sell. No transaction records are available. What is known?",
+          "options": [
+            "Most respondents reported an intention to sell.",
+            "At least 80 respondents have already sold."
+          ],
+          "modelAnswer": "Most respondents reported an intention to sell."
+        }
+      ],
+      "third": [
+        {
+          "prompt": "A trader sells one unit at 99 and reinvests all proceeds at 101 after a quick reversal. What happens before fees?",
+          "options": [
+            "The recovery restores the full unit automatically.",
+            "The proceeds buy less than one unit."
+          ],
+          "modelAnswer": "The proceeds buy less than one unit."
+        },
+        {
+          "prompt": "A rule earns a small profit only with a 193-day window in one market, and fees exceed that profit. What does the evidence support?",
+          "options": [
+            "The result depends on a narrow setting and does not survive costs.",
+            "The precise window establishes a dependable advantage."
+          ],
+          "modelAnswer": "The result depends on a narrow setting and does not survive costs."
+        },
+        {
+          "prompt": "One troubled company stays below 30 on its recent price-strength indicator for weeks. Why might a rebound fail to arrive?",
+          "options": [
+            "The reading forces a rebound because it is below 30.",
+            "A stretched decline can persist in one stock despite modest historical reversal effects in broad indexes."
+          ],
+          "modelAnswer": "A stretched decline can persist in one stock despite modest historical reversal effects in broad indexes."
+        }
+      ],
+      "twothirds": [
+        {
+          "prompt": "An index rises while 35 stocks advance and 65 decline. How does its advance-decline line change?",
+          "options": [
+            "It falls by 30 because declining stocks outnumber advancing stocks.",
+            "It rises because the index finished higher."
+          ],
+          "modelAnswer": "It falls by 30 because declining stocks outnumber advancing stocks."
+        },
+        {
+          "prompt": "At a lower index low, 20 stocks hit new lows compared with 70 last time. What changed?",
+          "options": [
+            "The figures guarantee the index cannot fall further.",
+            "Fewer members made new lows, suggesting the decline is narrowing."
+          ],
+          "modelAnswer": "Fewer members made new lows, suggesting the decline is narrowing."
+        },
+        {
+          "prompt": "Survey respondents are pessimistic, yet stock funds still attract cash. Why question the claim that everyone has sold?",
+          "options": [
+            "Pessimistic replies prove funds are experiencing withdrawals.",
+            "Reported opinions differ from the observed movement of money."
+          ],
+          "modelAnswer": "Reported opinions differ from the observed movement of money."
+        }
+      ],
+      "after": [
+        {
+          "prompt": "After months of outflows an index makes a lower low with fewer members at new lows. Then 93% rise on heavy volume. What strengthens the recovery case?",
+          "options": [
+            "A narrowing decline was followed by widespread buying.",
+            "Earlier outflows alone fixed the exact date of the bottom."
+          ],
+          "modelAnswer": "A narrowing decline was followed by widespread buying."
+        },
+        {
+          "prompt": "An index is above its long average but fewer members support the rally and optimism is extreme. A rule exits only below the average. What follows?",
+          "options": [
+            "The survey automatically satisfies the price rule.",
+            "Conditions warrant caution but the stated exit has not occurred."
+          ],
+          "modelAnswer": "Conditions warrant caution but the stated exit has not occurred."
+        },
+        {
+          "prompt": "A trend rule trails during steady gains but avoids much of a long crash. What comparison would best judge its value for limiting severe losses?",
+          "options": [
+            "Compare peak-to-trough losses and ending wealth after costs across both periods.",
+            "Use only the crash because calm years have no cost."
+          ],
+          "modelAnswer": "Compare peak-to-trough losses and ending wealth after costs across both periods."
+        }
+      ]
+    },
+    "generalItems": [
+      {
+        "prompt": "All archived letters in box A are dated before 1950. This letter came from box A. What follows?",
+        "options": [
+          "The letter is dated before 1950.",
+          "Every pre-1950 letter is in box A.",
+          "The letter was written in 1949."
+        ],
+        "modelAnswer": "The stated universal rule licenses only that the letter predates 1950.",
+        "skillArea": "deduction"
+      },
+      {
+        "prompt": "A survey finds daily walkers report better sleep than non-walkers. Which conclusion is best supported?",
+        "options": [
+          "Walking and reported sleep are associated in this sample; causation is not yet established.",
+          "Walking guarantees sleep.",
+          "Poor sleep causes all inactivity."
+        ],
+        "modelAnswer": "The evidence supports association, not necessity or causal direction.",
+        "skillArea": "inference"
+      },
+      {
+        "prompt": "A city tests a program in one unusually affluent district and generalizes to all districts. What is the central weakness?",
+        "options": [
+          "The sample may not represent districts with different conditions.",
+          "The sample is invalid because it contains residents.",
+          "No local test can provide evidence."
+        ],
+        "modelAnswer": "The generalization outruns an unrepresentative sample.",
+        "skillArea": "induction"
+      },
+      {
+        "prompt": "A manufacturer alone reports that its product is safe. Which next evidence would most strengthen the claim?",
+        "options": [
+          "Independent, preregistered studies with appropriate comparison groups and transparent adverse-event reporting.",
+          "A longer advertisement.",
+          "More testimonials selected by the manufacturer."
+        ],
+        "modelAnswer": "Independent controlled evidence addresses conflicts and alternatives.",
+        "skillArea": "evaluation"
+      },
+      {
+        "prompt": "Nora argues, 'The library should extend hours because many students work late.' Which statement is the conclusion?",
+        "options": [
+          "The library should extend its hours.",
+          "Many students work late.",
+          "Students use libraries."
+        ],
+        "modelAnswer": "The recommendation is the conclusion supported by the stated reason.",
+        "skillArea": "analysis"
+      }
+    ],
+    "subjectInstructions": "Use the test design, price path, participation counts and evidence of investor behavior to explain what the case supports",
+    "blurb": "Distinguish a tested trading rule from a pattern noticed afterward, and a risk warning from a turning point.",
+    "thirdCallout": "Compare trend protection with the cost of false starts. Ungraded practice.",
+    "twothirdsCallout": "Compare index moves with participation and positioning. Ungraded practice.",
+    "scanText": "An index can reach a record while most of its stocks decline. A few large companies can contribute enough to outweigh losses elsewhere. A count of advancing and declining stocks reveals how widely the gains are shared.",
+    "equivalence": {
+      "prompt": "An index repeatedly slips below its average at 98 and recovers above it at 102. Why does a rule that sells below and buys above lose ground?",
+      "correctAnswer": "Selling at 98 and reinvesting at 102 buys fewer units on each round trip.",
+      "userAnswer": "Each sale brings in less cash than it costs to replace the same holding when the index rebounds."
+    }
+  },
+  "teaching": {
+    "lectureSubject": "technical analysis, market breadth and investor sentiment",
+    "concept": "technical and market participation",
+    "advisory": "trend exposure, participation and the limits of sentiment as a timing tool",
+    "grading": "benchmark selection, false alarms, trading costs, breadth, positioning and timing uncertainty",
+    "expertise": "trend rules, breadth and sentiment indicators",
+    "tutor": "the observed price path, trading volume, participation counts and evidence of actual positioning rather than precise forecasts",
+    "finalFocus": "Compare tested trend rules with loosely defined chart patterns. Use a concrete case to distinguish timing evidence from an independent reason to expect recovery.",
+    "starterExamples": "GOOD vs BAD:\n- BAD: \"Define whipsaw.\"\n- GOOD: \"A trader sells at 98 and buys back at 102 three times. Why does the holding shrink even before fees?\"\n- BAD: \"What is breadth?\"\n- GOOD: \"An index sets a record as the share above its long average falls from 75% to 40%. What does this reveal about the rally?\""
+  }
+}
